@@ -2,7 +2,8 @@
 # Temporary: live prices on an emulator whose clock is set inside market hours (Friday 4 Dec 2026, 15:10 IST): the
 # list's "LIVE" line and card prices after a scan, the detail's live time, its "आज" and "3 महीने" charts and the
 # Order Flow tab, the app's own network bytes on the list, on the detail and in the background (Home), dropped frames
-# while scrolling, and any hang or crash. Pictures for the guide. Removed before merging.
+# while scrolling, and any hang or crash. Pictures for the guide (second run: the live time on its own line under the
+# change, so the symbol keeps its room). Removed before merging.
 set -uo pipefail
 PKG=com.rohit.share_scan
 OUT=live-check
