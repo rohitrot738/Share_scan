@@ -75,7 +75,7 @@ class OrderBlockFeed(context: Context) {
     /** One spark round for every share with an opening read, then the boards. */
     suspend fun refresh(): State = withContext(Dispatchers.IO) {
         if (stocks.isEmpty()) return@withContext State.NoScan
-        val asked = stocks.values.filter { it.symbol in openings }
+        val asked = stocks.values.filter { openings.containsKey(it.symbol) }
         val fresh = IntradayRepository.quotes(asked, maxAgeMs = QUOTE_MAX_AGE_MS)
         for ((symbol, quote) in fresh) {
             quotes[symbol] = quote
