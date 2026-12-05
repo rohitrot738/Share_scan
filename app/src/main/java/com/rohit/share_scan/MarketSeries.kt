@@ -36,6 +36,20 @@ object MarketSeries {
         return nowS - newest > STALE_S || MarketClock.dayOf(newest) != MarketClock.dayOf(nowS)
     }
 
+    /**
+     * The shares whose lines to read now: all of [symbols] when the lines are [stale], else those without a line once
+     * [RETRY_S] has passed since the last try ([lastTryS]): a chunk Yahoo refused (often a 429 right after the boards'
+     * opening reads) is asked again a couple of minutes later instead of never.
+     */
+    fun toRead(symbols: Collection<String>, lines: Map<String, Line>, stale: Boolean, lastTryS: Long, nowS: Long): List<String> {
+        if (stale) return symbols.toList()
+        if (nowS - lastTryS < RETRY_S) return emptyList()
+        return symbols.filter { it !in lines }
+    }
+
+    /** How long (seconds) a share without a line waits before it is asked again. */
+    private const val RETRY_S = 120L
+
     /** Today's move of [line]'s last price, in percent of the previous close; null without a price. */
     fun change(line: Line): Double? = line.points.lastOrNull()?.let { (it.price / line.previousClose - 1.0) * 100.0 }
 }

@@ -49,6 +49,30 @@ class MarketSeriesTest {
     }
 
     @Test
+    fun staleReadsEveryShare() {
+        val lines = mapOf("SBIN" to line)
+        assertEquals(listOf("SBIN", "TCS"), MarketSeries.toRead(listOf("SBIN", "TCS"), lines, stale = true, lastTryS = nine15, nowS = nine15 + 10))
+    }
+
+    @Test
+    fun freshLinesReadOnlyTheMissingOnceTheRetryIsDue() {
+        val lines = mapOf("SBIN" to line)
+        assertEquals(listOf("TCS", "INFY"), MarketSeries.toRead(listOf("SBIN", "TCS", "INFY"), lines, stale = false, lastTryS = nine15, nowS = nine15 + 120))
+    }
+
+    @Test
+    fun missingBeforeTheRetryIsDueReadsNothing() {
+        val lines = mapOf("SBIN" to line)
+        assertEquals(emptyList<String>(), MarketSeries.toRead(listOf("SBIN", "TCS"), lines, stale = false, lastTryS = nine15, nowS = nine15 + 119))
+    }
+
+    @Test
+    fun noneMissingReadsNothing() {
+        val lines = mapOf("SBIN" to line, "TCS" to line)
+        assertEquals(emptyList<String>(), MarketSeries.toRead(listOf("SBIN", "TCS"), lines, stale = false, lastTryS = 0L, nowS = nine15))
+    }
+
+    @Test
     fun changeIsPercentOfPreviousClose() {
         assertEquals(1.0, MarketSeries.change(Line(1116.0, listOf(Point(nine15, 1127.16)))) ?: Double.NaN, 1e-9)
         assertNull(MarketSeries.change(Line(1116.0, emptyList())))

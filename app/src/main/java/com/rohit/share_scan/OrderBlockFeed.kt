@@ -44,6 +44,9 @@ class OrderBlockFeed(context: Context) {
     private val quotes = HashMap<String, LiveQuote>()
     private var loadedOn: LocalDate? = null
     private val lines = HashMap<String, MarketSeries.Line>()
+
+    /** When (epoch seconds) the lines were last asked for, so the shares Yahoo left out are asked again ([MarketSeries.toRead]). */
+    private var linesTriedAt = 0L
     private val flow = MarketFlow()
     private var nifty: LiveQuote? = null
     private val fine: Map<String, String> by lazy {
@@ -104,6 +107,7 @@ class OrderBlockFeed(context: Context) {
             ranges.clear()
             quotes.clear()
             lines.clear()
+            linesTriedAt = 0L
             flow.clear()
             nifty = null
             loadedOn = today
@@ -113,14 +117,18 @@ class OrderBlockFeed(context: Context) {
 
     /**
      * Every share's day at 5-minute steps for बाज़ार's lines, when none is read yet or, in market hours, the newest point
-     * is over ten minutes old ([MarketSeries.stale]): one spark request per ten shares, reporting progress.
+     * is over ten minutes old ([MarketSeries.stale]); else only the shares still without a line, a couple of minutes
+     * after the last try ([MarketSeries.toRead]). One spark request per ten shares, reporting progress.
      */
     suspend fun loadSeries(progress: suspend (done: Int, total: Int) -> Unit) = lock.withLock {
         withContext(Dispatchers.IO) {
             if (stocks.isEmpty()) return@withContext
-            val now = System.currentTimeMillis()
-            if (!MarketSeries.stale(lines, now / 1000L, MarketClock.isOpen(MarketClock.now()))) return@withContext
-            val byTicker = stocks.values.associateBy { IntradayRepository.ticker(it) }
+            val nowS = System.currentTimeMillis() / 1000L
+            val stale = MarketSeries.stale(lines, nowS, MarketClock.isOpen(MarketClock.now()))
+            val wanted = MarketSeries.toRead(stocks.keys, lines, stale, linesTriedAt, nowS)
+            if (wanted.isEmpty()) return@withContext
+            linesTriedAt = nowS
+            val byTicker = wanted.mapNotNull { stocks[it] }.associateBy { IntradayRepository.ticker(it) }
             var done = 0
             progress(done, byTicker.size)
             for (chunk in byTicker.keys.chunked(LiveQuotes.SPARK_SYMBOLS)) {
