@@ -748,7 +748,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
     <!-- 16 -->
     <section class="lesson" id="live">
       <div class="lesson-head"><span class="n">16</span><div><h2>🔴 Live भाव</h2><p>बाज़ार खुला हो और app screen पर हो, तो भाव अपने-आप बदलते रहते हैं, कोई बटन दबाए बिना।</p></div></div>
-      <div class="cols">
+      <div class="cols has-shot">
         <div>
           <h3>कहाँ दिखता है</h3>
           <ul>
@@ -768,7 +768,10 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
             <li>Internet चला जाए तो 2 मिनट बाद "LIVE" हट जाता है और card पर scan वाला भाव लौट आता है, ताकि पुराना भाव live बनकर न दिखे।</li>
           </ol>
           <div class="callout tip"><b>उदाहरण</b>10:00 के scan में किसी शेयर का भाव ₹1,540.20 और आज +0.60% था, score 78। 10:42 पर card पर ₹1,548.90 और +1.17% दिखेगा, ऊपर "● LIVE · 10:42 का भाव"। Score 78 और list में उसकी जगह वही रहेगी: score पूरे दिन की candle से बनता है, हर सेकंड के भाव से नहीं। अगला scan (या live mode का अगला auto-scan) score भी ताज़ा कर देगा।</div>
-          <div class="callout warn"><b>सावधानी</b>यह भाव मुफ़्त Yahoo से आता है: हर सौदे पर नहीं बदलता, और broker app (Kite, Groww, Angel One) से कुछ सेकंड से लेकर लगभग एक मिनट पीछे हो सकता है। Order देने से पहले भाव अपने broker app में ही देखें। Mobile data (emulator पर नापा): list पर हर शेयर का हर भाव लगभग 5 KB। Screen पर 2-3 cards हों और watchlist ख़ाली, तो लगभग 20 KB हर मिनट (घंटे का ~1.2 MB); watchlist में जितने ज़्यादा शेयर, उतना ज़्यादा, 30 शेयर पर लगभग 18 MB हर घंटा। खुला detail लगभग 20 KB हर मिनट और लेता है। App पीछे हो या बाज़ार बंद हो, तो live के लिए कोई data नहीं।</div>
+          <div class="callout warn"><b>सावधानी</b>यह भाव मुफ़्त Yahoo से आता है: हर सौदे पर नहीं बदलता, और broker app (Kite, Groww, Angel One) से कुछ सेकंड से लेकर लगभग एक मिनट पीछे हो सकता है। Order देने से पहले भाव अपने broker app में ही देखें। Mobile data (emulator पर नापा): list पर लगभग 4 KB हर मिनट, क्योंकि 10 शेयर तक के भाव एक ही छोटे जवाब में आते हैं; watchlist में 30 शेयर हों तो भी अंदाज़न घंटे का 2 MB से कम। खुला detail हर 15 सेकंड उस शेयर का पूरे दिन का minute chart लाता है: लगभग 20-30 KB हर मिनट (घंटे का ~1.5 MB)। App पीछे हो या बाज़ार बंद हो, तो live के लिए कोई data नहीं।</div>
+        </div>
+        <div class="shots">
+          <figure><img src="img/live-detail.jpg" alt="शेयर का detail: भाव ₹5,190.10, उसके नीचे ▲ 4.18% आज और अलग line में ● LIVE 15:30:02; चार्ट में आज और 3 महीने के बटन, आज चुना हुआ, 9:15 से 3:30 तक भाव की हरी रेखा और नीचे धूसर रेखा पिछला बंद 4,982" loading="lazy" width="360" height="800"><figcaption>शेयर का detail, live भाव और आज का चार्ट</figcaption></figure>
         </div>
       </div>
     </section>
