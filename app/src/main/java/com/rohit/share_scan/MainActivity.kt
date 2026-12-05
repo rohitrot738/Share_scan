@@ -918,9 +918,24 @@ class MainActivity : AppCompatActivity() {
             shownQuery = state.query
             shownProduct = state.product
             shownWatchlist = state.watchlist
-            adapter.submitList(live()) {
+            val next = live()
+            fun shown() {
                 if (reorder && !quiet) ui.results.scrollToPosition(0)
                 if (freshResults && hasResults && !quiet) ui.results.scheduleLayoutAnimation()
+            }
+            if (ListUpdate.swapWhole(adapter.currentList.map { it.stock.symbol }, next.map { it.stock.symbol })) {
+                // Re-ranked long list: swapped whole, not diffed into thousands of moves ([ListUpdate]). The quiet
+                // list keeps the place it was read at.
+                val manager = ui.results.layoutManager as? LinearLayoutManager
+                val first = if (quiet) manager?.findFirstVisibleItemPosition() ?: RecyclerView.NO_POSITION else RecyclerView.NO_POSITION
+                val offset = manager?.findViewByPosition(first)?.let { it.top - ui.results.paddingTop } ?: 0
+                adapter.submitList(null)
+                adapter.submitList(next) {
+                    shown()
+                    if (first != RecyclerView.NO_POSITION) manager?.scrollToPositionWithOffset(first, offset)
+                }
+            } else {
+                adapter.submitList(next) { shown() }
             }
         } else if (state.quotes !== shownQuotes) {
             shownQuotes = state.quotes
