@@ -19,6 +19,18 @@ class LiveQuotesTest {
     }
 
     @Test
+    fun theDaysHighAndLowComeWithTheQuoteWhenYahooGivesThem() {
+        // Spark's meta as Yahoo gave it on 4 Dec 2026 (the Order Block screen's probe).
+        val quote = LiveQuotes.parse(chart("""{"regularMarketPrice":1126.9,"chartPreviousClose":1116.0,"regularMarketTime":1796378321,""" +
+            """"regularMarketDayHigh":1135.0,"regularMarketDayLow":1106.8}"""))!!
+        assertEquals(1135.0, quote.dayHigh!!, 0.0)
+        assertEquals(1106.8, quote.dayLow!!, 0.0)
+        val bare = LiveQuotes.parse(chart("""{"regularMarketPrice":101.0,"chartPreviousClose":100.0,"regularMarketTime":1796443200}"""))!!
+        assertNull(bare.dayHigh)
+        assertNull(bare.dayLow)
+    }
+
+    @Test
     fun theSessionsPreviousCloseStandsInWhenTheChartHasNone() {
         val quote = LiveQuotes.parse(chart("""{"regularMarketPrice":101.0,"previousClose":100.0,"regularMarketTime":1796443200}"""))
         assertEquals(100.0, quote!!.previousClose, 0.0)
@@ -124,5 +136,41 @@ class LiveQuotesTest {
         val bare = IntradayRepository.sessionOf(body.replace("\"regularMarketPrice\":101.5,", ""))
         assertNull(bare.quote)
         assertEquals(2, bare.candles.size)
+    }
+
+    @Test
+    fun sparkCarriesTheDayVolume() {
+        // SBIN's spark meta as Yahoo gave it on 4 Dec 2026 (the Order Block screen's probe), trimmed.
+        val body = """{"spark":{"result":[{"symbol":"SBIN.NS","response":[{"meta":{"symbol":"SBIN.NS","regularMarketTime":1796378321,""" +
+            """"regularMarketPrice":1126.9,"chartPreviousClose":1116.0,"regularMarketVolume":11242399}}]},""" +
+            """{"symbol":"TCS.NS","response":[{"meta":{"symbol":"TCS.NS","regularMarketTime":1796378320,"regularMarketPrice":3210.0,""" +
+            """"chartPreviousClose":3200.0}}]}],"error":null}}"""
+        val quotes = LiveQuotes.parseSpark(body)
+        assertEquals(11_242_399L, quotes.getValue("SBIN.NS").volume)
+        assertNull(quotes.getValue("TCS.NS").volume)
+    }
+
+    @Test
+    fun sparkLinesReadEveryShareFiveMinuteCloses() {
+        val body = """{"spark":{"result":[""" +
+            """{"symbol":"SBIN.NS","response":[{"meta":{"symbol":"SBIN.NS","regularMarketTime":1796356500,"regularMarketPrice":1119.0,""" +
+            """"chartPreviousClose":1116.0,"dataGranularity":"5m"},"timestamp":[1796355900,1796356200,1796356500],""" +
+            """"indicators":{"quote":[{"close":[1116.5,null,1119.0]}]}}]},""" +
+            """{"symbol":"TCS.NS","response":[{"meta":{"symbol":"TCS.NS","chartPreviousClose":3200.0},"indicators":{"quote":[{}]}}]}],"error":null}}"""
+        val lines = LiveQuotes.parseSparkLines(body)
+        assertEquals(setOf("SBIN.NS"), lines.keys)
+        assertEquals(
+            MarketSeries.Line(1116.0, listOf(MarketSeries.Point(1_796_355_900L, 1116.5), MarketSeries.Point(1_796_356_500L, 1119.0))),
+            lines["SBIN.NS"],
+        )
+        assertTrue(LiveQuotes.parseSparkLines("""{"spark":{"result":null,"error":{"code":"Bad Request"}}}""").isEmpty())
+    }
+
+    @Test
+    fun sparkLinesAddressAsksFiveMinutes() {
+        assertEquals(
+            "https://query1.finance.yahoo.com/v7/finance/spark?symbols=M%26M.NS,%5ENSEI&range=1d&interval=5m",
+            LiveQuotes.sparkLinesAddress(listOf("M&M.NS", "^NSEI")),
+        )
     }
 }

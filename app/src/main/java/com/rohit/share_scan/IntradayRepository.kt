@@ -108,6 +108,20 @@ object IntradayRepository {
     }
 
     /**
+     * [stock]'s latest session as one daily candle (its open, high, low and close) with its quote, for the Order Block
+     * screen's opening read ([OrderBlockFeed]); kept [DAY_FRESH_MS]. Null when Yahoo did not answer or gave no candle.
+     */
+    fun day(stock: ScanResult, isStopped: () -> Boolean = { false }, now: Long = System.currentTimeMillis()): Session? {
+        val ticker = ticker(stock)
+        keptDays[ticker]?.let { (at, session) -> if (now - at < DAY_FRESH_MS) return session }
+        val body = fetch("https://query1.finance.yahoo.com/v8/finance/chart/$ticker?range=1d&interval=1d", isStopped) ?: return null
+        val session = runCatching { sessionOf(body) }.getOrNull()?.takeIf { it.candles.isNotEmpty() } ?: return null
+        keptDays[ticker] = now to session
+        session.quote?.let { keptQuotes[ticker] = now to it }
+        return session
+    }
+
+    /**
      * [stock]'s live price alone, for a share [quotes] did not get from the spark: the smallest chart Yahoo gives (one
      * daily candle), kept [maxAgeMs]. Null when Yahoo did not answer or gave no price.
      */
@@ -144,6 +158,33 @@ object IntradayRepository {
         return quotes
     }
 
+    /**
+     * Each of [tickers]' day at 5-minute steps for the बाज़ार screen's lines ([LiveQuotes.parseSparkLines]): one paced
+     * spark request per [LiveQuotes.SPARK_SYMBOLS] tickers, reporting the tickers done to [progress]. A ticker Yahoo
+     * did not answer for is left out.
+     */
+    fun lines(tickers: List<String>, progress: (Int) -> Unit = {}): Map<String, MarketSeries.Line> {
+        val lines = HashMap<String, MarketSeries.Line>()
+        var done = 0
+        for (chunk in tickers.chunked(LiveQuotes.SPARK_SYMBOLS)) {
+            fetch(LiveQuotes.sparkLinesAddress(chunk))?.let { body ->
+                runCatching { LiveQuotes.parseSparkLines(body) }.getOrNull()?.let { lines.putAll(it) }
+            }
+            done += chunk.size
+            progress(done)
+        }
+        return lines
+    }
+
+    /** An index's live level (Nifty 50 is "^NSEI") from one spark request, kept [maxAgeMs]; null when Yahoo did not answer. */
+    fun indexQuote(ticker: String, maxAgeMs: Long, now: Long = System.currentTimeMillis()): LiveQuote? {
+        keptQuotes[ticker]?.let { (at, quote) -> if (now - at < maxAgeMs) return quote }
+        val quote = fetch(LiveQuotes.sparkAddress(listOf(ticker)))
+            ?.let { runCatching { LiveQuotes.parseSpark(it) }.getOrNull() }?.get(ticker) ?: return null
+        keptQuotes[ticker] = now to quote
+        return quote
+    }
+
     /** One paced Yahoo request, tried twice; a 429 pauses every request. Null on another error or when stopped. */
     private fun fetch(address: String, isStopped: () -> Boolean = { false }): String? {
         repeat(2) {
@@ -163,6 +204,8 @@ object IntradayRepository {
     private val keptSessions = ConcurrentHashMap<String, Pair<Long, Session>>()
     private const val MINUTES_FRESH_MS = 45_000L
     private val keptQuotes = ConcurrentHashMap<String, Pair<Long, LiveQuote>>()
+    private val keptDays = ConcurrentHashMap<String, Pair<Long, Session>>()
+    private const val DAY_FRESH_MS = 60_000L
     private const val QUOTE_FRESH_MS = 10_000L
 
     /**

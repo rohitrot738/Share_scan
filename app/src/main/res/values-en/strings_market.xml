@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- बाज़ार screen (MarketActivity) and its ways in -->
+    <string name="mode_market">Market</string>
+    <string name="mk_title">Market · F&amp;O</string>
+    <string name="mk_switch_market">Market</string>
+    <string name="mk_switch_boards">Bullish/Bearish</string>
+    <string name="mk_lagging">LAGGING SECTOR</string>
+    <string name="mk_leading">LEADING SECTOR</string>
+    <string name="mk_bullish">▲ BULLISH</string>
+    <string name="mk_bearish">▼ BEARISH</string>
+    <string name="mk_buyers">Buyers ➜</string>
+    <string name="mk_sellers">Sellers ➜</string>
+    <string name="mk_flow_counting">Buyers/sellers: counting…</string>
+    <string name="mk_flow_quiet">Buyers/sellers: no clear lean yet</string>
+    <string name="mk_reading_lines">Today\'s lines: read %2$d of %1$d…</string>
+    <string name="mk_strip_desc">Market: %1$d shares up, %2$d down. Tap to open the whole market</string>
+    <string name="mk_swarm_desc">Market: %1$d shares up, %2$d down</string>
+    <string name="mk_no_scan">Run a scan first: the market view takes the F&amp;O shares from the kept scan</string>
+    <string name="mk_lines_desc">Today\'s line of every F&amp;O share, %1$d shares</string>
+    <string name="mk_breadth_desc">%1$d%% of shares up</string>
+    <string name="mk_sector_desc">%1$s, %2$s, %3$d up, %4$d down</string>
+    <string name="mk_sector_buying">, buying</string>
+    <string name="mk_sector_selling">, selling</string>
+</resources>

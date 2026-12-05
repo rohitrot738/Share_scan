@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Order Block screen (OrderBlockActivity) -->
+    <string name="mode_order_block">Order Block</string>
+    <string name="ob_title">Order Block · F&amp;O</string>
+    <string name="ob_back">Back</string>
+    <string name="ob_live">LIVE</string>
+    <string name="ob_bullish">↗ Bullish</string>
+    <string name="ob_bearish">↘ Bearish</string>
+    <string name="ob_starting">Finding the F&amp;O shares…</string>
+    <string name="ob_reading">Read %2$d of %1$d…</string>
+    <string name="ob_closed">Market closed · last session %1$s</string>
+    <string name="ob_closed_plain">Market closed · last session</string>
+    <string name="ob_no_scan">Run a scan first: the boards take each share\'s ATR from it</string>
+    <string name="ob_no_prices">No prices yet. Check the internet; opening the screen again tries again</string>
+    <string name="ob_empty_board">None yet</string>
+    <string name="ob_footer">Choppy: %1$d shares · F&amp;O: prices for %3$d of %2$d</string>
+    <string name="ob_footer_missing">Choppy: %1$d shares · F&amp;O: prices for %3$d of %2$d · No ATR: %4$d</string>
+    <string name="ob_row_desc">%1$d. %2$s, %3$s, strength %4$s ATR</string>
+
+    <!-- Order Block chart sheet (OrderBlockChartSheet) -->
+    <string name="ob_rank_bull">#%1$d Bullish</string>
+    <string name="ob_rank_bear">#%1$d Bearish</string>
+    <string name="ob_no_block">No open order block yet</string>
+    <string name="ob_chart_failed">The chart did not come. Check the internet; it tries again shortly</string>
+    <string name="ob_entry">Entry</string>
+    <string name="ob_stop">Stop</string>
+    <string name="ob_target">Target</string>
+    <string name="ob_rr">R:R</string>
+    <string name="ob_note">Not advice, only the chart\'s arithmetic</string>
+    <string name="ob_chart_desc">%1$s, today\'s 5-minute chart</string>
+
+    <!-- Order Block chart (OrderBlockChartView) -->
+    <string name="ob_chart_resistance">Resistance %1$s</string>
+    <string name="ob_chart_support">Support %1$s</string>
+    <string name="ob_chart_liquidity">Liquidity %1$s</string>
+    <string name="ob_chart_zone_bull">Bullish OB</string>
+    <string name="ob_chart_zone_bear">Bearish OB</string>
+</resources>

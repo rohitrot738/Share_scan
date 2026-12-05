@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Order Block screen's dark terminal look, the same in light and dark mode. App-chosen values. -->
+<resources>
+    <color name="terminal_bg">#0A0F14</color>
+    <color name="terminal_card">#111821</color>
+    <color name="terminal_line">#1E2A36</color>
+    <color name="terminal_bull">#2BD67B</color>
+    <color name="terminal_bear">#FF4D5E</color>
+    <color name="terminal_teal">#2EC4B6</color>
+    <color name="terminal_amber">#FFB020</color>
+    <color name="terminal_text">#E6EDF3</color>
+    <color name="terminal_muted">#7D8B99</color>
+    <!-- बाज़ार: the 0% and Nifty 50 lines. -->
+    <color name="terminal_blue">#3D7BFF</color>
+</resources>

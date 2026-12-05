@@ -37,6 +37,17 @@
         <category android:name="android.intent.category.LAUNCHER" />
       </intent-filter>
     </activity>
+    <!-- The Order Block screen: always the dark terminal look (Theme.ShareScan.Terminal). -->
+    <activity
+        android:name=".OrderBlockActivity"
+        android:exported="false"
+        android:theme="@style/Theme.ShareScan.Terminal" />
+    <!-- बाज़ार: the whole F&O market, always landscape like the reference it follows. -->
+    <activity
+        android:name=".MarketActivity"
+        android:exported="false"
+        android:screenOrientation="sensorLandscape"
+        android:theme="@style/Theme.ShareScan.Terminal" />
     <service
         android:name=".ScanService"
         android:exported="false"

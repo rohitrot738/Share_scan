@@ -110,6 +110,8 @@ section.lesson { padding-block: 34px; border-top: 1px solid var(--line); scroll-
 .shots { display: grid; gap: 14px; justify-items: center; }
 figure { margin: 0; max-width: 250px; width: 100%; }
 figure img { display: block; width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(20, 12, 60, .12); }
+figure.wide { max-width: 360px; margin: 14px 0; }
+figure.wide img { border-radius: 12px; }
 figcaption { font-size: .82rem; color: var(--muted); text-align: center; margin-top: 6px; line-height: 1.5; }
 
 .callout { border-radius: 12px; padding: 12px 16px; margin: 14px 0; max-width: 68ch; font-size: .97rem; }
@@ -198,6 +200,8 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
         <li><a href="#alerts">Alerts, notifications और सूचनाएँ</a></li>
         <li><a href="#orderflow">Footprint और Order Flow</a></li>
         <li><a href="#live">🔴 Live भाव</a></li>
+        <li><a href="#orderblock">📊 Order Block screen</a></li>
+        <li><a href="#bazaar">🌐 बाज़ार: पूरा F&amp;O बाज़ार एक नज़र में</a></li>
         <li><a href="#menu">Menu की हर चीज़</a></li>
         <li><a href="#routine">रोज़ का आसान तरीका</a></li>
         <li><a href="#glossary">शब्दकोश</a></li>
@@ -238,10 +242,12 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
             <li><b>Galaxy</b> (पहले से चालू): ऊपर बड़ा "scan बोर्ड" है। उसमें <span class="ui">SCAN</span> दबाएँ।</li>
             <li><b>Space Glass</b> (compact table): ऊपर की पतली header में हरी pill है, जैसे "SCAN 100% • 2,623 STOCKS"। उसे दबाएँ, एक panel खुलेगा, उसमें <span class="ui">SCAN</span> दबाएँ।</li>
           </ul>
-          <p>Panel में दो तरह के scan हैं:</p>
+          <p>Panel में दो तरह के scan हैं, और साथ में Order Block और बाज़ार screens के chips:</p>
           <ul>
             <li><span class="ui">Breakout स्कैन</span>: वे stocks जो अपने हाल के ऊँचे भाव के पास हैं और ऊपर निकलने की तैयारी में दिखते हैं। ज़्यादातर यही इस्तेमाल होता है।</li>
             <li><span class="ui">Support स्कैन</span>: वे stocks जो 6 महीने से एक भाव के नीचे बंद नहीं हुए, जबकि बार-बार उस तक आए। मज़बूत "फ़र्श" वाले stocks ढूँढने के लिए।</li>
+            <li><span class="ui">Order Block</span>: यह scan नहीं, F&amp;O शेयरों के Bullish और Bearish boards की अलग screen खोलता है (भाग 17)। Boards के लिए पहले ऊपर का कोई scan होना चाहिए।</li>
+            <li><span class="ui">बाज़ार</span>: यह भी scan नहीं, F&amp;O के सारे शेयरों को एक आड़ी screen पर दिखाता है: कौन ऊपर, कौन नीचे, कौन-सा sector आगे और पैसा किधर जा रहा है (भाग 18)। इसके लिए भी पहले एक scan चाहिए।</li>
           </ul>
           <p>Scan में आम तौर पर 2 से 5 मिनट लगते हैं (BSE भी चालू हो तो ज़्यादा)। App से बाहर जाएँ या screen बंद करें, तब भी scan चलता रहता है: notification में progress और <span class="ui">रोकें</span> बटन दिखता है, और पूरा होने पर नतीजे की notification आती है। बीच में रोकना हो तो panel में <span class="ui">रोकें</span>।</p>
           <p>आख़िरी scan phone में सहेजा रहता है, इसलिए app दोबारा खोलने पर list तुरंत दिखती है। <span class="ui">Clear scan</span> से उसे मिटा सकते हैं।</p>
@@ -776,8 +782,125 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
       </div>
     </section>
 
+    <section class="lesson" id="orderblock">
+      <div class="lesson-head"><span class="n">17</span><div><h2>📊 Order Block screen</h2><p>Main screen पर <span class="ui">Breakout स्कैन</span> और <span class="ui">Support स्कैन</span> के बगल वाला तीसरा chip <span class="ui">Order Block</span>: F&amp;O के लगभग 200 शेयरों में से आज किसने open से एक ही तरफ़ सबसे ज़ोर की चाल पकड़ी, और उसका chart कहाँ सहारा और रुकावट दिखाता है।</p></div></div>
+      <div class="cols has-shot">
+        <div>
+          <h3>कैसे खोलें</h3>
+          <ol>
+            <li>पहले एक scan करें (भाग 2)। Board हर शेयर का ATR (रोज़ की औसत चाल) उसी scan से लेता है; scan न हो तो screen "पहले एक scan करें" कहती है।</li>
+            <li>Galaxy रूप में chips की कतार में, Space Glass में ऊपर की हरी pill से खुलने वाले panel में <span class="ui">Order Block</span> दबाएँ। एक अलग, गहरे रंग की screen खुलती है। Back दबाकर लौटें तो Breakout या Support, जो चुना था, वही चुना मिलता है। बाज़ार screen (भाग 18) के ऊपर वाले switch में <span class="ui">Bullish/Bearish</span> दबाकर भी यही screen खुलती है।</li>
+            <li>दिन में पहली बार हर F&amp;O शेयर का आज का open पढ़ा जाता है। ऊपर "203 में से 120 पढ़े…" जैसी गिनती चलती है; इसमें 20 से 40 सेकंड लगते हैं। उसी दिन दोबारा खोलें तो board तुरंत आता है।</li>
+          </ol>
+          <h3>Board पर क्या-क्या</h3>
+          <ul>
+            <li><b>ऊपर बाएँ switch "बाज़ार | Bullish/Bearish"</b>: अभी जो screen खुली है उसका हिस्सा हरे घेरे में। <span class="ui">बाज़ार</span> दबाएँ तो पूरे बाज़ार वाली आड़ी screen (भाग 18)।</li>
+            <li><b>Boards के ऊपर बाज़ार की छोटी पट्टी</b>: हर F&amp;O शेयर एक बिंदु (हरे 0% से ऊपर, लाल नीचे), सबसे पीछे और सबसे आगे वाला sector, और दाएँ ▲ BULLISH और ▼ BEARISH की गिनती। हर मिनट boards के साथ बदलती है। इसे दबाएँ तो पूरी बाज़ार screen खुलती है। यह अपने लिए अलग से कोई भाव नहीं माँगती, boards वाले भावों से ही बनती है।</li>
+            <li><b>"● LIVE 11:05:12"</b> (ऊपर दाएँ): बाज़ार खुला हो तो बिंदु के चारों ओर एक घेरा फैलता रहता है, और साथ की पतली bar 60 सेकंड में भरती है। भरते ही सारे शेयरों के नए भाव आते हैं, board दोबारा बनता है और समय आगे बढ़ जाता है।</li>
+            <li><b>दो कॉलम</b>: बाएँ <span class="ui">↗ Bullish</span> (open से ऊपर की एकतरफ़ा चाल), दाएँ <span class="ui">↘ Bearish</span> (नीचे की)। हर एक में सबसे ताक़तवर 20, सबसे ऊपर सबसे ताक़तवर।</li>
+            <li><b>हर row</b>: क्रम (01 से 20), symbol, आज का बदलाव % (कल के बंद भाव से; हरा = ऊपर, लाल = नीचे), नीचे एक bar और उसके बाद ताक़त का अंक (जैसे 1.49)। Bar की लंबाई उस कॉलम के नंबर 1 के मुक़ाबले है: नंबर 1 की bar पूरी भरी, आधी ताक़त वाले की आधी।</li>
+            <li><b>पहली 3 rows</b> चमकती border वाले डिब्बे में होती हैं: यही आज की छोटी सूची (3 Bullish + 3 Bearish) है। नंबर 1 की border धीरे-धीरे धड़कती है।</li>
+            <li><b>हर मिनट की हलचल</b>: किसी शेयर का भाव बदले तो उसका बदलाव % वाला खाना 0.9 सेकंड हरा (भाव ऊपर) या लाल (नीचे) चमकता है, और bar अपनी नई लंबाई तक सरकती है। कोई शेयर किसी दूसरे से आगे निकले तो उसकी row नई जगह पर खिसक जाती है। Bars पर रह-रहकर एक चमक दौड़ती है।</li>
+            <li><b>नीचे की line</b>: "Choppy: 34 शेयर · F&amp;O: 203 में से 201 के भाव मिले · ATR नहीं: 2"। Choppy वाले किसी board पर नहीं आते; "ATR नहीं" वाले वे शेयर हैं जिनका ATR scan में नहीं मिला।</li>
+          </ul>
+          <h3>ताक़त कैसे गिनी जाती है</h3>
+          <ol>
+            <li>आज open से ऊपर कितना गया = दिन का high − open; नीचे कितना गया = open − दिन का low।</li>
+            <li><b>Bullish</b> तभी, जब ऊपर की दूरी नीचे की दूरी के 2 गुने से ज़्यादा हो और भाव अभी open के ऊपर हो। <b>Bearish</b> इसका उल्टा। दोनों में से कुछ नहीं, तो <b>Choppy</b> (ऊपर-नीचे झूलता शेयर)।</li>
+            <li><b>ताक़त</b> = (भाव − open) ÷ ATR, Bearish में (open − भाव) ÷ ATR। यानी शेयर आज अपने औसत दिन की कितनी चाल एक तरफ़ चल चुका है।</li>
+          </ol>
+          <div class="callout tip"><b>उदाहरण</b>एक शेयर आज ₹820 पर खुला, ऊपर ₹845 तक गया, नीचे ₹818 तक, और अभी ₹842.35 पर है; उसका ATR ₹15 है। ऊपर की दूरी 845 − 820 = 25, नीचे की 820 − 818 = 2। 25, 2 के दोगुने (4) से ज़्यादा है और भाव open के ऊपर है, इसलिए Bullish। ताक़त = (842.35 − 820) ÷ 15 = 22.35 ÷ 15 = <b>1.49</b>: शेयर अपने औसत दिन की डेढ़ गुनी चाल ऊपर चल चुका है। अगर वही शेयर ₹830 तक ऊपर और ₹812 तक नीचे गया होता (10 और 8), तो कोई तरफ़ दोगुनी नहीं, यानी Choppy, और वह किसी board पर नहीं आता।</div>
+          <h3>किसी row को दबाएँ: chart</h3>
+          <p>नीचे से एक sheet उठती है, board पीछे दिखता रहता है। Sheet हर 15 सेकंड उस शेयर का ताज़ा भाव और आज की candles लाती है (बाज़ार खुला हो तो); "● LIVE" की bar उसी 15 सेकंड में भरती है।</p>
+          <ul>
+            <li><b>ऊपर</b>: "SBIN 842.35 +2.84%" और "#1 Bullish" (board पर उसका क्रम)। नया भाव आते ही ऊपर का भाव 0.9 सेकंड हरा (ऊपर) या लाल (नीचे) होकर वापस सफ़ेद हो जाता है।</li>
+            <li><b>Candles</b>: आज की 5-minute candles, हरी = उन 5 मिनट में भाव चढ़ा, लाल = गिरा। बाईं ओर भाव, नीचे समय। आख़िरी candle अभी बन रही है और नए भाव के साथ बढ़ती है।</li>
+            <li><b>Zone ("Bullish OB" की हरी या "Bearish OB" की लाल पट्टी)</b>: order block, यानी तेज़ चाल से ठीक पहले की उल्टी candle, जहाँ बड़े ख़रीदारों (या बेचने वालों) ने सौदे किए माने जाते हैं। भाव लौटकर यहाँ अक्सर रुकता है। पट्टी उस candle से दाएँ किनारे तक जाती है। Sheet खुलते ही यह 1.2 सेकंड में बाएँ से दाएँ खिंचती है, फिर हर 4 सेकंड के आसपास इसमें रोशनी की एक लहर गुज़रती है।</li>
+            <li><b>Resistance और Support</b> (हल्की नीली कटी-कटी lines, भाव के साथ लिखे): ऊपर की छत और नीचे का फ़र्श, आज की 5-minute candles के swing high और swing low से।</li>
+            <li><b>Liquidity</b> (पीली कटी-कटी line): वह भाव जहाँ बहुत से लोगों के stop-loss जमा होने का अंदाज़ा है; भाव कई बार वहाँ तक जाकर लौटता है। इसके डैश लगातार बाईं ओर सरकते हैं और एक चिंगारी line पर दौड़ती है।</li>
+            <li><b>फीके डिब्बे</b>: दिन में पहले बने दूसरे order blocks, बिना नाम के।</li>
+            <li><b>बिंदु और बिंदीदार line</b>: अभी का भाव, दाएँ किनारे उसके tag तक। बिंदु के चारों ओर हर 2.2 सेकंड एक घेरा फैलकर मिटता है; नया भाव आए तो tag एक पल चमकता है।</li>
+            <li><b>नीचे Entry, Stop, Target, R:R</b>: Bullish में Entry = zone का ऊपरी किनारा, Stop = zone के नीचे (zone की ऊँचाई का 10% और), Target = Resistance, R:R = (Target − Entry) ÷ (Entry − Stop)। Bearish में सब उल्टा। कोई खुला block न हो तो "अभी कोई खुला order block नहीं बना" और ये चारों "—"। भाव दिन के high पर हो और उसके ऊपर कोई swing high न बना हो (तस्वीर में PETRONET, ₹345.00 पर) तो Target और R:R "—" रहते हैं: ऊपर कोई छत अभी बनी ही नहीं, इसलिए app अंदाज़े से target नहीं गढ़ता।</li>
+          </ul>
+          <div class="callout tip"><b>उदाहरण: Entry से R:R तक</b>Zone ₹836.20 से ₹838.40, Resistance ₹848.60। Entry = ₹838.40। Zone की ऊँचाई 2.20, उसका 10% = 0.22, तो Stop = 836.20 − 0.22 = <b>₹835.98</b>। Target = <b>₹848.60</b>। फ़ायदा 848.60 − 838.40 = 10.20, जोखिम 838.40 − 835.98 = 2.42, R:R = 10.20 ÷ 2.42 = 4.2, sheet पर <b>1:4.2</b>: हर ₹1 के जोखिम पर लगभग ₹4.2 का संभावित फ़ायदा।</div>
+          <h3>बाज़ार बंद हो तो</h3>
+          <p>ऊपर "बाज़ार बंद · आख़िरी session 4 Dec" लिखा आता है, LIVE bar नहीं दिखती और कुछ नहीं हिलता: board आख़िरी दिन के बंद भावों से एक बार बनता है, और chart उस दिन की candles दिखाता है। Phone की settings में animations बंद हों तो भी सब स्थिर दिखता है।</p>
+          <div class="callout warn"><b>सावधानी</b>यह सिर्फ़ chart का हिसाब है, ख़रीदने-बेचने की सलाह नहीं। Order block और liquidity अंदाज़े हैं: भाव zone तोड़कर भी निकल सकता है, इसलिए stop हमेशा लगाएँ। F&amp;O में lot बड़ा होता है और नुक़सान तेज़ी से बढ़ता है; पहले Paper Trading (भाग 10) में आज़माएँ। सुबह 9:15 से 9:45 तक ताक़त और क्रम जल्दी-जल्दी बदलते हैं। भाव मुफ़्त Yahoo से आते हैं और broker app से कुछ सेकंड से लेकर लगभग एक मिनट पीछे हो सकते हैं। Mobile data (emulator पर नापा): दिन में पहली बार खोलने पर लगभग 0.5 MB, जिसमें सारे F&amp;O शेयरों का आज का open पढ़ा जाता है; उसी दिन दोबारा खोलने पर यह दोबारा नहीं लगता। फिर board खुला रहे तो हर मिनट लगभग 60 KB, यानी घंटे भर में लगभग 4 MB। Chart वाली sheet खुली हो तो उस शेयर के लिए लगभग 100 KB प्रति मिनट और। Screen से बाहर जाएँ, phone lock करें या app पीछे करें, तो यह screen एक भी request नहीं भेजती।</div>
+        </div>
+        <div class="shots">
+          <figure><img src="img/order-block-board.jpg" alt="Order Block screen: ऊपर switch बाज़ार | Bullish/Bearish और LIVE bar, उसके नीचे बाज़ार की छोटी पट्टी (बिंदु, sectors, BULLISH और BEARISH की गिनती), फिर बाएँ Bullish और दाएँ Bearish board; हर row में क्रम, symbol, बदलाव %, ताक़त की bar और अंक; पहली 3 rows चमकती border में; नीचे Choppy और F&amp;O की गिनती" loading="lazy" width="360" height="800"><figcaption>Order Block board (4 Dec के बंद भाव)</figcaption></figure>
+          <figure><img src="img/order-block-chart.jpg" alt="PETRONET का chart: 5-minute candles, हरी Bullish OB पट्टी, Support 336.20 की नीली और Liquidity 335.95 की पीली कटी-कटी line, दाएँ 345.00 का tag, नीचे Entry 338.35, Stop 337.30, Target और R:R —" loading="lazy" width="360" height="800"><figcaption>Row दबाने पर chart वाली sheet</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson" id="bazaar">
+      <div class="lesson-head"><span class="n">18</span><div><h2>🌐 बाज़ार: पूरा F&amp;O बाज़ार एक नज़र में</h2><p>Main screen का चौथा chip <span class="ui">बाज़ार</span>: F&amp;O के लगभग 200 शेयर एक आड़ी (landscape) screen पर। कितने ऊपर, कितने नीचे, कौन-सा sector आगे, कौन पीछे, और पिछले 15 मिनट में पैसा किन sectors में जा रहा है और किनसे निकल रहा है।</p></div></div>
+      <figure class="wide"><img src="img/market-view.jpg" alt="बाज़ार screen (आड़ी): ऊपर बिंदुओं वाली पट्टी, उसमें LAGGING SECTOR और LEADING SECTOR, दाएँ BULLISH 85 और BEARISH 133; नीचे बाईं पतली हरी-लाल पट्टी, sectors के डिब्बे, बीच में हर शेयर की आज की line, नीली 0% और Nifty की lines, सफ़ेद अब की line और दाएँ हर शेयर की bar" loading="lazy" width="360" height="162"><figcaption>बाज़ार screen (4 Dec 2026 का session)</figcaption></figure>
+      <div class="cols">
+        <div>
+          <h3>कैसे खोलें</h3>
+          <ol>
+            <li>पहले एक scan करें (भाग 2)। बाज़ार F&amp;O शेयरों की सूची उसी scan से लेता है; scan न हो तो screen "पहले एक scan करें" कहती है।</li>
+            <li>तीन रास्ते: (1) main screen पर chips की कतार में <span class="ui">Order Block</span> के बाद वाला <span class="ui">बाज़ार</span> (छोटी screen पर यह कतार के दाएँ किनारे के बाहर छिपा रहता है: कतार को उँगली से बाईं ओर खिसकाएँ; Space Glass में ऊपर की हरी pill से खुलने वाले panel में); (2) Order Block screen पर ऊपर के switch में <span class="ui">बाज़ार</span>; (3) Order Block screen पर boards के ऊपर वाली छोटी पट्टी को दबाएँ।</li>
+            <li>Screen हमेशा आड़ी खुलती है: phone को घुमा लें। Phone उल्टा घुमाएँ तो screen भी घूम जाती है।</li>
+            <li>दिन में पहली बार हर शेयर की आज की line (9:15 से अब तक, हर 5 मिनट का भाव) पढ़ी जाती है। ऊपर दाएँ "आज की lines: 218 में से 120 पढ़ीं…" जैसी गिनती चलती है (हर 10 शेयरों की एक request, कुल कुछ सेकंड)। उसी दिन दोबारा खोलें तो screen तुरंत बनती है। किसी शेयर की line उस समय न आए, तो app दो मिनट बाद सिर्फ़ उसे दोबारा माँगता है।</li>
+            <li>Switch में <span class="ui">Bullish/Bearish</span> दबाएँ तो Order Block के boards; वहाँ <span class="ui">बाज़ार</span> दबाएँ तो वापस यहीं। Back बटन उस screen पर ले जाता है जहाँ से बाज़ार खोला था।</li>
+          </ol>
+          <h3>ऊपर की पंक्ति</h3>
+          <ul>
+            <li><b>← और "बाज़ार · F&amp;O"</b>, फिर switch <span class="ui">बाज़ार | Bullish/Bearish</span>।</li>
+            <li><b>"● LIVE 11:05:12"</b>: बाज़ार खुला हो तो साथ की पतली bar 60 सेकंड में भरती है; भरते ही सारे शेयरों के नए भाव आते हैं। समय = सबसे नए भाव का समय।</li>
+            <li><b>"खरीदार ➜ BANK · AUTO · POWER   बेचने वाले ➜ PHARMA · IT"</b>: पिछले 15 मिनट में जिन 3 sectors में सबसे ज़्यादा पैसा आया (हरे नाम) और जिन 3 से सबसे ज़्यादा निकला (लाल नाम)। Screen खुलने के बाद पहले दो मिनट "खरीदार/बेचने वाले: गिन रहा हूँ…" लिखा रहता है, क्योंकि हिसाब के लिए दो मिनट के भाव चाहिए। किसी तरफ़ साफ़ झुकाव न हो तो "अभी कोई साफ़ झुकाव नहीं"।</li>
+          </ul>
+          <h3>बिंदुओं वाली पट्टी (सबसे ऊपर)</h3>
+          <ul>
+            <li><b>हर बिंदु एक शेयर</b>, आज के बदलाव % (कल के बंद भाव से) की जगह पर। बीच की सफ़ेद खड़ी line 0% है, बाएँ किनारा −R%, दाएँ +R%। हरे बिंदु (ऊपर गए शेयर) line के ऊपर ढेर बनाते हैं, लाल (नीचे गए) नीचे। जहाँ ढेर ऊँचा, वहाँ बहुत से शेयर लगभग बराबर चले।</li>
+            <li><b>R</b> दिन के फैलाव से बनता है: 95% शेयर जितने % के अंदर हैं, उसे ऊपर पूरे अंक तक, कम से कम 2 और ज़्यादा से ज़्यादा 10। कोई शेयर इससे भी ज़्यादा चले (जैसे +18%), तो उसका बिंदु किनारे पर बैठता है।</li>
+            <li><b>घेरे वाले बिंदु</b>: आज के सबसे ज़्यादा चढ़े 3 और सबसे ज़्यादा गिरे 3 शेयर। बाज़ार खुला हो तो घेरे धड़कते हैं।</li>
+            <li><b>◆ और बिंदीदार line</b>: "LAGGING SECTOR PHARMA −0.68% ↘" (बाएँ, आज सबसे पीछे वाला sector) और "↗ LEADING SECTOR REALTY +1.12%" (दाएँ, सबसे आगे वाला)। ◆ उस sector के औसत % पर बैठता है।</li>
+            <li><b>दाएँ ▲ BULLISH और ▼ BEARISH</b>: आज ऊपर और नीचे वाले शेयरों की गिनती। जिनका भाव बिल्कुल नहीं बदला, वे किसी में नहीं गिने जाते।</li>
+          </ul>
+          <h3>बाएँ: breadth की पट्टी और sectors के डिब्बे</h3>
+          <ul>
+            <li><b>सबसे बाईं पतली खड़ी पट्टी (breadth)</b>: नीचे से हरा हिस्सा = हिलने वाले शेयरों में ऊपर वालों का हिस्सा, बाक़ी लाल। आधे से ज़्यादा हरा = आज ज़्यादातर शेयर चढ़े।</li>
+            <li><b>हर डिब्बा एक sector</b>: नाम (BANK, PSU BANK, NBFC, PHARMA, AUTO, IT, METAL…), उसके शेयरों का औसत %, और नीचे टुकड़ों वाली bar: हर टुकड़ा एक शेयर, पहले हरे (ऊपर वाले), फिर लाल (नीचे वाले), धूसर = बिना बदलाव। ऊपर सबसे आगे वाला sector, नीचे सबसे पीछे वाला; list ऊपर-नीचे खिसकती है।</li>
+            <li><b>डिब्बे के दाएँ किनारे की चमक और कण</b>: हरी चमक और दाएँ से अंदर आते हरे कण = पिछले 15 मिनट में उस sector में पैसा आया (खरीदारी ज़्यादा); लाल चमक और बाहर निकलते लाल कण = पैसा निकला। जितना बड़ा पैसा, उतने ज़्यादा और तेज़ कण।</li>
+            <li><b>डिब्बा दबाएँ</b>: उसी sector के बिंदु और lines चमकते हैं, बाक़ी फीके हो जाते हैं, और डिब्बे की border सफ़ेद। वही डिब्बा दोबारा दबाएँ तो सब पहले जैसा।</li>
+          </ul>
+          <h3>बीच: हर शेयर की आज की line</h3>
+          <ul>
+            <li><b>हर line एक शेयर</b>: बाएँ 9:15, दाएँ अब; ऊँचाई = उस समय तक का बदलाव %। आज ऊपर वाले शेयर की line हरी, नीचे वाले की लाल। बाईं ओर % के अंक, नीचे 9:15 और सबसे नए भाव का समय।</li>
+            <li><b>पीछे बिंदुओं की जाली</b>: जहाँ से बहुत सी lines गुज़रीं, वहाँ ज़्यादा चमक। इससे दिखता है कि ज़्यादातर शेयर दिन भर किस दायरे में रहे। बाज़ार खुला हो तो इस पर रोशनी की एक पट्टी बाएँ से दाएँ गुज़रती है।</li>
+            <li><b>दो नीली lines</b>: 0% (कल का बंद भाव) और "NIFTY +0.42%" (Nifty 50 आज कितना चला)। Nifty की line से ऊपर वाले शेयर आज Nifty से तेज़ चले।</li>
+            <li><b>चमकती lines जिन पर कण दौड़ते हैं</b>: हरी = पिछले 15 मिनट में सबसे ज़्यादा खरीदारी वाले 5 शेयर, लाल = सबसे ज़्यादा बिकवाली वाले 5।</li>
+          </ul>
+          <h3>दाएँ: अब की line और हर शेयर की bar</h3>
+          <ul>
+            <li><b>सफ़ेद खड़ी line = अब।</b> उसके दाएँ हर शेयर की एक पतली bar: सबसे ऊपर आज सबसे ज़्यादा चढ़ा, सबसे नीचे सबसे ज़्यादा गिरा। Bar की लंबाई = कितने % चला (सबसे बड़ी चाल वाले की bar पूरी)।</li>
+            <li><b>कोनों के निशान (brackets) और चमकते तारे</b>: ऊपर के 10 (हरे) और नीचे के 10 (लाल) शेयरों के चारों ओर।</li>
+          </ul>
+          <div class="callout tip"><b>उदाहरण: 4 Dec 2026 (शुक्रवार) की screen</b>▲ BULLISH 85, ▼ BEARISH 133: 218 में से 85 ऊपर, तो breadth की पट्टी में 85 ÷ 218 = 39% हरा, बाक़ी लाल। LEADING SECTOR PSU BANK +2.35% (8 शेयर ऊपर, 0 नीचे), LAGGING SECTOR CEMENT −1.97%। ऊपर के डिब्बे: PSU BANK +2.35%, IT +1.52%, BANK +1.13%। नीली line "NIFTY +0.20%"। मतलब: ज़्यादातर F&amp;O शेयर नीचे थे, फिर भी Nifty थोड़ा ऊपर, क्योंकि बैंक और IT के बड़े शेयर चढ़े, और Nifty में उनका हिस्सा बड़ा है। ऐसे दिन "Nifty ऊपर है" देखकर हर शेयर में तेज़ी मान लेना ग़लत होता।</div>
+          <h3>हर मिनट क्या बदलता है</h3>
+          <p>नए भाव आते ही बिंदु अपनी नई जगह सरकते हैं और पीछे एक फीकी लकीर छोड़ते हैं; हर line में नया हिस्सा जुड़कर खिंचता है; गिनती, sectors का क्रम, breadth और bars बदलते हैं। Screen खोलते ही lines 1.4 सेकंड में बाएँ से दाएँ खिंचती हैं और बिंदु धीरे से उभरते हैं।</p>
+          <h3>खरीदार और बेचने वाले कैसे गिने जाते हैं</h3>
+          <ol>
+            <li>हर मिनट app हर शेयर का भाव और उस दिन का अब तक का कुल volume (कितने शेयर बिके) लाता है।</li>
+            <li>पिछले मिनट से volume जितना बढ़ा, उतने शेयरों का सौदा इस मिनट हुआ। उसे भाव से गुणा करें = इस मिनट का कारोबार (₹)।</li>
+            <li>भाव पिछले मिनट से ऊपर गया तो यह कारोबार खरीदारों के खाते में (ख़रीदने वाले ज़ोर लगा रहे थे), नीचे गया तो बेचने वालों के खाते में। भाव वहीं रहा तो पिछली बार वाली तरफ़।</li>
+            <li>पिछले 15 मिनट के सारे मिनटों का जोड़ = उस शेयर का net (खरीदारी − बिकवाली)। Sector के सारे शेयरों का जोड़ = sector का net।</li>
+            <li>सबसे बड़े + net वाले 3 sectors "खरीदार ➜" के बाद, सबसे बड़े − net वाले 3 "बेचने वाले ➜" के बाद।</li>
+          </ol>
+          <div class="callout tip"><b>उदाहरण</b>SBIN का भाव 11:04 पर ₹1,118.00 और दिन का volume 52,40,000; 11:05 पर ₹1,119.50 और volume 52,58,000। इस मिनट 18,000 शेयरों का सौदा हुआ: 18,000 × ₹1,119.50 = लगभग ₹2.01 करोड़। भाव ऊपर गया, तो +₹2.01 करोड़ खरीदारों के खाते में। 11:06 पर भाव ₹1,118.80 (नीचे) और 9,000 शेयर और बिके: 9,000 × ₹1,118.80 = लगभग ₹1.01 करोड़ बेचने वालों के खाते में (−)। ऐसे 15 मिनट का जोड़ SBIN के लिए +₹6 करोड़ हो और बाक़ी PSU BANK शेयरों का +₹14 करोड़, तो PSU BANK का net +₹20 करोड़। यह सब sectors में सबसे बड़ा हो तो ऊपर "खरीदार ➜ PSU BANK · …" सबसे पहले आता है और PSU BANK के डिब्बे में सबसे ज़्यादा हरे कण दौड़ते हैं।</div>
+          <h3>बाज़ार बंद हो तो</h3>
+          <p>ऊपर "बाज़ार बंद · आख़िरी session 4 Dec" लिखा आता है, LIVE bar नहीं दिखती और कुछ नहीं हिलता: बिंदु, lines और bars आख़िरी दिन के भावों से एक बार बनते हैं। खरीदार और बेचने वाले नहीं गिने जाते, क्योंकि उसके लिए चलते बाज़ार के हर मिनट के भाव चाहिए। Phone की settings में animations बंद हों तो भी सब स्थिर, अपनी आख़िरी जगह पर दिखता है।</p>
+          <div class="callout warn"><b>सावधानी</b>खरीदार और बेचने वाले की गिनती एक अंदाज़ा है, असली buy और sell orders नहीं: app सिर्फ़ हर मिनट का भाव और volume देखता है, और मान लेता है कि भाव ऊपर गया तो ख़रीदने वालों ने धक्का दिया। एक मिनट में बड़ा सौदा दोनों तरफ़ हो सकता है। Sector के नाम NSE की sector lists से हैं (हर रविवार ताज़ा होते हैं); जो शेयर किसी list में नहीं, उसके डिब्बे पर उसकी industry का छोटा नाम (जैसे CAP GOODS, CHEMICALS) आता है। यह screen ख़रीदने-बेचने की सलाह नहीं: किसी sector में पैसा आना यह नहीं बताता कि उसका हर शेयर चढ़ेगा। भाव मुफ़्त Yahoo से आते हैं और broker app से लगभग एक मिनट तक पीछे हो सकते हैं। Mobile data (emulator पर नापा): दिन में पहली बार खोलने पर सारी lines और एक round लगभग 0.13 से 0.26 MB; फिर बाज़ार खुला हो तो हर मिनट का round लगभग 65 KB, यानी घंटे भर में लगभग 4 MB (जिन शेयरों की line छूटी, उन्हें दोबारा माँगने वाले round में लगभग 0.2 MB)। Screen से बाहर जाएँ, phone lock करें या app पीछे करें, तो यह screen एक भी request नहीं भेजती।</div>
+        </div>
+      </div>
+    </section>
+
     <section class="lesson" id="menu">
-      <div class="lesson-head"><span class="n">17</span><div><h2>Menu की हर चीज़</h2><p>ऊपर दाएँ ≡ बटन।</p></div></div>
+      <div class="lesson-head"><span class="n">19</span><div><h2>Menu की हर चीज़</h2><p>ऊपर दाएँ ≡ बटन।</p></div></div>
       <div class="cols has-shot">
         <div>
           <ul>
@@ -809,11 +932,11 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
 
     <!-- 17 -->
     <section class="lesson" id="routine">
-      <div class="lesson-head"><span class="n">18</span><div><h2>रोज़ का आसान तरीका</h2><p>शुरुआत करने वाले के लिए एक सीधा रोज़ का क्रम।</p></div></div>
+      <div class="lesson-head"><span class="n">20</span><div><h2>रोज़ का आसान तरीका</h2><p>शुरुआत करने वाले के लिए एक सीधा रोज़ का क्रम।</p></div></div>
       <div class="routine">
         <div><span class="t">8:00–9:15</span><p>Watchlist की ख़बरें देखें। Events (नतीजे, dividend) की तारीख़ें नोट करें।</p></div>
         <div><span class="t">9:15–9:30</span><p>कुछ न करें। Opening range बनने दें; पहले 15 मिनट सबसे ज़्यादा उछाल वाले होते हैं।</p></div>
-        <div><span class="t">9:30 के बाद</span><p>आज के Intraday picks देखें। जो पसंद आए, पहले Paper Trading में लें।</p></div>
+        <div><span class="t">9:30 के बाद</span><p>बाज़ार screen पर एक नज़र: आज कितने शेयर ऊपर, कौन-सा sector आगे, पैसा किधर जा रहा है। फिर आज के Intraday picks देखें। जो पसंद आए, पहले Paper Trading में लें।</p></div>
         <div><span class="t">दिन में</span><p>Auto-scan और watchlist alerts पर नज़र। Breakout आए तो Trade window में plan और कितने शेयर देखें।</p></div>
         <div><span class="t">14:45–15:15</span><p>नई intraday entry नहीं। खुले intraday trades बंद करें (Paper में 15:15 पर अपने-आप)।</p></div>
         <div><span class="t">शाम</span><p>Scan चलाएँ, STRONG stocks के detail और R/S पढ़ें, अच्छे वाले ★ करें। Paper Trading का हिसाब देखें।</p></div>
@@ -823,7 +946,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
 
     <!-- 18 -->
     <section class="lesson" id="glossary">
-      <div class="lesson-head"><span class="n">19</span><div><h2>शब्दकोश</h2><p>App में आने वाले शब्द, आसान भाषा में।</p></div></div>
+      <div class="lesson-head"><span class="n">21</span><div><h2>शब्दकोश</h2><p>App में आने वाले शब्द, आसान भाषा में।</p></div></div>
       <dl class="terms">
         <div><dt>Breakout</dt><dd>भाव का किसी पुराने ऊँचे स्तर (जैसे 20 दिन का high) के ऊपर निकलना।</dd></div>
         <div><dt>Support (सहारा)</dt><dd>वह भाव जहाँ बार-बार गिरकर भी stock रुक जाता है, जैसे फ़र्श।</dd></div>
@@ -853,7 +976,17 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
         <div><dt>AMO</dt><dd>बाज़ार बंद होने पर दिया order, जो अगले session की शुरुआत में भरता है।</dd></div>
         <div><dt>GTT / OCO</dt><dd>Broker में लंबे समय तक रहने वाला trigger; OCO में stop और target, जो एक लगे दूसरा रद्द।</dd></div>
         <div><dt>FVG</dt><dd>Fair value gap: तेज़ चाल में तीन candles के बीच छूटा खाली दायरा।</dd></div>
-        <div><dt>Order block</dt><dd>तेज़ चाल से ठीक पहले की उल्टी candle; भाव वहाँ अक्सर रुकता है।</dd></div>
+        <div><dt>Order block</dt><dd>तेज़ चाल से ठीक पहले की उल्टी candle; भाव वहाँ अक्सर रुकता है। Order Block screen के chart में हरी या लाल पट्टी (भाग 17)।</dd></div>
+        <div><dt>Liquidity (stops का ढेर)</dt><dd>वह भाव जहाँ बहुत से लोगों के stop-loss जमा होने का अंदाज़ा है, जैसे दिन का कोई निचला swing low; भाव कई बार वहाँ तक जाकर लौटता है। (Score वाली "Liquidity" अलग चीज़ है: रोज़ कितने रुपये का कारोबार।)</dd></div>
+        <div><dt>Choppy</dt><dd>जो शेयर आज open के दोनों तरफ़ लगभग बराबर झूला, किसी एक तरफ़ दोगुना नहीं गया। Order Block के boards पर नहीं आता।</dd></div>
+        <div><dt>ताक़त (strength)</dt><dd>Order Block board पर: शेयर आज open से एक तरफ़ अपने ATR (औसत दिन की चाल) के कितने गुना चला। 1.49 = डेढ़ गुना।</dd></div>
+        <div><dt>R:R (reward : risk)</dt><dd>संभावित फ़ायदा ÷ जोखिम। 1:4.2 = हर ₹1 के जोखिम पर लगभग ₹4.2 का संभावित फ़ायदा।</dd></div>
+        <div><dt>F&amp;O</dt><dd>Futures &amp; Options: वे लगभग 200 बड़े शेयर जिनमें NSE पर futures और options का सौदा होता है। इनमें lot में ख़रीद-बिक्री होती है और नुक़सान तेज़ बढ़ सकता है।</dd></div>
+        <div><dt>Volume</dt><dd>किसी शेयर के आज अब तक कितने शेयर ख़रीदे-बेचे गए। बाज़ार screen हर मिनट इसकी बढ़त से खरीदार और बेचने वाले गिनती है (भाग 18)।</dd></div>
+        <div><dt>Breadth (बाज़ार की चौड़ाई)</dt><dd>आज हिलने वाले शेयरों में से कितने ऊपर गए। 130 ऊपर और 80 नीचे = 62%। बाज़ार screen की सबसे बाईं पट्टी।</dd></div>
+        <div><dt>Leading / Lagging sector</dt><dd>आज सबसे आगे और सबसे पीछे वाला sector, उसके शेयरों के औसत बदलाव % से। बाज़ार screen की पट्टी में ◆ से दिखते हैं।</dd></div>
+        <div><dt>खरीदार / बेचने वाले (net flow)</dt><dd>पिछले 15 मिनट में किसी शेयर या sector में भाव चढ़ते हुए हुआ कारोबार − भाव गिरते हुए हुआ कारोबार। हर मिनट के भाव और volume से अंदाज़ा, असली orders नहीं।</dd></div>
+        <div><dt>Swing high / Swing low</dt><dd>वह candle जिसका high (या low) अपने दोनों तरफ़ की 2-2 candles से ऊँचा (या नीचा) हो: chart का एक छोटा शिखर या गड्ढा।</dd></div>
         <div><dt>RSI</dt><dd>0–100: 70 से ऊपर बहुत चढ़ चुका, 30 से नीचे बहुत गिर चुका।</dd></div>
         <div><dt>MACD</dt><dd>दो औसतों का फ़र्क; signal line को नीचे से ऊपर काटे तो तेज़ी का इशारा।</dd></div>
         <div><dt>DMA / EMA</dt><dd>Moving average: पिछले कुछ दिनों का औसत भाव (जैसे 50 DMA)।</dd></div>
@@ -886,7 +1019,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
 
     <!-- 19 -->
     <section class="lesson" id="faq">
-      <div class="lesson-head"><span class="n">20</span><div><h2>आम सवाल</h2><p>जो बातें अक्सर पूछी जाती हैं।</p></div></div>
+      <div class="lesson-head"><span class="n">22</span><div><h2>आम सवाल</h2><p>जो बातें अक्सर पूछी जाती हैं।</p></div></div>
       <div class="faq">
         <div><h3>Scan बहुत धीमा है या रुक जाता है।</h3><p>Internet देखें। BSE और SME भी चालू हों तो scan लंबा होता है; <span class="ui">Menu</span> → <span class="ui">स्कैन</span> में सिर्फ़ NSE रखें। Screen बंद होने पर भी scan notification के साथ चलता है।</p></div>
         <div><h3>"कोई stock match नहीं हुआ" लिखा आता है।</h3><p>Filters बहुत कड़े हैं। <span class="ui">Filters</span> → <span class="ui">Reset</span> करें, या sector filter हटाएँ।</p></div>
@@ -910,6 +1043,13 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
         <div><h3>Update install नहीं हो रहा।</h3><p>पहली बार Android "इस source से install" की अनुमति माँगता है; उसे चालू करके back दबाएँ। Phone में जगह कम हो तो थोड़ी खाली करें।</p></div>
         <div><h3>क्या app मेरे broker में order डालता है?</h3><p>नहीं। App कभी असली order नहीं भेजता। Order ticket copy करके आप ख़ुद broker app में डालते हैं।</p></div>
         <div><h3>Phone बदला तो watchlist?</h3><p>Login किया हो तो नए phone में उसी account से login करें, watchlist वापस। Login के बिना watchlist सिर्फ़ उसी phone में रहती है।</p></div>
+        <div><h3>Order Block board पर कोई F&amp;O शेयर क्यों नहीं दिखता?</h3><p>चार वजहें हो सकती हैं: (1) वह आज Choppy है, यानी open के दोनों तरफ़ झूल रहा है; (2) वह अपने कॉलम के top 20 में नहीं; (3) पिछले scan में उसका ATR नहीं मिला (नीचे "ATR नहीं" में गिना जाता है), या scan में NSE बंद था; (4) Yahoo ने उसका आज का open नहीं दिया ("203 में से 201 के भाव मिले")। Screen दोबारा खोलने पर छूटे शेयर फिर माँगे जाते हैं। ज़्यादा: <a href="#orderblock">Order Block screen</a>।</p></div>
+        <div><h3>Order Block screen पहली बार 20-40 सेकंड क्यों लेती है?</h3><p>दिन में पहली बार वह हर F&amp;O शेयर (लगभग 200) का आज का open एक-एक करके पढ़ती है, और Yahoo को ज़्यादा तेज़ माँगने पर वह रोक देता है, इसलिए माँगें धीरे-धीरे जाती हैं। Open दिन भर नहीं बदलता, इसलिए उसी दिन दोबारा खोलने पर board तुरंत आता है।</p></div>
+        <div><h3>छुट्टी या शनिवार-रविवार को Order Block में कुछ नहीं हिलता?</h3><p>सही है। शनिवार-रविवार को, और हर दिन 9:15 से पहले और 3:30 के बाद, "बाज़ार बंद · आख़िरी session" लिखा आता है और board आख़िरी दिन के बंद भावों से एक बार बनता है; LIVE bar, चमक और चलती lines बाज़ार खुलने पर ही चलती हैं, ताकि battery और data बेकार न जाए। सोमवार से शुक्रवार के बीच पड़ने वाली exchange की छुट्टी app को पता नहीं होती: उस दिन LIVE दिखता है, पर भाव पिछले session के ही रहते हैं, इसलिए board और chart वही रहते हैं।</p></div>
+        <div><h3>बाज़ार screen आड़ी क्यों खुलती है?</h3><p>लगभग 200 शेयरों के बिंदु, उनकी lines और bars एक साथ पढ़ने लायक़ तभी आते हैं जब screen चौड़ी हो। Phone घुमा लें; back दबाते ही पिछली screen फिर सीधी खुलती है।</p></div>
+        <div><h3>बाज़ार में "खरीदार/बेचने वाले: गिन रहा हूँ…" क्यों लिखा रहता है?</h3><p>यह हिसाब हर मिनट के भाव और volume के फ़र्क़ से बनता है, इसलिए screen खुलने के बाद कम से कम दो मिनट के भाव चाहिए। बाज़ार बंद हो तो यह गिनती होती ही नहीं, और screen बंद होते ही रुक जाती है; दोबारा खोलने पर पिछले 15 मिनट में से जितना देखा गया, उतने का ही जोड़ बनता है।</p></div>
+        <div><h3>बाज़ार में कुछ sectors के नाम industry जैसे (CAP GOODS, CHEMICALS) क्यों?</h3><p>Sector के नाम NSE की sector lists (Nifty Bank, Nifty Pharma, Nifty IT…) से आते हैं। जो F&amp;O शेयर इनमें से किसी list में नहीं, उसे उसकी industry का छोटा नाम मिलता है। हर शेयर एक ही डिब्बे में गिना जाता है।</p></div>
+        <div><h3>बाज़ार में कुछ F&amp;O शेयर क्यों नहीं दिखते?</h3><p>जिस शेयर का भाव Yahoo ने उस समय नहीं दिया, वह उस मिनट छूट जाता है और अगली बार भाव आते ही जुड़ जाता है। किसी शेयर की आज की line न आए (Yahoo कभी-कभी थोड़ी देर जवाब रोक देता है), तो app दो मिनट बाद उसे दोबारा माँगता है। शेयर scan में न हो (scan ने उसे जाँचा ही न हो) तो वह बाज़ार में भी नहीं आता।</p></div>
         <div><h3>STRONG stock ख़रीदें तो फ़ायदा पक्का?</h3><p>नहीं। Score सिर्फ़ बताता है कि setup अच्छा दिखता है। हर trade में stop-loss रखें, 1% से ज़्यादा जोखिम न लें, और पहले Paper Trading से परखें।</p></div>
       </div>
     </section>

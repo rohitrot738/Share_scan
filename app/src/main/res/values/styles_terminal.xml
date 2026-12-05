@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- The Order Block screen: always the dark terminal look, whatever theme the app has picked. -->
+    <style name="Theme.ShareScan.Terminal">
+        <item name="android:windowBackground">@color/terminal_bg</item>
+        <item name="android:colorBackground">@color/terminal_bg</item>
+        <item name="colorSurface">@color/terminal_bg</item>
+        <item name="colorPrimary">@color/terminal_teal</item>
+        <item name="colorOnSurface">@color/terminal_text</item>
+        <item name="colorOnSurfaceVariant">@color/terminal_muted</item>
+        <item name="android:statusBarColor">@color/terminal_bg</item>
+        <item name="android:navigationBarColor">@color/terminal_bg</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.ShareScan.TerminalSheet</item>
+    </style>
+
+    <!-- The Order Block chart sheet: no frosting, so the boards stay in view behind it. -->
+    <style name="ThemeOverlay.ShareScan.TerminalSheet" parent="ThemeOverlay.ShareScan.BottomSheetDialog">
+        <item name="android:windowBlurBehindEnabled" tools:targetApi="31">false</item>
+        <item name="bottomSheetStyle">@style/Widget.ShareScan.TerminalSheet</item>
+    </style>
+
+    <style name="Widget.ShareScan.TerminalSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">@color/terminal_card</item>
+    </style>
+</resources>
