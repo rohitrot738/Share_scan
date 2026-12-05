@@ -68,6 +68,7 @@ class MarketLinesView @JvmOverloads constructor(
     private var brightRows = 0
     private val topBracket = RectF()
     private val bottomBracket = RectF()
+    private val pill = RectF()
     private val flowPaths = ArrayList<Path>()
     private val flowMeasures = ArrayList<PathMeasure>()
     private val flowColors = ArrayList<Int>()
@@ -95,6 +96,10 @@ class MarketLinesView @JvmOverloads constructor(
         strokeCap = Paint.Cap.SQUARE
     }
     private val sparkPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
+    private val pillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.FILL
+        color = ColorUtils.setAlphaComponent(ink, 0xD0)
+    }
     private val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         typeface = mono
         textSize = sp(8.5f)
@@ -438,9 +443,14 @@ class MarketLinesView @JvmOverloads constructor(
         bluePaint.color = ColorUtils.setAlphaComponent(blue, 0xC8)
         canvas.drawLine(plotLeft, y, nowX, y, bluePaint)
         if (label.isEmpty()) return
+        // A dark pill under the label so it reads over the lines and the dots.
         labelPaint.textAlign = Paint.Align.LEFT
+        val x = plotLeft + dp(4f)
+        val base = y - dp(4f)
+        pill.set(x - dp(3f), base - labelPaint.textSize, x + labelPaint.measureText(label) + dp(3f), base + dp(2.5f))
+        canvas.drawRoundRect(pill, dp(3f), dp(3f), pillPaint)
         labelPaint.color = blue
-        canvas.drawText(label, plotLeft + dp(4f), y - dp(4f), labelPaint)
+        canvas.drawText(label, x, base, labelPaint)
         labelPaint.color = muted
     }
 

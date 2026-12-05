@@ -160,7 +160,8 @@ class MarketStripView @JvmOverloads constructor(
         if (width == 0 || height == 0) return
         val s = snapshot
         val countsW = dp(if (compact) 64f else 88f)
-        left = paddingLeft + dp(if (compact) 8f else 22f)
+        // Room on the left for the "−3%" end label, drawn right-aligned 3dp before the axis.
+        left = paddingLeft + max(dp(if (compact) 8f else 22f), smallPaint.measureText("−${s.range.toInt()}%") + dp(5f))
         right = width - paddingRight - countsW - dp(10f)
         countsX = (width - paddingRight - dp(4f))
         labelsBottom = paddingTop + namePaint.textSize + dp(8f)
