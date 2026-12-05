@@ -60,7 +60,8 @@ def symbols_of(text):
     """The symbols of an NSE index list file (its "Symbol" column); empty when it is not one."""
     out = set()
     for r in csv.DictReader(io.StringIO(text or "")):
-        row = {(k or "").strip().upper(): (v or "").strip() for k, v in r.items()}
+        # A row longer than the header (or an error page read as CSV) puts a list under the key None: skip it.
+        row = {k.strip().upper(): v.strip() for k, v in r.items() if isinstance(k, str) and isinstance(v, str)}
         if row.get("SYMBOL"):
             out.add(row["SYMBOL"])
     return out
