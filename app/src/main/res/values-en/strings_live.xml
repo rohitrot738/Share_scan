@@ -120,5 +120,10 @@
     <string name="orderflow_chart_note">On each candle the red cells on the left are selling at the bid, the green cells on the right buying at the ask (the imported file\'s executed trades); the deeper the colour, the more volume. The yellow box is the POC. On top: Vol, Δ and Cum Δ.</string>
     <string name="orderflow_scanner_source">Ranking covers only symbols in the imported file and their latest 1-minute bar; it is not a live scan of all NSE shares.</string>
     <string name="orderflow_import_error">CSV import failed: %1$s</string>
+    <string name="detail_chart_today">Today</string>
+    <string name="detail_chart_months">3 months</string>
+    <string name="detail_chart_today_period">Today %1$s</string>
+    <string name="detail_chart_previous_close">Prev close %1$s</string>
+    <string name="detail_live_at">%1$s · LIVE %2$s</string>
 
 </resources>

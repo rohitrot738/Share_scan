@@ -30,6 +30,7 @@ import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
+import com.google.android.material.chip.Chip
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.tabs.TabLayout
 import com.rohit.share_scan.Cr360Book.Fact
@@ -42,9 +43,14 @@ import com.rohit.share_scan.databinding.ItemNewsBinding
 import com.rohit.share_scan.databinding.ItemProductTileBinding
 import com.rohit.share_scan.databinding.SheetStockDetailBinding
 import com.rohit.share_scan.databinding.SheetTradeWindowBinding
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.time.Instant
 import java.time.LocalDate
 import java.util.Locale
 import kotlin.math.abs
@@ -120,6 +126,7 @@ class StockDetailSheet internal constructor(
         bindHorizons()
         bindProducts()
         bindChart()
+        bindRange()
         bindPlan()
         bindNews()
         bindScore()
@@ -139,8 +146,116 @@ class StockDetailSheet internal constructor(
         if (activity.wearsFlat) ui.root.keepFlat()
         dialog.behavior.state = BottomSheetBehavior.STATE_EXPANDED
         dialog.behavior.skipCollapsed = true
+        watchLive()
         dialog.show()
         return dialog
+    }
+
+    /** The latest session from Yahoo ([IntradayRepository.session]): the live price and today's minutes; null until read. */
+    private var session: IntradayRepository.Session? = null
+    private var liveJob: Job? = null
+
+    /** When the Order Flow tab's estimate was last drawn from fresh minutes. */
+    private var flowDrawnAt = 0L
+
+    /**
+     * While the sheet is open and the app on the screen, in market hours: the price, today's chart and the Order Flow
+     * estimate kept fresh every [DETAIL_MS] ([refreshLive]). Ends when the sheet closes.
+     */
+    private fun watchLive() {
+        liveJob = activity.lifecycleScope.launch {
+            activity.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                while (true) {
+                    if (MarketClock.isOpen(MarketClock.now())) refreshLive()
+                    delay(DETAIL_MS)
+                }
+            }
+        }
+        dialog.setOnDismissListener { liveJob?.cancel() }
+    }
+
+    /** Reads the latest session once, then shows it: price, the आज chart when picked, the Order Flow tab when open. */
+    private suspend fun refreshLive() {
+        val fresh = withContext(Dispatchers.IO) { runCatching { IntradayRepository.session(stock, DETAIL_MS) }.getOrNull() } ?: return
+        session = fresh
+        bindPrice(fresh.quote)
+        if (chartToday) drawChart()
+        val now = System.currentTimeMillis()
+        val imported = orderFlowDataset?.barsBySymbol?.get(stock.symbol.uppercase(Locale.US)).orEmpty()
+        if (ui.detailOrderFlowSection.isVisible && imported.isEmpty() && fresh.candles.isNotEmpty() && now - flowDrawnAt >= FLOW_MS) {
+            flowCandles = fresh.candles
+            flowDrawnAt = now
+            bindOrderFlow()
+        }
+    }
+
+    /** The price and today's move: [quote]'s while it is fresh ([LiveQuotes]), with its time; else the scan's. */
+    private fun bindPrice(quote: LiveQuote?) {
+        val shown = LiveQuotes.applyTo(stock, quote, System.currentTimeMillis())
+        ui.detailPrice.text = rupees(shown.price)
+        val change = MoveText.both(activity, shown)
+        // "… · LIVE 10:42:15" for Yahoo's latest price; "… · LIVE" for a scan of the trading session (the template
+        // with nothing in its place gives the suffix).
+        ui.detailChange.text = when {
+            quote != null && shown !== stock ->
+                android.text.SpannableStringBuilder(change).append(activity.getString(R.string.detail_live_at, "", LIVE_TIME.format(Instant.ofEpochMilli(quote.at))))
+            stock.live -> android.text.SpannableStringBuilder(change).append(activity.getString(R.string.detail_live_change, ""))
+            else -> change
+        }
+    }
+
+    /** The chart shows today's minutes ([drawToday]) rather than the scan's daily closes. */
+    private var chartToday = false
+    private var monthsPeriod: CharSequence = ""
+    private var monthsPeriodColor = 0
+
+    /** The chart's आज / 3 महीने chips: आज first in market hours. Picking आज out of hours reads the last session once. */
+    private fun bindRange() {
+        if (!ui.detailChartSection.isVisible) return
+        monthsPeriod = ui.detailChartPeriod.text
+        monthsPeriodColor = ui.detailChartPeriod.currentTextColor
+        val group = ui.detailChartRange
+        fun chip(label: Int): Chip = (activity.layoutInflater.inflate(R.layout.chip_choice, group, false) as Chip).apply {
+            id = View.generateViewId()
+            setText(label)
+            isCheckable = true
+            group.addView(this)
+        }
+        val today = chip(R.string.detail_chart_today)
+        val months = chip(R.string.detail_chart_months)
+        chartToday = MarketClock.isOpen(MarketClock.now())
+        group.check(if (chartToday) today.id else months.id)
+        group.setOnCheckedStateChangeListener { _, checked ->
+            chartToday = today.id in checked
+            drawChart()
+            if (chartToday && session == null) activity.lifecycleScope.launch { refreshLive() }
+        }
+    }
+
+    /** The picked chart: today's minutes once two are in, else the daily closes [bindChart] drew. */
+    private fun drawChart() {
+        val today = session?.takeIf { chartToday }
+        if (today != null && drawToday(today)) return
+        ui.detailChart.setData(tradeCloses, tradeLevels, tradeTrend)
+        ui.detailChartPeriod.text = monthsPeriod
+        ui.detailChartPeriod.setTextColor(monthsPeriodColor)
+    }
+
+    /** Today's one-minute closes with the previous close as a level; false with fewer than two minutes. */
+    private fun drawToday(today: IntradayRepository.Session): Boolean {
+        val closes = today.candles.map { it.close }.filter { it.isFinite() && it > 0.0 }
+        if (closes.size < 2) return false
+        val previous = today.quote?.previousClose
+        val change = previous?.let { ((today.quote?.price ?: closes.last()) / it - 1.0) * 100.0 }
+        val trend = color(if ((change ?: (closes.last() - closes.first())) >= 0.0) R.color.bull else R.color.bear)
+        val levels = previous?.let {
+            listOf(PriceChartView.Level(it, activity.getString(R.string.detail_chart_previous_close, chartPrice(it)), color(R.color.neutral)))
+        }.orEmpty()
+        ui.detailChart.setData(closes, levels, trend)
+        ui.detailChartPeriod.text = activity.getString(R.string.detail_chart_today_period, change?.let { StockFormat.signedChange(it) }.orEmpty())
+        ui.detailChartPeriod.setTextColor(trend)
+        ui.detailChart.contentDescription = ui.detailChartPeriod.text
+        return true
     }
 
     private fun bindHeader() {
@@ -160,10 +275,7 @@ class StockDetailSheet internal constructor(
         val name = listOf(StockSearch.shortName(stock.name), stock.sector).filter { it.isNotBlank() }.joinToString(" · ")
         ui.detailName.isVisible = name.isNotEmpty()
         ui.detailName.text = name
-        ui.detailPrice.text = rupees(stock.price)
-        val change = MoveText.both(activity, stock)
-        // While the session trades: "… · LIVE" (the template with nothing in its place gives the suffix).
-        ui.detailChange.text = if (stock.live) android.text.SpannableStringBuilder(change).append(activity.getString(R.string.detail_live_change, "")) else change
+        bindPrice(null)
 
         ui.detailTier.setText(tierLabel)
         ui.detailTier.setTextColor(color(tierColor))
@@ -2031,6 +2143,14 @@ class StockDetailSheet internal constructor(
     private fun percent(value: Double): String = String.format(Locale.US, "%.1f%%", abs(value))
 
     private companion object {
+        /** How often the open sheet's live price and today's chart are read ([watchLive]). */
+        const val DETAIL_MS = 15_000L
+
+        /** How often the Order Flow tab's estimate is drawn again from fresh minutes. */
+        const val FLOW_MS = 60_000L
+
+        val LIVE_TIME: java.time.format.DateTimeFormatter =
+            java.time.format.DateTimeFormatter.ofPattern("HH:mm:ss", Locale.US).withZone(MarketClock.INDIA)
 
         /** Targets drawn on the chart; all of them are listed in the plan card. */
         const val CHART_TARGETS = 2
