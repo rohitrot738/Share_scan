@@ -3,7 +3,7 @@ name: Order Block check
 on:
   push:
     branches: [claude/fervent-turing-3b79hv]
-    paths: ['.github/ob-check.sh', '.github/ob-bg.sh', '.github/workflows/ob-check.yml']
+    paths: ['.github/ob-check.sh', '.github/ob-bg.sh', '.github/ob-anim.sh', '.github/workflows/ob-check.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -43,23 +43,24 @@ jobs:
           arch: x86_64
           profile: pixel_6
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: bash .github/ob-bg.sh
-      - name: Frames from the chart's recording
+          disable-animations: false
+          script: bash .github/ob-anim.sh
+      - name: Frames from the recordings
         if: always()
         run: |
-          if [ -f ob-check/chart.mp4 ]; then
-            for t in 0.4 0.8 1.2 2.0 4.0 7.0; do ffmpeg -loglevel error -ss "$t" -i ob-check/chart.mp4 -frames:v 1 "ob-check/frame-$t.png" || true; done
-          fi
-          if [ -f ob-check/board.mp4 ]; then
-            for t in 0.3 0.6 1.0 3.0; do ffmpeg -loglevel error -ss "$t" -i ob-check/board.mp4 -frames:v 1 "ob-check/board-frame-$t.png" || true; done
-          fi
-          ls -la ob-check
+          for v in chart board; do
+            if [ -f ob-anim/$v.mp4 ]; then
+              ffprobe -v error -show_entries format=duration -of csv=p=0 ob-anim/$v.mp4 > ob-anim/$v-duration.txt || true
+              for t in 0.5 1.0 1.5 2.0 3.0 5.0 8.0 12.0; do ffmpeg -loglevel error -ss "$t" -i ob-anim/$v.mp4 -frames:v 1 "ob-anim/$v-$t.png" || true; done
+            fi
+          done
+          ls -la ob-anim || true
       - name: Commit the findings to the branch
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ob-check ob-bg
+          git add ob-check ob-bg ob-anim
           git commit -m "Add Order Block check findings" || exit 0
           git pull --rebase -X theirs origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
