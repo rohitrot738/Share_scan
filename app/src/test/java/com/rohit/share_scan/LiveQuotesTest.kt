@@ -85,4 +85,19 @@ class LiveQuotesTest {
         assertEquals((1..5).map { "W$it" }, picked.drop(25))
         assertEquals(picked.size, picked.toSet().size)
     }
+
+    @Test
+    fun aMinuteChartGivesItsQuoteAndCandlesFromOneAnswer() {
+        val body = """{"chart":{"result":[{"meta":{"regularMarketPrice":101.5,"chartPreviousClose":100.0,"regularMarketTime":1796443260},""" +
+            """"timestamp":[1796443200,1796443260],"indicators":{"quote":[{"open":[100.2,101.0],"high":[101.1,101.6],""" +
+            """"low":[100.1,100.9],"close":[101.0,101.5],"volume":[1200,900]}]}}],"error":null}}"""
+        val session = IntradayRepository.sessionOf(body)
+        assertEquals(LiveQuote(101.5, 100.0, 1_796_443_260_000L), session.quote)
+        assertEquals(listOf(1_796_443_200L, 1_796_443_260L), session.candles.map { it.at })
+        assertEquals(101.5, session.candles.last().close, 0.0)
+        // No price in the meta: the candles still come.
+        val bare = IntradayRepository.sessionOf(body.replace("\"regularMarketPrice\":101.5,", ""))
+        assertNull(bare.quote)
+        assertEquals(2, bare.candles.size)
+    }
 }
