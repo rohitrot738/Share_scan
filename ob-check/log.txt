@@ -1,116 +1,9 @@
-  another app isn't responding
 === Fri 4 Dec 2026 11:00 IST
 Success
-  app uid: 
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
-  another app isn't responding
+  app uid: 10192
   the scan did not finish
   HANG NOTE:
-    Stuck 4s · RUNNABLE · Java heap 33/192 MB · native 36 MB
+    Stuck 4s · RUNNABLE · Java heap 40/192 MB · native 35 MB
       at android.graphics.HardwareRenderer.nSetStopped(Native Method)
       at android.graphics.HardwareRenderer.setStopped(HardwareRenderer.java:525)
       at android.view.ViewRootImpl.performDraw(ViewRootImpl.java:4676)
@@ -119,103 +12,89 @@ Success
       at android.view.ViewRootImpl$TraversalRunnable.run(ViewRootImpl.java:9305)
       at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1339)
 --- the Order Block chip
-  another app isn't responding
-  could not find Order Block
-  +5s status:  | live:  | footer: 
-  +10s status:  | live:  | footer: 
-  +16s status:  | live:  | footer: 
-  +21s status:  | live:  | footer: 
-  +26s status:  | live:  | footer: 
-  +31s status:  | live:  | footer: 
-  +36s status:  | live:  | footer: 
-  +41s status:  | live:  | footer: 
-  +46s status:  | live:  | footer: 
-  +52s status:  | live:  | footer: 
-  +57s status:  | live:  | footer: 
-  +62s status:  | live:  | footer: 
-  +67s status:  | live:  | footer: 
-  +72s status:  | live:  | footer: 
-  +77s status:  | live:  | footer: 
-  +83s status:  | live:  | footer: 
-  +88s status:  | live:  | footer: 
-  +93s status:  | live:  | footer: 
-  +98s status:  | live:  | footer: 
-  +103s status:  | live:  | footer: 
-  +108s status:  | live:  | footer: 
-  +113s status:  | live:  | footer: 
-  +118s status:  | live:  | footer: 
-  +124s status:  | live:  | footer: 
-  +129s status:  | live:  | footer: 
-  +134s status:  | live:  | footer: 
-  +139s status:  | live:  | footer: 
-  +144s status:  | live:  | footer: 
-  +149s status:  | live:  | footer: 
-  +154s status:  | live:  | footer: 
-  +159s status:  | live:  | footer: 
-  +165s status:  | live:  | footer: 
-  +170s status:  | live:  | footer: 
-  +175s status:  | live:  | footer: 
-  +180s status:  | live:  | footer: 
-  +185s status:  | live:  | footer: 
-  +190s status:  | live:  | footer: 
-  +195s status:  | live:  | footer: 
-  +201s status:  | live:  | footer: 
-  +206s status:  | live:  | footer: 
-  +211s status:  | live:  | footer: 
-  +216s status:  | live:  | footer: 
-  +221s status:  | live:  | footer: 
-  +226s status:  | live:  | footer: 
-  +231s status:  | live:  | footer: 
-  +236s status:  | live:  | footer: 
-  +242s status:  | live:  | footer: 
-  +247s status:  | live:  | footer: 
-  +252s status:  | live:  | footer: 
-  +257s status:  | live:  | footer: 
-  +262s status:  | live:  | footer: 
-  +267s status:  | live:  | footer: 
-  +272s status:  | live:  | footer: 
-  +278s status:  | live:  | footer: 
-  +283s status:  | live:  | footer: 
-  +288s status:  | live:  | footer: 
-  +293s status:  | live:  | footer: 
-  +298s status:  | live:  | footer: 
-  +303s status:  | live:  | footer: 
-  +308s status:  | live:  | footer: 
-  board after ~308s
-  status:  | live:  | footer: 
+  tapped Order Block
+  +14s status:  | live:  | footer: 
+  +29s status:  | live:  | footer: 
+  +38s status:  | live: 15:28:48 | footer: Choppy: 64 shares · F&O: prices for 217 of 218
+  board after ~38s
+  status:  | live: 15:28:48 | footer: Choppy: 64 shares · F&O: prices for 217 of 218
   rows:
-    (none)
+    01 PETRONET +3.37% 1.79
+    02 RBLBANK +4.85% 1.54
+    03 BANKBARODA +4.39% 1.53
+    04 HCLTECH +4.37% 1.08
+    05 GLENMARK +2.85% 0.94
+    06 KFINTECH +2.73% 0.92
+    07 SAGILITY +2.52% 0.88
+    08 PNBHOUSING +2.81% 0.87
+    09 KOTAKBANK +2.44% 0.85
+    10 MFSL +2.63% 0.81
+    11 AXISBANK +2.52% 0.80
+    12 HINDUNILVR +1.83% 0.80
+    13 WIPRO +2.59% 01 ASTRAL -2.85% 1.40
+    02 ULTRACEMCO -2.90% 1.35
+    03 KAYNES -6.56% 1.27
+    04 SHREECEM -2.78% 1.15
+    05 CUB -5.72% 1.15
+    06 NYKAA -2.73% 1.14
+    07 SUPREMEIND -2.53% 1.07
+    08 SIEMENS -2.66% 1.00
+    09 BAJFINANCE -2.80% 0.97
+    10 OIL -2.74% 0.97
+    11 TRENT -2.63% 0.93
+    12 BAJAJFINSV -2.28% 0.90
   hang note: none
   most frames skipped at once: 0
 --- a minute later
-  another app isn't responding
-  status:  | live:  | footer: 
+  status:  | live: 15:28:48 | footer: Choppy: 64 shares · F&O: prices for 217 of 218
   rows:
-    (none)
+    01 PETRONET +3.37% 1.79
+    02 RBLBANK +4.85% 1.54
+    03 BANKBARODA +4.39% 1.53
+    04 HCLTECH +4.37% 1.08
+    05 GLENMARK +2.85% 0.94
+    06 KFINTECH +2.73% 0.92
+    07 SAGILITY +2.52% 0.88
+    08 PNBHOUSING +2.81% 0.87
+    09 KOTAKBANK +2.44% 0.85
+    10 MFSL +2.63% 0.81
+    11 AXISBANK +2.52% 0.80
+    12 HINDUNILVR +1.83% 0.80
+    13 WIPRO +2.59% 01 ASTRAL -2.85% 1.40
+    02 ULTRACEMCO -2.90% 1.35
+    03 KAYNES -6.56% 1.27
+    04 SHREECEM -2.78% 1.15
+    05 CUB -5.72% 1.15
+    06 NYKAA -2.73% 1.14
+    07 SUPREMEIND -2.53% 1.07
+    08 SIEMENS -2.66% 1.00
+    09 BAJFINANCE -2.80% 0.97
+    10 OIL -2.74% 0.97
+    11 TRENT -2.63% 0.93
+    12 BAJAJFINSV -2.28% 0.90
   hang note: none
   most frames skipped at once: 0
 --- the first Bullish row's chart
-  header:     | live:  | status: 
-  plan: entry  stop  target  rr 
+  tapped the first row
+  header: PETRONET 345.00 +3.37% #1 Bullish | live: 15:28:44 | status: 
+  plan: entry 338.35 stop 337.30 target — rr —
   hang note: none
-  most frames skipped at once: 0
+  most frames skipped at once: 38
 --- data: 5 minutes on the boards (market hours)
-  so far on the screen (first reads, a minute, the chart): app 758069 B, device 54070 B
-  another app isn't responding
-  5 minutes: app 0 B, device 352056 B
-  status:  | live:  | footer: 
+  so far on the screen (first reads, a minute, the chart): app 0 B, device 718238 B
+  5 minutes: app 0 B, device 328929 B
+  status:  | live: 15:28:48 | footer: Choppy: 64 shares · F&O: prices for 217 of 218
   hang note: none
   most frames skipped at once: 0
 --- back to the main screen
-  another app isn't responding
-  modeBreakout not on screen
-  modeSupport not on screen
-  modeOrderBlock not on screen
+  modeBreakout checked=true
+  modeSupport checked=false
+  modeOrderBlock checked=false
 --- background: 2 minutes with the app behind the launcher
-  another app isn't responding
-  could not find Order Block
+  tapped Order Block
   2 minutes in the background: app 0 B
   hang note: none
-  most frames skipped at once: 59
+  most frames skipped at once: 33
   'isn't responding' boxes: 0
+  the app's ANRs in the events log: 0
 done
