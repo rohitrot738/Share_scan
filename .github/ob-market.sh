@@ -34,7 +34,7 @@ for n in re.finditer(r'<node [^>]*>', xml):
     text = html.unescape(t.group(1)) if t else ''
     if (mode == 'id' and rid and rid.group(1).endswith(':id/' + want)) or (mode == 'text' and text == want) or (mode == 'has' and want in text):
         x1, y1, x2, y2 = map(int, re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', node).groups())
-        if y2 > y1:
+        if y2 > y1 and x2 > x1:
             print((x1 + x2) // 2, (y1 + y2) // 2)
             sys.exit(0)
 sys.exit(1)
@@ -190,10 +190,15 @@ echo "--- बाज़ार from the main screen's chip" >> "$LOG"
 before=$(appbytes); dev_before=$(devbytes)
 adb shell screenrecord --time-limit 40 /sdcard/market-open.mp4 &
 sleep 1
-# The fourth chip can sit past the right edge of the chip row: slide the row left first.
-if ! center id modeMarket > /dev/null; then
-  xy=$(center text "Order Block") && { set -- $xy; adb shell input swipe "$1" "$2" $(( $1 - 700 )) "$2" 400; sleep 2; }
-fi
+# The fourth chip can sit past the right edge of the chip row (a node with no width): slide the row left first.
+for k in 1 2 3; do
+  center id modeMarket > /dev/null && break
+  read -r x1 y1 x2 y2 <<< "$(boundsof modeScroll)"
+  [ -n "${x1:-}" ] || break
+  adb shell input swipe $(( x2 - 60 )) $(( (y1 + y2) / 2 )) $(( x1 + 60 )) $(( (y1 + y2) / 2 )) 500; sleep 2
+  echo "  slid the chip row left" >> "$LOG"
+done
+shot main-chips
 tap id modeMarket
 sleep 4
 if [ "$(top)" != MarketActivity ]; then
