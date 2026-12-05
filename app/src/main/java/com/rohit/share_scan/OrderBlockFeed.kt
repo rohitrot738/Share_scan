@@ -54,7 +54,7 @@ class OrderBlockFeed(context: Context) {
             loadedOn = today
         }
         val open = MarketClock.isOpen(MarketClock.now())
-        val missing = stocks.values.filter { stock -> openings[stock.symbol]?.let { open && it.date != today } ?: true }
+        val missing = stocks.values.filter { stock -> openings[stock.symbol]?.let { OrderBlockMerge.stale(it, today, open) } ?: true }
         var done = stocks.size - missing.size
         progress(done, stocks.size)
         val lanes = Semaphore(LANES)
@@ -70,6 +70,13 @@ class OrderBlockFeed(context: Context) {
             }.awaitAll()
         }
         rank()
+    }
+
+    /** True when the market is open and an opening read is from an earlier session (the screen was open at 9:15). */
+    fun needsReading(): Boolean {
+        val now = MarketClock.now()
+        val open = MarketClock.isOpen(now)
+        return openings.values.any { OrderBlockMerge.stale(it, now.toLocalDate(), open) }
     }
 
     /** One spark round for every share with an opening read, then the boards. */

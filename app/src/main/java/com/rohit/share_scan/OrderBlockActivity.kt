@@ -21,9 +21,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.rohit.share_scan.databinding.ActivityOrderBlockBinding
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.time.Instant
@@ -68,28 +66,39 @@ class OrderBlockActivity : AppCompatActivity() {
         }
     }
 
-    /** Reads the openings, then a round a minute while the market is open; stops every move when the screen stops. */
+    /**
+     * Reads the openings, then a round a minute while the market is open. With the market closed the boards are shown
+     * once and nothing is asked until it opens (checked every [CLOSED_CHECK_MS], no requests), when the openings are read
+     * again for the new session. Every move stops when the screen stops.
+     */
     private suspend fun follow() {
         try {
-            val loaded = feed.load { done, total -> withContext(Dispatchers.Main) { showReading(done, total) } }
-            if (loaded !is OrderBlockFeed.State.Ready) {
-                showNoScan()
-                return
-            }
-            show(loaded, open = MarketClock.isOpen(MarketClock.now()))
-            while (currentCoroutineContext().isActive) {
-                val open = MarketClock.isOpen(MarketClock.now())
-                val state = feed.refresh()
-                if (state !is OrderBlockFeed.State.Ready) {
+            while (true) {
+                val loaded = feed.load { done, total -> withContext(Dispatchers.Main) { showReading(done, total) } }
+                if (loaded !is OrderBlockFeed.State.Ready) {
                     showNoScan()
                     return
                 }
-                show(state, open)
-                if (!open) return
-                ui.liveBar.restart(REFRESH_MS)
-                bullish.live = true
-                bearish.live = true
-                delay(REFRESH_MS)
+                show(loaded, open = MarketClock.isOpen(MarketClock.now()))
+                while (true) {
+                    val open = MarketClock.isOpen(MarketClock.now())
+                    if (open && feed.needsReading()) feed.load { _, _ -> }
+                    val state = feed.refresh()
+                    if (state !is OrderBlockFeed.State.Ready) {
+                        showNoScan()
+                        return
+                    }
+                    show(state, open)
+                    if (!open) break
+                    ui.liveBar.restart(REFRESH_MS)
+                    bullish.live = true
+                    bearish.live = true
+                    delay(REFRESH_MS)
+                }
+                ui.liveBar.stop()
+                bullish.live = false
+                bearish.live = false
+                while (!MarketClock.isOpen(MarketClock.now())) delay(CLOSED_CHECK_MS)
             }
         } finally {
             ui.liveBar.stop()
@@ -157,6 +166,9 @@ class OrderBlockActivity : AppCompatActivity() {
     companion object {
         /** A round a minute: the boards' refresh and the LIVE bar's fill. */
         private const val REFRESH_MS = 60_000L
+
+        /** How often a screen left open with the market closed looks at the clock (no requests). */
+        private const val CLOSED_CHECK_MS = 30_000L
 
         private val CLOCK: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss", Locale.US)
         private val DAY: DateTimeFormatter = DateTimeFormatter.ofPattern("d MMM", Locale.ENGLISH)

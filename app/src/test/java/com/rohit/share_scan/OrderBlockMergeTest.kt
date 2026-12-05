@@ -3,7 +3,9 @@ package com.rohit.share_scan
 import com.rohit.share_scan.OrderBlockMerge.DayRange
 import com.rohit.share_scan.OrderBlockMerge.Opening
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
 
@@ -66,5 +68,13 @@ class OrderBlockMergeTest {
     @Test
     fun noAtrStaysNull() {
         assertNull(OrderBlockMerge.row("SBIN", null, opening, null, null).atr)
+    }
+
+    @Test
+    fun anOpeningFromAnEarlierSessionIsStaleOnlyInMarketHours() {
+        // Read on Fri 4 Dec; the screen still open on Mon 7 Dec at 9:15.
+        assertTrue(OrderBlockMerge.stale(opening, today = day.plusDays(3), open = true))
+        assertFalse(OrderBlockMerge.stale(opening, today = day.plusDays(3), open = false))
+        assertFalse(OrderBlockMerge.stale(opening, today = day, open = true))
     }
 }

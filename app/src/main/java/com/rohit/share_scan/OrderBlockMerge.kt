@@ -24,6 +24,9 @@ object OrderBlockMerge {
         return OrderBlockBoard.Row(symbol, candle.open, high, low, price, quote?.previousClose ?: opening.previousClose, atr)
     }
 
+    /** In market hours, an opening read on another day than [today] must be read again; out of them the last one stands. */
+    fun stale(opening: Opening, today: LocalDate, open: Boolean): Boolean = open && opening.date != today
+
     /** [range] with [price] taken in; a new range when [range] is from another day. */
     fun seen(range: DayRange?, price: Double, date: LocalDate): DayRange =
         if (range == null || range.date != date) DayRange(price, price, date)
