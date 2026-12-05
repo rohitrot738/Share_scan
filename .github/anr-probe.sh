@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Temporary: what the main thread is busy with while a scan runs with the app open (a stack every 3 s from SIGQUIT
-# dumps), with the app's memory and the frames it skipped; the branch's debug build. Removed before merging.
+# Temporary: the main thread's stalls while a scan runs with the app open, main's debug build against this branch's:
+# frames skipped, slow frames and blocking GCs from Android's log, and the app's memory. Removed before merging.
 set -uo pipefail
 PKG=com.rohit.share_scan
 OUT=anr-probe
@@ -37,65 +37,65 @@ unstall() {
     sleep 2
   done
 }
-mem() { adb shell dumpsys meminfo "$PKG" | grep -E "Java Heap:|Native Heap:|Graphics:|TOTAL PSS:|TOTAL:" | tr -s ' ' | head -5 | sed "s/^/  mem $1: /" >> "$LOG"; }
-# The main thread's stack now: a SIGQUIT dump, its "main" block, the top frames.
-sample() {
-  local pid=$1
-  adb shell "rm -f /data/anr/trace_*" > /dev/null 2>&1
-  adb shell kill -3 "$pid"
-  sleep 1.2
-  local f; f=$(adb shell "ls -t /data/anr/ 2>/dev/null | head -1" | tr -d '\r')
-  [ -z "$f" ] && { echo "  sample $2: no dump" >> "$LOG"; return; }
-  adb shell cat "/data/anr/$f" > /tmp/trace.txt
-  python3 - "$2" >> "$LOG" <<'PY'
+mem() { adb shell dumpsys meminfo "$PKG" | grep -E "Java Heap:|Native Heap:|TOTAL PSS:" | tr -s ' ' | head -3 | sed "s/^/  mem $1: /" >> "$LOG"; }
+cat > /tmp/stalls.py <<'EOS'
 import re, sys
-t = open('/tmp/trace.txt', encoding='utf-8', errors='replace').read()
-blocks = re.split(r'\n\s*\n', t)
-main = next((b for b in blocks if b.lstrip().startswith('"main"')), None)
-if not main:
-    print(f"  sample {sys.argv[1]}: no main thread"); sys.exit()
-lines = [l.strip() for l in main.splitlines()]
-head = lines[0][:90]
-frames = [l for l in lines if l.startswith('at ') or l.startswith('native:')][:14]
-app = [l for l in frames if 'rohit' in l][:4]
-print(f"  sample {sys.argv[1]}: {head}")
-for l in (app or frames[:5]):
-    print(f"      {l[:160]}")
-PY
+pid, label = sys.argv[1], sys.argv[2]
+skips, daveys, gcs = [], [], 0
+for line in open('/tmp/lc.txt', encoding='utf-8', errors='replace'):
+    f = line.split()
+    if len(f) < 6 or f[2] != pid:
+        continue
+    m = re.search(r'Skipped (\d+) frames', line)
+    if m and f[3] == pid:
+        skips.append(int(m.group(1)))
+    m = re.search(r'Davey! duration=(\d+)ms', line)
+    if m:
+        daveys.append(int(m.group(1)))
+    if 'Waiting for a blocking GC' in line:
+        gcs += 1
+print(f"  STALLS {label}: skipped-frame events {len(skips)}, frames skipped {sum(skips)}, worst {max(skips, default=0)}; "
+      f"slow frames (Davey) {len(daveys)}, worst {max(daveys, default=0)} ms; blocking GCs {gcs}")
+EOS
+# The main thread's stalls since the log was last cleared.
+stalls() { adb logcat -d > /tmp/lc.txt; python3 /tmp/stalls.py "$1" "$2" >> "$LOG"; adb logcat -c; }
+wait_scan() {
+  for i in $(seq 1 120); do
+    sleep 5
+    unstall
+    center text "दोबारा स्कैन करें" > /dev/null && { echo "  scan done after ~$((i * 5))s" >> "$LOG"; return; }
+  done
+  echo "  scan did not finish" >> "$LOG"
 }
 
-adb install -r app-debug.apk | tee -a "$LOG"
-adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS
+phase() {
+  local label=$1 apk=$2
+  echo "=== $label" | tee -a "$LOG"
+  adb uninstall "$PKG" > /dev/null 2>&1
+  adb install -r "$apk" | tail -1 >> "$LOG"
+  adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS
+  adb shell am start -W -n "$PKG/.MainActivity" > /dev/null; sleep 15
+  unstall
+  local pid; pid=$(adb shell pidof "$PKG" | tr -d '\r')
+  adb logcat -c
+  local xy; xy=$(center id startButton) && adb shell input tap $xy
+  wait_scan
+  stalls "$pid" "$label: first scan"
+  mem "$label after the first scan"
+  # A second scan with a kept scan on screen (as a live scan has), the app left for the home screen and back midway.
+  xy=$(center text "दोबारा स्कैन करें") && adb shell input tap $xy
+  sleep 20
+  adb shell input keyevent KEYCODE_HOME; sleep 3
+  adb shell am start -n "$PKG/.MainActivity" > /dev/null
+  wait_scan
+  stalls "$pid" "$label: second scan"
+  mem "$label after the second scan"
+  adb logcat -b crash -d | grep -v "^--------- beginning" | head -10 | sed 's/^/  crash: /' >> "$LOG"
+  adb logcat -b crash -c
+}
+
 sleep 30
 unstall
-adb shell am start -W -n "$PKG/.MainActivity" > /dev/null; sleep 15
-pid=$(adb shell pidof "$PKG" | tr -d '\r'); echo "pid $pid" >> "$LOG"
-mem before
-adb logcat -c
-
-echo "=== first scan, app open: a main-thread stack every 3 s" | tee -a "$LOG"
-xy=$(center id startButton) && adb shell input tap $xy
-for i in $(seq 1 40); do
-  sample "$pid" "$i"
-  [ $((i % 5)) -eq 0 ] && mem "scan-$i"
-  sleep 1.5
-  center text "दोबारा स्कैन करें" > /dev/null && { echo "scan done at sample $i" >> "$LOG"; break; }
-done
-mem after-first
-adb logcat -d | grep -E "Choreographer.*Skipped|Davey!|blocking GC|ANR in|Input dispatching" | tail -30 | sed 's/^/  log: /' >> "$LOG"
-adb logcat -c
-
-echo "=== second scan (a scan kept, as after a live scan), app open, then away and back" | tee -a "$LOG"
-xy=$(center text "दोबारा स्कैन करें") && adb shell input tap $xy
-for i in $(seq 1 20); do sample "$pid" "r$i"; sleep 1.5; done
-adb shell input keyevent KEYCODE_HOME; sleep 3
-adb shell am start -n "$PKG/.MainActivity" > /dev/null; sleep 3
-for i in $(seq 21 40); do
-  sample "$pid" "r$i"
-  sleep 1.5
-  center text "दोबारा स्कैन करें" > /dev/null && { echo "second scan done at sample $i" >> "$LOG"; break; }
-done
-mem after-second
-adb logcat -d | grep -E "Choreographer.*Skipped|Davey!|blocking GC|ANR in|Input dispatching" | tail -30 | sed 's/^/  log: /' >> "$LOG"
-adb logcat -b crash -d | head -20 | sed 's/^/  crash: /' >> "$LOG"
+phase "before (main)" before.apk
+phase "after (this branch)" after.apk
 echo "done" | tee -a "$LOG"
