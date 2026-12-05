@@ -194,8 +194,8 @@ class StockDetailSheet internal constructor(
         val shown = LiveQuotes.applyTo(stock, quote, System.currentTimeMillis())
         ui.detailPrice.text = rupees(shown.price)
         val change = MoveText.both(activity, shown)
-        // "… · LIVE 10:42:15" for Yahoo's latest price; "… · LIVE" for a scan of the trading session (the template
-        // with nothing in its place gives the suffix).
+        // "● LIVE 10:42:15" on a line of its own for Yahoo's latest price, so the symbol keeps its room; "… · LIVE"
+        // for a scan of the trading session (the template with nothing in its place gives the suffix).
         ui.detailChange.text = when {
             quote != null && shown !== stock ->
                 android.text.SpannableStringBuilder(change).append(activity.getString(R.string.detail_live_at, "", LIVE_TIME.format(Instant.ofEpochMilli(quote.at))))

@@ -142,6 +142,6 @@
     <string name="detail_chart_months">3 महीने</string>
     <string name="detail_chart_today_period">आज %1$s</string>
     <string name="detail_chart_previous_close">पिछला बंद %1$s</string>
-    <string name="detail_live_at">%1$s · LIVE %2$s</string>
+    <string name="detail_live_at">%1$s\n● LIVE %2$s</string>
 
 </resources>

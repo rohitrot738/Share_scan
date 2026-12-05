@@ -124,6 +124,6 @@
     <string name="detail_chart_months">3 months</string>
     <string name="detail_chart_today_period">Today %1$s</string>
     <string name="detail_chart_previous_close">Prev close %1$s</string>
-    <string name="detail_live_at">%1$s · LIVE %2$s</string>
+    <string name="detail_live_at">%1$s\n● LIVE %2$s</string>
 
 </resources>

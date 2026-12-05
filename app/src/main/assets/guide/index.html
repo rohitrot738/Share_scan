@@ -753,9 +753,9 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
           <h3>कहाँ दिखता है</h3>
           <ul>
             <li><b>List के cards</b>: जो शेयर screen पर दिख रहे हैं, उनका भाव और "आज" का बदलाव (हरा = कल के बंद से ऊपर, लाल = नीचे) हर 30 सेकंड पर ताज़ा होता है। Watchlist के शेयर भी, चाहे list में नीचे हों।</li>
-            <li><b>ऊपर की पट्टी</b>: "● लाइव · 10:42 का भाव" बताती है कि सबसे नया भाव कितने बजे का है।</li>
+            <li><b>ऊपर की पट्टी</b>: "● LIVE · 10:42 का भाव" (हिन्दी भाषा में "● लाइव") बताती है कि सबसे नया भाव कितने बजे का है।</li>
             <li><b>Watchlist का page</b>: वही live भाव, और उसी से "जोड़ने के बाद" का नफ़ा-नुक़सान।</li>
-            <li><b>शेयर का detail</b>: भाव हर 15 सेकंड पर बदलता है, और उसके आगे "· लाइव 10:42:15" लिखा आता है (भाव का समय, सेकंड तक)।</li>
+            <li><b>शेयर का detail</b>: भाव हर 15 सेकंड पर बदलता है, और उसके नीचे अलग line में "● LIVE 10:42:15" लिखा आता है (भाव का समय, सेकंड तक)।</li>
             <li><b>चार्ट के दो बटन</b>: <span class="ui">आज</span> = 9:15 से अब तक हर मिनट का भाव, एक चलती रेखा, साथ में धूसर रेखा "पिछला बंद" (कल का बंद भाव); <span class="ui">3 महीने</span> = scan वाला पुराना चार्ट (entry, SL, targets के साथ)। बाज़ार खुला हो तो <span class="ui">आज</span> पहले से चुना रहता है। बाज़ार बंद होने के बाद <span class="ui">आज</span> दबाएँ तो आख़िरी दिन का चार्ट दिखता है।</li>
             <li><b>Order Flow tab</b> खुला हो तो उसका अनुमानित footprint हर मिनट नई candles के साथ अपने-आप बनता है (भाग 15)।</li>
           </ul>
@@ -765,10 +765,10 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
             <li>List खिसकाएँ: अगली बारी में (30 सेकंड के अंदर) नए दिख रहे cards के भाव भी ताज़ा होते हैं। एक बार में 30 शेयर तक: पहले screen वाले, फिर watchlist के।</li>
             <li>Scan चल रहा हो तो list का live रुका रहता है: scan ख़ुद हर शेयर का ताज़ा भाव ला रहा होता है।</li>
             <li>Home दबाएँ, दूसरा app खोलें या phone बंद करें: live तुरंत रुक जाता है, ताकि battery और data न लगे। वापस आते ही फिर चलता है।</li>
-            <li>Internet चला जाए तो 2 मिनट बाद "लाइव" हट जाता है और card पर scan वाला भाव लौट आता है, ताकि पुराना भाव live बनकर न दिखे।</li>
+            <li>Internet चला जाए तो 2 मिनट बाद "LIVE" हट जाता है और card पर scan वाला भाव लौट आता है, ताकि पुराना भाव live बनकर न दिखे।</li>
           </ol>
-          <div class="callout tip"><b>उदाहरण</b>10:00 के scan में किसी शेयर का भाव ₹1,540.20 और आज +0.60% था, score 78। 10:42 पर card पर ₹1,548.90 और +1.17% दिखेगा, ऊपर "● लाइव · 10:42 का भाव"। Score 78 और list में उसकी जगह वही रहेगी: score पूरे दिन की candle से बनता है, हर सेकंड के भाव से नहीं। अगला scan (या live mode का अगला auto-scan) score भी ताज़ा कर देगा।</div>
-          <div class="callout warn"><b>सावधानी</b>यह भाव मुफ़्त Yahoo से आता है: हर सौदे पर नहीं बदलता, और broker app (Kite, Groww, Angel One) से कुछ सेकंड से लेकर लगभग एक मिनट पीछे हो सकता है। Order देने से पहले भाव अपने broker app में ही देखें। Mobile data: पूरा दिन app खुला रहे तो लगभग 45 MB, और एक शेयर का detail घंटा भर खुला रहे तो लगभग 6 MB (अनुमान)।</div>
+          <div class="callout tip"><b>उदाहरण</b>10:00 के scan में किसी शेयर का भाव ₹1,540.20 और आज +0.60% था, score 78। 10:42 पर card पर ₹1,548.90 और +1.17% दिखेगा, ऊपर "● LIVE · 10:42 का भाव"। Score 78 और list में उसकी जगह वही रहेगी: score पूरे दिन की candle से बनता है, हर सेकंड के भाव से नहीं। अगला scan (या live mode का अगला auto-scan) score भी ताज़ा कर देगा।</div>
+          <div class="callout warn"><b>सावधानी</b>यह भाव मुफ़्त Yahoo से आता है: हर सौदे पर नहीं बदलता, और broker app (Kite, Groww, Angel One) से कुछ सेकंड से लेकर लगभग एक मिनट पीछे हो सकता है। Order देने से पहले भाव अपने broker app में ही देखें। Mobile data (emulator पर नापा): list पर हर शेयर का हर भाव लगभग 5 KB। Screen पर 2-3 cards हों और watchlist ख़ाली, तो लगभग 20 KB हर मिनट (घंटे का ~1.2 MB); watchlist में जितने ज़्यादा शेयर, उतना ज़्यादा, 30 शेयर पर लगभग 18 MB हर घंटा। खुला detail लगभग 20 KB हर मिनट और लेता है। App पीछे हो या बाज़ार बंद हो, तो live के लिए कोई data नहीं।</div>
         </div>
       </div>
     </section>
@@ -846,7 +846,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
         <div><dt>SL / SL-M order</dt><dd>Trigger भाव छूने पर चालू होने वाला order; SL limit तक, SL-M market पर।</dd></div>
         <div><dt>Notification (सूचना)</dt><dd>App का phone की ऊपर वाली पट्टी में भेजा छोटा संदेश, जैसे breakout या target का alert। App के अंदर सब <span class="ui">Menu</span> → <span class="ui">सूचनाएँ</span> में 30 दिन तक जमा रहते हैं।</dd></div>
         <div><dt>ANR / Native crash</dt><dd>App बंद होने के दो तरीक़े, जो गड़बड़ी के ब्योरे में लिखे आते हैं। ANR = app अटक गया था और Android ने "isn't responding" कहकर उसे बंद किया (ब्योरे में "Stuck 6s" जैसी line बताती है कि app कितनी देर से जवाब नहीं दे रहा था, और "Java heap 410/512 MB" कि उसकी memory कितनी भरी थी); Native crash = गड़बड़ी Android के अपने हिस्से में हुई (जैसे screen बनाने वाले हिस्से में)।</dd></div>
-        <div><dt>Live भाव</dt><dd>बाज़ार के समय app screen पर हो तो Yahoo से अपने-आप आता ताज़ा भाव: list में हर 30 सेकंड, शेयर के detail में हर 15 सेकंड। साथ में उसका समय ("● लाइव · 10:42")। हर सौदे पर नहीं बदलता; score और list का क्रम इससे नहीं बदलते (भाग 16)।</dd></div>
+        <div><dt>Live भाव</dt><dd>बाज़ार के समय app screen पर हो तो Yahoo से अपने-आप आता ताज़ा भाव: list में हर 30 सेकंड, शेयर के detail में हर 15 सेकंड। साथ में उसका समय ("● LIVE · 10:42")। हर सौदे पर नहीं बदलता; score और list का क्रम इससे नहीं बदलते (भाग 16)।</dd></div>
         <div><dt>AMO</dt><dd>बाज़ार बंद होने पर दिया order, जो अगले session की शुरुआत में भरता है।</dd></div>
         <div><dt>GTT / OCO</dt><dd>Broker में लंबे समय तक रहने वाला trigger; OCO में stop और target, जो एक लगे दूसरा रद्द।</dd></div>
         <div><dt>FVG</dt><dd>Fair value gap: तेज़ चाल में तीन candles के बीच छूटा खाली दायरा।</dd></div>
@@ -902,7 +902,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
         <div><h3>मेरी भाषा (বাংলা, मराठी, தமிழ்…) कहाँ गई?</h3><p>अब app सिर्फ़ तीन भाषाओं में है: Hinglish, हिन्दी और English। जिनकी app हटाई गई किसी भाषा में थी, update के बाद वह अपने-आप Hinglish में खुलती है। हिन्दी या English चाहिए तो <span class="ui">Menu</span> → <span class="ui">भाषा और Font</span> में चुनें।</p></div>
         <div><h3>Order Flow tab का footprint असली है?</h3><p>CSV import न की हो तो नहीं: वह Yahoo की 1-minute candles से बना <b>अनुमान</b> है, और tab पर पीले अक्षरों में यही लिखा रहता है। Candles में यह नहीं होता कि सौदा ख़रीदार ने लपका या बेचने वाले ने, इसलिए app minute के close की जगह से अंदाज़ा लगाता है। असली footprint के लिए licensed vendor की trade CSV import करें; तब tab हरे अक्षरों में "असली executed trades" लिखता है।</p></div>
         <div><h3>App का भाव Kite या Groww से थोड़ा अलग या पीछे क्यों है?</h3><p>App का live भाव मुफ़्त Yahoo से आता है, जो हर सौदे पर नहीं बदलता और कुछ सेकंड से लगभग एक मिनट तक पीछे हो सकता है। Broker apps को exchange से हर सौदे का भाव सीधे मिलता है (वह data paid होता है)। भाव के आगे लिखा समय देखें ("· लाइव 10:42:15")। Order देने से पहले भाव broker app में ही देखें।</p></div>
-        <div><h3>Live भाव कब बदलना बंद हो जाता है?</h3><p>बाज़ार बंद होने पर (3:30 के बाद, शनिवार-रविवार), app पीछे जाने पर, scan चलते समय (list का), या internet जाने पर। Internet जाने के 2 मिनट बाद "लाइव" हट जाता है और scan वाला भाव लौट आता है।</p></div>
+        <div><h3>Live भाव कब बदलना बंद हो जाता है?</h3><p>बाज़ार बंद होने पर (3:30 के बाद, शनिवार-रविवार), app पीछे जाने पर, scan चलते समय (list का), या internet जाने पर। Internet जाने के 2 मिनट बाद "LIVE" हट जाता है और scan वाला भाव लौट आता है।</p></div>
         <div><h3>Notification ग़लती से हटा दिया, अब कहाँ देखूँ?</h3><p><span class="ui">Menu</span> → <span class="ui">सूचनाएँ</span>। पिछले 30 दिन के सारे alerts वहाँ समय के साथ रहते हैं, phone की पट्टी से हटने के बाद भी; card दबाने पर वही शेयर या हिस्सा खुलता है। Phone पर notifications बंद हों, तब भी alerts वहाँ जमा होते रहते हैं।</p></div>
         <div><h3>Update install नहीं हो रहा।</h3><p>पहली बार Android "इस source से install" की अनुमति माँगता है; उसे चालू करके back दबाएँ। Phone में जगह कम हो तो थोड़ी खाली करें।</p></div>
         <div><h3>क्या app मेरे broker में order डालता है?</h3><p>नहीं। App कभी असली order नहीं भेजता। Order ticket copy करके आप ख़ुद broker app में डालते हैं।</p></div>
