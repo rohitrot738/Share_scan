@@ -130,6 +130,30 @@ class MainActivity : AppCompatActivity() {
     private var sectorSheet: BottomSheetDialog? = null
     private var watchlistSheet: BottomSheetDialog? = null
     private var clearDialog: AlertDialog? = null
+    private var orderFlowDataset: OrderFlowDataset? = null
+    /** Stock to reopen on its own Order Flow tab after a CSV import launched from its detail sheet. */
+    private var pendingOrderFlowStock: ScanResult? = null
+    private val orderFlowPicker = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) lifecycleScope.launch {
+            val loaded = runCatching {
+                withContext(Dispatchers.IO) {
+                    contentResolver.openInputStream(uri)?.bufferedReader()?.use { reader ->
+                        val source = uri.lastPathSegment?.substringAfterLast(':') ?: "CSV"
+                        OrderFlowCsv.decode(reader, source)
+                    } ?: error("Could not open the selected CSV file")
+                }
+            }
+            loaded.onSuccess {
+                orderFlowDataset = it
+                val stock = pendingOrderFlowStock
+                pendingOrderFlowStock = null
+                if (stock != null) openChart(stock, onOrderFlow = true) else openOrderFlow(fromMenu = true)
+            }.onFailure {
+                pendingOrderFlowStock = null
+                Toast.makeText(this@MainActivity, getString(R.string.orderflow_import_error, it.message ?: "Invalid CSV"), Toast.LENGTH_LONG).show()
+            }
+        }
+    }
     private val notifyPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -1209,7 +1233,7 @@ class MainActivity : AppCompatActivity() {
      * Opens the stock's detail sheet, on its जानकारी tab or ([onNews]) its खबरें tab; its button leads on to the chart
      * site picked in Settings.
      */
-    private fun openChart(stock: ScanResult, onNews: Boolean = false) {
+    private fun openChart(stock: ScanResult, onNews: Boolean = false, onOrderFlow: Boolean = false) {
         if (!stock.charted) {
             openUncharted(stock)
             return
@@ -1230,6 +1254,12 @@ class MainActivity : AppCompatActivity() {
             photos = state.photos.of(stock.symbol),
             setups = state.setups,
             openOnNews = onNews,
+            openOnOrderFlow = onOrderFlow,
+            orderFlowDataset = orderFlowDataset,
+            onImportOrderFlow = {
+                pendingOrderFlowStock = stock
+                orderFlowPicker.launch(arrayOf("text/*", "application/csv", "application/vnd.ms-excel"))
+            },
             onProduct = ::pickProduct,
         ).show()
     }
@@ -1309,6 +1339,7 @@ class MainActivity : AppCompatActivity() {
             MenuSheet.Entry.INTRADAY -> showMenuSheet {
                 IntradaySheet(this, scan.uiState.value.results, { openChart(it) }, ::openMenu).show()
             }
+            MenuSheet.Entry.ORDER_FLOW -> openOrderFlow(fromMenu = true)
             MenuSheet.Entry.PAPER -> openPaper(fromMenu = true)
             MenuSheet.Entry.BIG_MONEY -> openBigMoney(fromMenu = true)
             MenuSheet.Entry.TRADE_LOG -> showMenuSheet {
@@ -1367,6 +1398,17 @@ class MainActivity : AppCompatActivity() {
     private fun openBigMoney(fromMenu: Boolean) {
         showMenuSheet {
             BigMoneySheet(this, scan.uiState.value.bigMoney, ::openBigMoneyShare, if (fromMenu) ::openMenu else null).show()
+        }
+    }
+
+    private fun openOrderFlow(fromMenu: Boolean) {
+        showMenuSheet {
+            OrderFlowSheet(
+                this,
+                orderFlowDataset,
+                { orderFlowPicker.launch(arrayOf("text/*", "application/csv", "application/vnd.ms-excel")) },
+                if (fromMenu) ::openMenu else null,
+            ).show()
         }
     }
 
