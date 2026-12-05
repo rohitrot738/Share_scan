@@ -814,12 +814,16 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
             <li><b>Liquidity</b> (पीली कटी-कटी line): वह भाव जहाँ बहुत से लोगों के stop-loss जमा होने का अंदाज़ा है; भाव कई बार वहाँ तक जाकर लौटता है। इसके डैश लगातार बाईं ओर सरकते हैं और एक चिंगारी line पर दौड़ती है।</li>
             <li><b>फीके डिब्बे</b>: दिन में पहले बने दूसरे order blocks, बिना नाम के।</li>
             <li><b>बिंदु और बिंदीदार line</b>: अभी का भाव, दाएँ किनारे उसके tag तक। बिंदु के चारों ओर हर 2.2 सेकंड एक घेरा फैलकर मिटता है; नया भाव आए तो tag एक पल चमकता है।</li>
-            <li><b>नीचे Entry, Stop, Target, R:R</b>: Bullish में Entry = zone का ऊपरी किनारा, Stop = zone के नीचे (zone की ऊँचाई का 10% और), Target = Resistance, R:R = (Target − Entry) ÷ (Entry − Stop)। Bearish में सब उल्टा। कोई खुला block न हो तो "अभी कोई खुला order block नहीं बना" और ये चारों "—"।</li>
+            <li><b>नीचे Entry, Stop, Target, R:R</b>: Bullish में Entry = zone का ऊपरी किनारा, Stop = zone के नीचे (zone की ऊँचाई का 10% और), Target = Resistance, R:R = (Target − Entry) ÷ (Entry − Stop)। Bearish में सब उल्टा। कोई खुला block न हो तो "अभी कोई खुला order block नहीं बना" और ये चारों "—"। भाव दिन के high पर हो और उसके ऊपर कोई swing high न बना हो (तस्वीर में PETRONET, ₹345.00 पर) तो Target और R:R "—" रहते हैं: ऊपर कोई छत अभी बनी ही नहीं, इसलिए app अंदाज़े से target नहीं गढ़ता।</li>
           </ul>
           <div class="callout tip"><b>उदाहरण: Entry से R:R तक</b>Zone ₹836.20 से ₹838.40, Resistance ₹848.60। Entry = ₹838.40। Zone की ऊँचाई 2.20, उसका 10% = 0.22, तो Stop = 836.20 − 0.22 = <b>₹835.98</b>। Target = <b>₹848.60</b>। फ़ायदा 848.60 − 838.40 = 10.20, जोखिम 838.40 − 835.98 = 2.42, R:R = 10.20 ÷ 2.42 = 4.2, sheet पर <b>1:4.2</b>: हर ₹1 के जोखिम पर लगभग ₹4.2 का संभावित फ़ायदा।</div>
           <h3>बाज़ार बंद हो तो</h3>
           <p>ऊपर "बाज़ार बंद · आख़िरी session 4 Dec" लिखा आता है, LIVE bar नहीं दिखती और कुछ नहीं हिलता: board आख़िरी दिन के बंद भावों से एक बार बनता है, और chart उस दिन की candles दिखाता है। Phone की settings में animations बंद हों तो भी सब स्थिर दिखता है।</p>
           <div class="callout warn"><b>सावधानी</b>यह सिर्फ़ chart का हिसाब है, ख़रीदने-बेचने की सलाह नहीं। Order block और liquidity अंदाज़े हैं: भाव zone तोड़कर भी निकल सकता है, इसलिए stop हमेशा लगाएँ। F&amp;O में lot बड़ा होता है और नुक़सान तेज़ी से बढ़ता है; पहले Paper Trading (भाग 10) में आज़माएँ। सुबह 9:15 से 9:45 तक ताक़त और क्रम जल्दी-जल्दी बदलते हैं। भाव मुफ़्त Yahoo से आते हैं और broker app से कुछ सेकंड से लेकर लगभग एक मिनट पीछे हो सकते हैं। Mobile data: OB_DATA_NOTE</div>
+        </div>
+        <div class="shots">
+          <figure><img src="img/order-block-board.jpg" alt="Order Block screen: ऊपर LIVE bar और समय, बाएँ Bullish और दाएँ Bearish board; हर row में क्रम, symbol, बदलाव %, ताक़त की bar और अंक; पहली 3 rows चमकती border में; नीचे Choppy और F&amp;O की गिनती" loading="lazy" width="360" height="800"><figcaption>Order Block board (4 Dec के बंद भाव)</figcaption></figure>
+          <figure><img src="img/order-block-chart.jpg" alt="PETRONET का chart: 5-minute candles, हरी Bullish OB पट्टी, Support 336.20 की नीली और Liquidity 335.95 की पीली कटी-कटी line, दाएँ 345.00 का tag, नीचे Entry 338.35, Stop 337.30, Target और R:R —" loading="lazy" width="360" height="800"><figcaption>Row दबाने पर chart वाली sheet</figcaption></figure>
         </div>
       </div>
     </section>
