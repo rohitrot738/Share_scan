@@ -10,7 +10,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.conflate
+import kotlinx.coroutines.flow.transform
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.launch
@@ -88,7 +91,8 @@ class ScanViewModel(application: Application) : AndroidViewModel(application) {
         }
         viewModelScope.launch {
             combine(
-                ScanEngine.progress,
+                // A scan reports each stock it scores; the screen takes a few updates a second, enough for its count.
+                ScanEngine.progress.paced(),
                 ScanEngine.latest,
                 ScanEngine.failure,
                 ScanEngine.read,
@@ -302,7 +306,14 @@ class ScanViewModel(application: Application) : AndroidViewModel(application) {
         state.update { it.copy(product = product) }
     }
 
+    /** This flow at most once every [PROGRESS_MS]: the first value at once, then the latest; the last always arrives. */
+    private fun <T> Flow<T>.paced(): Flow<T> = conflate().transform {
+        emit(it)
+        delay(PROGRESS_MS)
+    }
+
     private companion object {
+        const val PROGRESS_MS = 250L
         /** How often the list's 📰 marks are read again; NSE's day of filings is about half a megabyte. */
         const val NEWS_REFRESH_MS = 15L * 60 * 1000
     }

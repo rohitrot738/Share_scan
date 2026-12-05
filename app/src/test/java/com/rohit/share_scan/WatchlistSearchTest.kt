@@ -17,6 +17,29 @@ class WatchlistSearchTest {
 
     private fun ranks(list: List<RankedStock>) = list.map { it.stock.symbol to it.rank }
 
+    /**
+     * A scan's progress makes a new copy of the state for each stock it scores; the list is worked out once for them
+     * all, and again only when what it is made from changes.
+     */
+    @Test
+    fun copiesFromTheSameInputsShareOneListAndAChangeMakesANewOne() {
+        val state = ScanUiState(phase = ScanPhase.SCANNING, results = results, filters = ScanFilters(limit = 0), done = 10, total = 2_600)
+        val list = state.sortedResults
+        val ticked = state.copy(done = 11)
+        assertTrue(list === ticked.sortedResults)
+        assertTrue(state.visible === ticked.copy(done = 12).visible)
+        // A change in what the list is made from works it out again, with the change.
+        val byPrice = ticked.copy(sort = SortMode.PRICE)
+        assertFalse(list === byPrice.sortedResults)
+        assertEquals("TCS", byPrice.sortedResults.first().stock.symbol)
+        val starred = ticked.copy(watchlist = setOf("INFY"))
+        assertTrue(starred.sortedResults.first { it.stock.symbol == "INFY" }.starred)
+        val fresh = ticked.copy(results = results.drop(1))
+        assertEquals(4, fresh.sortedResults.size)
+        // Back to the first inputs, the rows are right again.
+        assertEquals(ranks(list), ranks(state.copy(done = 13).sortedResults))
+    }
+
     @Test
     fun defaultsLeaveTheListAsTheFilteredView() {
         val state = ScanUiState(results = results, filters = ScanFilters(limit = 0))
