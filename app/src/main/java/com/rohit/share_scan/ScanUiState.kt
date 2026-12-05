@@ -102,6 +102,11 @@ data class ScanUiState(
     val reading: Boolean = false,
     /** Each stock's 📰 mark: its exchange filings of the last day ([NewsRepository.badges]); empty until read. */
     val news: Map<String, NewsBadge> = emptyMap(),
+    /**
+     * Live prices of the shares on the screen and the watchlist, by symbol ([LiveQuotes]), while the app is open in
+     * market hours. Laid over the rows when they are shown, never into the filters, the order or the scores.
+     */
+    val quotes: Map<String, LiveQuote> = emptyMap(),
 ) {
     /** At least one price in [results] is from today's session, still trading. */
     val live: Boolean by lazy { results.any { it.live } }

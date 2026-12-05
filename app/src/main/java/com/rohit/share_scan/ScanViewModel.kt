@@ -274,6 +274,17 @@ class ScanViewModel(application: Application) : AndroidViewModel(application) {
     /** Clears the kept scan and its ranks ([ScanEngine.clear]); false while a scan runs. */
     fun clearScans(): Boolean = ScanEngine.clear(getApplication())
 
+    /**
+     * Takes [fresh] live prices ([LiveQuotes]) in with those already in, and drops any no longer fresh at [now], so a
+     * price stops showing as live once the connection is gone. The state changes only when the prices do.
+     */
+    fun putQuotes(fresh: Map<String, LiveQuote>, now: Long = System.currentTimeMillis()) {
+        state.update { current ->
+            val merged = (current.quotes + fresh).filterValues { LiveQuotes.isFresh(it, now) }
+            if (merged == current.quotes) current else current.copy(quotes = merged)
+        }
+    }
+
     fun setWatchlistOnly(only: Boolean) {
         state.update { it.copy(watchlistOnly = only) }
     }

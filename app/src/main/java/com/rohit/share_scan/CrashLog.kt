@@ -26,7 +26,7 @@ object CrashLog {
     /** Android's version number by API level, for the report's first line. */
     private val ANDROID = mapOf(
         26 to "8.0", 27 to "8.1", 28 to "9", 29 to "10", 30 to "11", 31 to "12", 32 to "12L",
-        33 to "13", 34 to "14", 35 to "15", 36 to "16",
+        33 to "13", 34 to "14", 35 to "15", 36 to "16", 37 to "17",
     )
 
     /**
@@ -120,6 +120,44 @@ object CrashLog {
     private const val MIN_RUN = 5
     private const val NATIVE_LINES = 90
     private val HEX = Regex("[0-9a-fA-F]{12,}")
+
+    /** The app's own note of its screen's thread when it stopped answering ([HangWatch]). */
+    const val HANG_FILE = "last_hang.txt"
+    const val HANG_FRAMES = 18
+    const val HANG_FRAMES_LATER = 6
+
+    /**
+     * A hang Android closed the app for began this long before the close at most: Android gives up after about ten
+     * seconds, then its "isn't responding" box can wait for a tap.
+     */
+    const val HANG_WINDOW_MS = 10 * 60_000L
+
+    /**
+     * One look at the stuck thread: how long it has not answered, its state (running, or waiting on a lock), the
+     * memory in use, its top [frames] frames.
+     */
+    fun hangLook(stuckSeconds: Long, state: String, usedMb: Long, maxMb: Long, nativeMb: Long, stack: List<String>, frames: Int): String =
+        "Stuck ${stuckSeconds}s · $state · Java heap $usedMb/$maxMb MB · native $nativeMb MB\n" +
+            stack.take(frames).joinToString("\n") { "  at $it" }
+
+    /** Keeps the [looks] of one hang that began at [sinceMillis] in [dir], in place of any earlier hang's. */
+    fun saveHang(dir: File, sinceMillis: Long, looks: List<String>) {
+        File(dir, HANG_FILE).writeText("$sinceMillis\n" + looks.joinToString("\n\n"))
+    }
+
+    /**
+     * The note of the hang Android closed the app for at [exitAtMillis]: one that began within [HANG_WINDOW_MS] before,
+     * or null. Read once, then gone.
+     */
+    fun takeHang(dir: File, exitAtMillis: Long): String? {
+        val file = File(dir, HANG_FILE)
+        if (!file.isFile) return null
+        val text = runCatching { file.readText() }.getOrNull()
+        file.delete()
+        val since = text?.substringBefore('\n')?.toLongOrNull() ?: return null
+        if (exitAtMillis - since !in 0..HANG_WINDOW_MS) return null
+        return text.substringAfter('\n').takeIf { it.isNotBlank() }
+    }
 
     /** Keeps [report] in [dir] for the next start, in place of any earlier one. */
     fun save(dir: File, report: String) {

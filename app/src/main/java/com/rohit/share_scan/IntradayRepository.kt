@@ -76,33 +76,94 @@ object IntradayRepository {
         return null
     }
 
+    /** The latest session as Yahoo's one-minute chart gives it: the latest price ([LiveQuotes]) and the candles. */
+    class Session(val quote: LiveQuote?, val candles: List<IntradayPlan.Candle>)
+
+    /** A one-minute chart answer read as a [Session]; a missing price leaves [Session.quote] null. */
+    internal fun sessionOf(json: String): Session = Session(runCatching { LiveQuotes.parse(json) }.getOrNull(), candles(json))
+
     /**
      * [stock]'s one-minute candles of the latest session, for the Order Flow tab's estimated footprint
      * ([OrderFlowBars.estimate]); kept [MINUTES_FRESH_MS]. Null when Yahoo did not answer.
      */
-    fun minutes(stock: ScanResult, isStopped: () -> Boolean = { false }, now: Long = System.currentTimeMillis()): List<IntradayPlan.Candle>? {
+    fun minutes(stock: ScanResult, isStopped: () -> Boolean = { false }, now: Long = System.currentTimeMillis()): List<IntradayPlan.Candle>? =
+        session(stock, MINUTES_FRESH_MS, now, isStopped)?.candles
+
+    /**
+     * [stock]'s latest session from one request: its live price and its one-minute candles, for the detail's live
+     * price, its "आज" chart and the Order Flow tab. One read is kept [maxAgeMs]. Null when Yahoo did not answer.
+     */
+    fun session(
+        stock: ScanResult,
+        maxAgeMs: Long = MINUTES_FRESH_MS,
+        now: Long = System.currentTimeMillis(),
+        isStopped: () -> Boolean = { false },
+    ): Session? {
         val ticker = ticker(stock)
-        keptMinutes[ticker]?.let { (at, candles) -> if (now - at < MINUTES_FRESH_MS) return candles }
+        keptSessions[ticker]?.let { (at, session) -> if (now - at < maxAgeMs) return session }
+        val body = fetch("https://query1.finance.yahoo.com/v8/finance/chart/$ticker?range=1d&interval=1m", isStopped) ?: return null
+        val session = runCatching { sessionOf(body) }.getOrNull() ?: return null
+        keptSessions[ticker] = now to session
+        return session
+    }
+
+    /**
+     * [stock]'s live price alone, for a share [quotes] did not get from the spark: the smallest chart Yahoo gives (one
+     * daily candle), kept [maxAgeMs]. Null when Yahoo did not answer or gave no price.
+     */
+    fun quote(stock: ScanResult, maxAgeMs: Long = QUOTE_FRESH_MS, now: Long = System.currentTimeMillis()): LiveQuote? {
+        val ticker = ticker(stock)
+        keptQuotes[ticker]?.let { (at, quote) -> if (now - at < maxAgeMs) return quote }
+        val body = fetch("https://query1.finance.yahoo.com/v8/finance/chart/$ticker?range=1d&interval=1d") ?: return null
+        val quote = runCatching { LiveQuotes.parse(body) }.getOrNull() ?: return null
+        keptQuotes[ticker] = now to quote
+        return quote
+    }
+
+    /**
+     * Live prices of [stocks] for the list's cards and the watchlist, by the app's symbol: Yahoo's spark, up to
+     * [LiveQuotes.SPARK_SYMBOLS] shares in one request ([LiveQuotes.parseSpark]), each kept [maxAgeMs]. A share the
+     * spark did not carry (or a spark that failed) is asked for alone ([quote]); one Yahoo did not answer for is left out.
+     */
+    fun quotes(stocks: List<ScanResult>, maxAgeMs: Long = QUOTE_FRESH_MS, now: Long = System.currentTimeMillis()): Map<String, LiveQuote> {
+        val quotes = HashMap<String, LiveQuote>()
+        val asked = LinkedHashMap<String, ScanResult>()
+        for (stock in stocks) {
+            val ticker = ticker(stock)
+            val kept = keptQuotes[ticker]?.takeIf { (at, _) -> now - at < maxAgeMs }?.second
+            if (kept != null) quotes[stock.symbol] = kept else asked[ticker] = stock
+        }
+        for (chunk in asked.keys.chunked(LiveQuotes.SPARK_SYMBOLS)) {
+            val spark = fetch(LiveQuotes.sparkAddress(chunk))?.let { runCatching { LiveQuotes.parseSpark(it) }.getOrNull() }.orEmpty()
+            for (ticker in chunk) {
+                val stock = asked.getValue(ticker)
+                val quote = spark[ticker]?.also { keptQuotes[ticker] = now to it } ?: quote(stock, maxAgeMs, now)
+                if (quote != null) quotes[stock.symbol] = quote
+            }
+        }
+        return quotes
+    }
+
+    /** One paced Yahoo request, tried twice; a 429 pauses every request. Null on another error or when stopped. */
+    private fun fetch(address: String, isStopped: () -> Boolean = { false }): String? {
         repeat(2) {
             if (!yahoo.acquire(isStopped)) return null
-            val body = try {
-                get("https://query1.finance.yahoo.com/v8/finance/chart/$ticker?range=1d&interval=1m")
+            try {
+                return get(address)
             } catch (limited: HttpStatus) {
                 if (limited.status != HTTP_TOO_MANY_REQUESTS) return null
                 yahoo.pause(RATE_LIMIT_PAUSE_MS)
-                null
             } catch (_: IOException) {
                 return null
-            } ?: return@repeat
-            val candles = runCatching { candles(body) }.getOrNull() ?: return null
-            keptMinutes[ticker] = now to candles
-            return candles
+            }
         }
         return null
     }
 
-    private val keptMinutes = ConcurrentHashMap<String, Pair<Long, List<IntradayPlan.Candle>>>()
+    private val keptSessions = ConcurrentHashMap<String, Pair<Long, Session>>()
     private const val MINUTES_FRESH_MS = 45_000L
+    private val keptQuotes = ConcurrentHashMap<String, Pair<Long, LiveQuote>>()
+    private const val QUOTE_FRESH_MS = 10_000L
 
     /**
      * [ticker]'s 5-minute candles reaching back to [since] (epoch seconds), for the paper account ([PaperStore]):

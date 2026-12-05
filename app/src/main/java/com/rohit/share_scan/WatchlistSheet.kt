@@ -95,7 +95,8 @@ class WatchlistSheet(
             activity.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 scan.uiState.distinctUntilChanged { old, new ->
                     old.results === new.results && old.watchExtras === new.watchExtras && old.watchlist == new.watchlist &&
-                        old.watchAdded == new.watchAdded && old.setups === new.setups && old.savedAt == new.savedAt
+                        old.watchAdded == new.watchAdded && old.setups === new.setups && old.savedAt == new.savedAt &&
+                        old.quotes === new.quotes
                 }.collect { render(it) }
             }
         }
@@ -110,7 +111,13 @@ class WatchlistSheet(
     private fun render(state: ScanUiState) {
         val stocks = state.starredStocks.map { it.stock }
         val alerts = ScanEngine.watchStates(activity)
+        // Ordered by the scan's prices, then shown at the live ones ([LiveQuotes]): rows do not move under a finger.
+        val now = System.currentTimeMillis()
         val all = WatchBook.rows(stocks, state.watchAdded, alerts, sort, shape = { state.setups.shape(it.setupMask) }, reversed = reversed)
+            .map { row ->
+                val live = LiveQuotes.applyTo(row.stock, state.quotes[row.stock.symbol], now)
+                if (live === row.stock) row else row.copy(stock = live)
+            }
         // The alerts pill means nothing while alerts are off.
         if (filter == WatchFilter.ALERTS && !settings.watchAlerts) filter = WatchFilter.ALL
         val list = WatchBook.filter(all, filter)

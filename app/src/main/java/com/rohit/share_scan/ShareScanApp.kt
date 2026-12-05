@@ -13,6 +13,7 @@ class ShareScanApp : Application() {
     override fun onCreate() {
         super.onCreate()
         keepCrashes()
+        HangWatch.start(this)
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
         Languages.applyWords(Languages.localized(this))
         Notifier.createChannels(this)
