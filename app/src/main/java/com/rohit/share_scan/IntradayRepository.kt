@@ -77,6 +77,34 @@ object IntradayRepository {
     }
 
     /**
+     * [stock]'s one-minute candles of the latest session, for the Order Flow tab's estimated footprint
+     * ([OrderFlowBars.estimate]); kept [MINUTES_FRESH_MS]. Null when Yahoo did not answer.
+     */
+    fun minutes(stock: ScanResult, isStopped: () -> Boolean = { false }, now: Long = System.currentTimeMillis()): List<IntradayPlan.Candle>? {
+        val ticker = ticker(stock)
+        keptMinutes[ticker]?.let { (at, candles) -> if (now - at < MINUTES_FRESH_MS) return candles }
+        repeat(2) {
+            if (!yahoo.acquire(isStopped)) return null
+            val body = try {
+                get("https://query1.finance.yahoo.com/v8/finance/chart/$ticker?range=1d&interval=1m")
+            } catch (limited: HttpStatus) {
+                if (limited.status != HTTP_TOO_MANY_REQUESTS) return null
+                yahoo.pause(RATE_LIMIT_PAUSE_MS)
+                null
+            } catch (_: IOException) {
+                return null
+            } ?: return@repeat
+            val candles = runCatching { candles(body) }.getOrNull() ?: return null
+            keptMinutes[ticker] = now to candles
+            return candles
+        }
+        return null
+    }
+
+    private val keptMinutes = ConcurrentHashMap<String, Pair<Long, List<IntradayPlan.Candle>>>()
+    private const val MINUTES_FRESH_MS = 45_000L
+
+    /**
      * [ticker]'s 5-minute candles reaching back to [since] (epoch seconds), for the paper account ([PaperStore]):
      * the latest session's, the last five days', or the last month's (the oldest Yahoo keeps 5-minute candles for).
      * Kept [RECENT_FRESH_MS]. Null when Yahoo did not answer.

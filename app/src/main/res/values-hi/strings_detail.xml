@@ -71,10 +71,17 @@
     <string name="detail_stat_sma_below">भाव नीचे ▼ %1$s</string>
     <string name="detail_tab_orderflow">ऑर्डर फ्लो</string>
     <string name="orderflow_stock_title">%1$s · ऑर्डर फ्लो</string>
-    <string name="orderflow_stock_feed_unavailable">इस NSE शेयर का वास्तविक लाइव executed-trade feed अभी ऐप में सेट नहीं है। इसलिए लाइव Bid × Ask, Delta या Footprint उपलब्ध नहीं है। इसी शेयर के licensed executed trades की CSV इम्पोर्ट करने पर उसका Footprint यहाँ दिखेगा।</string>
     <string name="orderflow_stock_csv_missing">इम्पोर्ट की गई फ़ाइल में %1$s के ट्रेड नहीं मिले। दूसरे शेयरों का डेटा यहाँ नहीं दिखेगा।</string>
-    <string name="orderflow_stock_imported">स्रोत: %1$s · %2$d एक-मिनट बार · सिर्फ़ उसी फ़ाइल के executed trades</string>
-    <string name="orderflow_stock_timeframe">Timeframe: 1 मिनट (CSV aggregation)। 5m और NSE live feed अभी उपलब्ध नहीं हैं।</string>
+    <string name="orderflow_source_estimate">अनुमान: याहू की 1-मिनट कैंडल से बना, असली एक्सचेंज ऑर्डर फ्लो नहीं</string>
+    <string name="orderflow_source_csv">असली सौदे: %1$s (CSV)</string>
+    <string name="orderflow_minutes">%1$d मिनट</string>
+    <string name="orderflow_summary">%1$s की कैंडल · वॉल्यूम %2$s · डेल्टा %3$s · कुल डेल्टा %4$s · POC ₹%5$s</string>
+    <string name="orderflow_read_note">कैसे पढ़ें: हर कैंडल के बाएँ लाल खाने बिक्री का वॉल्यूम हैं, दाएँ हरे खाने ख़रीद का; रंग जितना गहरा, वॉल्यूम उतना ज़्यादा। बीच में कैंडल है, और पीला डिब्बा POC (सबसे ज़्यादा वॉल्यूम वाला भाव)। ऊपर Vol, Δ (ख़रीद − बिक्री) और Cum Δ (आज की शुरुआत से जुड़ता Δ)। बाईं ओर भाव; पुरानी कैंडल देखने के लिए चार्ट को दाएँ खिसकाएँ।</string>
+    <string name="orderflow_estimate_note">अनुमान कैसे बना: हर मिनट का वॉल्यूम उसके निचले से ऊँचे भाव तक बराबर बाँटा गया, और उसमें ख़रीद का हिस्सा इस बात से कि मिनट अपनी रेंज में कितना ऊपर बंद हुआ (ऊँचे भाव पर बंद = सब ख़रीद, निचले पर = सब बिक्री)। असली bid/ask और पहले किसने सौदा लपका, यह कैंडल में नहीं होता, इसलिए इसे मोटा अंदाज़ा ही मानें। असली डेटा के लिए नीचे से CSV इम्पोर्ट करें।</string>
+    <string name="orderflow_loading">1-मिनट कैंडल ला रहे हैं…</string>
+    <string name="orderflow_failed">याहू से 1-मिनट कैंडल नहीं मिलीं। थोड़ी देर बाद ↻ दबाएँ।</string>
+    <string name="orderflow_no_candles">इस शेयर के आख़िरी सत्र की 1-मिनट कैंडल में कोई सौदा नहीं मिला।</string>
+    <string name="orderflow_refresh">↻ ताज़ा करें</string>
     <string name="detail_open_chart">TradingView पर चार्ट</string>
     <string name="detail_disclaimer">ये सिर्फ़ भाव और वॉल्यूम पर आधारित अनुमान हैं — निवेश सलाह नहीं।</string>
 </resources>

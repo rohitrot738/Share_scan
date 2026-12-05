@@ -19,6 +19,11 @@ internal data class OrderFlowBar(
     val symbol: String,
     val start: Instant,
     val levels: Map<BigDecimal, OrderFlowLevel>,
+    /** The bar's candle: its first, highest, lowest and last price; null where it is not known. */
+    val open: BigDecimal? = null,
+    val high: BigDecimal? = null,
+    val low: BigDecimal? = null,
+    val close: BigDecimal? = null,
 ) {
     val bidVolume: Long get() = levels.values.sumOf { it.bidVolume }
     val askVolume: Long get() = levels.values.sumOf { it.askVolume }
@@ -53,7 +58,12 @@ internal object OrderFlowCsv {
         val missing = required.filterNot(positions::containsKey)
         require(missing.isEmpty()) { "CSV header is missing: ${missing.joinToString(", ")}" }
 
-        data class MutableBar(val symbol: String, val start: Instant, val levels: MutableMap<BigDecimal, OrderFlowLevel>)
+        data class MutableBar(val symbol: String, val start: Instant, val levels: MutableMap<BigDecimal, OrderFlowLevel>) {
+            var open: BigDecimal? = null
+            var high: BigDecimal? = null
+            var low: BigDecimal? = null
+            var close: BigDecimal? = null
+        }
         val bars = linkedMapOf<Pair<String, Long>, MutableBar>()
         val seenIds = HashSet<String>()
         var accepted = 0
@@ -97,6 +107,11 @@ internal object OrderFlowCsv {
                 MutableBar(symbol, Instant.ofEpochSecond(minute), linkedMapOf())
             }
             val normalizedPrice = price.stripTrailingZeros()
+            // The file's order is the trades' order: the first trade opens the bar's candle, the last closes it.
+            if (bar.open == null) bar.open = normalizedPrice
+            bar.close = normalizedPrice
+            bar.high = bar.high?.max(normalizedPrice) ?: normalizedPrice
+            bar.low = bar.low?.min(normalizedPrice) ?: normalizedPrice
             val level = bar.levels.getOrPut(normalizedPrice) { OrderFlowLevel(normalizedPrice) }
             if (aggressor == "buy") level.askVolume += quantity else level.bidVolume += quantity
             accepted++
@@ -106,7 +121,7 @@ internal object OrderFlowCsv {
             .groupBy { it.symbol }
             .mapValues { (_, symbolBars) ->
                 symbolBars.sortedBy { it.start }.map { bar ->
-                    OrderFlowBar(bar.symbol, bar.start, bar.levels.toSortedMap())
+                    OrderFlowBar(bar.symbol, bar.start, bar.levels.toSortedMap(), bar.open, bar.high, bar.low, bar.close)
                 }
             }
         require(accepted > 0) { "No valid executed trades found in the CSV" }

@@ -92,11 +92,18 @@ internal class OrderFlowSheet(
             ),
             matchWrap(),
         )
-        val chart = FootprintCanvasView(activity).apply {
-            setBars(bars)
-            contentDescription = "Bid and ask executed volume by price level; yellow outline marks POC"
+        if (bars.isNotEmpty()) {
+            val shown = bars.takeLast(12)
+            val step = OrderFlowBars.rowStep(shown)
+            val chart = FootprintCanvasView.panel(
+                activity,
+                OrderFlowBars.rebin(shown, step),
+                step,
+                OrderFlowBars.cumulativeDeltas(bars).takeLast(shown.size),
+                activity.getString(R.string.orderflow_read_note),
+            )
+            content.addView(chart, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
         }
-        content.addView(chart, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(310)))
         content.addView(
             text(activity.getString(R.string.orderflow_chart_note), 12f),
             matchWrap(),

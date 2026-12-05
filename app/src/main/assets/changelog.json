@@ -1,6 +1,14 @@
 [
   {
     "version": "",
+    "date": "2026-12-05",
+    "items": [
+      "शेयर के detail का Order Flow tab अब तस्वीर वाले footprint की तरह: हर candle के बाएँ लाल खानों में बिक्री और दाएँ हरे खानों में ख़रीद का volume हर भाव पर (रंग जितना गहरा, volume उतना ज़्यादा), बीच में candle, पीले डिब्बे में POC, और ऊपर Vol, Delta और Cum Δ; 1, 3, 5 या 15 मिनट की candles, बाईं ओर भाव, पुरानी candles दाएँ खिसकाकर",
+      "जिस शेयर की CSV import नहीं की, उसका footprint अब Yahoo की 1-minute candles से अनुमान लगाकर बनता है, और tab पर साफ़ लिखा रहता है कि यह अनुमान है, असली exchange order flow नहीं; CSV में उस शेयर के trades हों तो असली data ही दिखता है"
+    ]
+  },
+  {
+    "version": "1.2.152",
     "date": "2026-11-24",
     "items": [
       "Menu में Footprint और Order Flow: licensed vendor की normalized executed-trade CSV import करके price-wise Bid × Ask volume, Delta, POC और imported symbols की ranking देखें। NSE का live feed अभी configured नहीं है; app live data या OHLCV से बनाया हुआ नकली order flow नहीं दिखाती।"

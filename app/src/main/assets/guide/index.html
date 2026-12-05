@@ -398,6 +398,8 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
             <li>फिर exchange की घोषणाएँ और ख़बरें, हर एक पर प्रकार (नतीजे, order, dividend…) और "प्री-मार्केट" या "लाइव"। दबाने पर पूरी ख़बर या PDF।</li>
           </ul>
           <div class="callout warn"><b>ख़बर अच्छी या बुरी?</b>App यह तय नहीं करता। ख़बर पढ़कर खुद समझें।</div>
+          <h3>Order Flow tab</h3>
+          <p>NSE शेयरों के detail में तीसरा tab: हर भाव पर कितनी ख़रीद और कितनी बिक्री हुई, candle दर candle (footprint)। पूरा तरीका भाग 15 में।</p>
           <h3>ब्रांड कैसे देखें</h3>
           <ol>
             <li>🔍 में company का नाम लिखें, जैसे ITC, और उसकी line दबाएँ।</li>
@@ -712,16 +714,32 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
 
     <!-- 15 -->
     <section class="lesson" id="orderflow">
-      <div class="lesson-head"><span class="n">15</span><div><h2>Footprint और Order Flow</h2><p><span class="ui">Menu</span> → <span class="ui">Footprint और Order Flow</span>: हर price level पर executed Buy और Sell volume पढ़ें।</p></div></div>
-      <div class="cols">
+      <div class="lesson-head"><span class="n">15</span><div><h2>Footprint और Order Flow</h2><p>हर NSE शेयर के detail का <span class="ui">Order Flow</span> tab, और <span class="ui">Menu</span> → <span class="ui">Footprint और Order Flow</span>: हर भाव पर Buy और Sell volume पढ़ें।</p></div></div>
+      <div class="cols has-shot">
         <div>
+          <h3>शेयर का Order Flow tab</h3>
+          <ol>
+            <li>List में किसी NSE शेयर को दबाएँ, फिर detail में ऊपर तीसरा tab <span class="ui">Order Flow</span>।</li>
+            <li>उस शेयर की CSV import नहीं की है, तो पीले अक्षरों में "अनुमान: Yahoo की 1-minute candles से बना…" लिखा आता है और app आख़िरी session की 1-minute candles लाकर footprint बनाता है (बाज़ार खुला हो तो आज की)। Import की गई CSV में उस शेयर के trades हों, तो हरे अक्षरों में "असली executed trades" और footprint उन्हीं से।</li>
+            <li>ऊपर <span class="ui">1 मिनट</span>, <span class="ui">3 मिनट</span>, <span class="ui">5 मिनट</span>, <span class="ui">15 मिनट</span>: हर candle कितने मिनट की बने। पहली बार 5 मिनट।</li>
+            <li>हर candle के दो column: बाएँ <span class="bear">लाल</span> खाने = उस भाव पर बिक्री का volume, दाएँ <span class="bull">हरे</span> = ख़रीद का; रंग जितना गहरा, volume उतना ज़्यादा। बीच में candle (हरी = ऊपर बंद, लाल = नीचे बंद)। पीला डिब्बा = POC, यानी उस candle का सबसे ज़्यादा volume वाला भाव।</li>
+            <li>Candle के ऊपर चार lines: समय, <b>Vol</b> (कुल volume), <b>Δ</b> (ख़रीद − बिक्री; हरा = ख़रीद ज़्यादा) और <b>Cum Δ</b> (आज 9:15 से अब तक के सब Δ का जोड़)। चार्ट के ऊपर की bold line सबसे नई candle का यही सब और उसका POC बताती है।</li>
+            <li>बाईं ओर भाव लिखे हैं। सबसे नई candle पहले दिखती है; पुरानी देखने के लिए chart को उँगली से दाएँ खिसकाएँ (12 candles तक)।</li>
+            <li><span class="ui">↻ ताज़ा करें</span>: बाज़ार खुला हो तो नई candles लाता है। सबसे नीचे <span class="ui">Normalized CSV import करें</span> से असली trades की file जोड़ सकते हैं।</li>
+          </ol>
+          <div class="callout tip"><b>उदाहरण</b>5 मिनट की candle के ऊपर लिखा है "Vol 3.02L · Δ −9.4K · Cum Δ −97.6K", और पीला डिब्बा ₹698.80 पर। मतलब: इन 5 मिनट में करीब 3 लाख शेयर का सौदा हुआ, बिक्री ख़रीद से 9,400 शेयर ज़्यादा रही, सुबह से अब तक बेचने वाले कुल 97,600 शेयर आगे हैं, और सबसे ज़्यादा सौदे ₹698.80 पर हुए। भाव चढ़ रहा हो पर Cum Δ लगातार घट रहा हो, तो चढ़ाई कमज़ोर हो सकती है।</div>
+          <div class="callout warn"><b>सावधानी: अनुमान असली order flow नहीं</b>Yahoo की candles में यह नहीं होता कि सौदा ख़रीदार ने लपका या बेचने वाले ने, न ही bid/ask। App हर minute का volume उसकी low से high तक बराबर बाँटता है और minute अपनी range में कहाँ बंद हुआ, उससे ख़रीद-बिक्री का हिस्सा मानता है (high पर बंद = सब ख़रीद, low पर = सब बिक्री)। इसे सिर्फ़ मोटी तस्वीर मानें, अकेले इसके भरोसे trade न करें।</div>
+          <h3>Menu का Footprint और Order Flow (CSV)</h3>
           <ol>
             <li>Menu खोलें और <span class="ui">Footprint और Order Flow</span> चुनें।</li>
             <li><span class="ui">Normalized CSV import करें</span> दबाकर अपने licensed market-data vendor की trade file चुनें। ज़रूरी columns हैं: <code>symbol,timestamp,price,quantity,aggressor</code>; <code>trade_id</code> optional है। Timestamp में timezone होना चाहिए और aggressor साफ़ तौर पर <code>buy</code> या <code>sell</code> होना चाहिए।</li>
-            <li><span class="ui">Footprint Chart</span> में symbol चुनें। हर price row पर <b>Bid volume × Ask volume</b> दिखता है; पीली outline उस minute का POC (सबसे ज़्यादा traded volume वाला price) है। Delta = Ask volume − Bid volume।</li>
+            <li><span class="ui">Footprint Chart</span> में symbol चुनें। हर 1-minute candle के बाएँ लाल खाने Bid पर हुई बिक्री, दाएँ हरे खाने Ask पर हुई ख़रीद; पीला डिब्बा उस minute का POC (सबसे ज़्यादा traded volume वाला price) है। Delta = Ask volume − Bid volume।</li>
             <li><span class="ui">Order Flow Scanner</span> में imported file के symbols उनके आख़िरी 1-minute bar के Delta% के आधार पर rank होते हैं। यह ranking सिर्फ़ file में मौजूद shares की है।</li>
           </ol>
           <div class="callout warn"><b>बहुत ज़रूरी सीमा</b>अभी app का NSE live order/trade feed configured नहीं है। इसलिए यह screen live NSE data नहीं दिखाती; केवल आपके import किए गए normalized executed trades पर काम करती है। OHLCV candle से असली bid/ask volume, aggressor side या hidden orders पता नहीं चलते। गलत या अनुमानित buy/sell side वाली file import न करें।</div>
+        </div>
+        <div class="shots">
+          <figure><img src="img/orderflow.jpg" alt="Order Flow tab: हर 5 मिनट की candle के बाएँ लाल बिक्री और दाएँ हरे ख़रीद के खाने, बीच में candle, पीला POC, ऊपर Vol, Δ और Cum Δ, बाईं ओर भाव" loading="lazy" width="360" height="800"><figcaption>शेयर का Order Flow tab (अनुमान)</figcaption></figure>
         </div>
       </div>
     </section>
@@ -737,7 +755,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
             <li><b>स्कैन</b>: कौन से exchanges (NSE, NSE SME, BSE) और हर एक के कौन से sectors; auto-scan और उसका समय; alerts; Background में चलने दें।</li>
             <li><b>Paper Trading</b>: भाग 10।</li>
             <li><b>आज के Intraday</b>: भाग 9।</li>
-            <li><b>Footprint और Order Flow</b>: licensed vendor की normalized trade CSV import करके bid × ask footprint, Delta, POC और imported symbols की ranking देखें। अभी live NSE feed नहीं जुड़ा है।</li>
+            <li><b>Footprint और Order Flow</b>: licensed vendor की normalized trade CSV import करके bid × ask footprint, Delta, POC और imported symbols की ranking देखें। अभी live NSE feed नहीं जुड़ा है। हर NSE शेयर के detail का <b>Order Flow</b> tab CSV न हो तो 1-minute candles से अनुमानित footprint दिखाता है: भाग 15।</li>
             <li><b>बड़े पैसे की चाल</b>: भाग 11।</li>
             <li><b>Trade log</b>: भाग 12।</li>
             <li><b>Track record</b>: हर दिन के top 10 STRONG picks 1, 5 और 10 दिन बाद कितने चले, Nifty 50 के मुकाबले। इससे पता चलता है score कितना काम कर रहा है।</li>
@@ -784,6 +802,9 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
         <div><dt>R (risk)</dt><dd>Entry से stop तक का फ़र्क, प्रति शेयर। 2R target = जोखिम का दुगना फ़ायदा।</dd></div>
         <div><dt>आज का बदलाव (1D)</dt><dd>पिछले कारोबारी दिन के बंद भाव से आज के भाव तक का % बदलाव।</dd></div>
         <div><dt>RVOL</dt><dd>आज का volume ÷ पिछले 20 दिनों का औसत volume।</dd></div>
+        <div><dt>Footprint / Order flow</dt><dd>हर candle के अंदर, हर भाव पर कितनी ख़रीद और कितनी बिक्री हुई, उसकी तस्वीर। App में शेयर के Order Flow tab में (CSV न हो तो अनुमान)।</dd></div>
+        <div><dt>Delta (Δ) / Cum Δ</dt><dd>Δ = ख़रीद का volume − बिक्री का volume, एक candle में; Cum Δ = दिन की शुरुआत से सब Δ का जोड़। ऊपर = ख़रीदार भारी।</dd></div>
+        <div><dt>POC</dt><dd>Point of Control: candle में सबसे ज़्यादा volume वाला भाव (footprint में पीला डिब्बा)।</dd></div>
         <div><dt>ATR</dt><dd>Stock रोज़ औसतन कितना ऊपर-नीचे चलता है।</dd></div>
         <div><dt>VWAP</dt><dd>दिन का volume से तौला गया औसत भाव। इसके ऊपर = ख़रीदार मज़बूत।</dd></div>
         <div><dt>Opening range (ORB)</dt><dd>9:15–9:30 का high-low; उसके बाहर निकलना intraday breakout।</dd></div>
@@ -849,6 +870,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
         <div><h3>किसी company के ब्रांड क्यों नहीं दिखते?</h3><p>Brands की तस्वीरें company की अपनी website से एक-एक करके जोड़ी जाती हैं। अभी ITC के 59 brands app में हैं; बाक़ी companies के अगले updates में जुड़ते जाएँगे। तब तक "क्या बनाती है" में उसके products दिखते हैं।</p></div>
         <div><h3>"Share Scan keeps stopping" या "Share Scan isn't responding" लिखकर app बंद हो गया।</h3><p>App दोबारा खोलें। ऊपर "पिछली बार app बंद हो गया था" की window आएगी, जिसमें गड़बड़ी का ब्योरा है (कौन सा version, कौन सा phone, और app के अंदर ठीक किस जगह गड़बड़ हुई)। <span class="ui">भेजें</span> दबाकर उसे WhatsApp, mail वगैरह से developer को भेजें, या <span class="ui">Copy करें</span> दबाकर कहीं paste करें। इसमें आपकी कोई निजी जानकारी, watchlist या पैसे का हिसाब नहीं होता। यह window एक ही बार आती है; बंद कर दी हो तो वही ब्योरा <span class="ui">Menu</span> → <span class="ui">सूचनाएँ</span> में "पिछली बार app बंद हो गया था" वाले card में मिलता है।Android 11 और नए phones पर यह window तब भी आती है जब app अटक गया हो और Android ने "isn't responding" कहकर उसे बंद किया हो (आपने <span class="ui">Close app</span> दबाया हो), या Android के अपने हिस्से (जैसे screen बनाने वाले हिस्से) में गड़बड़ी हुई हो: तब ब्योरे की दूसरी line में लिखा होता है कि app कैसे बंद हुआ, जैसे "ANR" (अटक गया था) या "Native crash"। Update के बाद पहली बार खोलने पर पिछले 7 दिन में हुई ऐसी आख़िरी गड़बड़ी की window भी आ सकती है: उसे भी भेज दें।</p></div>
         <div><h3>मेरी भाषा (বাংলা, मराठी, தமிழ்…) कहाँ गई?</h3><p>अब app सिर्फ़ तीन भाषाओं में है: Hinglish, हिन्दी और English। जिनकी app हटाई गई किसी भाषा में थी, update के बाद वह अपने-आप Hinglish में खुलती है। हिन्दी या English चाहिए तो <span class="ui">Menu</span> → <span class="ui">भाषा और Font</span> में चुनें।</p></div>
+        <div><h3>Order Flow tab का footprint असली है?</h3><p>CSV import न की हो तो नहीं: वह Yahoo की 1-minute candles से बना <b>अनुमान</b> है, और tab पर पीले अक्षरों में यही लिखा रहता है। Candles में यह नहीं होता कि सौदा ख़रीदार ने लपका या बेचने वाले ने, इसलिए app minute के close की जगह से अंदाज़ा लगाता है। असली footprint के लिए licensed vendor की trade CSV import करें; तब tab हरे अक्षरों में "असली executed trades" लिखता है।</p></div>
         <div><h3>Notification ग़लती से हटा दिया, अब कहाँ देखूँ?</h3><p><span class="ui">Menu</span> → <span class="ui">सूचनाएँ</span>। पिछले 30 दिन के सारे alerts वहाँ समय के साथ रहते हैं, phone की पट्टी से हटने के बाद भी; card दबाने पर वही शेयर या हिस्सा खुलता है। Phone पर notifications बंद हों, तब भी alerts वहाँ जमा होते रहते हैं।</p></div>
         <div><h3>Update install नहीं हो रहा।</h3><p>पहली बार Android "इस source से install" की अनुमति माँगता है; उसे चालू करके back दबाएँ। Phone में जगह कम हो तो थोड़ी खाली करें।</p></div>
         <div><h3>क्या app मेरे broker में order डालता है?</h3><p>नहीं। App कभी असली order नहीं भेजता। Order ticket copy करके आप ख़ुद broker app में डालते हैं।</p></div>
