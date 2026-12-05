@@ -42,10 +42,16 @@ class OrderBlockFeed(context: Context) {
     private val quotes = HashMap<String, LiveQuote>()
     private var loadedOn: LocalDate? = null
 
+    /** Loads so far, so each one probes another share read on an earlier session ([OrderBlockMerge.reads]). */
+    private var round = 0
+
     /** One read at a time: two screens can overlap for a moment (a double tap on the chip), and they share this feed. */
     private val lock = Mutex()
 
-    /** The shares and their opening reads (only those missing or from an earlier session), reporting progress. */
+    /**
+     * The shares and their opening reads, reporting progress: those never read, and in market hours those read on an
+     * earlier session, one first and the rest only once it comes back from today ([OrderBlockMerge.reads]).
+     */
     suspend fun load(progress: suspend (done: Int, total: Int) -> Unit): State = lock.withLock {
         withContext(Dispatchers.IO) {
             val scan = ScanEngine.loaded(app) ?: return@withContext State.NoScan
@@ -60,20 +66,26 @@ class OrderBlockFeed(context: Context) {
                 loadedOn = today
             }
             val open = MarketClock.isOpen(MarketClock.now())
-            val missing = stocks.values.filter { stock -> openings[stock.symbol]?.let { OrderBlockMerge.stale(it, today, open) } ?: true }
-            var done = stocks.size - missing.size
+            val reads = OrderBlockMerge.reads(stocks.keys.toList(), openings, today, open, round++)
+            var done = stocks.size - reads.unread.size - reads.rest.size - (if (reads.probe != null) 1 else 0)
             progress(done, stocks.size)
             val lanes = Semaphore(LANES)
-            coroutineScope {
-                missing.map { stock ->
+            suspend fun read(symbols: List<String>) = coroutineScope {
+                symbols.mapNotNull { stocks[it] }.map { stock ->
                     async {
                         lanes.withPermit {
                             IntradayRepository.day(stock)?.let { session -> openingOf(session)?.let { openings[stock.symbol] = it } }
                         }
-                        synchronized(this@OrderBlockFeed) { done++ }
-                        progress(done, stocks.size)
+                        progress(synchronized(this@OrderBlockFeed) { ++done }, stocks.size)
                     }
                 }.awaitAll()
+            }
+            read(reads.unread + listOfNotNull(reads.probe))
+            if (reads.probe != null && openings[reads.probe]?.date == today) {
+                read(reads.rest)
+            } else if (reads.rest.isNotEmpty()) {
+                done += reads.rest.size
+                progress(done, stocks.size)
             }
             rank()
         }

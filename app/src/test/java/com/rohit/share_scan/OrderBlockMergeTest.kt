@@ -77,4 +77,40 @@ class OrderBlockMergeTest {
         assertFalse(OrderBlockMerge.stale(opening, today = day.plusDays(3), open = false))
         assertFalse(OrderBlockMerge.stale(opening, today = day, open = true))
     }
+
+    // Mon 7 Dec at 9:16: SBIN, TCS and INFY were read on Fri 4 Dec, RELIANCE already today, HDFCBANK never.
+    private val monday = day.plusDays(3)
+    private val symbols = listOf("SBIN", "TCS", "INFY", "RELIANCE", "HDFCBANK")
+    private val openings = mapOf(
+        "SBIN" to opening,
+        "TCS" to opening,
+        "INFY" to opening,
+        "RELIANCE" to opening.copy(date = monday),
+    )
+
+    @Test
+    fun earlierSessionsAreReadAgainOneProbeFirst() {
+        // On a holiday (or before Yahoo has the day's candle) the probe comes back from Friday and the rest wait:
+        // one request a round, not one per share.
+        val reads = OrderBlockMerge.reads(symbols, openings, monday, open = true, round = 0)
+        assertEquals(listOf("HDFCBANK"), reads.unread)
+        assertEquals("SBIN", reads.probe)
+        assertEquals(listOf("TCS", "INFY"), reads.rest)
+    }
+
+    @Test
+    fun eachRoundProbesAnotherEarlierShare() {
+        // A share with no session today (suspended) cannot hold the others back for good.
+        assertEquals("TCS", OrderBlockMerge.reads(symbols, openings, monday, open = true, round = 1).probe)
+        assertEquals(listOf("SBIN", "INFY"), OrderBlockMerge.reads(symbols, openings, monday, open = true, round = 1).rest)
+        assertEquals("SBIN", OrderBlockMerge.reads(symbols, openings, monday, open = true, round = 3).probe)
+    }
+
+    @Test
+    fun withTheMarketClosedOnlySharesNeverReadAreRead() {
+        val reads = OrderBlockMerge.reads(symbols, openings, monday, open = false, round = 0)
+        assertEquals(listOf("HDFCBANK"), reads.unread)
+        assertNull(reads.probe)
+        assertEquals(emptyList<String>(), reads.rest)
+    }
 }

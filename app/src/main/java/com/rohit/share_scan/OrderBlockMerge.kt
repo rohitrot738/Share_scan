@@ -27,6 +27,23 @@ object OrderBlockMerge {
     /** In market hours, an opening read on another day than [today] must be read again; out of them the last one stands. */
     fun stale(opening: Opening, today: LocalDate, open: Boolean): Boolean = open && opening.date != today
 
+    /** What a load reads: [unread] and [probe] at once, [rest] only once the [probe] comes back from today. */
+    data class Reads(val unread: List<String>, val probe: String?, val rest: List<String>)
+
+    /**
+     * Of [symbols] (with their [openings]), the shares never read, and in market hours those read on an earlier
+     * session: one of them first as a probe ([round] picks another each time, so a share with no session today cannot
+     * hold the others back), the rest after it. On a holiday, or at 9:15 before Yahoo has the day's candle, a round
+     * then asks for one share instead of every one.
+     */
+    fun reads(symbols: List<String>, openings: Map<String, Opening>, today: LocalDate, open: Boolean, round: Int): Reads {
+        val unread = symbols.filter { it !in openings.keys }
+        val earlier = symbols.filter { symbol -> openings[symbol]?.let { stale(it, today, open) } ?: false }
+        if (earlier.isEmpty()) return Reads(unread, null, emptyList())
+        val probe = earlier[Math.floorMod(round, earlier.size)]
+        return Reads(unread, probe, earlier - probe)
+    }
+
     /** [range] with [price] taken in; a new range when [range] is from another day. */
     fun seen(range: DayRange?, price: Double, date: LocalDate): DayRange =
         if (range == null || range.date != date) DayRange(price, price, date)
