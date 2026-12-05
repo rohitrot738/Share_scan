@@ -1,0 +1,26 @@
+# Temporary: Yahoo and NSE answers the Order Block screen depends on. Removed before merging.
+name: Order Block probe
+on:
+  push:
+    branches: [claude/fervent-turing-3b79hv]
+    paths: ['.github/ob-probe.sh', '.github/workflows/ob-probe.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe
+        run: bash .github/ob-probe.sh
+      - name: Commit the findings to the branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ob-probe
+          git commit -m "Add Order Block probe findings" || exit 0
+          git pull --rebase -X theirs origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
