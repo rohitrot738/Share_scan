@@ -6,78 +6,220 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.RectF
 import android.view.View
+import android.view.ViewGroup
+import android.widget.HorizontalScrollView
+import androidx.core.content.ContextCompat
+import androidx.core.graphics.ColorUtils
+import com.google.android.material.color.MaterialColors
 import java.math.BigDecimal
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import java.util.Locale
+import kotlin.math.abs
+import kotlin.math.max
+import kotlin.math.sqrt
 
-/** A compact native bid × ask footprint renderer for imported, explicitly classified trades. */
+/**
+ * The footprint: for each candle, its selling volume price by price in a red column on the left, its buying volume
+ * in a green column on the right (the deeper the colour, the more volume), its candle between them, its POC (the
+ * price with the most volume) in a yellow box, and above it the candle's time, volume, delta (buying − selling) and
+ * cumulative delta. Prices run down a column on the left that stays put while the candles scroll sideways ([panel]).
+ * Bars come in rows of one size ([OrderFlowBars.rebin]).
+ */
 internal class FootprintCanvasView(context: Context) : View(context) {
-    private val text = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE; textSize = 27f }
-    private val small = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.LTGRAY; textSize = 22f }
+    private val density = resources.displayMetrics.density
+    private val scaled = resources.displayMetrics.scaledDensity
+    private fun dp(value: Float) = value * density
+
+    private val axisWidth = dp(58f)
+    private val cellWidth = dp(58f)
+    private val candleWidth = dp(16f)
+    private val barGap = dp(14f)
+    private val barWidth = cellWidth * 2 + candleWidth + barGap
+    private val headerHeight = dp(64f)
+    private val rowHeight = dp(22f)
+
+    private val sell = ContextCompat.getColor(context, R.color.bear)
+    private val buy = ContextCompat.getColor(context, R.color.bull)
+    private val muted = ContextCompat.getColor(context, R.color.text_secondary)
+    private val primary = ContextCompat.getColor(context, R.color.text_primary)
+    /** The sheet's own colour, behind the price column. */
+    private val backdrop = ColorUtils.setAlphaComponent(
+        MaterialColors.getColor(context, com.google.android.material.R.attr.colorSurface, Color.BLACK),
+        255,
+    )
+
     private val cell = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val outline = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+    private val label = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER }
+    private val line = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val poc = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = Color.rgb(245, 190, 65)
         style = Paint.Style.STROKE
-        strokeWidth = 2.5f
+        strokeWidth = dp(2f)
     }
-    private var bars: List<OrderFlowBar> = emptyList()
-    private val timeFormat = DateTimeFormatter.ofPattern("HH:mm").withZone(ZoneId.systemDefault())
+    private val time = DateTimeFormatter.ofPattern("HH:mm").withZone(ZoneId.of("Asia/Kolkata"))
 
-    fun setBars(value: List<OrderFlowBar>) {
-        bars = value.takeLast(5)
+    private var bars: List<OrderFlowBar> = emptyList()
+    private var cumulative: List<Long> = emptyList()
+    /** Every row from the highest to the lowest, [step] apart. */
+    private var rows: List<BigDecimal> = emptyList()
+    private var step: BigDecimal = OrderFlowBars.TICK
+    private var largest = 1L
+
+    /** How far the candles are scrolled; the price column is drawn there, so it stays in view. */
+    var stickyX = 0
+        set(value) {
+            field = value
+            invalidate()
+        }
+
+    /** [value]'s levels must already be in rows of [rowStep] ([OrderFlowBars.rebin]). */
+    fun setBars(value: List<OrderFlowBar>, rowStep: BigDecimal, cumulativeDeltas: List<Long> = OrderFlowBars.cumulativeDeltas(value)) {
+        bars = value
+        cumulative = cumulativeDeltas
+        step = rowStep
+        val prices = value.flatMap { bar -> listOfNotNull(bar.high, bar.low) + bar.levels.keys }.map { OrderFlowBars.row(it, rowStep) }
+        rows = if (prices.isEmpty()) emptyList() else generateSequence(prices.max()) { (it - rowStep).takeIf { next -> next >= prices.min() } }.toList()
+        largest = max(1L, value.flatMap { bar -> bar.levels.values.flatMap { listOf(it.bidVolume, it.askVolume) } }.maxOrNull() ?: 1L)
+        requestLayout()
         invalidate()
+    }
+
+    override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+        val width = (axisWidth + bars.size * barWidth + barGap).toInt()
+        val height = (headerHeight + rows.size * rowHeight + dp(8f)).toInt()
+        setMeasuredDimension(width, height)
     }
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
-        val visible = bars
-        if (visible.isEmpty()) {
-            small.textAlign = Paint.Align.CENTER
-            canvas.drawText("CSV से executed trades import करें", width / 2f, height / 2f, small)
-            small.textAlign = Paint.Align.LEFT
-            return
-        }
-        val prices = visible.flatMap { it.levels.keys }.distinct().sortedDescending().take(14)
-        if (prices.isEmpty()) return
-        val left = 86f
-        val top = 34f
-        val footer = 38f
-        val columnWidth = ((width - left - 8f) / visible.size).coerceAtLeast(36f)
-        val rowHeight = ((height - top - footer) / prices.size).coerceAtLeast(24f)
-        small.textSize = 9f * resources.displayMetrics.scaledDensity
-        text.textSize = 9.5f * resources.displayMetrics.scaledDensity
-        text.textAlign = Paint.Align.CENTER
-        small.textAlign = Paint.Align.RIGHT
+        if (bars.isEmpty() || rows.isEmpty()) return
+        bars.forEachIndexed { index, bar -> drawBar(canvas, bar, cumulative.getOrElse(index) { 0L }, axisWidth + index * barWidth) }
+        drawAxis(canvas)
+    }
 
-        visible.forEachIndexed { index, bar ->
-            val x = left + index * columnWidth
-            small.textAlign = Paint.Align.CENTER
-            canvas.drawText(timeFormat.format(bar.start), x + columnWidth / 2f, 20f, small)
-            prices.forEachIndexed { row, price ->
-                val y = top + row * rowHeight
-                val level = bar.levels[price]
-                val bid = level?.bidVolume ?: 0L
-                val ask = level?.askVolume ?: 0L
-                val delta = ask - bid
-                cell.color = when {
-                    level == null -> Color.rgb(43, 45, 57)
-                    delta > 0 -> Color.argb(205, 20, 112, 76)
-                    delta < 0 -> Color.argb(205, 145, 54, 52)
-                    else -> Color.rgb(69, 72, 85)
-                }
-                val rect = RectF(x + 2f, y + 1f, x + columnWidth - 2f, y + rowHeight - 2f)
-                canvas.drawRoundRect(rect, 5f, 5f, cell)
-                if (bar.poc == price) canvas.drawRoundRect(rect, 5f, 5f, outline)
-                canvas.drawText("$bid × $ask", rect.centerX(), y + rowHeight * .66f, text)
+    private fun rowTop(price: BigDecimal): Float {
+        val index = rows.indexOfFirst { it.compareTo(price) == 0 }.coerceAtLeast(0)
+        return headerHeight + index * rowHeight
+    }
+
+    private fun drawBar(canvas: Canvas, bar: OrderFlowBar, cumulativeDelta: Long, left: Float) {
+        val centre = left + cellWidth + candleWidth / 2f
+        // The header: time, volume, delta and cumulative delta.
+        label.textSize = 9f * scaled
+        label.color = muted
+        canvas.drawText(time.format(bar.start), centre, dp(13f), label)
+        label.color = primary
+        label.textSize = 9.5f * scaled
+        canvas.drawText("Vol ${compact(bar.totalVolume)}", centre, dp(28f), label)
+        label.color = if (bar.delta >= 0) buy else sell
+        canvas.drawText("Δ ${signed(bar.delta)}", centre, dp(42f), label)
+        label.color = if (cumulativeDelta >= 0) buy else sell
+        canvas.drawText("Cum Δ ${signed(cumulativeDelta)}", centre, dp(56f), label)
+
+        // The cells, from the candle's high to its low.
+        val prices = bar.levels.keys
+        val top = OrderFlowBars.row(bar.high ?: prices.max(), step)
+        val bottom = OrderFlowBars.row(bar.low ?: prices.min(), step)
+        val pocPrice = bar.poc
+        label.textSize = 9.5f * scaled
+        rows.filter { it <= top && it >= bottom }.forEach { price ->
+            val level = bar.levels[price]
+            val y = rowTop(price)
+            val sellRect = RectF(left, y + dp(1f), left + cellWidth, y + rowHeight - dp(1f))
+            val buyRect = RectF(left + cellWidth + candleWidth, y + dp(1f), left + cellWidth * 2 + candleWidth, y + rowHeight - dp(1f))
+            drawCell(canvas, sellRect, level?.bidVolume ?: 0L, sell)
+            drawCell(canvas, buyRect, level?.askVolume ?: 0L, buy)
+            if (pocPrice != null && pocPrice.compareTo(price) == 0) {
+                canvas.drawRect(RectF(sellRect.left, sellRect.top, buyRect.right, buyRect.bottom), poc)
             }
         }
 
-        small.textAlign = Paint.Align.RIGHT
-        prices.forEachIndexed { row, price ->
-            val y = top + row * rowHeight + rowHeight * .66f
-            canvas.drawText(price.stripTrailingZeros().toPlainString(), left - 8f, y, small)
+        // The candle between the columns.
+        val open = bar.open
+        val close = bar.close
+        val high = bar.high
+        val low = bar.low
+        if (open != null && close != null && high != null && low != null) {
+            val up = close >= open
+            line.color = if (up) buy else sell
+            line.strokeWidth = dp(1.5f)
+            fun y(price: BigDecimal) = rowTop(OrderFlowBars.row(price, step)) + rowHeight / 2f
+            canvas.drawLine(centre, y(high), centre, y(low), line)
+            val bodyTop = y(if (up) close else open)
+            val bodyBottom = y(if (up) open else close)
+            canvas.drawRect(centre - dp(4f), bodyTop - dp(3f), centre + dp(4f), max(bodyBottom, bodyTop) + dp(3f), line)
         }
-        text.textAlign = Paint.Align.LEFT
-        small.textAlign = Paint.Align.LEFT
+    }
+
+    private fun drawCell(canvas: Canvas, rect: RectF, volume: Long, color: Int) {
+        val strength = sqrt(volume.toDouble() / largest).toFloat()
+        cell.color = color
+        cell.alpha = (28 + 200 * strength).toInt().coerceIn(28, 228)
+        canvas.drawRect(rect, cell)
+        label.color = if (strength > 0.45f) Color.WHITE else primary
+        canvas.drawText(compact(volume), rect.centerX(), rect.centerY() + label.textSize * 0.35f, label)
+    }
+
+    private fun drawAxis(canvas: Canvas) {
+        val x = stickyX.toFloat()
+        // Solid, so the candles scrolled under it do not show through.
+        cell.color = backdrop
+        cell.alpha = 255
+        canvas.drawRect(x, 0f, x + axisWidth - dp(4f), height.toFloat(), cell)
+        label.textSize = 9f * scaled
+        label.color = muted
+        label.textAlign = Paint.Align.RIGHT
+        val every = if (rows.size > 20) 2 else 1
+        rows.forEachIndexed { index, price ->
+            if (index % every != 0) return@forEachIndexed
+            val y = headerHeight + index * rowHeight + rowHeight / 2f + label.textSize * 0.35f
+            canvas.drawText(price.setScale(2).toPlainString(), x + axisWidth - dp(8f), y, label)
+        }
+        label.textAlign = Paint.Align.CENTER
+    }
+
+    companion object {
+        /** Shares in short: 650, 15.0K, 1.25L, 2.10Cr. */
+        fun compact(value: Long): String {
+            val v = abs(value).toDouble()
+            return when {
+                v >= 10_000_000 -> String.format(Locale.US, "%.2fCr", v / 10_000_000)
+                v >= 100_000 -> String.format(Locale.US, "%.2fL", v / 100_000)
+                v >= 1_000 -> String.format(Locale.US, "%.1fK", v / 1_000)
+                else -> v.toLong().toString()
+            }
+        }
+
+        /** [compact] with its sign: +1.9K, −97.6K. */
+        fun signed(value: Long): String = when {
+            value > 0 -> "+" + compact(value)
+            value < 0 -> "−" + compact(value)
+            else -> "0"
+        }
+
+        /**
+         * The footprint of [bars] (in rows of [step]; [cumulativeDeltas] one for each, from the session's open) in a
+         * sideways scroll that starts at the latest candle, its price column staying in view.
+         */
+        fun panel(
+            context: Context,
+            bars: List<OrderFlowBar>,
+            step: BigDecimal,
+            cumulativeDeltas: List<Long> = OrderFlowBars.cumulativeDeltas(bars),
+            description: String,
+        ): View {
+            val chart = FootprintCanvasView(context).apply {
+                setBars(bars, step, cumulativeDeltas)
+                contentDescription = description
+            }
+            return HorizontalScrollView(context).apply {
+                isHorizontalScrollBarEnabled = false
+                isFillViewport = false
+                addView(chart, ViewGroup.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+                setOnScrollChangeListener { _, x, _, _, _ -> chart.stickyX = x }
+                post { fullScroll(View.FOCUS_RIGHT) }
+            }
+        }
     }
 }

@@ -1354,50 +1354,140 @@ class StockDetailSheet internal constructor(
     private fun showTab(position: Int) {
         ui.detailOverview.isVisible = position == TAB_OVERVIEW
         ui.detailNewsSection.isVisible = position == TAB_NEWS
-        ui.detailOrderFlowSection.isVisible = position == TAB_ORDER_FLOW && stock.market == Market.NSE
+        val flow = position == TAB_ORDER_FLOW && stock.market == Market.NSE
+        ui.detailOrderFlowSection.isVisible = flow
         ui.detailScroll.scrollTo(0, 0)
+        // The estimate's candles are read the first time the tab is opened, for a stock with no imported trades.
+        val imported = orderFlowDataset?.barsBySymbol?.get(stock.symbol.uppercase(Locale.US)).orEmpty()
+        if (flow && imported.isEmpty() && flowCandles == null && !flowLoading) loadFlow()
     }
 
-    /** Shows only this stock's imported executed trades; absent licensed feed data is stated, never synthesized. */
+    /** Reads the latest session's one-minute candles for the estimate, then draws the tab again. */
+    private fun loadFlow() {
+        if (flowLoading) return
+        flowLoading = true
+        flowFailed = false
+        bindOrderFlow()
+        activity.lifecycleScope.launch {
+            val candles = withContext(Dispatchers.IO) { runCatching { IntradayRepository.minutes(stock) }.getOrNull() }
+            flowLoading = false
+            if (candles != null) flowCandles = candles else flowFailed = true
+            bindOrderFlow()
+        }
+    }
+
+    /** The Order Flow tab's candle length, in minutes ([FLOW_MINUTES]). */
+    private var flowMinutes = FLOW_MINUTES_DEFAULT
+
+    /** The latest session's one-minute candles, for the estimate; null until read. */
+    private var flowCandles: List<IntradayPlan.Candle>? = null
+    private var flowLoading = false
+    private var flowFailed = false
+
+    /**
+     * This NSE stock's footprint: its imported executed trades ([OrderFlowCsv]) when the file has them, else an
+     * estimate from Yahoo's one-minute candles ([OrderFlowBars.estimate]), which the tab says plainly is not the
+     * exchange's order flow. The candles are read when the tab is first opened ([loadFlow]).
+     */
     private fun bindOrderFlow() {
         val content = ui.detailOrderFlow
         content.removeAllViews()
         val density = activity.resources.displayMetrics.density
         fun dp(value: Int) = (value * density).roundToInt()
-        fun line(value: String, size: Float = 13f, bold: Boolean = false) {
+        fun line(value: String, size: Float = 13f, bold: Boolean = false, @ColorRes tone: Int = R.color.text_primary) {
             content.addView(TextView(activity).apply {
                 text = value
                 textSize = size
-                setTextColor(color(R.color.text_primary))
+                setTextColor(color(tone))
                 if (bold) setTypeface(typeface, Typeface.BOLD)
-                setPadding(dp(8), dp(8), dp(8), dp(8))
+                setPadding(dp(8), dp(6), dp(8), dp(6))
             }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
         }
 
         line(activity.getString(R.string.orderflow_stock_title, stock.symbol), 18f, true)
-        val bars = orderFlowDataset?.barsBySymbol?.get(stock.symbol.uppercase(Locale.US)).orEmpty()
-        val latest = bars.lastOrNull()
-        if (latest == null) {
-            line(activity.getString(R.string.orderflow_stock_feed_unavailable), 13f)
-            if (orderFlowDataset != null) {
-                line(activity.getString(R.string.orderflow_stock_csv_missing, stock.symbol), 12f)
-            }
-        } else {
-            line(activity.getString(R.string.orderflow_stock_imported, orderFlowDataset?.sourceName.orEmpty(), bars.size), 12f)
-            line(activity.getString(
-                R.string.orderflow_chart_summary,
-                latest.delta,
-                String.format(Locale.US, "%+.1f%%", latest.deltaPercent),
-                latest.totalVolume,
-                latest.poc?.stripTrailingZeros()?.toPlainString() ?: "—",
-            ), 14f, true)
-            content.addView(FootprintCanvasView(activity).apply {
-                setBars(bars)
-                contentDescription = activity.getString(R.string.orderflow_chart_note)
-            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(310)))
-            line(activity.getString(R.string.orderflow_chart_note), 12f)
+        val imported = orderFlowDataset?.barsBySymbol?.get(stock.symbol.uppercase(Locale.US)).orEmpty()
+        val real = imported.isNotEmpty()
+        line(
+            if (real) activity.getString(R.string.orderflow_source_csv, orderFlowDataset?.sourceName.orEmpty())
+            else activity.getString(R.string.orderflow_source_estimate),
+            12f,
+            tone = if (real) R.color.bull else R.color.warn,
+        )
+        if (orderFlowDataset != null && !real) line(activity.getString(R.string.orderflow_stock_csv_missing, stock.symbol), 12f)
+
+        // The candle length: 1, 3, 5 or 15 minutes.
+        val lengths = LinearLayout(activity).apply { orientation = LinearLayout.HORIZONTAL }
+        FLOW_MINUTES.forEach { minutes ->
+            lengths.addView(com.google.android.material.button.MaterialButton(
+                activity,
+                null,
+                com.google.android.material.R.attr.materialButtonOutlinedStyle,
+            ).apply {
+                text = activity.getString(R.string.orderflow_minutes, minutes)
+                isAllCaps = false
+                isCheckable = true
+                isChecked = minutes == flowMinutes
+                setOnClickListener {
+                    flowMinutes = minutes
+                    bindOrderFlow()
+                }
+            }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = dp(6) })
         }
-        line(activity.getString(R.string.orderflow_stock_timeframe), 12f)
+        content.addView(lengths, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+            setMargins(dp(8), dp(4), dp(8), dp(4))
+        })
+
+        // Every candle of the session, for the cumulative delta from the open; the last few are drawn.
+        val session = if (real) {
+            OrderFlowBars.aggregate(imported, flowMinutes)
+        } else {
+            flowCandles?.let { OrderFlowBars.estimate(stock.symbol, it, flowMinutes, Int.MAX_VALUE) }.orEmpty()
+        }
+        val cumulative = OrderFlowBars.cumulativeDeltas(session).takeLast(FLOW_BARS)
+        val drawn = if (real) {
+            session.takeLast(FLOW_BARS)
+        } else {
+            flowCandles?.let { OrderFlowBars.estimate(stock.symbol, it, flowMinutes, FLOW_BARS) }.orEmpty()
+        }
+        val latest = drawn.lastOrNull()
+        when {
+            latest != null -> {
+                val step = OrderFlowBars.rowStep(drawn)
+                val rows = OrderFlowBars.rebin(drawn, step)
+                line(activity.getString(
+                    R.string.orderflow_summary,
+                    MarketClock.now(latest.start.toEpochMilli()).toLocalTime().toString(),
+                    FootprintCanvasView.compact(latest.totalVolume),
+                    FootprintCanvasView.signed(latest.delta),
+                    FootprintCanvasView.signed(cumulative.lastOrNull() ?: 0L),
+                    rows.last().poc?.setScale(2)?.toPlainString() ?: "—",
+                ), 13f, true)
+                content.addView(
+                    FootprintCanvasView.panel(activity, rows, step, cumulative, activity.getString(R.string.orderflow_read_note)),
+                    LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT),
+                )
+                line(activity.getString(R.string.orderflow_read_note), 12f, tone = R.color.text_secondary)
+                if (!real) line(activity.getString(R.string.orderflow_estimate_note), 12f, tone = R.color.text_secondary)
+            }
+            flowLoading -> line(activity.getString(R.string.orderflow_loading), 13f)
+            flowFailed -> line(activity.getString(R.string.orderflow_failed), 13f, tone = R.color.warn)
+            flowCandles != null -> line(activity.getString(R.string.orderflow_no_candles), 13f)
+        }
+        if (!real) {
+            val refresh = com.google.android.material.button.MaterialButton(
+                activity,
+                null,
+                com.google.android.material.R.attr.materialButtonOutlinedStyle,
+            ).apply {
+                text = activity.getString(R.string.orderflow_refresh)
+                isAllCaps = false
+                isEnabled = !flowLoading
+                setOnClickListener { loadFlow() }
+            }
+            content.addView(refresh, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+                setMargins(dp(12), dp(8), dp(12), 0)
+            })
+        }
         val import = com.google.android.material.button.MaterialButton(activity).apply {
             text = activity.getString(R.string.orderflow_import)
             isAllCaps = false
@@ -1956,5 +2046,12 @@ class StockDetailSheet internal constructor(
         const val TAB_NEWS = 1
         const val TAB_ORDER_FLOW = 2
         const val TAB_OVERVIEW = 0
+
+        /** The Order Flow tab's candle lengths, in minutes; [FLOW_MINUTES_DEFAULT] first shown. */
+        val FLOW_MINUTES = listOf(1, 3, 5, 15)
+        const val FLOW_MINUTES_DEFAULT = 5
+
+        /** Candles drawn on the Order Flow tab; older ones scroll in sideways. */
+        const val FLOW_BARS = 12
     }
 }

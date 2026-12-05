@@ -110,151 +110,51 @@ data class ScanUiState(
 
     val percent: Int get() = if (total > 0) (done * 100 / total).coerceIn(0, 100) else 0
 
-    /** Every stock inside the filters, ranked by score, before the limit. */
-    private val matching: List<RankedStock> by lazy {
-        results.filter { filters.accepts(it, cr360, bigMoney) }.mapIndexed { index, stock ->
-            RankedStock(index + 1, stock, rankBadges[stock.symbol], stock.symbol in watchlist)
-        }
-    }
-
     /**
-     * The listed shares the scan had no chart for, when the list is open to every share (no filter, no Top limit), so
-     * it holds every share scanned; unranked, after the charted ones. A share also in [results] shows there alone.
+     * The list's rows, worked out once for each set of what they are made from ([ListRows.of]) rather than again for
+     * every copy of the state: a scan's progress makes a new copy for each stock it scores, and the list's filter and
+     * sort over every stock, done on the screen's thread each time, kept the app from answering a tap.
      */
-    private val unscannedRows: List<RankedStock> by lazy {
-        if (filters.activeCount > 0 || filters.limit > 0) return@lazy emptyList()
-        val charted = results.mapTo(HashSet()) { it.symbol }
-        unscanned.filter { it.symbol !in charted }.map {
-            RankedStock(RankedStock.UNRANKED, it, starred = it.symbol in watchlist, unscanned = true)
-        }
-    }
+    private val rows: ListRows by lazy { ListRows.of(this) }
 
     /** Stocks inside the filters, ranked by score and cut to the chosen limit; with neither, every share scanned. */
-    val visible: List<RankedStock> by lazy {
-        if (filters.limit > 0) matching.take(filters.limit) else matching + unscannedRows
-    }
+    val visible: List<RankedStock> get() = rows.visible
 
     /**
      * Every scanned stock on a long support floor: not closed below it for about six months and tested since at least
      * three months ago. The Breakout scan's filters and limit do not apply; ranks are by score among all stocks.
      */
-    val supportStocks: List<RankedStock> by lazy {
-        results.mapIndexedNotNull { index, stock ->
-            if (stock.support?.long != true) return@mapIndexedNotNull null
-            RankedStock(index + 1, stock, rankBadges[stock.symbol], stock.symbol in watchlist)
-        }
-    }
+    val supportStocks: List<RankedStock> get() = rows.supportStocks
 
     /** [supportStocks] within [supportReach] of their floor: what the Support scan's filters choose from. */
-    val supportReached: List<RankedStock> by lazy {
-        val reach = supportReach ?: return@lazy supportStocks
-        supportStocks.filter { it.stock.support!!.distancePct(it.stock.price) <= reach }
-    }
+    val supportReached: List<RankedStock> get() = rows.supportReached
 
     /** The Support scan's list: [supportReached] inside [supportFilters], cut to their Top limit by score. */
-    val supportListed: List<RankedStock> by lazy {
-        val inside = supportReached.filter { supportFilters.accepts(it.stock) }
-        if (supportFilters.limit > 0) inside.take(supportFilters.limit) else inside
-    }
+    val supportListed: List<RankedStock> get() = rows.supportListed
 
     /** The filters of the scan on screen. */
     val activeFilters: ScanFilters get() = if (scanMode == ScanMode.SUPPORT) supportFilters else filters
 
     /** The list before the search: the Support scan's, or the watchlist, or [visible]. */
-    val listed: List<RankedStock> by lazy {
-        when {
-            scanMode == ScanMode.SUPPORT -> supportListed
-            watchlistOnly -> starredStocks
-            else -> visible
-        }
-    }
+    val listed: List<RankedStock> get() = rows.listed
 
     /**
      * Every starred stock, whatever the filters, the limit or the scan's exchanges and industries: a watchlist always
-     * shows what the user saved. Best score first; those inside the filters keep their rank, the rest, outside the
-     * filters or not in this scan ([watchExtras]), are [RankedStock.UNRANKED]. A starred stock no chart has come in
-     * for yet still shows, last: with its name when the scan listed it ([unscanned]), else by its symbol alone
-     * ([ScanResult.charted]).
+     * shows what the user saved ([ListRows.starredStocks]).
      */
-    val starredStocks: List<RankedStock> by lazy {
-        val ranked = matching.filter { it.starred }
-        val shownSymbols = ranked.mapTo(HashSet()) { it.stock.symbol }
-        val others = (results + watchExtras)
-            .filter { it.symbol in watchlist && shownSymbols.add(it.symbol) }
-            .map { RankedStock(RankedStock.UNRANKED, it, rankBadges[it.symbol], starred = true) }
-        val listed = unscanned.associateBy { it.symbol }
-        val uncharted = watchlist.filter { it !in shownSymbols }.sorted().map { symbol ->
-            val row = listed[symbol]
-            RankedStock(
-                RankedStock.UNRANKED,
-                row ?: ScanResult(symbol, price = 0.0, score = 0.0, rvol = 0.0, change5d = 0.0),
-                starred = true,
-                unscanned = row != null,
-            )
-        }
-        (ranked + others).sortedByDescending { it.stock.score } + uncharted
-    }
+    val starredStocks: List<RankedStock> get() = rows.starredStocks
 
-    /**
-     * [listed] narrowed by the search and the [product]; ranks keep their numbers. Both look past the Top limit,
-     * through every stock inside the filters (and, with none, the shares without a chart), so any scanned stock can be
-     * found by its symbol or name, and every company making the product shows.
-     */
-    val shown: List<RankedStock> by lazy {
-        val product = product
-        if (query.isBlank() && product == null) {
-            listed
-        } else {
-            val pool = when {
-                scanMode == ScanMode.SUPPORT -> supportListed
-                watchlistOnly -> starredStocks
-                else -> matching + unscannedRows
-            }
-            pool.filter {
-                (query.isBlank() || StockSearch.matches(it.stock, query)) &&
-                    (product == null || product in products.of(it.stock.symbol, cr360))
-            }
-        }
-    }
+    /** [listed] narrowed by the search and the [product] ([ListRows.shown]). */
+    val shown: List<RankedStock> get() = rows.shown
 
-    val volumeSpikes: Int get() = visible.count { it.stock.rvol >= StockFormat.SPIKE_RVOL }
+    val volumeSpikes: Int get() = rows.volumeSpikes
 
     /** [symbol]'s latest price in the scan or among the watchlist's stocks outside it; null without a chart. */
     fun priceOf(symbol: String): Double? =
         (results.firstOrNull { it.symbol == symbol } ?: watchExtras.firstOrNull { it.symbol == symbol })?.price?.takeIf { it > 0.0 }
 
     /** [shown] in the chosen order, the shares without a chart last whichever it is; this is what the list displays. */
-    val sortedResults: List<RankedStock>
-        get() {
-            val (charted, uncharted) = shown.partition { it.stock.charted }
-            return ordered(charted) + uncharted
-        }
-
-    private fun ordered(rows: List<RankedStock>): List<RankedStock> {
-        if (sort == SortMode.TODAY) {
-            // Today's gainers first (losers first when reversed); a row saved without today's move goes last.
-            val (known, unknown) = rows.partition { it.stock.change1d != null }
-            val highFirst = known.sortedByDescending { it.stock.change1d }
-            return (if (ascending) highFirst.reversed() else highFirst) + unknown
-        }
-        if (sort == SortMode.CR360) {
-            val (scored, unscored) = rows.partition { cr360.of(it.stock.symbol)?.score != null }
-            val highFirst = scored.sortedByDescending { cr360.of(it.stock.symbol)?.score }
-            return (if (ascending) highFirst.reversed() else highFirst) + unscored
-        }
-        val highFirst = when (sort) {
-            SortMode.SCORE -> rows
-            SortMode.RVOL -> rows.sortedByDescending { it.stock.rvol }
-            SortMode.CHANGE -> rows.sortedByDescending { it.stock.change5d }
-            SortMode.PRICE -> rows.sortedByDescending { it.stock.price }
-            SortMode.SUPPORT -> rows.sortedWith(
-                compareByDescending<RankedStock> { it.stock.support?.strength ?: -1.0 }
-                    .thenBy { it.stock.support?.distancePct(it.stock.price) ?: Double.MAX_VALUE },
-            )
-            SortMode.CR360, SortMode.TODAY -> rows
-        }
-        return if (ascending) highFirst.reversed() else highFirst
-    }
+    val sortedResults: List<RankedStock> get() = rows.sortedResults
 
     /**
      * The same state on [mode]'s list: the Support scan has no watchlist view and opens ordered by the floor's
@@ -273,5 +173,162 @@ data class ScanUiState(
         isRunning -> now - startedAt
         finishedAt > startedAt -> finishedAt - startedAt
         else -> 0L
+    }
+}
+
+/**
+ * The list's rows for one state [s]: worked out lazily, and shared by every later copy of the state made from the same
+ * inputs ([of]), so a scan's progress (a new copy for each stock it scores) does not filter and sort every stock again.
+ */
+private class ListRows(private val s: ScanUiState) {
+    /** Every stock inside the filters, ranked by score, before the limit. */
+    val matching: List<RankedStock> by lazy {
+        s.results.filter { s.filters.accepts(it, s.cr360, s.bigMoney) }.mapIndexed { index, stock ->
+            RankedStock(index + 1, stock, s.rankBadges[stock.symbol], stock.symbol in s.watchlist)
+        }
+    }
+
+    /**
+     * The listed shares the scan had no chart for, when the list is open to every share (no filter, no Top limit), so
+     * it holds every share scanned; unranked, after the charted ones. A share also in results shows there alone.
+     */
+    val unscannedRows: List<RankedStock> by lazy {
+        if (s.filters.activeCount > 0 || s.filters.limit > 0) return@lazy emptyList()
+        val charted = s.results.mapTo(HashSet()) { it.symbol }
+        s.unscanned.filter { it.symbol !in charted }.map {
+            RankedStock(RankedStock.UNRANKED, it, starred = it.symbol in s.watchlist, unscanned = true)
+        }
+    }
+
+    val visible: List<RankedStock> by lazy {
+        if (s.filters.limit > 0) matching.take(s.filters.limit) else matching + unscannedRows
+    }
+
+    val supportStocks: List<RankedStock> by lazy {
+        s.results.mapIndexedNotNull { index, stock ->
+            if (stock.support?.long != true) return@mapIndexedNotNull null
+            RankedStock(index + 1, stock, s.rankBadges[stock.symbol], stock.symbol in s.watchlist)
+        }
+    }
+
+    val supportReached: List<RankedStock> by lazy {
+        val reach = s.supportReach ?: return@lazy supportStocks
+        supportStocks.filter { it.stock.support!!.distancePct(it.stock.price) <= reach }
+    }
+
+    val supportListed: List<RankedStock> by lazy {
+        val inside = supportReached.filter { s.supportFilters.accepts(it.stock) }
+        if (s.supportFilters.limit > 0) inside.take(s.supportFilters.limit) else inside
+    }
+
+    val listed: List<RankedStock> by lazy {
+        when {
+            s.scanMode == ScanMode.SUPPORT -> supportListed
+            s.watchlistOnly -> starredStocks
+            else -> visible
+        }
+    }
+
+    /**
+     * Best score first; those inside the filters keep their rank, the rest, outside the filters or not in this scan
+     * (watchExtras), are [RankedStock.UNRANKED]. A starred stock no chart has come in for yet still shows, last: with
+     * its name when the scan listed it (unscanned), else by its symbol alone ([ScanResult.charted]).
+     */
+    val starredStocks: List<RankedStock> by lazy {
+        val ranked = matching.filter { it.starred }
+        val shownSymbols = ranked.mapTo(HashSet()) { it.stock.symbol }
+        val others = (s.results + s.watchExtras)
+            .filter { it.symbol in s.watchlist && shownSymbols.add(it.symbol) }
+            .map { RankedStock(RankedStock.UNRANKED, it, s.rankBadges[it.symbol], starred = true) }
+        val listed = s.unscanned.associateBy { it.symbol }
+        val uncharted = s.watchlist.filter { it !in shownSymbols }.sorted().map { symbol ->
+            val row = listed[symbol]
+            RankedStock(
+                RankedStock.UNRANKED,
+                row ?: ScanResult(symbol, price = 0.0, score = 0.0, rvol = 0.0, change5d = 0.0),
+                starred = true,
+                unscanned = row != null,
+            )
+        }
+        (ranked + others).sortedByDescending { it.stock.score } + uncharted
+    }
+
+    /**
+     * [listed] narrowed by the search and the product; ranks keep their numbers. Both look past the Top limit,
+     * through every stock inside the filters (and, with none, the shares without a chart), so any scanned stock can be
+     * found by its symbol or name, and every company making the product shows.
+     */
+    val shown: List<RankedStock> by lazy {
+        val product = s.product
+        if (s.query.isBlank() && product == null) {
+            listed
+        } else {
+            val pool = when {
+                s.scanMode == ScanMode.SUPPORT -> supportListed
+                s.watchlistOnly -> starredStocks
+                else -> matching + unscannedRows
+            }
+            pool.filter {
+                (s.query.isBlank() || StockSearch.matches(it.stock, s.query)) &&
+                    (product == null || product in s.products.of(it.stock.symbol, s.cr360))
+            }
+        }
+    }
+
+    val volumeSpikes: Int by lazy { visible.count { it.stock.rvol >= StockFormat.SPIKE_RVOL } }
+
+    val sortedResults: List<RankedStock> by lazy {
+        val (charted, uncharted) = shown.partition { it.stock.charted }
+        ordered(charted) + uncharted
+    }
+
+    private fun ordered(rows: List<RankedStock>): List<RankedStock> {
+        if (s.sort == SortMode.TODAY) {
+            // Today's gainers first (losers first when reversed); a row saved without today's move goes last.
+            val (known, unknown) = rows.partition { it.stock.change1d != null }
+            val highFirst = known.sortedByDescending { it.stock.change1d }
+            return (if (s.ascending) highFirst.reversed() else highFirst) + unknown
+        }
+        if (s.sort == SortMode.CR360) {
+            val (scored, unscored) = rows.partition { s.cr360.of(it.stock.symbol)?.score != null }
+            val highFirst = scored.sortedByDescending { s.cr360.of(it.stock.symbol)?.score }
+            return (if (s.ascending) highFirst.reversed() else highFirst) + unscored
+        }
+        val highFirst = when (s.sort) {
+            SortMode.SCORE -> rows
+            SortMode.RVOL -> rows.sortedByDescending { it.stock.rvol }
+            SortMode.CHANGE -> rows.sortedByDescending { it.stock.change5d }
+            SortMode.PRICE -> rows.sortedByDescending { it.stock.price }
+            SortMode.SUPPORT -> rows.sortedWith(
+                compareByDescending<RankedStock> { it.stock.support?.strength ?: -1.0 }
+                    .thenBy { it.stock.support?.distancePct(it.stock.price) ?: Double.MAX_VALUE },
+            )
+            SortMode.CR360, SortMode.TODAY -> rows
+        }
+        return if (s.ascending) highFirst.reversed() else highFirst
+    }
+
+    companion object {
+        private var last: ListRows? = null
+
+        /**
+         * The rows of [state]: those of the last state when it was made from the same inputs (the same lists and books,
+         * equal filters, sort, watchlist and search), else worked out afresh.
+         */
+        @Synchronized
+        fun of(state: ScanUiState): ListRows {
+            val kept = last
+            if (kept != null && sameInputs(kept.s, state)) return kept
+            return ListRows(state).also { last = it }
+        }
+
+        /** Everything the rows are made from; the progress of a scan, its times and its phase are not. */
+        fun sameInputs(a: ScanUiState, b: ScanUiState): Boolean =
+            a.results === b.results && a.unscanned === b.unscanned && a.watchExtras === b.watchExtras &&
+                a.rankBadges === b.rankBadges && a.cr360 === b.cr360 && a.bigMoney === b.bigMoney &&
+                a.products === b.products && a.filters == b.filters && a.supportFilters == b.supportFilters &&
+                a.supportReach == b.supportReach && a.sort == b.sort && a.ascending == b.ascending &&
+                a.watchlist == b.watchlist && a.watchlistOnly == b.watchlistOnly && a.scanMode == b.scanMode &&
+                a.query == b.query && a.product == b.product
     }
 }
