@@ -5,7 +5,7 @@
 # Removed before merging.
 set -uo pipefail
 PKG=com.rohit.share_scan
-OUT=reorder-check
+OUT=reorder-check/run2
 rm -rf "$OUT"
 mkdir -p "$OUT"
 LOG="$OUT/log.txt"
@@ -149,10 +149,40 @@ run() {
   echo "  'isn't responding' boxes so far: $(grep -c FINDING "$LOG")" >> "$LOG"
 }
 
+# Second run: the same kept scan shown by both builds (an in-place upgrade keeps it), so a difference in the
+# Support list's order would be the code's, not the data's.
+support() {
+  tap text "Support स्कैन"
+  sleep 8
+  echo "  Support top ($1): $(symbols)" >> "$LOG"
+  adb exec-out screencap -p > "$OUT/$1-support.png"
+  note; frames
+  tap text "Breakout स्कैन"
+  sleep 8
+  echo "  Breakout top ($1): $(symbols)" >> "$LOG"
+}
 sleep 30
 adb shell settings put global auto_time 0
 adb shell settings put global auto_time_zone 0
 RUN=boot; unstall
-run before
-run after
+RUN=before
+echo "=== before, one scan at 15:10 IST" | tee -a "$LOG"
+adb shell date -u 120409402026.00 > /dev/null
+adb install -r before.apk | tail -1 >> "$LOG"
+adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS
+adb shell am start -W -n "$PKG/.MainActivity" > /dev/null; sleep 15
+unstall
+center id startButton > /dev/null && tap id startButton
+for i in $(seq 1 90); do sleep 10; unstall; center text "दोबारा स्कैन करें" > /dev/null && { echo "  scan done after ~$((i * 10))s" >> "$LOG"; break; }; done
+sleep 5; note; adb logcat -c
+support before
+echo "=== after: the same app data, upgraded in place" | tee -a "$LOG"
+RUN=after
+adb install -r after.apk | tail -1 >> "$LOG"
+adb shell am start -W -n "$PKG/.MainActivity" > /dev/null; sleep 20
+unstall
+echo "  Breakout top (after, kept scan): $(symbols)" >> "$LOG"
+note; adb logcat -c
+support after
+echo "  'isn't responding' boxes: $(grep -c FINDING "$LOG")" >> "$LOG"
 echo "done" | tee -a "$LOG"
