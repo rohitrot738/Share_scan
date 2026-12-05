@@ -108,6 +108,20 @@ object IntradayRepository {
     }
 
     /**
+     * [stock]'s latest session as one daily candle (its open, high, low and close) with its quote, for the Order Block
+     * screen's opening read ([OrderBlockFeed]); kept [DAY_FRESH_MS]. Null when Yahoo did not answer or gave no candle.
+     */
+    fun day(stock: ScanResult, isStopped: () -> Boolean = { false }, now: Long = System.currentTimeMillis()): Session? {
+        val ticker = ticker(stock)
+        keptDays[ticker]?.let { (at, session) -> if (now - at < DAY_FRESH_MS) return session }
+        val body = fetch("https://query1.finance.yahoo.com/v8/finance/chart/$ticker?range=1d&interval=1d", isStopped) ?: return null
+        val session = runCatching { sessionOf(body) }.getOrNull()?.takeIf { it.candles.isNotEmpty() } ?: return null
+        keptDays[ticker] = now to session
+        session.quote?.let { keptQuotes[ticker] = now to it }
+        return session
+    }
+
+    /**
      * [stock]'s live price alone, for a share [quotes] did not get from the spark: the smallest chart Yahoo gives (one
      * daily candle), kept [maxAgeMs]. Null when Yahoo did not answer or gave no price.
      */
@@ -163,6 +177,8 @@ object IntradayRepository {
     private val keptSessions = ConcurrentHashMap<String, Pair<Long, Session>>()
     private const val MINUTES_FRESH_MS = 45_000L
     private val keptQuotes = ConcurrentHashMap<String, Pair<Long, LiveQuote>>()
+    private val keptDays = ConcurrentHashMap<String, Pair<Long, Session>>()
+    private const val DAY_FRESH_MS = 60_000L
     private const val QUOTE_FRESH_MS = 10_000L
 
     /**
