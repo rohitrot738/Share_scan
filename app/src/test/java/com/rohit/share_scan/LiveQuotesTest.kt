@@ -87,6 +87,31 @@ class LiveQuotesTest {
     }
 
     @Test
+    fun aSparkAnswerGivesEachSharesQuoteByItsYahooTicker() {
+        // Trimmed from Yahoo's v7 spark answer for two shares (the emulator check of 5 Dec 2026), plus one without a price.
+        val body = """{"spark":{"result":[""" +
+            """{"symbol":"RELIANCE.NS","response":[{"meta":{"currency":"INR","symbol":"RELIANCE.NS","regularMarketTime":1796378321,""" +
+            """"regularMarketPrice":1341.6,"chartPreviousClose":1335.7,"dataGranularity":"1d","range":"1d"},"timestamp":[1796355900],""" +
+            """"indicators":{"quote":[{"close":[1341.6]}]}}]},""" +
+            """{"symbol":"M&M.NS","response":[{"meta":{"symbol":"M&M.NS","regularMarketTime":1796378320,"regularMarketPrice":3210.0,""" +
+            """"chartPreviousClose":3200.0}}]},""" +
+            """{"symbol":"GONE.NS","response":[{"meta":{"symbol":"GONE.NS","chartPreviousClose":10.0}}]}],"error":null}}"""
+        val quotes = LiveQuotes.parseSpark(body)
+        assertEquals(setOf("RELIANCE.NS", "M&M.NS"), quotes.keys)
+        assertEquals(LiveQuote(1341.6, 1335.7, 1_796_378_321_000L), quotes["RELIANCE.NS"])
+        assertEquals(3210.0, quotes.getValue("M&M.NS").price, 0.0)
+        assertTrue(LiveQuotes.parseSpark("""{"spark":{"result":null,"error":{"code":"Bad Request"}}}""").isEmpty())
+    }
+
+    @Test
+    fun theSparkAddressAsksForEachTickerOnceEscaped() {
+        assertEquals(
+            "https://query1.finance.yahoo.com/v7/finance/spark?symbols=RELIANCE.NS,M%26M.NS&range=1d&interval=1d",
+            LiveQuotes.sparkAddress(listOf("RELIANCE.NS", "M&M.NS")),
+        )
+    }
+
+    @Test
     fun aMinuteChartGivesItsQuoteAndCandlesFromOneAnswer() {
         val body = """{"chart":{"result":[{"meta":{"regularMarketPrice":101.5,"chartPreviousClose":100.0,"regularMarketTime":1796443260},""" +
             """"timestamp":[1796443200,1796443260],"indicators":{"quote":[{"open":[100.2,101.0],"high":[101.1,101.6],""" +

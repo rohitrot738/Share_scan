@@ -108,8 +108,8 @@ object IntradayRepository {
     }
 
     /**
-     * [stock]'s live price for the list's cards: the smallest chart Yahoo gives (one daily candle), kept [maxAgeMs].
-     * Null when Yahoo did not answer or gave no price.
+     * [stock]'s live price alone, for a share [quotes] did not get from the spark: the smallest chart Yahoo gives (one
+     * daily candle), kept [maxAgeMs]. Null when Yahoo did not answer or gave no price.
      */
     fun quote(stock: ScanResult, maxAgeMs: Long = QUOTE_FRESH_MS, now: Long = System.currentTimeMillis()): LiveQuote? {
         val ticker = ticker(stock)
@@ -118,6 +118,30 @@ object IntradayRepository {
         val quote = runCatching { LiveQuotes.parse(body) }.getOrNull() ?: return null
         keptQuotes[ticker] = now to quote
         return quote
+    }
+
+    /**
+     * Live prices of [stocks] for the list's cards and the watchlist, by the app's symbol: Yahoo's spark, up to
+     * [LiveQuotes.SPARK_SYMBOLS] shares in one request ([LiveQuotes.parseSpark]), each kept [maxAgeMs]. A share the
+     * spark did not carry (or a spark that failed) is asked for alone ([quote]); one Yahoo did not answer for is left out.
+     */
+    fun quotes(stocks: List<ScanResult>, maxAgeMs: Long = QUOTE_FRESH_MS, now: Long = System.currentTimeMillis()): Map<String, LiveQuote> {
+        val quotes = HashMap<String, LiveQuote>()
+        val asked = LinkedHashMap<String, ScanResult>()
+        for (stock in stocks) {
+            val ticker = ticker(stock)
+            val kept = keptQuotes[ticker]?.takeIf { (at, _) -> now - at < maxAgeMs }?.second
+            if (kept != null) quotes[stock.symbol] = kept else asked[ticker] = stock
+        }
+        for (chunk in asked.keys.chunked(LiveQuotes.SPARK_SYMBOLS)) {
+            val spark = fetch(LiveQuotes.sparkAddress(chunk))?.let { runCatching { LiveQuotes.parseSpark(it) }.getOrNull() }.orEmpty()
+            for (ticker in chunk) {
+                val stock = asked.getValue(ticker)
+                val quote = spark[ticker]?.also { keptQuotes[ticker] = now to it } ?: quote(stock, maxAgeMs, now)
+                if (quote != null) quotes[stock.symbol] = quote
+            }
+        }
+        return quotes
     }
 
     /** One paced Yahoo request, tried twice; a 429 pauses every request. Null on another error or when stopped. */

@@ -1,6 +1,7 @@
 package com.rohit.share_scan
 
 import org.json.JSONObject
+import java.net.URLEncoder
 
 /** A share's latest price from Yahoo, the session's previous close, and when the price was made ([at], epoch millis). */
 data class LiveQuote(val price: Double, val previousClose: Double, val at: Long) {
@@ -20,10 +21,38 @@ object LiveQuotes {
     /** Shares asked for in one round: Yahoo answers about six requests a second. */
     const val MAX_SYMBOLS = 30
 
+    /** Shares in one spark request ([sparkAddress]): a round of [MAX_SYMBOLS] takes three. */
+    const val SPARK_SYMBOLS = 10
+
     /** The quote in a Yahoo chart answer's meta; null without a price, a previous close or a time. */
     fun parse(json: String): LiveQuote? {
         val meta = JSONObject(json).optJSONObject("chart")?.optJSONArray("result")?.optJSONObject(0)?.optJSONObject("meta")
             ?: return null
+        return quoteOf(meta)
+    }
+
+    /**
+     * Yahoo's spark answer, several shares' one-day charts in one (each about 300 bytes, where a share's own chart is
+     * 1.3 KB and a request of its own): each share's quote by its Yahoo ticker; a share without a price is left out.
+     */
+    fun parseSpark(json: String): Map<String, LiveQuote> {
+        val result = JSONObject(json).optJSONObject("spark")?.optJSONArray("result") ?: return emptyMap()
+        val quotes = LinkedHashMap<String, LiveQuote>()
+        for (i in 0 until result.length()) {
+            val item = result.optJSONObject(i) ?: continue
+            val ticker = item.optString("symbol").ifEmpty { null } ?: continue
+            val meta = item.optJSONArray("response")?.optJSONObject(0)?.optJSONObject("meta") ?: continue
+            quoteOf(meta)?.let { quotes[ticker] = it }
+        }
+        return quotes
+    }
+
+    /** The spark request for [tickers] (at most [SPARK_SYMBOLS]), each escaped: "M&M.NS" would end the list early. */
+    fun sparkAddress(tickers: List<String>): String =
+        "https://query1.finance.yahoo.com/v7/finance/spark?symbols=" +
+            tickers.joinToString(",") { URLEncoder.encode(it, "UTF-8") } + "&range=1d&interval=1d"
+
+    private fun quoteOf(meta: JSONObject): LiveQuote? {
         fun positive(name: String) = meta.optDouble(name).takeIf { it.isFinite() && it > 0.0 }
         val price = positive("regularMarketPrice") ?: return null
         val close = positive("chartPreviousClose") ?: positive("previousClose") ?: return null

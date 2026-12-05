@@ -311,13 +311,8 @@ class MainActivity : AppCompatActivity() {
             val now = System.currentTimeMillis()
             if (MarketClock.isOpen(MarketClock.now(now)) && !state.isRunning && state.results.isNotEmpty()) {
                 val rows = (state.results + state.watchExtras).associateBy { it.symbol }
-                val symbols = LiveQuotes.pick(visibleSymbols(), state.watchlist)
-                val fresh = withContext(Dispatchers.IO) {
-                    symbols.mapNotNull { symbol ->
-                        val stock = rows[symbol] ?: return@mapNotNull null
-                        runCatching { IntradayRepository.quote(stock) }.getOrNull()?.let { symbol to it }
-                    }.toMap()
-                }
+                val stocks = LiveQuotes.pick(visibleSymbols(), state.watchlist).mapNotNull { rows[it] }
+                val fresh = withContext(Dispatchers.IO) { runCatching { IntradayRepository.quotes(stocks) }.getOrNull().orEmpty() }
                 scan.putQuotes(fresh)
             } else {
                 scan.putQuotes(emptyMap(), now)
