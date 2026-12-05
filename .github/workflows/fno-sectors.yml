@@ -1,0 +1,33 @@
+# Keeps app/src/main/assets/fno-sectors.json, the बाज़ार screen's sector names for the F&O shares (BANK, PSU BANK,
+# PHARMA, ...), current from NSE's sectoral index lists. Shipped with the app; a new release carries the new file.
+name: F&O sector names
+on:
+  workflow_dispatch:
+  schedule:
+    # Sundays, 07:15 IST.
+    - cron: '45 1 * * 0'
+  push:
+    paths:
+      - build_fno_sectors.py
+      - .github/workflows/fno-sectors.yml
+permissions:
+  contents: write
+concurrency:
+  group: fno-sectors-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the sector names
+        run: python3 build_fno_sectors.py app/src/main/assets/fno-sectors.json
+      - name: Commit them
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/src/main/assets/fno-sectors.json
+          git commit -m "Update F&O sector names" || exit 0
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
