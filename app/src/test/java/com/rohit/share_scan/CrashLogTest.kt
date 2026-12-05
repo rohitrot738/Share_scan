@@ -1,6 +1,8 @@
 package com.rohit.share_scan
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -103,5 +105,38 @@ class CrashLogTest {
         CrashLog.save(dir, "first")
         CrashLog.save(dir, "second")
         assertEquals("second", CrashLog.take(dir))
+    }
+
+    @Test
+    fun androidSeventeenIsNamed() {
+        val report = CrashLog.exitReport("1.2.153", 37, "samsung SM-S918B", CrashLog.Exit.HANG, 0L, null, 0L, null)
+        assertTrue(report.startsWith("Share Scan 1.2.153 · Android 17 (API 37) · samsung SM-S918B"))
+    }
+
+    @Test
+    fun theAppsOwnLookAtAHangGoesWithItsAnrOnly() {
+        val dir = folder()
+        val stack = (1..30).map { "com.rohit.share_scan.Frame.f$it(Frame.kt:$it)" }
+        val first = CrashLog.hangLook(4, "RUNNABLE", 410, 512, 96, stack, CrashLog.HANG_FRAMES)
+        val later = CrashLog.hangLook(6, "BLOCKED", 430, 512, 97, stack, CrashLog.HANG_FRAMES_LATER)
+        assertEquals("Stuck 4s · RUNNABLE · Java heap 410/512 MB · native 96 MB", first.lines()[0])
+        assertEquals(1 + CrashLog.HANG_FRAMES, first.lines().size)
+        assertEquals("  at com.rohit.share_scan.Frame.f1(Frame.kt:1)", first.lines()[1])
+        assertEquals(1 + CrashLog.HANG_FRAMES_LATER, later.lines().size)
+
+        val since = 1_796_000_000_000L
+        CrashLog.saveHang(dir, since, listOf(first, later))
+        // Android closed the app ten seconds after the hang began: the note is that hang's.
+        val note = CrashLog.takeHang(dir, since + 10_000L)
+        assertEquals("$first\n\n$later", note)
+        // Read once.
+        assertNull(CrashLog.takeHang(dir, since + 10_000L))
+
+        // A note from a hang long before the close, or after it, is another hang's: left out, and gone.
+        CrashLog.saveHang(dir, since, listOf(first))
+        assertNull(CrashLog.takeHang(dir, since + CrashLog.HANG_WINDOW_MS + 1))
+        assertFalse(File(dir, CrashLog.HANG_FILE).exists())
+        CrashLog.saveHang(dir, since, listOf(first))
+        assertNull(CrashLog.takeHang(dir, since - 1))
     }
 }

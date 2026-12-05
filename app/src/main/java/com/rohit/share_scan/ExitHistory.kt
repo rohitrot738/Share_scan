@@ -38,7 +38,13 @@ object ExitHistory {
             .mapNotNull { info -> kind(info)?.let { info to it } }
             .sortedByDescending { it.first.timestamp }
         val (info, kind) = fresh.firstOrNull() ?: return null
-        val trace = runCatching { trace(info, kind) }.getOrNull()
+        // For a hang, the app's own look at its stuck screen thread ([HangWatch]) first: some phones give no stack.
+        val own = if (kind == CrashLog.Exit.HANG) {
+            runCatching { CrashLog.takeHang(context.filesDir, info.timestamp) }.getOrNull()?.let { "The app's own look at its stuck screen thread:\n$it" }
+        } else {
+            null
+        }
+        val trace = listOfNotNull(own, runCatching { trace(info, kind) }.getOrNull()).joinToString("\n\n").ifEmpty { null }
         return CrashLog.exitReport(
             version = version,
             api = Build.VERSION.SDK_INT,
