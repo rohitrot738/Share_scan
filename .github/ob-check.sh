@@ -112,6 +112,8 @@ frames() {
 }
 # Bytes the app's uid has moved (netstats), and the device's total over every interface but lo.
 appbytes() {
+  # Netstats records per-app use on a 30-minute poll; force one so the totals are current.
+  adb shell dumpsys netstats --poll > /dev/null 2>&1
   adb shell dumpsys netstats detail > /tmp/netstats.txt 2>/dev/null
   python3 - "$APPUID" <<'PY'
 import re, sys
@@ -137,6 +139,8 @@ echo "=== Fri 4 Dec 2026 11:00 IST" | tee -a "$LOG"
 adb shell date -u 120405302026.00 > /dev/null
 adb install -r app.apk | tail -1 >> "$LOG"
 adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS
+# The guide's pictures are in Hinglish, the app's default; the second run came up in English, so the app's language is set.
+adb shell cmd locale set-app-locales "$PKG" --locales hi-Latn
 APPUID=$(adb shell pm list packages -U "$PKG" | grep -m1 -oE 'uid:[0-9]+' | cut -d: -f2)
 echo "  app uid: $APPUID" >> "$LOG"
 adb shell am start -W -n "$PKG/.MainActivity" > /dev/null; sleep 15
@@ -147,7 +151,7 @@ done1=0
 scan_start=$(date +%s)
 while [ $(( $(date +%s) - scan_start )) -lt 2700 ]; do
   sleep 15; unstall
-  center text "दोबारा स्कैन करें" > /dev/null && { echo "  scan done after ~$(( $(date +%s) - scan_start ))s" >> "$LOG"; done1=1; break; }
+  { center text "दोबारा स्कैन करें" > /dev/null || center text "Scan again" > /dev/null; } && { echo "  scan done after ~$(( $(date +%s) - scan_start ))s" >> "$LOG"; done1=1; break; }
 done
 [ "$done1" = 1 ] || echo "  the scan did not finish" | tee -a "$LOG"
 sleep 5; note; adb logcat -c
