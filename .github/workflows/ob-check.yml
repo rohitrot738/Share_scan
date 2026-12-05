@@ -1,9 +1,9 @@
-# Temporary: the Order Block screen on an emulator (boards, chart, animations, data used). Removed before merging.
+# Temporary: the Order Block and बाज़ार screens on an emulator (screens, animations, data used). Removed before merging.
 name: Order Block check
 on:
   push:
     branches: [claude/fervent-turing-3b79hv]
-    paths: ['.github/ob-check.sh', '.github/ob-bg.sh', '.github/ob-anim.sh', '.github/workflows/ob-check.yml']
+    paths: ['.github/ob-check.sh', '.github/ob-bg.sh', '.github/ob-anim.sh', '.github/ob-market.sh', '.github/workflows/ob-check.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -44,23 +44,23 @@ jobs:
           profile: pixel_6
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: false
-          script: bash .github/ob-anim.sh
+          script: bash .github/ob-market.sh
       - name: Frames from the recordings
         if: always()
         run: |
-          for v in chart board; do
-            if [ -f ob-anim/$v.mp4 ]; then
-              ffprobe -v error -show_entries format=duration -of csv=p=0 ob-anim/$v.mp4 > ob-anim/$v-duration.txt || true
-              for t in 0.5 1.0 1.5 2.0 3.0 5.0 8.0 12.0; do ffmpeg -loglevel error -ss "$t" -i ob-anim/$v.mp4 -frames:v 1 "ob-anim/$v-$t.png" || true; done
+          for v in market-open market board; do
+            if [ -f ob-market/$v.mp4 ]; then
+              ffprobe -v error -show_entries format=duration -of csv=p=0 ob-market/$v.mp4 > ob-market/$v-duration.txt || true
+              for t in 0.5 1.0 1.5 2.0 3.0 5.0 8.0 12.0; do ffmpeg -loglevel error -ss "$t" -i ob-market/$v.mp4 -frames:v 1 "ob-market/$v-$t.png" || true; done
             fi
           done
-          ls -la ob-anim || true
+          ls -la ob-market || true
       - name: Commit the findings to the branch
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ob-check ob-bg ob-anim
+          git add ob-check ob-bg ob-anim ob-market
           git commit -m "Add Order Block check findings" || exit 0
           git pull --rebase -X theirs origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
