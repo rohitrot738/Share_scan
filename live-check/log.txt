@@ -6,25 +6,64 @@ Success
 shot 00-start
 === a scan
 could not find startButton
-FINDING: Share Scan isn't responding
-FINDING: Share Scan isn't responding
-  the scan did not finish in 20 minutes
-shot 00-scan-stuck
-  | Pixel Launcher isn't responding
-  | Close app
-  | Wait
+  scan done after ~20s
+  load 8.86 6.54 2.76 1/2733 7101 · 09:42:15 UTC
 === the list: first live round (within 30 s of the scan), then a minute later
+  | ● LIVE · 15:30 का भाव · AUTO हर 30 मिनट
+  card FLUOROCHEM: ₹5,190.10 · ▲ 4.18% आज · ▲ 7.37% 5D
   a minute later:
-  DATA on the list: 0 KB in 60 s
+  | ● LIVE · 15:30 का भाव · AUTO हर 30 मिनट
+  card FLUOROCHEM: ₹5,190.10 · ▲ 4.18% आज · ▲ 7.37% 5D
+  DATA on the list: 35 KB in 60 s
 shot 01-list
 === scrolling the list while live runs
-  Total frames rendered: 4
-  Janky frames: 4 (100.00%)
+  Total frames rendered: 52
+  Janky frames: 51 (98.08%)
   'Skipped frames' lines: 0
 === a share's detail: live time, today's chart
-could not find symbol
-  | Pixel Launcher isn't responding
-  | Close app
-  | Wait
+tapped symbol
+  | NSE · EQUITY
+  | FLUOROCHEM
+  | Gujarat Fluorochemicals · Chemicals
+  | ₹5,190.10
+  | ▲ 4.18% आज · ▲ 7.37% 5D ● LIVE 15:30:02
+  | STRONG
+  | 93.7 / 100
+  | जानकारी
+  | खबरें · 17
+  | Order Flow
+  | क्या बनाती है
+  | किसी product पर दबाएँ: उसे बनाने वाली companies list में दिखेंगी
+  | केमिकल
+  | प्लास्टिक
 shot 02-detail-top
 shot 03-detail-chart
+  | ▲ 4.18% आज · ▲ 7.37% 5D ● LIVE 15:30:02
+  | आज +4.18%
+  | आज
+  | 3 महीने
+  DATA on the detail: 52 KB in 60 s
+  | ▲ 4.18% आज · ▲ 7.37% 5D ● LIVE 15:30:02
+=== 3 months, then today again
+tapped 3 महीने
+shot 04-months
+tapped आज
+shot 05-today-again
+=== Order Flow tab, refreshed each minute
+tapped Order Flow
+shot 06-flow
+  | अनुमान: Yahoo की 1-minute candles से बना, असली exchange order flow नहीं
+  | 15:25 की candle · Volume 12.6K · Delta +5.6K · Cum Δ +40.1K · POC ₹5192.00
+  | ये सिर्फ़ price-volume पर आधारित अनुमान हैं — निवेश सलाह नहीं।
+  | अनुमान: Yahoo की 1-minute candles से बना, असली exchange order flow नहीं
+  | 15:25 की candle · Volume 12.6K · Delta +5.6K · Cum Δ +40.1K · POC ₹5192.00
+  | ये सिर्फ़ price-volume पर आधारित अनुमान हैं — निवेश सलाह नहीं।
+=== Home: nothing live in the background
+  DATA in the background: 0 KB in 120 s (224 bytes)
+=== back to the app: live again
+  | ● LIVE · 15:30 का भाव · AUTO हर 30 मिनट
+=== the app's own hang note (should be none)
+cat: /data/data/com.rohit.share_scan/files/last_hang.txt: No such file or directory
+
+  'Share Scan isn't responding' findings: 0
+done
