@@ -66,6 +66,10 @@ class OrderFlowBarsTest {
         assertEquals(listOf(first.delta, first.delta + bars[1].delta), OrderFlowBars.cumulativeDeltas(bars))
         // Only the last [count] candles are made.
         assertEquals(listOf(bars[1].start), OrderFlowBars.estimate("TEST", candles, 5, 1).map { it.start })
+        // Yahoo's 15:30 candle (the close, no trades) and a quiet stretch with no trades make no candle.
+        val close = candle(375, 100.2, 100.2, 100.2, 100.2, 0.0)
+        val quiet = candle(10, 100.2, 100.2, 100.2, 100.2, 0.0)
+        assertEquals(bars.map { it.start }, OrderFlowBars.estimate("TEST", candles + quiet + close, 5, 10).map { it.start })
     }
 
     @Test

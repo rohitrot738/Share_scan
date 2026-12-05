@@ -9,6 +9,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.HorizontalScrollView
 import androidx.core.content.ContextCompat
+import androidx.core.graphics.ColorUtils
 import com.google.android.material.color.MaterialColors
 import java.math.BigDecimal
 import java.time.ZoneId
@@ -43,7 +44,10 @@ internal class FootprintCanvasView(context: Context) : View(context) {
     private val muted = ContextCompat.getColor(context, R.color.text_secondary)
     private val primary = ContextCompat.getColor(context, R.color.text_primary)
     /** The sheet's own colour, behind the price column. */
-    private val backdrop = MaterialColors.getColor(context, com.google.android.material.R.attr.colorSurface, Color.BLACK)
+    private val backdrop = ColorUtils.setAlphaComponent(
+        MaterialColors.getColor(context, com.google.android.material.R.attr.colorSurface, Color.BLACK),
+        255,
+    )
 
     private val cell = Paint(Paint.ANTI_ALIAS_FLAG)
     private val label = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER }
@@ -159,8 +163,9 @@ internal class FootprintCanvasView(context: Context) : View(context) {
 
     private fun drawAxis(canvas: Canvas) {
         val x = stickyX.toFloat()
+        // Solid, so the candles scrolled under it do not show through.
         cell.color = backdrop
-        cell.alpha = 245
+        cell.alpha = 255
         canvas.drawRect(x, 0f, x + axisWidth - dp(4f), height.toFloat(), cell)
         label.textSize = 9f * scaled
         label.color = muted

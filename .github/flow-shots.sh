@@ -95,15 +95,16 @@ shot 03-notes
 texts | head -40 >> "$LOG"
 crashes
 
-step "15 minutes, then 1 minute"
-adb shell input swipe 540 900 540 1700 500; sleep 1
-adb shell input swipe 540 900 540 1700 500; sleep 1
+step "15 minutes, then 1 minute (the tab tapped again goes back to its top)"
+tap text "Order Flow"; sleep 2
 tap text "15 मिनट"; sleep 3
+texts | grep -E "की candle" >> "$LOG"
 adb shell input swipe 540 1700 540 1150 500; sleep 2
 shot 04-fifteen
 crashes
-adb shell input swipe 540 1150 540 1700 500; sleep 2
+tap text "Order Flow"; sleep 2
 tap text "1 मिनट"; sleep 3
+texts | grep -E "की candle" >> "$LOG"
 adb shell input swipe 540 1700 540 1150 500; sleep 2
 shot 05-one
 crashes

@@ -86,8 +86,8 @@ internal object OrderFlowBars {
 
     /**
      * An estimated footprint from one-minute candles, for a share with no executed trades to show: the latest
-     * session's [candles] put into candles of [minutes] minutes, the last [count] of them, in rows that fit
-     * [maxRows]. Each minute's volume is spread evenly over the rows from its low to its high; its buying share is
+     * session's [candles] up to the 15:30 close put into candles of [minutes] minutes, those with trades, the last
+     * [count] of them, in rows that fit [maxRows]. Each minute's volume is spread evenly over the rows from its low to its high; its buying share is
      * where it closed in its range (at the high all buying, at the low all selling; a minute with no range goes by its
      * close against the minute before). Not the exchange's order flow: no candle says who was the aggressor.
      */
@@ -101,9 +101,12 @@ internal object OrderFlowBars {
         if (candles.isEmpty()) return emptyList()
         val sorted = candles.sortedBy { it.at }
         val day = MarketClock.dayOf(sorted.last().at)
-        val session = sorted.filter { MarketClock.dayOf(it.at) == day }
+        // The session's trading minutes: Yahoo adds a 15:30 candle for the close, which has no trades of its own.
+        val session = sorted.filter { MarketClock.dayOf(it.at) == day && MarketClock.timeOf(it.at) < MarketClock.CLOSE }
         val span = minutes.coerceAtLeast(1) * 60L
-        val groups = session.groupBy { it.at - Math.floorMod(it.at, span) }.toSortedMap().entries.toList().takeLast(count)
+        val groups = session.groupBy { it.at - Math.floorMod(it.at, span) }
+            .filterValues { group -> group.any { it.volume > 0.0 } }
+            .toSortedMap().entries.toList().takeLast(count)
         if (groups.isEmpty()) return emptyList()
         val shown = groups.flatMap { it.value }
         val step = rowStep(price(shown.maxOf { it.high }), price(shown.minOf { it.low }), maxRows)
