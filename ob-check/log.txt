@@ -1,9 +1,9 @@
 === Fri 4 Dec 2026 11:00 IST
 Success
   app uid: 10192
-  the scan did not finish
+  scan done after ~278s
   HANG NOTE:
-    Stuck 4s · RUNNABLE · Java heap 40/192 MB · native 35 MB
+    Stuck 4s · RUNNABLE · Java heap 24/192 MB · native 35 MB
       at android.graphics.HardwareRenderer.nSetStopped(Native Method)
       at android.graphics.HardwareRenderer.setStopped(HardwareRenderer.java:525)
       at android.view.ViewRootImpl.performDraw(ViewRootImpl.java:4676)
@@ -15,23 +15,23 @@ Success
   tapped Order Block
   +14s status:  | live:  | footer: 
   +29s status:  | live:  | footer: 
-  +38s status:  | live: 15:28:48 | footer: Choppy: 64 shares · F&O: prices for 217 of 218
+  +38s status:  | live: 15:28:48 | footer: Choppy: 64 शेयर · F&O: 218 में से 218 के भाव मिले
   board after ~38s
-  status:  | live: 15:28:48 | footer: Choppy: 64 shares · F&O: prices for 217 of 218
+  status:  | live: 15:28:48 | footer: Choppy: 64 शेयर · F&O: 218 में से 218 के भाव मिले
   rows:
     01 PETRONET +3.37% 1.79
     02 RBLBANK +4.85% 1.54
     03 BANKBARODA +4.39% 1.53
-    04 HCLTECH +4.37% 1.08
-    05 GLENMARK +2.85% 0.94
-    06 KFINTECH +2.73% 0.92
-    07 SAGILITY +2.52% 0.88
-    08 PNBHOUSING +2.81% 0.87
-    09 KOTAKBANK +2.44% 0.85
-    10 MFSL +2.63% 0.81
-    11 AXISBANK +2.52% 0.80
-    12 HINDUNILVR +1.83% 0.80
-    13 WIPRO +2.59% 01 ASTRAL -2.85% 1.40
+    04 BANKINDIA +4.73% 1.31
+    05 HCLTECH +4.37% 1.08
+    06 GLENMARK +2.85% 0.94
+    07 KFINTECH +2.73% 0.92
+    08 SAGILITY +2.52% 0.88
+    09 PNBHOUSING +2.81% 0.87
+    10 KOTAKBANK +2.44% 0.85
+    11 MFSL +2.63% 0.81
+    12 AXISBANK +2.52% 0.80
+    13 HINDUNILVR +1.83% 01 ASTRAL -2.85% 1.40
     02 ULTRACEMCO -2.90% 1.35
     03 KAYNES -6.56% 1.27
     04 SHREECEM -2.78% 1.15
@@ -46,21 +46,21 @@ Success
   hang note: none
   most frames skipped at once: 0
 --- a minute later
-  status:  | live: 15:28:48 | footer: Choppy: 64 shares · F&O: prices for 217 of 218
+  status:  | live: 15:28:48 | footer: Choppy: 64 शेयर · F&O: 218 में से 218 के भाव मिले
   rows:
     01 PETRONET +3.37% 1.79
     02 RBLBANK +4.85% 1.54
     03 BANKBARODA +4.39% 1.53
-    04 HCLTECH +4.37% 1.08
-    05 GLENMARK +2.85% 0.94
-    06 KFINTECH +2.73% 0.92
-    07 SAGILITY +2.52% 0.88
-    08 PNBHOUSING +2.81% 0.87
-    09 KOTAKBANK +2.44% 0.85
-    10 MFSL +2.63% 0.81
-    11 AXISBANK +2.52% 0.80
-    12 HINDUNILVR +1.83% 0.80
-    13 WIPRO +2.59% 01 ASTRAL -2.85% 1.40
+    04 BANKINDIA +4.73% 1.31
+    05 HCLTECH +4.37% 1.08
+    06 GLENMARK +2.85% 0.94
+    07 KFINTECH +2.73% 0.92
+    08 SAGILITY +2.52% 0.88
+    09 PNBHOUSING +2.81% 0.87
+    10 KOTAKBANK +2.44% 0.85
+    11 MFSL +2.63% 0.81
+    12 AXISBANK +2.52% 0.80
+    13 HINDUNILVR +1.83% 01 ASTRAL -2.85% 1.40
     02 ULTRACEMCO -2.90% 1.35
     03 KAYNES -6.56% 1.27
     04 SHREECEM -2.78% 1.15
@@ -79,11 +79,11 @@ Success
   header: PETRONET 345.00 +3.37% #1 Bullish | live: 15:28:44 | status: 
   plan: entry 338.35 stop 337.30 target — rr —
   hang note: none
-  most frames skipped at once: 38
+  most frames skipped at once: 49
 --- data: 5 minutes on the boards (market hours)
-  so far on the screen (first reads, a minute, the chart): app 0 B, device 718238 B
-  5 minutes: app 0 B, device 328929 B
-  status:  | live: 15:28:48 | footer: Choppy: 64 shares · F&O: prices for 217 of 218
+  so far on the screen (first reads, a minute, the chart): app 675072 B, device 809343 B
+  5 minutes: app 316350 B, device 331296 B
+  status:  | live: 15:28:48 | footer: Choppy: 64 शेयर · F&O: 218 में से 218 के भाव मिले
   hang note: none
   most frames skipped at once: 0
 --- back to the main screen
@@ -92,9 +92,9 @@ Success
   modeOrderBlock checked=false
 --- background: 2 minutes with the app behind the launcher
   tapped Order Block
-  2 minutes in the background: app 0 B
+  2 minutes in the background: app 319370 B
   hang note: none
-  most frames skipped at once: 33
+  most frames skipped at once: 0
   'isn't responding' boxes: 0
   the app's ANRs in the events log: 0
 done
