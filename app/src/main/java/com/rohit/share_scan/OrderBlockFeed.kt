@@ -5,7 +5,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import java.time.Instant
@@ -40,36 +42,41 @@ class OrderBlockFeed(context: Context) {
     private val quotes = HashMap<String, LiveQuote>()
     private var loadedOn: LocalDate? = null
 
+    /** One read at a time: two screens can overlap for a moment (a double tap on the chip), and they share this feed. */
+    private val lock = Mutex()
+
     /** The shares and their opening reads (only those missing or from an earlier session), reporting progress. */
-    suspend fun load(progress: suspend (done: Int, total: Int) -> Unit): State = withContext(Dispatchers.IO) {
-        val scan = ScanEngine.loaded(app) ?: return@withContext State.NoScan
-        val fno = FnoRepository.symbols(app)
-        stocks = scan.output.results.filter { it.market == Market.NSE && it.symbol in fno }.associateBy { it.symbol }
-        if (stocks.isEmpty()) return@withContext State.NoScan
-        val today = MarketClock.now().toLocalDate()
-        if (loadedOn != today) {
-            openings.clear()
-            ranges.clear()
-            quotes.clear()
-            loadedOn = today
-        }
-        val open = MarketClock.isOpen(MarketClock.now())
-        val missing = stocks.values.filter { stock -> openings[stock.symbol]?.let { OrderBlockMerge.stale(it, today, open) } ?: true }
-        var done = stocks.size - missing.size
-        progress(done, stocks.size)
-        val lanes = Semaphore(LANES)
-        coroutineScope {
-            missing.map { stock ->
-                async {
-                    lanes.withPermit {
-                        IntradayRepository.day(stock)?.let { session -> openingOf(session)?.let { openings[stock.symbol] = it } }
+    suspend fun load(progress: suspend (done: Int, total: Int) -> Unit): State = lock.withLock {
+        withContext(Dispatchers.IO) {
+            val scan = ScanEngine.loaded(app) ?: return@withContext State.NoScan
+            val fno = FnoRepository.symbols(app)
+            stocks = scan.output.results.filter { it.market == Market.NSE && it.symbol in fno }.associateBy { it.symbol }
+            if (stocks.isEmpty()) return@withContext State.NoScan
+            val today = MarketClock.now().toLocalDate()
+            if (loadedOn != today) {
+                openings.clear()
+                ranges.clear()
+                quotes.clear()
+                loadedOn = today
+            }
+            val open = MarketClock.isOpen(MarketClock.now())
+            val missing = stocks.values.filter { stock -> openings[stock.symbol]?.let { OrderBlockMerge.stale(it, today, open) } ?: true }
+            var done = stocks.size - missing.size
+            progress(done, stocks.size)
+            val lanes = Semaphore(LANES)
+            coroutineScope {
+                missing.map { stock ->
+                    async {
+                        lanes.withPermit {
+                            IntradayRepository.day(stock)?.let { session -> openingOf(session)?.let { openings[stock.symbol] = it } }
+                        }
+                        synchronized(this@OrderBlockFeed) { done++ }
+                        progress(done, stocks.size)
                     }
-                    synchronized(this@OrderBlockFeed) { done++ }
-                    progress(done, stocks.size)
-                }
-            }.awaitAll()
+                }.awaitAll()
+            }
+            rank()
         }
-        rank()
     }
 
     /** True when the market is open and an opening read is from an earlier session (the screen was open at 9:15). */
@@ -80,16 +87,18 @@ class OrderBlockFeed(context: Context) {
     }
 
     /** One spark round for every share with an opening read, then the boards. */
-    suspend fun refresh(): State = withContext(Dispatchers.IO) {
-        if (stocks.isEmpty()) return@withContext State.NoScan
-        val asked = stocks.values.filter { openings.containsKey(it.symbol) }
-        val fresh = IntradayRepository.quotes(asked, maxAgeMs = QUOTE_MAX_AGE_MS)
-        for ((symbol, quote) in fresh) {
-            quotes[symbol] = quote
-            val date = openings[symbol]?.date ?: continue
-            ranges[symbol] = OrderBlockMerge.seen(ranges[symbol], quote.price, date)
+    suspend fun refresh(): State = lock.withLock {
+        withContext(Dispatchers.IO) {
+            if (stocks.isEmpty()) return@withContext State.NoScan
+            val asked = stocks.values.filter { openings.containsKey(it.symbol) }
+            val fresh = IntradayRepository.quotes(asked, maxAgeMs = QUOTE_MAX_AGE_MS)
+            for ((symbol, quote) in fresh) {
+                quotes[symbol] = quote
+                val date = openings[symbol]?.date ?: continue
+                ranges[symbol] = OrderBlockMerge.seen(ranges[symbol], quote.price, date)
+            }
+            rank()
         }
-        rank()
     }
 
     private fun rank(): State.Ready {
