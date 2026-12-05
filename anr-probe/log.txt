@@ -1,0 +1,127 @@
+Performing Streamed Install
+Success
+pid 5000
+  mem before:  Java Heap: 66020 81796
+  mem before:  Native Heap: 58196 59456
+  mem before:  Graphics: 0 0
+  mem before:  TOTAL PSS: 167806 TOTAL RSS: 262576 TOTAL SWAP PSS: 172
+=== first scan, app open: a main-thread stack every 3 s
+  sample 1: no main thread
+  sample 2: no dump
+  sample 3: no dump
+  sample 4: no main thread
+  sample 5: no main thread
+  mem scan-5:  Java Heap: 54616 75312
+  mem scan-5:  Native Heap: 54124 55388
+  mem scan-5:  Graphics: 0 0
+  mem scan-5:  TOTAL PSS: 156089 TOTAL RSS: 250592 TOTAL SWAP PSS: 85
+  sample 6: no main thread
+  sample 7: no main thread
+  sample 8: no main thread
+  sample 9: no main thread
+  sample 10: no main thread
+  mem scan-10:  Java Heap: 62912 83648
+  mem scan-10:  Native Heap: 50492 51756
+  mem scan-10:  Graphics: 0 0
+  mem scan-10:  TOTAL PSS: 161316 TOTAL RSS: 256184 TOTAL SWAP PSS: 85
+  sample 11: no main thread
+  sample 12: no main thread
+  sample 13: no main thread
+scan done at sample 13
+  mem after-first:  Java Heap: 64788 85532
+  mem after-first:  Native Heap: 52872 54136
+  mem after-first:  Graphics: 0 0
+  mem after-first:  TOTAL PSS: 167138 TOTAL RSS: 262704 TOTAL SWAP PSS: 84
+  log: 12-05 03:15:24.377  5000  5008 I ohit.share_scan: Waiting for a blocking GC ObjectsAllocated
+  log: 12-05 03:15:39.860  5000  5008 I ohit.share_scan: Waiting for a blocking GC ObjectsAllocated
+  log: 12-05 03:15:39.875  5000  5000 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
+  log: 12-05 03:15:40.243  5000  6045 I OpenGLRenderer: Davey! duration=934ms; Flags=0, FrameTimelineVsyncId=10164, IntendedVsync=129347039838, Vsync=130013706478, InputEventId=0, HandleInputStart=130027687463, AnimationStart=130027690476, PerformTraversalsStart=130027741876, DrawStart=130034009726, FrameDeadline=130147039806, FrameInterval=130027373573, FrameStartTime=16666666, SyncQueued=130040403266, SyncStart=130122887568, IssueDrawCommandsStart=130123046163, SwapBuffers=130139467074, FrameCompleted=130363825115, DequeueBufferDuration=4555, QueueBufferDuration=258979, GpuCompleted=130363825115, SwapBuffersCompleted=130357627343, DisplayPresentTime=0, CommandSubmissionCompleted=130139467074, 
+  log: 12-05 03:15:50.637  5000  6045 I OpenGLRenderer: Davey! duration=745ms; Flags=0, FrameTimelineVsyncId=11371, IntendedVsync=139880372750, Vsync=140247039402, InputEventId=0, HandleInputStart=140264338168, AnimationStart=140264342131, PerformTraversalsStart=140264385044, DrawStart=140278990242, FrameDeadline=140347039398, FrameInterval=140251493321, FrameStartTime=16666666, SyncQueued=140292136524, SyncStart=140310635158, IssueDrawCommandsStart=140429335932, SwapBuffers=140475713994, FrameCompleted=140644733519, DequeueBufferDuration=2324, QueueBufferDuration=272521, GpuCompleted=140644661357, SwapBuffersCompleted=140644733519, DisplayPresentTime=0, CommandSubmissionCompleted=140475713994, 
+  log: 12-05 03:15:55.231  5000  5000 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+  log: 12-05 03:15:55.639  5000  6045 I OpenGLRenderer: Davey! duration=858ms; Flags=0, FrameTimelineVsyncId=11923, IntendedVsync=144847039218, Vsync=145380372530, InputEventId=0, HandleInputStart=145404607516, AnimationStart=145404610417, PerformTraversalsStart=145404647224, DrawStart=145434111264, FrameDeadline=145613705854, FrameInterval=145383589819, FrameStartTime=16666666, SyncQueued=145509870811, SyncStart=145568739102, IssueDrawCommandsStart=145569116285, SwapBuffers=145607791027, FrameCompleted=145764188495, DequeueBufferDuration=2547, QueueBufferDuration=249139, GpuCompleted=145764113555, SwapBuffersCompleted=145764188495, DisplayPresentTime=0, CommandSubmissionCompleted=145607791027, 
+  log: 12-05 03:16:44.422  5000  5000 I Choreographer: Skipped 52 frames!  The application may be doing too much work on its main thread.
+  log: 12-05 03:16:44.979  5000  6045 I OpenGLRenderer: Davey! duration=1162ms; Flags=0, FrameTimelineVsyncId=17393, IntendedVsync=193697037264, Vsync=194563703896, InputEventId=0, HandleInputStart=194589852207, AnimationStart=194589855823, PerformTraversalsStart=194589891619, DrawStart=194595526392, FrameDeadline=194730370556, FrameInterval=194575264027, FrameStartTime=16666666, SyncQueued=194626416215, SyncStart=194714603888, IssueDrawCommandsStart=194734076235, SwapBuffers=194744105411, FrameCompleted=194947797143, DequeueBufferDuration=2627, QueueBufferDuration=140300, GpuCompleted=194947797143, SwapBuffersCompleted=194934183864, DisplayPresentTime=0, CommandSubmissionCompleted=194744105411, 
+  log: 12-05 03:16:47.897  5000  6594 I OpenGLRenderer: Davey! duration=916ms; Flags=0, FrameTimelineVsyncId=17698, IntendedVsync=197130370460, Vsync=197597037108, InputEventId=0, HandleInputStart=197635317836, AnimationStart=197635320545, PerformTraversalsStart=197635322620, DrawStart=197641836051, FrameDeadline=197513703778, FrameInterval=197611939870, FrameStartTime=16666666, SyncQueued=197656083821, SyncStart=197656671334, IssueDrawCommandsStart=197692886629, SwapBuffers=197701844540, FrameCompleted=198047199924, DequeueBufferDuration=2586, QueueBufferDuration=176888, GpuCompleted=198047199924, SwapBuffersCompleted=198037495003, DisplayPresentTime=0, CommandSubmissionCompleted=197701844540, 
+  log: 12-05 03:16:59.531  5000  5000 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+  log: 12-05 03:16:59.849  5000  6594 I OpenGLRenderer: Davey! duration=804ms; Flags=0, FrameTimelineVsyncId=19010, IntendedVsync=209097036648, Vsync=209680369958, InputEventId=0, HandleInputStart=209693157147, AnimationStart=209693161149, PerformTraversalsStart=209693203613, DrawStart=209702049783, FrameDeadline=209830369952, FrameInterval=209683743478, FrameStartTime=16666666, SyncQueued=209712830060, SyncStart=209791563457, IssueDrawCommandsStart=209793027935, SwapBuffers=209813685743, FrameCompleted=209980108722, DequeueBufferDuration=3447, QueueBufferDuration=143989, GpuCompleted=209980063976, SwapBuffersCompleted=209980108722, DisplayPresentTime=0, CommandSubmissionCompleted=209813685743, 
+  log: 12-05 03:17:30.074  5000  5008 I ohit.share_scan: Waiting for a blocking GC ObjectsAllocated
+  log: 12-05 03:17:31.486  5000  6045 I ohit.share_scan: Waiting for a blocking GC Explicit
+  log: 12-05 03:18:15.675  5000  5008 I ohit.share_scan: Waiting for a blocking GC ObjectsAllocated
+  log: 12-05 03:18:17.697  5000  6594 I OpenGLRenderer: Davey! duration=869ms; Flags=0, FrameTimelineVsyncId=28266, IntendedVsync=286830366872, Vsync=287263700188, InputEventId=0, HandleInputStart=287265762703, AnimationStart=287265765201, PerformTraversalsStart=287266175130, DrawStart=287271809490, FrameDeadline=287297033520, FrameInterval=287263774470, FrameStartTime=16666666, SyncQueued=287278918394, SyncStart=287278940744, IssueDrawCommandsStart=287279155561, SwapBuffers=287540183895, FrameCompleted=287700163819, DequeueBufferDuration=3799, QueueBufferDuration=280844, GpuCompleted=287700163819, SwapBuffersCompleted=287687881976, DisplayPresentTime=0, CommandSubmissionCompleted=287540183895, 
+=== second scan (a scan kept, as after a live scan), app open, then away and back
+  sample r1: no main thread
+  sample r2: no main thread
+  sample r3: no main thread
+  sample r4: no main thread
+  sample r5: no main thread
+  sample r6: no main thread
+  sample r7: no main thread
+  sample r8: no main thread
+  sample r9: no main thread
+  sample r10: no main thread
+  sample r11: no main thread
+  sample r12: no main thread
+  sample r13: no main thread
+  sample r14: no main thread
+  sample r15: no main thread
+  sample r16: no main thread
+  sample r17: no main thread
+  sample r18: no main thread
+  sample r19: no main thread
+  sample r20: no main thread
+  sample r21: no main thread
+  sample r22: no main thread
+  sample r23: no main thread
+  sample r24: no main thread
+  sample r25: no main thread
+  sample r26: no main thread
+  sample r27: no main thread
+  sample r28: no main thread
+  sample r29: no main thread
+  sample r30: no main thread
+  sample r31: no main thread
+  sample r32: no main thread
+  sample r33: no main thread
+  sample r34: no main thread
+  sample r35: no main thread
+  sample r36: no main thread
+  sample r37: no main thread
+  sample r38: no main thread
+  sample r39: no main thread
+  sample r40: no main thread
+second scan done at sample 40
+  mem after-second:  Java Heap: 64752 85384
+  mem after-second:  Native Heap: 39200 40720
+  mem after-second:  Graphics: 0 0
+  mem after-second:  TOTAL PSS: 175486 TOTAL RSS: 250548 TOTAL SWAP PSS: 20149
+  log: 12-05 03:18:38.832  5000  5008 I ohit.share_scan: Waiting for a blocking GC ObjectsAllocated
+  log: 12-05 03:18:38.887  5000  5000 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+  log: 12-05 03:18:39.377  5000  7417 I OpenGLRenderer: Davey! duration=760ms; Flags=0, FrameTimelineVsyncId=30091, IntendedVsync=308497032672, Vsync=309030365984, InputEventId=0, HandleInputStart=309040581566, AnimationStart=309040585069, PerformTraversalsStart=309040627609, DrawStart=309048140117, FrameDeadline=309180365978, FrameInterval=309040026244, FrameStartTime=16666666, SyncQueued=309059487284, SyncStart=309138651436, IssueDrawCommandsStart=309139059706, SwapBuffers=309149290978, FrameCompleted=309336719207, DequeueBufferDuration=3299, QueueBufferDuration=202540, GpuCompleted=309336719207, SwapBuffersCompleted=309328931332, DisplayPresentTime=0, CommandSubmissionCompleted=309149290978, 
+  log: 12-05 03:18:45.278  5000  5000 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
+  log: 12-05 03:18:45.296  5000  5008 I ohit.share_scan: Waiting for a blocking GC ObjectsAllocated
+  log: 12-05 03:18:45.658  5000  6594 I OpenGLRenderer: Davey! duration=883ms; Flags=0, FrameTimelineVsyncId=30764, IntendedVsync=314763699088, Vsync=315430365728, InputEventId=0, HandleInputStart=315431695741, AnimationStart=315431698290, PerformTraversalsStart=315431726423, DrawStart=315436710000, FrameDeadline=315230365736, FrameInterval=315430981907, FrameStartTime=16666666, SyncQueued=315462691006, SyncStart=315462714442, IssueDrawCommandsStart=315463817798, SwapBuffers=315467176456, FrameCompleted=315647513099, DequeueBufferDuration=3263, QueueBufferDuration=257386, GpuCompleted=315647513099, SwapBuffersCompleted=315634628795, DisplayPresentTime=0, CommandSubmissionCompleted=315467176456, 
+  log: 12-05 03:18:48.028  1093  1093 I Choreographer: Skipped 61 frames!  The application may be doing too much work on its main thread.
+  log: 12-05 03:18:48.275  5000  5008 I ohit.share_scan: Waiting for a blocking GC ObjectsAllocated
+  log: 12-05 03:18:48.290  5000  5000 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+  log: 12-05 03:18:48.677  5000  7417 I OpenGLRenderer: Davey! duration=739ms; Flags=0, FrameTimelineVsyncId=31101, IntendedVsync=317930365628, Vsync=318430365608, InputEventId=0, HandleInputStart=318447151939, AnimationStart=318447156179, PerformTraversalsStart=318447282627, DrawStart=318455101410, FrameDeadline=318647032266, FrameInterval=318443182000, FrameStartTime=16666666, SyncQueued=318465940419, SyncStart=318610377640, IssueDrawCommandsStart=318611227318, SwapBuffers=318636937745, FrameCompleted=318814546264, DequeueBufferDuration=6079, QueueBufferDuration=427741, GpuCompleted=318814546264, SwapBuffersCompleted=318797578130, DisplayPresentTime=0, CommandSubmissionCompleted=318636937745, 
+  log: 12-05 03:18:51.203  5000  5008 I ohit.share_scan: Waiting for a blocking GC ObjectsAllocated
+  log: 12-05 03:19:00.771  5000  5008 I ohit.share_scan: Waiting for a blocking GC ObjectsAllocated
+  log: 12-05 03:19:13.420  5000  5008 I ohit.share_scan: Waiting for a blocking GC ObjectsAllocated
+  log: 12-05 03:19:22.584  5000  5008 I ohit.share_scan: Waiting for a blocking GC ObjectsAllocated
+  log: 12-05 03:19:26.154  1093  1093 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+  log: 12-05 03:19:26.520  1093  4888 I OpenGLRenderer: Davey! duration=894ms; Flags=0, FrameTimelineVsyncId=35608, IntendedVsync=355763697448, Vsync=356297030760, InputEventId=0, HandleInputStart=356306997249, AnimationStart=356306997626, PerformTraversalsStart=356307097173, DrawStart=356307146305, FrameDeadline=356347030758, FrameInterval=356306847809, FrameStartTime=16666666, SyncQueued=356307216120, SyncStart=356307263550, IssueDrawCommandsStart=356312943394, SwapBuffers=356349771656, FrameCompleted=356657990995, DequeueBufferDuration=2561, QueueBufferDuration=238568, GpuCompleted=356423662258, SwapBuffersCompleted=356657990995, DisplayPresentTime=0, CommandSubmissionCompleted=356349771656, 
+  log: 12-05 03:19:27.248  1766  1766 I Choreographer: Skipped 84 frames!  The application may be doing too much work on its main thread.
+  log: 12-05 03:19:27.449  1766  4814 I OpenGLRenderer: Davey! duration=1468ms; Flags=0, FrameTimelineVsyncId=35631, IntendedVsync=355997030772, Vsync=357397030716, InputEventId=0, HandleInputStart=357401326901, AnimationStart=357401327287, PerformTraversalsStart=357401327550, DrawStart=357449567255, FrameDeadline=356013697438, FrameInterval=357401066454, FrameStartTime=16666666, SyncQueued=357449984863, SyncStart=357450514894, IssueDrawCommandsStart=357450585378, SwapBuffers=357450699085, FrameCompleted=357465602991, DequeueBufferDuration=4968, QueueBufferDuration=227148, GpuCompleted=357465540609, SwapBuffersCompleted=357465602991, DisplayPresentTime=1174, CommandSubmissionCompleted=357450699085, 
+  log: 12-05 03:19:27.794  1093  1093 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+  log: 12-05 03:19:27.796  5000  6594 I OpenGLRenderer: Davey! duration=1111ms; Flags=0, FrameTimelineVsyncId=35724, IntendedVsync=356347030758, Vsync=356713697410, InputEventId=0, HandleInputStart=356718230577, AnimationStart=356718233314, PerformTraversalsStart=356750770710, DrawStart=356861763235, FrameDeadline=356713697410, FrameInterval=356718143019, FrameStartTime=16666666, SyncQueued=356991462708, SyncStart=356997156792, IssueDrawCommandsStart=357008526784, SwapBuffers=357186075264, FrameCompleted=357464133917, DequeueBufferDuration=2428, QueueBufferDuration=175746, GpuCompleted=357464133917, SwapBuffersCompleted=357423401491, DisplayPresentTime=0, CommandSubmissionCompleted=357186075264, 
+  log: 12-05 03:19:28.277  1093  1118 I OpenGLRenderer: Davey! duration=785ms; Flags=0, FrameTimelineVsyncId=35833, IntendedVsync=356997030732, Vsync=357247030722, InputEventId=0, HandleInputStart=357261946636, AnimationStart=357261947258, PerformTraversalsStart=357262546607, DrawStart=357262610424, FrameDeadline=357897030696, FrameInterval=357261822996, FrameStartTime=16666666, SyncQueued=357262685462, SyncStart=357877678864, IssueDrawCommandsStart=357878929584, SwapBuffers=358295780250, FrameCompleted=358397194526, DequeueBufferDuration=9935652, QueueBufferDuration=407711, GpuCompleted=358397194526, SwapBuffersCompleted=358364482227, DisplayPresentTime=0, CommandSubmissionCompleted=358295780250, 
+  log: 12-05 03:19:28.317  1093  1118 I OpenGLRenderer: Davey! duration=767ms; Flags=0, FrameTimelineVsyncId=35920, IntendedVsync=357297030720, Vsync=357930364028, InputEventId=0, HandleInputStart=357964202090, AnimationStart=357964202553, PerformTraversalsStart=357965275328, DrawStart=357965393222, FrameDeadline=358430364008, FrameInterval=357946552546, FrameStartTime=16666666, SyncQueued=357965694348, SyncStart=358364550175, IssueDrawCommandsStart=358365296195, SwapBuffers=358429845915, FrameCompleted=358463451060, DequeueBufferDuration=1991, QueueBufferDuration=115320, GpuCompleted=358463451060, SwapBuffersCompleted=358445649124, DisplayPresentTime=0, CommandSubmissionCompleted=358429845915, 
+  log: 12-05 03:19:28.329  5000  6594 I OpenGLRenderer: Davey! duration=1161ms; Flags=0, FrameTimelineVsyncId=35759, IntendedVsync=356863697404, Vsync=357097030728, InputEventId=0, HandleInputStart=357108458098, AnimationStart=357108461923, PerformTraversalsStart=357108497272, DrawStart=357154513040, FrameDeadline=357497030712, FrameInterval=357103985384, FrameStartTime=16666666, SyncQueued=357185014317, SyncStart=357423462728, IssueDrawCommandsStart=357428711513, SwapBuffers=357949015069, FrameCompleted=358263793796, DequeueBufferDuration=2378, QueueBufferDuration=217381, GpuCompleted=358263793796, SwapBuffersCompleted=358231249554, DisplayPresentTime=0, CommandSubmissionCompleted=357949015069, 
+  log: 12-05 03:19:28.399  5000  5000 I Choreographer: Skipped 48 frames!  The application may be doing too much work on its main thread.
+  log: 12-05 03:19:28.661  5000  6594 I OpenGLRenderer: Davey! duration=1065ms; Flags=0, FrameTimelineVsyncId=35869, IntendedVsync=357163697392, Vsync=357480364046, InputEventId=0, HandleInputStart=357556716639, AnimationStart=357556721372, PerformTraversalsStart=357556848460, DrawStart=357739932804, FrameDeadline=358297030680, FrameInterval=357492682081, FrameStartTime=16666666, SyncQueued=357747385329, SyncStart=358231435571, IssueDrawCommandsStart=358240291924, SwapBuffers=358478495203, FrameCompleted=358713574865, DequeueBufferDuration=2990, QueueBufferDuration=223918, GpuCompleted=358713403648, SwapBuffersCompleted=358713574865, DisplayPresentTime=0, CommandSubmissionCompleted=358478495203, 
+  log: 12-05 03:19:28.976  5000  6594 I OpenGLRenderer: Davey! duration=1329ms; Flags=0, FrameTimelineVsyncId=35990, IntendedVsync=357747030702, Vsync=358547030670, InputEventId=0, HandleInputStart=358562524577, AnimationStart=358562529898, PerformTraversalsStart=358562649777, DrawStart=358654223647, FrameDeadline=358730363996, FrameInterval=358551516149, FrameStartTime=16666666, SyncQueued=358717074897, SyncStart=358717099991, IssueDrawCommandsStart=358717371526, SwapBuffers=358813497374, FrameCompleted=359076950205, DequeueBufferDuration=2263, QueueBufferDuration=106236, GpuCompleted=359076904673, SwapBuffersCompleted=359076950205, DisplayPresentTime=0, CommandSubmissionCompleted=358813497374, 
+  log: 12-05 03:19:30.869  5000  6594 I OpenGLRenderer: Davey! duration=708ms; Flags=0, FrameTimelineVsyncId=36463, IntendedVsync=360147030606, Vsync=360630363920, InputEventId=0, HandleInputStart=360638059869, AnimationStart=360638062740, PerformTraversalsStart=360639567953, DrawStart=360643479622, FrameDeadline=360647030586, FrameInterval=360637961701, FrameStartTime=16666666, SyncQueued=360664623467, SyncStart=360666226081, IssueDrawCommandsStart=360666685117, SwapBuffers=360676043607, FrameCompleted=360857519687, DequeueBufferDuration=27835, QueueBufferDuration=6734552, GpuCompleted=360857418847, SwapBuffersCompleted=360857519687, DisplayPresentTime=0, CommandSubmissionCompleted=360676043607, 
+  log: 12-05 03:21:42.969  5000  5008 I ohit.share_scan: Waiting for a blocking GC ObjectsAllocated
+  log: 12-05 03:23:28.458  5000  5008 I ohit.share_scan: Waiting for a blocking GC ObjectsAllocated
+  log: 12-05 03:23:58.189  5000  5008 I ohit.share_scan: Waiting for a blocking GC ObjectsAllocated
+done
