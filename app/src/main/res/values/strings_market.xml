@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- बाज़ार screen (MarketActivity) and its ways in -->
+    <string name="mode_market">बाज़ार</string>
+    <string name="mk_title">बाज़ार · F&amp;O</string>
+    <string name="mk_switch_market">बाज़ार</string>
+    <string name="mk_switch_boards">Bullish/Bearish</string>
+    <string name="mk_lagging">LAGGING SECTOR</string>
+    <string name="mk_leading">LEADING SECTOR</string>
+    <string name="mk_bullish">▲ BULLISH</string>
+    <string name="mk_bearish">▼ BEARISH</string>
+    <string name="mk_buyers">खरीदार ➜</string>
+    <string name="mk_sellers">बेचने वाले ➜</string>
+    <string name="mk_flow_counting">खरीदार/बेचने वाले: गिन रहा हूँ…</string>
+    <string name="mk_flow_quiet">खरीदार/बेचने वाले: अभी कोई साफ़ झुकाव नहीं</string>
+    <string name="mk_reading_lines">आज की lines: %1$d में से %2$d पढ़ीं…</string>
+    <string name="mk_strip_desc">बाज़ार: %1$d शेयर ऊपर, %2$d नीचे। पूरा बाज़ार खोलने के लिए छुएँ</string>
+    <string name="mk_swarm_desc">बाज़ार: %1$d शेयर ऊपर, %2$d नीचे</string>
+    <string name="mk_no_scan">पहले एक scan करें: बाज़ार F&amp;O शेयर उसी scan से लेता है</string>
+    <string name="mk_lines_desc">हर F&amp;O शेयर की आज की चाल की lines, %1$d शेयर</string>
+    <string name="mk_breadth_desc">%1$d%% शेयर ऊपर</string>
+    <string name="mk_sector_desc">%1$s, %2$s, %3$d ऊपर, %4$d नीचे</string>
+    <string name="mk_sector_buying">, खरीदारी</string>
+    <string name="mk_sector_selling">, बिकवाली</string>
+</resources>

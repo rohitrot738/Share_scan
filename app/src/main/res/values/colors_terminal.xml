@@ -10,4 +10,6 @@
     <color name="terminal_amber">#FFB020</color>
     <color name="terminal_text">#E6EDF3</color>
     <color name="terminal_muted">#7D8B99</color>
+    <!-- बाज़ार: the 0% and Nifty 50 lines. -->
+    <color name="terminal_blue">#3D7BFF</color>
 </resources>
