@@ -19,6 +19,18 @@ class LiveQuotesTest {
     }
 
     @Test
+    fun theDaysHighAndLowComeWithTheQuoteWhenYahooGivesThem() {
+        // Spark's meta as Yahoo gave it on 4 Dec 2026 (the Order Block screen's probe).
+        val quote = LiveQuotes.parse(chart("""{"regularMarketPrice":1126.9,"chartPreviousClose":1116.0,"regularMarketTime":1796378321,""" +
+            """"regularMarketDayHigh":1135.0,"regularMarketDayLow":1106.8}"""))!!
+        assertEquals(1135.0, quote.dayHigh!!, 0.0)
+        assertEquals(1106.8, quote.dayLow!!, 0.0)
+        val bare = LiveQuotes.parse(chart("""{"regularMarketPrice":101.0,"chartPreviousClose":100.0,"regularMarketTime":1796443200}"""))!!
+        assertNull(bare.dayHigh)
+        assertNull(bare.dayLow)
+    }
+
+    @Test
     fun theSessionsPreviousCloseStandsInWhenTheChartHasNone() {
         val quote = LiveQuotes.parse(chart("""{"regularMarketPrice":101.0,"previousClose":100.0,"regularMarketTime":1796443200}"""))
         assertEquals(100.0, quote!!.previousClose, 0.0)

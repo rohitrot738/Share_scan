@@ -3,8 +3,17 @@ package com.rohit.share_scan
 import org.json.JSONObject
 import java.net.URLEncoder
 
-/** A share's latest price from Yahoo, the session's previous close, and when the price was made ([at], epoch millis). */
-data class LiveQuote(val price: Double, val previousClose: Double, val at: Long) {
+/**
+ * A share's latest price from Yahoo, the session's previous close, and when the price was made ([at], epoch millis);
+ * with the session's high and low so far when Yahoo gives them (the Order Block screen's boards).
+ */
+data class LiveQuote(
+    val price: Double,
+    val previousClose: Double,
+    val at: Long,
+    val dayHigh: Double? = null,
+    val dayLow: Double? = null,
+) {
     /** Today's move, in percent of the previous close. */
     val change: Double get() = (price / previousClose - 1.0) * 100.0
 }
@@ -57,7 +66,7 @@ object LiveQuotes {
         val price = positive("regularMarketPrice") ?: return null
         val close = positive("chartPreviousClose") ?: positive("previousClose") ?: return null
         val at = meta.optLong("regularMarketTime").takeIf { it > 0L } ?: return null
-        return LiveQuote(price, close, at * 1000L)
+        return LiveQuote(price, close, at * 1000L, positive("regularMarketDayHigh"), positive("regularMarketDayLow"))
     }
 
     fun isFresh(quote: LiveQuote, now: Long): Boolean = now - quote.at < FRESH_MS
