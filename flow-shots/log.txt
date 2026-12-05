@@ -1,0 +1,67 @@
+Performing Streamed Install
+Success
+=== a scan
+tapped startButton
+scan done after ~70s
+=== a share's detail, its Order Flow tab
+tapped symbol
+  | NSE · EQUITY
+  | FLUOROCHEM
+  | Gujarat Fluorochemicals · Chemicals
+  | ₹5,180.30
+  | ▲ 3.98% आज · ▲ 7.37% 5D
+  | STRONG
+tapped Order Flow
+  | NSE · EQUITY
+  | FLUOROCHEM
+  | Gujarat Fluorochemicals · Chemicals
+  | ₹5,180.30
+  | ▲ 3.98% आज · ▲ 7.37% 5D
+  | STRONG
+  | 93.4 / 100
+  | जानकारी
+  | खबरें · 17
+  | Order Flow
+  | FLUOROCHEM · Order Flow
+  | अनुमान: Yahoo की 1-minute candles से बना, असली exchange order flow नहीं
+  | 1 मिनट
+  | 3 मिनट
+  | 5 मिनट
+  | 15 मिनट
+  | 15:25 की candle · Volume 12.6K · Delta +5.6K · Cum Δ +40.1K · POC ₹5192.00
+  | ये सिर्फ़ price-volume पर आधारित अनुमान हैं — निवेश सलाह नहीं।
+  | Groww
+  | Angel One
+  | Zerodha
+  | TradingView पर चार्ट
+shot 01-tab
+=== the chart in view
+shot 02-chart
+shot 03-notes
+  | NSE · EQUITY
+  | FLUOROCHEM
+  | Gujarat Fluorochemicals · Chemicals
+  | ₹5,180.30
+  | ▲ 3.98% आज · ▲ 7.37% 5D
+  | STRONG
+  | 93.4 / 100
+  | जानकारी
+  | खबरें · 17
+  | Order Flow
+  | ये सिर्फ़ price-volume पर आधारित अनुमान हैं — निवेश सलाह नहीं।
+  | Groww
+  | Angel One
+  | Zerodha
+  | TradingView पर चार्ट
+=== 15 minutes, then 1 minute (the tab tapped again goes back to its top)
+tapped Order Flow
+tapped 15 मिनट
+  | 15:15 की candle · Volume 22.0K · Delta +8.0K · Cum Δ +40.1K · POC ₹5175.00
+shot 04-fifteen
+tapped Order Flow
+tapped 1 मिनट
+  | 15:29 की candle · Volume 880 · Delta +110 · Cum Δ +40.1K · POC ₹5190.00
+shot 05-one
+=== older candles: the chart dragged right
+shot 06-older
+done
