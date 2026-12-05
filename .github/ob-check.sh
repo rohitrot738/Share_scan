@@ -11,6 +11,9 @@ LOG="$OUT/log.txt"
 : > "$LOG"
 adb root > /dev/null 2>&1; sleep 3
 adb shell svc power stayon true
+# Another app's "isn't responding" box (the launcher, slow under a scan on swiftshader) covered the app for the whole
+# first run; system error boxes are hidden, and the app's own ANRs are read from the events log at the end.
+adb shell settings put global hide_error_dialogs 1
 
 dump() {
   adb shell rm -f /sdcard/ui.xml
@@ -88,7 +91,7 @@ unstall() {
     else
       echo "  another app isn't responding" >> "$LOG"
     fi
-    local xy; xy=$(center text "Wait") && adb shell input tap $xy
+    local xy; xy=$(center text "Close app") && adb shell input tap $xy || { xy=$(center text "Wait") && adb shell input tap $xy; }
     sleep 3
   done
 }
@@ -134,16 +137,17 @@ echo "=== Fri 4 Dec 2026 11:00 IST" | tee -a "$LOG"
 adb shell date -u 120405302026.00 > /dev/null
 adb install -r app.apk | tail -1 >> "$LOG"
 adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS
-APPUID=$(adb shell dumpsys package "$PKG" | grep -m1 -oE 'userId=[0-9]+' | cut -d= -f2)
+APPUID=$(adb shell pm list packages -U "$PKG" | grep -m1 -oE 'uid:[0-9]+' | cut -d: -f2)
 echo "  app uid: $APPUID" >> "$LOG"
 adb shell am start -W -n "$PKG/.MainActivity" > /dev/null; sleep 15
 unstall
 adb exec-out screencap -p > "$OUT/00-start.png"
 center id startButton > /dev/null && tap id startButton
 done1=0
-for i in $(seq 1 90); do
-  sleep 10; unstall
-  center text "दोबारा स्कैन करें" > /dev/null && { echo "  scan done after ~$((i * 10))s" >> "$LOG"; done1=1; break; }
+scan_start=$(date +%s)
+while [ $(( $(date +%s) - scan_start )) -lt 2700 ]; do
+  sleep 15; unstall
+  center text "दोबारा स्कैन करें" > /dev/null && { echo "  scan done after ~$(( $(date +%s) - scan_start ))s" >> "$LOG"; done1=1; break; }
 done
 [ "$done1" = 1 ] || echo "  the scan did not finish" | tee -a "$LOG"
 sleep 5; note; adb logcat -c
@@ -231,4 +235,6 @@ a4=$(appbytes)
 echo "  2 minutes in the background: app $(( a4 - a3 )) B" >> "$LOG"
 note; frames
 echo "  'isn't responding' boxes: $(grep -c FINDING "$LOG")" >> "$LOG"
+echo "  the app's ANRs in the events log: $(adb logcat -d -b events | grep -c "am_anr.*$PKG")" >> "$LOG"
+adb logcat -d -b events | grep "am_anr" | head -5 | sed 's/^/    /' >> "$LOG"
 echo "done" | tee -a "$LOG"
