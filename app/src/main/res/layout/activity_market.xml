@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- बाज़ार (MarketActivity), always landscape: the swarm strip on top; below it the breadth bar, the sector cards and
+     every share's line into the now-line and its bars. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/terminal_bg">
+
+    <com.rohit.share_scan.TerminalGridView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:id="@+id/content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="2dp"
+            android:paddingEnd="12dp">
+
+            <ImageButton
+                android:id="@+id/back"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/ob_back"
+                android:src="@drawable/ic_arrow_back"
+                app:tint="@color/terminal_text" />
+
+            <TextView
+                android:id="@+id/title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/space_grotesk"
+                android:text="@string/mk_title"
+                android:textColor="@color/terminal_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <include
+                android:id="@+id/switcher"
+                layout="@layout/view_ob_switch"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp" />
+
+            <LinearLayout
+                android:id="@+id/liveRow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <com.rohit.share_scan.LiveBarView
+                    android:id="@+id/liveBar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+
+                <TextView
+                    android:id="@+id/asOf"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:fontFamily="@font/jetbrains_mono"
+                    android:fontFeatureSettings="tnum"
+                    android:textColor="@color/terminal_muted"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/flow"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:fontFamily="@font/mukta"
+                android:gravity="end"
+                android:maxLines="1"
+                android:textColor="@color/terminal_muted"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/mukta"
+            android:paddingHorizontal="16dp"
+            android:paddingBottom="2dp"
+            android:textColor="@color/terminal_muted"
+            android:textSize="12sp"
+            android:visibility="gone" />
+
+        <com.rohit.share_scan.MarketStripView
+            android:id="@+id/strip"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="3"
+            android:paddingHorizontal="8dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="7"
+            android:orientation="horizontal"
+            android:paddingStart="8dp"
+            android:paddingEnd="4dp"
+            android:paddingBottom="6dp">
+
+            <com.rohit.share_scan.BreadthBarView
+                android:id="@+id/breadth"
+                android:layout_width="5dp"
+                android:layout_height="match_parent"
+                android:layout_marginVertical="6dp"
+                android:layout_marginEnd="6dp" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/sectors"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="27"
+                android:clipToPadding="false"
+                android:paddingVertical="3dp"
+                android:scrollbars="none" />
+
+            <com.rohit.share_scan.MarketLinesView
+                android:id="@+id/lines"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="6dp"
+                android:layout_weight="73" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

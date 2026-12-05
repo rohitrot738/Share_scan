@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- बाज़ार | Bullish/Bearish: on the बाज़ार screen and the Order Block screen, the side shown is picked. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_switch_track"
+    android:orientation="horizontal"
+    android:padding="2dp">
+
+    <TextView
+        android:id="@+id/switchMarket"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:fontFamily="@font/space_grotesk"
+        android:gravity="center"
+        android:minHeight="32dp"
+        android:paddingHorizontal="12dp"
+        android:text="@string/mk_switch_market"
+        android:textColor="@color/terminal_muted"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/switchBoards"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:fontFamily="@font/space_grotesk"
+        android:gravity="center"
+        android:minHeight="32dp"
+        android:paddingHorizontal="12dp"
+        android:text="@string/mk_switch_boards"
+        android:textColor="@color/terminal_muted"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+</LinearLayout>

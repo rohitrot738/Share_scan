@@ -1,6 +1,7 @@
 package com.rohit.share_scan
 
 import android.content.Context
+import android.content.Intent
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
@@ -29,10 +30,11 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 /**
- * The Order Block screen, opened from the main screen's third chip: Bullish and Bearish boards of the F&O shares
- * ([OrderBlockFeed]), re-ranked every minute while the screen is started in market hours, with the LIVE bar filling
- * towards the next round. With the market closed the boards are built once from the last session and nothing moves.
- * A tap on a row opens its chart ([OrderBlockChartSheet]).
+ * The Order Block screen, opened from the main screen's third chip or बाज़ार's switch: Bullish and Bearish boards of the
+ * F&O shares ([OrderBlockFeed]), re-ranked every minute while the screen is started in market hours, with the LIVE bar
+ * filling towards the next round, and above them the whole market in brief ([MarketStripView], a tap opens बाज़ार).
+ * With the market closed the boards are built once from the last session and nothing moves. A tap on a row opens its
+ * chart ([OrderBlockChartSheet]).
  */
 class OrderBlockActivity : AppCompatActivity() {
     private lateinit var ui: ActivityOrderBlockBinding
@@ -53,6 +55,10 @@ class OrderBlockActivity : AppCompatActivity() {
             insets
         }
         ui.back.setOnClickListener { finish() }
+        ui.switcher.pick(market = false)
+        ui.switcher.switchMarket.setOnClickListener { openMarket() }
+        ui.strip.compact = true
+        ui.stripCard.setOnClickListener { openMarket() }
         ui.bullishList.layoutManager = LinearLayoutManager(this)
         ui.bullishList.adapter = bullish
         ui.bullishList.itemAnimator = OrderBlockBoardAdapter.BoardItemAnimator()
@@ -80,6 +86,7 @@ class OrderBlockActivity : AppCompatActivity() {
                     return
                 }
                 show(loaded, open = MarketClock.isOpen(MarketClock.now()))
+                showStrip(running = false)
                 while (true) {
                     val open = MarketClock.isOpen(MarketClock.now())
                     if (open && feed.needsReading()) feed.load { _, _ -> }
@@ -89,6 +96,7 @@ class OrderBlockActivity : AppCompatActivity() {
                         return
                     }
                     show(state, open)
+                    showStrip(running = open)
                     if (!open) break
                     ui.liveBar.restart(REFRESH_MS)
                     bullish.live = true
@@ -98,12 +106,32 @@ class OrderBlockActivity : AppCompatActivity() {
                 ui.liveBar.stop()
                 bullish.live = false
                 bearish.live = false
+                ui.strip.running = false
                 while (!MarketClock.isOpen(MarketClock.now())) delay(CLOSED_CHECK_MS)
             }
         } finally {
             ui.liveBar.stop()
             bullish.live = false
             bearish.live = false
+            ui.strip.running = false
+        }
+    }
+
+    /** The market in brief above the boards, from the same feed (no requests of its own); hidden while it has no share. */
+    private suspend fun showStrip(running: Boolean) {
+        val market = feed.market()
+        ui.stripCard.isVisible = market.shares.isNotEmpty()
+        ui.strip.setSnapshot(market)
+        ui.strip.running = running
+        ui.stripCard.contentDescription = getString(R.string.mk_strip_desc, market.bullish, market.bearish)
+    }
+
+    /** बाज़ार: back to it when it opened this screen, else a new one that comes back here. */
+    private fun openMarket() {
+        if (intent.getBooleanExtra(EXTRA_FROM_MARKET, false)) {
+            finish()
+        } else {
+            startActivity(Intent(this, MarketActivity::class.java).putExtra(MarketActivity.EXTRA_FROM_BOARDS, true))
         }
     }
 
@@ -115,6 +143,7 @@ class OrderBlockActivity : AppCompatActivity() {
     private fun showNoScan() {
         board = null
         ui.liveRow.isVisible = false
+        ui.stripCard.isVisible = false
         ui.status.isVisible = true
         ui.status.text = getString(R.string.ob_no_scan)
         ui.footer.text = ""
@@ -164,6 +193,9 @@ class OrderBlockActivity : AppCompatActivity() {
     }
 
     companion object {
+        /** Set when बाज़ार opened this screen: its switch then goes back instead of opening another. */
+        const val EXTRA_FROM_MARKET = "com.rohit.share_scan.FROM_MARKET"
+
         /** A round a minute: the boards' refresh and the LIVE bar's fill. */
         private const val REFRESH_MS = 60_000L
 

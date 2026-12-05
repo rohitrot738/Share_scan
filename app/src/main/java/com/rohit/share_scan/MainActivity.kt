@@ -1074,6 +1074,7 @@ class MainActivity : AppCompatActivity() {
         ui.modeBreakout.setOnClickListener { scan.setScanMode(ScanMode.BREAKOUT) }
         ui.modeSupport.setOnClickListener { scan.setScanMode(ScanMode.SUPPORT) }
         ui.modeOrderBlock.setOnClickListener { startActivity(Intent(this, OrderBlockActivity::class.java)) }
+        ui.modeMarket.setOnClickListener { startActivity(Intent(this, MarketActivity::class.java)) }
         // The Support scan's reach: any distance above the floor, or within a few percent of it.
         for (reach in SUPPORT_REACHES) {
             val chip = layoutInflater.inflate(R.layout.chip_choice, ui.supportReachChips, false) as Chip

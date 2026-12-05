@@ -45,30 +45,49 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
+        <!-- बाज़ार | Bullish/Bearish on the left, the LIVE bar on the right. -->
         <LinearLayout
-            android:id="@+id/liveRow"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingHorizontal="16dp"
-            android:paddingBottom="4dp"
-            android:visibility="gone">
+            android:paddingHorizontal="12dp"
+            android:paddingBottom="6dp">
 
-            <com.rohit.share_scan.LiveBarView
-                android:id="@+id/liveBar"
+            <include
+                android:id="@+id/switcher"
+                layout="@layout/view_ob_switch"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content" />
 
-            <TextView
-                android:id="@+id/asOf"
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <LinearLayout
+                android:id="@+id/liveRow"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:fontFamily="@font/jetbrains_mono"
-                android:fontFeatureSettings="tnum"
-                android:textColor="@color/terminal_muted"
-                android:textSize="11sp" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <com.rohit.share_scan.LiveBarView
+                    android:id="@+id/liveBar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+
+                <TextView
+                    android:id="@+id/asOf"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:fontFamily="@font/jetbrains_mono"
+                    android:fontFeatureSettings="tnum"
+                    android:textColor="@color/terminal_muted"
+                    android:textSize="11sp" />
+            </LinearLayout>
         </LinearLayout>
 
         <TextView
@@ -80,6 +99,26 @@
             android:paddingBottom="6dp"
             android:textColor="@color/terminal_muted"
             android:textSize="13sp" />
+
+        <!-- The whole market in brief (swarm, counts, leading and lagging sector); a tap opens बाज़ार. -->
+        <FrameLayout
+            android:id="@+id/stripCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="8dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_terminal_card"
+            android:foreground="?attr/selectableItemBackground"
+            android:visibility="gone">
+
+            <com.rohit.share_scan.MarketStripView
+                android:id="@+id/strip"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="no"
+                android:paddingHorizontal="4dp"
+                android:paddingVertical="2dp" />
+        </FrameLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
