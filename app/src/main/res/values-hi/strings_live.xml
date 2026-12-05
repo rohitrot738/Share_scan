@@ -120,5 +120,10 @@
     <string name="orderflow_chart_note">हर कैंडल के बाएँ लाल खाने Bid पर हुई बिक्री, दाएँ हरे खाने Ask पर हुई ख़रीद (इम्पोर्ट की गई फ़ाइल के सौदे); रंग जितना गहरा, वॉल्यूम उतना ज़्यादा। पीला डिब्बा POC है। ऊपर Vol, Δ और Cum Δ।</string>
     <string name="orderflow_scanner_source">रैंकिंग सिर्फ़ इम्पोर्ट की गई file के शेयरों और उनके आख़िरी 1-minute bar की है; यह सभी NSE शेयरों का live scan नहीं है।</string>
     <string name="orderflow_import_error">CSV इम्पोर्ट नहीं हुई: %1$s</string>
+    <string name="detail_chart_today">आज</string>
+    <string name="detail_chart_months">3 महीने</string>
+    <string name="detail_chart_today_period">आज %1$s</string>
+    <string name="detail_chart_previous_close">पिछला बंद %1$s</string>
+    <string name="detail_live_at">%1$s · लाइव %2$s</string>
 
 </resources>
