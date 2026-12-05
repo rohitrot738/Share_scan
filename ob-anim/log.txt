@@ -1,0 +1,21 @@
+  animator_duration_scale: 1
+=== Fri 4 Dec 2026 11:00 IST
+Success
+  scan done after ~335s
+--- the boards, opened and then live
+  tapped Order Block
+  footer: Choppy: 63 शेयर · F&O: 216 में से 213 के भाव मिले
+--- the first Bullish row's chart
+  tapped the first row
+  header: PETRONET 345.00 #1 Bullish
+  HANG NOTE:
+    Stuck 4s · RUNNABLE · Java heap 23/192 MB · native 37 MB
+      at android.graphics.HardwareRenderer.nSetStopped(Native Method)
+      at android.graphics.HardwareRenderer.setStopped(HardwareRenderer.java:525)
+      at android.view.ViewRootImpl.performDraw(ViewRootImpl.java:4676)
+      at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:3822)
+      at android.view.ViewRootImpl.doTraversal(ViewRootImpl.java:2465)
+      at android.view.ViewRootImpl$TraversalRunnable.run(ViewRootImpl.java:9305)
+      at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1339)
+  most frames skipped at once: 362
+done
