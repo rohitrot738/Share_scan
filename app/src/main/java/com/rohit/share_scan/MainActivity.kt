@@ -48,6 +48,8 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.withStarted
 import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.SimpleItemAnimator
 import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.bottomsheet.BottomSheetBehavior
@@ -92,6 +94,7 @@ class MainActivity : AppCompatActivity() {
     /** The product the list's product chip shows, so its picture is set once per product. */
     private var shownProductChip: String? = null
     private var shownWatchlist: Set<String>? = null
+    private var shownQuotes: Map<String, LiveQuote>? = null
     private var shownCr360: Cr360Book? = null
     private val closeSearchOnBack = object : OnBackPressedCallback(false) {
         override fun handleOnBackPressed() = closeSearch()
@@ -282,6 +285,7 @@ class MainActivity : AppCompatActivity() {
                 launch { updates.offer.collect { renderUpdate(it) } }
                 launch { updates.installRequests.collect { install(it) } }
                 launch { updates.checkResults.collect { showUpdateCheck(it) } }
+                launch { pollQuotes() }
                 launch {
                     // Keeps the elapsed-time clock in the hero card ticking during a scan, and the market's state
                     // (LIVE or closed) current while the screen is up.
@@ -294,6 +298,45 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         }
+    }
+
+    /**
+     * Live prices while the screen is up ([LiveQuotes]): every [LIVE_LIST_MS] in market hours, the shares on the screen
+     * and the watchlist's, unless a scan is bringing fresh prices of its own. Out of market hours it asks for nothing
+     * and only lets the last prices go stale. Ends with the screen ([repeatOnLifecycle]).
+     */
+    private suspend fun pollQuotes() {
+        while (true) {
+            val state = scan.uiState.value
+            val now = System.currentTimeMillis()
+            if (MarketClock.isOpen(MarketClock.now(now)) && !state.isRunning && state.results.isNotEmpty()) {
+                val rows = (state.results + state.watchExtras).associateBy { it.symbol }
+                val symbols = LiveQuotes.pick(visibleSymbols(), state.watchlist)
+                val fresh = withContext(Dispatchers.IO) {
+                    symbols.mapNotNull { symbol ->
+                        val stock = rows[symbol] ?: return@mapNotNull null
+                        runCatching { IntradayRepository.quote(stock) }.getOrNull()?.let { symbol to it }
+                    }.toMap()
+                }
+                scan.putQuotes(fresh)
+            } else {
+                scan.putQuotes(emptyMap(), now)
+            }
+            // Just opened, the kept scan still on its way from disk: ask again as soon as it is in.
+            val waiting = state.results.isEmpty() && state.reading
+            delay(if (waiting && MarketClock.isOpen(MarketClock.now(now))) LIVE_FIRST_MS else LIVE_LIST_MS)
+        }
+    }
+
+    /** The symbols of the cards on the screen now. */
+    private fun visibleSymbols(): List<String> {
+        val manager = ui.results.layoutManager as? LinearLayoutManager ?: return emptyList()
+        val first = manager.findFirstVisibleItemPosition()
+        val last = manager.findLastVisibleItemPosition()
+        val rows = adapter.currentList
+        // Not laid out yet (the first round after opening): the top cards, which are the ones about to show.
+        if (first == RecyclerView.NO_POSITION || last < first) return rows.take(FIRST_CARDS).map { it.stock.symbol }
+        return (first..last).mapNotNull { rows.getOrNull(it)?.stock?.symbol }
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -493,7 +536,9 @@ class MainActivity : AppCompatActivity() {
         val phase = MarketClock.phase(now)
         val open = phase == MarketClock.Phase.OPEN
         val today = state.savedAt > 0 && MarketClock.now(state.savedAt).toLocalDate() == now.toLocalDate()
+        val quoted = state.quotes.values.filter { LiveQuotes.isFresh(it, now.toInstant().toEpochMilli()) }.maxOfOrNull { it.at }
         val market = when {
+            open && quoted != null -> getString(R.string.hero_live, clockTime(quoted))
             open && state.live && today -> getString(R.string.hero_live, clockTime(state.savedAt))
             open -> getString(R.string.hero_open)
             phase == MarketClock.Phase.BEFORE_OPEN -> getString(R.string.hero_before_open)
@@ -858,7 +903,10 @@ class MainActivity : AppCompatActivity() {
             state.scanMode != shownScanMode || state.supportReach != shownSupportReach || state.query != shownQuery ||
             state.product != shownProduct || (freshCr360 && (state.sort == SortMode.CR360 || state.product != null)) ||
             (freshMoney && state.activeFilters.bigMoney != ScanFilters.BigMoney.ALL)
+        // Live prices only redraw the cards whose price moved: no jump to the top, no animation, the same order.
+        fun live() = LiveQuotes.overlay(shown, state.quotes, System.currentTimeMillis())
         if (reorder || state.watchlist != shownWatchlist) {
+            shownQuotes = state.quotes
             val freshResults = state.results !== shownResults
             // Live mode's fresh prices arrive while the user may be reading: the list keeps its place for them.
             val quiet = freshResults && shownResults != null && state.autoResults &&
@@ -875,10 +923,13 @@ class MainActivity : AppCompatActivity() {
             shownQuery = state.query
             shownProduct = state.product
             shownWatchlist = state.watchlist
-            adapter.submitList(shown) {
+            adapter.submitList(live()) {
                 if (reorder && !quiet) ui.results.scrollToPosition(0)
                 if (freshResults && hasResults && !quiet) ui.results.scheduleLayoutAnimation()
             }
+        } else if (state.quotes !== shownQuotes) {
+            shownQuotes = state.quotes
+            adapter.submitList(live())
         }
     }
 
@@ -1543,6 +1594,15 @@ class MainActivity : AppCompatActivity() {
 
         /** How often, in seconds, the hero's market line is brought up to date when no scan runs. */
         const val MARKET_REFRESH_S = 30
+
+        /** How often the list's live prices are asked for ([pollQuotes]). */
+        const val LIVE_LIST_MS = 30_000L
+
+        /** How soon the first live prices are asked for once the kept scan is read after opening. */
+        const val LIVE_FIRST_MS = 2_000L
+
+        /** Cards asked for before the list is laid out. */
+        const val FIRST_CARDS = 8
         val CLOCK: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm", Locale.US)
         /** In the app's language ([dateLocale]) where it is used. */
         val DAY_TIME: DateTimeFormatter = DateTimeFormatter.ofPattern("EEE d MMM HH:mm")

@@ -41,6 +41,18 @@ class WatchlistSearchTest {
     }
 
     @Test
+    fun liveQuotesDoNotReorderOrRebuildTheList() {
+        val state = ScanUiState(results = results, filters = ScanFilters(limit = 0), sort = SortMode.TODAY)
+        val list = state.sortedResults
+        // INFY's live move would put it first if the list were sorted again; it is not: the quotes are only laid over.
+        val now = System.currentTimeMillis()
+        val live = state.copy(quotes = mapOf("INFY" to LiveQuote(1_800.0, 1_500.0, now)))
+        assertTrue(list === live.sortedResults)
+        assertEquals(list.map { it.stock.symbol }, live.sortedResults.map { it.stock.symbol })
+        assertEquals(1_800.0, LiveQuotes.overlay(live.sortedResults, live.quotes, now).first { it.stock.symbol == "INFY" }.stock.price, 0.0)
+    }
+
+    @Test
     fun defaultsLeaveTheListAsTheFilteredView() {
         val state = ScanUiState(results = results, filters = ScanFilters(limit = 0))
         assertEquals(state.visible, state.sortedResults)
