@@ -15,10 +15,12 @@ import java.time.LocalDate
 import java.util.concurrent.ConcurrentHashMap
 
 /**
- * The Order Block screen's data: the F&O shares ([FnoRepository]) of the kept scan (for their ATR14), each share's
- * opening read once per session ([IntradayRepository.day]), then a spark round per refresh
- * ([IntradayRepository.quotes]) merged in ([OrderBlockMerge]) and ranked ([OrderBlockBoard]). Only called while the
- * screen is started; every request goes through [IntradayRepository]'s paced, 429-aware gate.
+ * The Order Block and बाज़ार screens' data: the F&O shares ([FnoRepository]) of the kept scan (for their ATR14), each
+ * share's opening read once per session ([IntradayRepository.day]) for the boards, every share's day at 5-minute steps
+ * ([IntradayRepository.lines]) for बाज़ार's lines, then a spark round per refresh ([IntradayRepository.quotes]) merged
+ * in ([OrderBlockMerge]), ranked ([OrderBlockBoard]), added to the lines ([MarketSeries]) and counted for buyers and
+ * sellers ([MarketFlow]). One feed for the app's life ([shared]); only called while a screen is started; every request
+ * goes through [IntradayRepository]'s paced, 429-aware gate.
  */
 class OrderBlockFeed(context: Context) {
     sealed interface State {
@@ -41,6 +43,12 @@ class OrderBlockFeed(context: Context) {
     private val ranges = HashMap<String, OrderBlockMerge.DayRange>()
     private val quotes = HashMap<String, LiveQuote>()
     private var loadedOn: LocalDate? = null
+    private val lines = HashMap<String, MarketSeries.Line>()
+    private val flow = MarketFlow()
+    private var nifty: LiveQuote? = null
+    private val fine: Map<String, String> by lazy {
+        runCatching { FnoSectors.parse(app.assets.open(FnoSectors.ASSET).bufferedReader().use { it.readText() }) }.getOrDefault(emptyMap())
+    }
 
     /** Loads so far, so each one probes another share read on an earlier session ([OrderBlockMerge.reads]). */
     private var round = 0
@@ -54,17 +62,8 @@ class OrderBlockFeed(context: Context) {
      */
     suspend fun load(progress: suspend (done: Int, total: Int) -> Unit): State = lock.withLock {
         withContext(Dispatchers.IO) {
-            val scan = ScanEngine.loaded(app) ?: return@withContext State.NoScan
-            val fno = FnoRepository.symbols(app)
-            stocks = scan.output.results.filter { it.market == Market.NSE && it.symbol in fno }.associateBy { it.symbol }
-            if (stocks.isEmpty()) return@withContext State.NoScan
+            if (!prepareLocked()) return@withContext State.NoScan
             val today = MarketClock.now().toLocalDate()
-            if (loadedOn != today) {
-                openings.clear()
-                ranges.clear()
-                quotes.clear()
-                loadedOn = today
-            }
             val open = MarketClock.isOpen(MarketClock.now())
             val reads = OrderBlockMerge.reads(stocks.keys.toList(), openings, today, open, round++)
             var done = stocks.size - reads.unread.size - reads.rest.size - (if (reads.probe != null) 1 else 0)
@@ -91,6 +90,48 @@ class OrderBlockFeed(context: Context) {
         }
     }
 
+    /** The F&O shares of the kept scan; false when there is no scan or none of its shares is in F&O. */
+    suspend fun prepare(): Boolean = lock.withLock { withContext(Dispatchers.IO) { prepareLocked() } }
+
+    private fun prepareLocked(): Boolean {
+        val scan = ScanEngine.loaded(app) ?: return false
+        val fno = FnoRepository.symbols(app)
+        stocks = scan.output.results.filter { it.market == Market.NSE && it.symbol in fno }.associateBy { it.symbol }
+        if (stocks.isEmpty()) return false
+        val today = MarketClock.now().toLocalDate()
+        if (loadedOn != today) {
+            openings.clear()
+            ranges.clear()
+            quotes.clear()
+            lines.clear()
+            flow.clear()
+            nifty = null
+            loadedOn = today
+        }
+        return true
+    }
+
+    /**
+     * Every share's day at 5-minute steps for बाज़ार's lines, when none is read yet or, in market hours, the newest point
+     * is over ten minutes old ([MarketSeries.stale]): one spark request per ten shares, reporting progress.
+     */
+    suspend fun loadSeries(progress: suspend (done: Int, total: Int) -> Unit) = lock.withLock {
+        withContext(Dispatchers.IO) {
+            if (stocks.isEmpty()) return@withContext
+            val now = System.currentTimeMillis()
+            if (!MarketSeries.stale(lines, now / 1000L, MarketClock.isOpen(MarketClock.now()))) return@withContext
+            val byTicker = stocks.values.associateBy { IntradayRepository.ticker(it) }
+            var done = 0
+            progress(done, byTicker.size)
+            for (chunk in byTicker.keys.chunked(LiveQuotes.SPARK_SYMBOLS)) {
+                for ((ticker, line) in IntradayRepository.lines(chunk)) byTicker[ticker]?.let { lines[it.symbol] = line }
+                done += chunk.size
+                progress(done, byTicker.size)
+            }
+            if (nifty == null) nifty = IntradayRepository.indexQuote(NIFTY, QUOTE_MAX_AGE_MS)
+        }
+    }
+
     /** True when the market is open and an opening read is from an earlier session (the screen was open at 9:15). */
     fun needsReading(): Boolean {
         val now = MarketClock.now()
@@ -98,18 +139,43 @@ class OrderBlockFeed(context: Context) {
         return openings.values.any { OrderBlockMerge.stale(it, now.toLocalDate(), open) }
     }
 
-    /** One spark round for every share with an opening read, then the boards. */
+    /**
+     * One spark round for every F&O share and one for Nifty 50, then the boards: each price also grows its share's
+     * line ([MarketSeries.append]) and counts to buyers or sellers ([MarketFlow]).
+     */
     suspend fun refresh(): State = lock.withLock {
         withContext(Dispatchers.IO) {
             if (stocks.isEmpty()) return@withContext State.NoScan
-            val asked = stocks.values.filter { openings.containsKey(it.symbol) }
-            val fresh = IntradayRepository.quotes(asked, maxAgeMs = QUOTE_MAX_AGE_MS)
+            val fresh = IntradayRepository.quotes(stocks.values.toList(), maxAgeMs = QUOTE_MAX_AGE_MS)
             for ((symbol, quote) in fresh) {
                 quotes[symbol] = quote
+                lines[symbol]?.let { lines[symbol] = MarketSeries.append(it, quote.at / 1000L, quote.price) }
+                flow.take(symbol, quote.at, quote.price, quote.volume)
                 val date = openings[symbol]?.date ?: continue
                 ranges[symbol] = OrderBlockMerge.seen(ranges[symbol], quote.price, date)
             }
+            IntradayRepository.indexQuote(NIFTY, QUOTE_MAX_AGE_MS)?.let { nifty = it }
             rank()
+        }
+    }
+
+    /**
+     * बाज़ार at this moment ([MarketSnapshot]): each F&O share's move today from its latest quote, else its line, else
+     * its opening read (a share with none is left out), its sector name ([FnoSectors]) and its flow.
+     */
+    suspend fun market(): MarketSnapshot = lock.withLock {
+        withContext(Dispatchers.Default) {
+            val now = System.currentTimeMillis()
+            val shares = stocks.values.mapNotNull { stock ->
+                val symbol = stock.symbol
+                val line = lines[symbol]
+                val change = quotes[symbol]?.change
+                    ?: line?.let { MarketSeries.change(it) }
+                    ?: openings[symbol]?.let { (it.candle.close / it.previousClose - 1.0) * 100.0 }
+                    ?: return@mapNotNull null
+                MarketSnapshot.Share(symbol, FnoSectors.label(symbol, stock.sector, fine), change, line, flow.net(symbol, now))
+            }
+            MarketSnapshot.of(shares, nifty?.change, flow.ready())
         }
     }
 
@@ -130,6 +196,18 @@ class OrderBlockFeed(context: Context) {
     }
 
     companion object {
+        /** Nifty 50's Yahoo ticker: बाज़ार's second blue line. */
+        private const val NIFTY = "^NSEI"
+
+        /**
+         * One feed for the app's life, so what this session has read (about 200 opening reads, 22 line reads) is not
+         * read again when a screen is opened a second time, turned, or the other screen opened. Main thread only.
+         */
+        private var kept: OrderBlockFeed? = null
+
+        fun shared(context: Context): OrderBlockFeed =
+            kept ?: OrderBlockFeed(context.applicationContext).also { kept = it }
+
         /** Opening reads at once; [IntradayRepository]'s gate still paces them (about six a second). */
         private const val LANES = 4
 

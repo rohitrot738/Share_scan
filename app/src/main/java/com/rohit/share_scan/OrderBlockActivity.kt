@@ -36,7 +36,7 @@ import java.util.Locale
  */
 class OrderBlockActivity : AppCompatActivity() {
     private lateinit var ui: ActivityOrderBlockBinding
-    private val feed by lazy { shared(this) }
+    private val feed by lazy { OrderBlockFeed.shared(this) }
     private var stocks: Map<String, ScanResult> = emptyMap()
     private var board: OrderBlockBoard.Board? = null
     private val bullish = OrderBlockBoardAdapter(::open)
@@ -172,15 +172,6 @@ class OrderBlockActivity : AppCompatActivity() {
 
         private val CLOCK: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss", Locale.US)
         private val DAY: DateTimeFormatter = DateTimeFormatter.ofPattern("d MMM", Locale.ENGLISH)
-
-        /**
-         * One feed for the app's life, so the openings read this session (about 200 requests) are not read again
-         * when the screen is opened a second time or turned. Main thread only.
-         */
-        private var kept: OrderBlockFeed? = null
-
-        private fun shared(context: Context): OrderBlockFeed =
-            kept ?: OrderBlockFeed(context.applicationContext).also { kept = it }
     }
 }
 
