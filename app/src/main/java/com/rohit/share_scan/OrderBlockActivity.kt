@@ -57,8 +57,10 @@ class OrderBlockActivity : AppCompatActivity() {
         ui.back.setOnClickListener { finish() }
         ui.bullishList.layoutManager = LinearLayoutManager(this)
         ui.bullishList.adapter = bullish
+        ui.bullishList.itemAnimator = OrderBlockBoardAdapter.BoardItemAnimator()
         ui.bearishList.layoutManager = LinearLayoutManager(this)
         ui.bearishList.adapter = bearish
+        ui.bearishList.itemAnimator = OrderBlockBoardAdapter.BoardItemAnimator()
         ui.status.text = getString(R.string.ob_starting)
 
         lifecycleScope.launch {

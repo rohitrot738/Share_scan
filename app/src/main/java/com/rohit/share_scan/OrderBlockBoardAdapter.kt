@@ -9,6 +9,7 @@ import android.view.animation.DecelerateInterpolator
 import androidx.annotation.ColorInt
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
+import androidx.recyclerview.widget.DefaultItemAnimator
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
@@ -193,6 +194,17 @@ class OrderBlockBoardAdapter(private val onTap: (OrderBlockBoard.Entry) -> Unit)
                 addUpdateListener { flashBackground.setColor(ColorUtils.setAlphaComponent(color, it.animatedValue as Int)) }
                 start()
             }
+        }
+    }
+
+    /**
+     * The boards' item animator: rows slide to a new rank as usual, but a new row is left to its own rise-in
+     * ([Holder.bind]), which animates the same alpha and translation the default add would.
+     */
+    class BoardItemAnimator : DefaultItemAnimator() {
+        override fun animateAdd(holder: RecyclerView.ViewHolder): Boolean {
+            dispatchAddFinished(holder)
+            return false
         }
     }
 
