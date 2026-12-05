@@ -233,7 +233,7 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Which scan the screen shows: the main Breakout scan or the separate Support scan. -->
+        <!-- Which scan the screen shows: the main Breakout scan or the separate Support scan; Order Block opens its own screen. -->
         <HorizontalScrollView
             android:id="@+id/modeScroll"
             android:layout_width="match_parent"
@@ -271,6 +271,18 @@
                     android:layout_height="wrap_content"
                     android:text="@string/mode_support"
                     app:chipIcon="@drawable/ic_support"
+                    app:chipIconVisible="true"
+                    app:checkedIconVisible="false" />
+
+                <!-- Not a mode: opens the Order Block screen, leaving Breakout or Support picked. -->
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/modeOrderBlock"
+                    style="@style/ShareScanChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checkable="false"
+                    android:text="@string/mode_order_block"
+                    app:chipIcon="@drawable/ic_order_block"
                     app:chipIconVisible="true"
                     app:checkedIconVisible="false" />
             </com.google.android.material.chip.ChipGroup>

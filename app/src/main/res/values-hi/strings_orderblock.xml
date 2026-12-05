@@ -1,5 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Order Block screen (OrderBlockActivity) -->
+    <string name="mode_order_block">Order Block</string>
+    <string name="ob_title">Order Block · F&amp;O</string>
+    <string name="ob_back">वापस</string>
+    <string name="ob_live">LIVE</string>
+    <string name="ob_bullish">↗ Bullish</string>
+    <string name="ob_bearish">↘ Bearish</string>
+    <string name="ob_starting">F&amp;O शेयर ढूँढ रहे हैं…</string>
+    <string name="ob_reading">%1$d में से %2$d पढ़े…</string>
+    <string name="ob_closed">बाज़ार बंद · आख़िरी session %1$s</string>
+    <string name="ob_closed_plain">बाज़ार बंद · आख़िरी session</string>
+    <string name="ob_no_scan">पहले एक scan करें: boards हर शेयर का ATR scan से लेते हैं</string>
+    <string name="ob_no_prices">अभी भाव नहीं आए। Internet देखें, screen दोबारा खोलने पर फिर कोशिश होगी</string>
+    <string name="ob_empty_board">अभी कोई नहीं</string>
+    <string name="ob_footer">Choppy: %1$d शेयर · F&amp;O: %2$d में से %3$d के भाव मिले</string>
+    <string name="ob_footer_missing">Choppy: %1$d शेयर · F&amp;O: %2$d में से %3$d के भाव मिले · ATR नहीं: %4$d</string>
+    <string name="ob_row_desc">%1$d. %2$s, %3$s, ताक़त %4$s ATR</string>
+
+    <!-- Order Block chart sheet (OrderBlockChartSheet) -->
+    <string name="ob_rank_bull">#%1$d Bullish</string>
+    <string name="ob_rank_bear">#%1$d Bearish</string>
+    <string name="ob_no_block">अभी कोई खुला order block नहीं बना</string>
+    <string name="ob_chart_failed">Chart नहीं आया। Internet देखें, थोड़ी देर में फिर कोशिश होगी</string>
+    <string name="ob_entry">Entry</string>
+    <string name="ob_stop">Stop</string>
+    <string name="ob_target">Target</string>
+    <string name="ob_rr">R:R</string>
+    <string name="ob_note">यह सलाह नहीं, सिर्फ़ chart का हिसाब है</string>
+    <string name="ob_chart_desc">%1$s का आज का 5-minute chart</string>
+
     <!-- Order Block chart (OrderBlockChartView) -->
     <string name="ob_chart_resistance">Resistance %1$s</string>
     <string name="ob_chart_support">Support %1$s</string>
