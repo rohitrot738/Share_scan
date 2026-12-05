@@ -161,6 +161,8 @@ for n in re.finditer(r'<node [^>]*>', xml):
         print('    ' + html.unescape(d.group(1)))
 PY
 }
+# The resumed activity's short name, e.g. MarketActivity.
+top() { adb shell dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity' | grep -oE '\.[A-Za-z]+Activity' | tr -d '.'; }
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; echo "  screenshot $1" >> "$LOG"; }
 sleep 30
 adb shell settings put global auto_time 0
@@ -188,7 +190,16 @@ echo "--- बाज़ार from the main screen's chip" >> "$LOG"
 before=$(appbytes); dev_before=$(devbytes)
 adb shell screenrecord --time-limit 40 /sdcard/market-open.mp4 &
 sleep 1
+# The fourth chip can sit past the right edge of the chip row: slide the row left first.
+if ! center id modeMarket > /dev/null; then
+  xy=$(center text "Order Block") && { set -- $xy; adb shell input swipe "$1" "$2" $(( $1 - 700 )) "$2" 400; sleep 2; }
+fi
 tap id modeMarket
+sleep 4
+if [ "$(top)" != MarketActivity ]; then
+  echo "  FINDING: the chip did not open बाज़ार (on $(top)); opening it directly" | tee -a "$LOG"
+  adb shell am start -n "$PKG/.MarketActivity" > /dev/null
+fi
 for i in $(seq 1 40); do sleep 3; dump; d=$(descof lines); case "$d" in *[1-9]*) break;; esac; done
 sleep 38
 adb pull /sdcard/market-open.mp4 "$OUT/market-open.mp4" > /dev/null 2>&1
@@ -228,6 +239,8 @@ fi
 
 echo "--- the switch to the boards" >> "$LOG"
 tap text "Bullish/Bearish"
+sleep 3
+[ "$(top)" = OrderBlockActivity ] || echo "  FINDING: the switch did not open the boards ($(top))" | tee -a "$LOG"
 for i in $(seq 1 30); do sleep 3; dump; grep -q ':id/symbol"' /tmp/ui.xml && break; done
 sleep 4
 dump
@@ -240,10 +253,9 @@ echo "--- back with the switch (the boards were opened from बाज़ार, 
 tap text "बाज़ार"
 sleep 6
 dump
-if grep -q ':id/lines"' /tmp/ui.xml; then echo "  back on बाज़ार" >> "$LOG"; else echo "  FINDING: not on बाज़ार after the switch" | tee -a "$LOG"; fi
+if [ "$(top)" = MarketActivity ]; then echo "  back on बाज़ार" >> "$LOG"; else echo "  FINDING: not on बाज़ार after the switch ($(top))" | tee -a "$LOG"; fi
 adb shell input keyevent KEYCODE_BACK; sleep 4
-dump
-if grep -q ':id/modeMarket"' /tmp/ui.xml; then echo "  back on the main screen" >> "$LOG"; else echo "  FINDING: back did not reach the main screen" | tee -a "$LOG"; fi
+if [ "$(top)" = MainActivity ]; then echo "  back on the main screen" >> "$LOG"; else echo "  FINDING: back did not reach the main screen ($(top))" | tee -a "$LOG"; fi
 
 echo "--- the boards from the main screen, then the strip opens बाज़ार" >> "$LOG"
 tap text "Order Block"
@@ -251,12 +263,12 @@ for i in $(seq 1 30); do sleep 3; dump; grep -q ':id/symbol"' /tmp/ui.xml && bre
 sleep 3
 tap id stripCard
 sleep 8
-dump
-if grep -q ':id/lines"' /tmp/ui.xml; then echo "  the strip opened बाज़ार" >> "$LOG"; else echo "  FINDING: the strip did not open बाज़ार" | tee -a "$LOG"; fi
+if [ "$(top)" = MarketActivity ]; then echo "  the strip opened बाज़ार" >> "$LOG"; else echo "  FINDING: the strip did not open बाज़ार ($(top))" | tee -a "$LOG"; fi
 tap text "Bullish/Bearish"
 sleep 5
-dump
-if grep -q ':id/bullishList"' /tmp/ui.xml && ! grep -q ':id/lines"' /tmp/ui.xml; then echo "  the switch went back to the boards" >> "$LOG"; else echo "  FINDING: the switch did not go back to the boards" | tee -a "$LOG"; fi
+if [ "$(top)" = OrderBlockActivity ]; then echo "  the switch went back to the boards" >> "$LOG"; else echo "  FINDING: the switch did not go back to the boards ($(top))" | tee -a "$LOG"; fi
+adb shell input keyevent KEYCODE_BACK; sleep 3
+if [ "$(top)" = MainActivity ]; then echo "  back from the boards reached the main screen (no stacked बाज़ार)" >> "$LOG"; else echo "  FINDING: back from the boards went to $(top)" | tee -a "$LOG"; fi
 note; frames
 adb shell am force-stop "$PKG"
 
