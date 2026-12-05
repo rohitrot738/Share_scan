@@ -1,0 +1,250 @@
+{
+    "spark": {
+        "result": [
+            {
+                "symbol": "SBIN.NS",
+                "response": [
+                    {
+                        "meta": {
+                            "currency": "INR",
+                            "symbol": "SBIN.NS",
+                            "exchangeName": "NSI",
+                            "fullExchangeName": "NSE",
+                            "instrumentType": "EQUITY",
+                            "firstTradeDate": 820467900,
+                            "regularMarketTime": 1796378321,
+                            "hasPrePostMarketData": false,
+                            "gmtoffset": 19800,
+                            "timezone": "IST",
+                            "exchangeTimezoneName": "Asia/Kolkata",
+                            "regularMarketPrice": 1126.9,
+                            "regularMarketChangePercent": 0.977,
+                            "fulldayPrice": 1126.9,
+                            "fulldayChange": 10.9,
+                            "fulldayChangePercent": 0.977,
+                            "fiftyTwoWeekHigh": 1234.7,
+                            "fiftyTwoWeekLow": 933.9,
+                            "regularMarketDayHigh": 1135.0,
+                            "regularMarketDayLow": 1106.8,
+                            "regularMarketVolume": 11242399,
+                            "longName": "State Bank of India",
+                            "shortName": "STATE BANK OF INDIA",
+                            "chartPreviousClose": 1116.0,
+                            "priceHint": 2,
+                            "currentTradingPeriod": {
+                                "pre": {
+                                    "timezone": "IST",
+                                    "start": 1796355900,
+                                    "end": 1796355900,
+                                    "gmtoffset": 19800
+                                },
+                                "regular": {
+                                    "timezone": "IST",
+                                    "start": 1796355900,
+                                    "end": 1796378400,
+                                    "gmtoffset": 19800
+                                },
+                                "post": {
+                                    "timezone": "IST",
+                                    "start": 1796378400,
+                                    "end": 1796378400,
+                                    "gmtoffset": 19800
+                                }
+                            },
+                            "dataGranularity": "1d",
+                            "range": "1d",
+                            "validRanges": [
+                                "1d",
+                                "5d",
+                                "1mo",
+                                "3mo",
+                                "6mo",
+                                "1y",
+                                "2y",
+                                "5y",
+                                "10y",
+                                "ytd",
+                                "max"
+                            ]
+                        },
+                        "timestamp": [
+                            1796355900
+                        ],
+                        "indicators": {
+                            "quote": [
+                                {
+                                    "close": [
+                                        1126.9
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            {
+                "symbol": "M&M.NS",
+                "response": [
+                    {
+                        "meta": {
+                            "currency": "INR",
+                            "symbol": "M&M.NS",
+                            "exchangeName": "NSI",
+                            "fullExchangeName": "NSE",
+                            "instrumentType": "EQUITY",
+                            "firstTradeDate": 820467900,
+                            "regularMarketTime": 1796378324,
+                            "hasPrePostMarketData": false,
+                            "gmtoffset": 19800,
+                            "timezone": "IST",
+                            "exchangeTimezoneName": "Asia/Kolkata",
+                            "regularMarketPrice": 3385.0,
+                            "regularMarketChangePercent": -0.177,
+                            "fulldayPrice": 3385.0,
+                            "fulldayChange": -6.0,
+                            "fulldayChangePercent": -0.177,
+                            "fiftyTwoWeekHigh": 3839.9,
+                            "fiftyTwoWeekLow": 2744.3,
+                            "regularMarketDayHigh": 3444.0,
+                            "regularMarketDayLow": 3365.2,
+                            "regularMarketVolume": 1043588,
+                            "longName": "Mahindra & Mahindra Limited",
+                            "shortName": "MAHINDRA & MAHINDRA LTD",
+                            "chartPreviousClose": 3391.0,
+                            "priceHint": 2,
+                            "currentTradingPeriod": {
+                                "pre": {
+                                    "timezone": "IST",
+                                    "start": 1796355900,
+                                    "end": 1796355900,
+                                    "gmtoffset": 19800
+                                },
+                                "regular": {
+                                    "timezone": "IST",
+                                    "start": 1796355900,
+                                    "end": 1796378400,
+                                    "gmtoffset": 19800
+                                },
+                                "post": {
+                                    "timezone": "IST",
+                                    "start": 1796378400,
+                                    "end": 1796378400,
+                                    "gmtoffset": 19800
+                                }
+                            },
+                            "dataGranularity": "1d",
+                            "range": "1d",
+                            "validRanges": [
+                                "1d",
+                                "5d",
+                                "1mo",
+                                "3mo",
+                                "6mo",
+                                "1y",
+                                "2y",
+                                "5y",
+                                "10y",
+                                "ytd",
+                                "max"
+                            ]
+                        },
+                        "timestamp": [
+                            1796355900
+                        ],
+                        "indicators": {
+                            "quote": [
+                                {
+                                    "close": [
+                                        3385.0
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            {
+                "symbol": "BAJAJ-AUTO.NS",
+                "response": [
+                    {
+                        "meta": {
+                            "currency": "INR",
+                            "symbol": "BAJAJ-AUTO.NS",
+                            "exchangeName": "NSI",
+                            "fullExchangeName": "NSE",
+                            "instrumentType": "EQUITY",
+                            "firstTradeDate": 1025495100,
+                            "regularMarketTime": 1796378327,
+                            "hasPrePostMarketData": false,
+                            "gmtoffset": 19800,
+                            "timezone": "IST",
+                            "exchangeTimezoneName": "Asia/Kolkata",
+                            "regularMarketPrice": 10027.0,
+                            "regularMarketChangePercent": -1.406,
+                            "fulldayPrice": 10027.0,
+                            "fulldayChange": -143.0,
+                            "fulldayChangePercent": -1.406,
+                            "fiftyTwoWeekHigh": 12470.0,
+                            "fiftyTwoWeekLow": 8624.0,
+                            "regularMarketDayHigh": 10200.0,
+                            "regularMarketDayLow": 9967.0,
+                            "regularMarketVolume": 272713,
+                            "longName": "Bajaj Auto Limited",
+                            "shortName": "BAJAJ AUTO LIMITED",
+                            "chartPreviousClose": 10170.0,
+                            "priceHint": 2,
+                            "currentTradingPeriod": {
+                                "pre": {
+                                    "timezone": "IST",
+                                    "start": 1796355900,
+                                    "end": 1796355900,
+                                    "gmtoffset": 19800
+                                },
+                                "regular": {
+                                    "timezone": "IST",
+                                    "start": 1796355900,
+                                    "end": 1796378400,
+                                    "gmtoffset": 19800
+                                },
+                                "post": {
+                                    "timezone": "IST",
+                                    "start": 1796378400,
+                                    "end": 1796378400,
+                                    "gmtoffset": 19800
+                                }
+                            },
+                            "dataGranularity": "1d",
+                            "range": "1d",
+                            "validRanges": [
+                                "1d",
+                                "5d",
+                                "1mo",
+                                "3mo",
+                                "6mo",
+                                "1y",
+                                "2y",
+                                "5y",
+                                "10y",
+                                "ytd",
+                                "max"
+                            ]
+                        },
+                        "timestamp": [
+                            1796355900
+                        ],
+                        "indicators": {
+                            "quote": [
+                                {
+                                    "close": [
+                                        10027.0
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        ],
+        "error": null
+    }
+}

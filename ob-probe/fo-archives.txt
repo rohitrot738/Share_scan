@@ -1,0 +1,2 @@
+https://archives.nseindia.com/content/fo/fo_mktlots.csv -> 301 0
+rows: 0
