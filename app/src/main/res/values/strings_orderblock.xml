@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Order Block chart (OrderBlockChartView) -->
+    <string name="ob_chart_resistance">Resistance %1$s</string>
+    <string name="ob_chart_support">Support %1$s</string>
+    <string name="ob_chart_liquidity">Liquidity %1$s</string>
+    <string name="ob_chart_zone_bull">Bullish OB</string>
+    <string name="ob_chart_zone_bear">Bearish OB</string>
+</resources>
