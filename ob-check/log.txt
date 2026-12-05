@@ -1,0 +1,221 @@
+  another app isn't responding
+=== Fri 4 Dec 2026 11:00 IST
+Success
+  app uid: 
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  another app isn't responding
+  the scan did not finish
+  HANG NOTE:
+    Stuck 4s · RUNNABLE · Java heap 33/192 MB · native 36 MB
+      at android.graphics.HardwareRenderer.nSetStopped(Native Method)
+      at android.graphics.HardwareRenderer.setStopped(HardwareRenderer.java:525)
+      at android.view.ViewRootImpl.performDraw(ViewRootImpl.java:4676)
+      at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:3822)
+      at android.view.ViewRootImpl.doTraversal(ViewRootImpl.java:2465)
+      at android.view.ViewRootImpl$TraversalRunnable.run(ViewRootImpl.java:9305)
+      at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1339)
+--- the Order Block chip
+  another app isn't responding
+  could not find Order Block
+  +5s status:  | live:  | footer: 
+  +10s status:  | live:  | footer: 
+  +16s status:  | live:  | footer: 
+  +21s status:  | live:  | footer: 
+  +26s status:  | live:  | footer: 
+  +31s status:  | live:  | footer: 
+  +36s status:  | live:  | footer: 
+  +41s status:  | live:  | footer: 
+  +46s status:  | live:  | footer: 
+  +52s status:  | live:  | footer: 
+  +57s status:  | live:  | footer: 
+  +62s status:  | live:  | footer: 
+  +67s status:  | live:  | footer: 
+  +72s status:  | live:  | footer: 
+  +77s status:  | live:  | footer: 
+  +83s status:  | live:  | footer: 
+  +88s status:  | live:  | footer: 
+  +93s status:  | live:  | footer: 
+  +98s status:  | live:  | footer: 
+  +103s status:  | live:  | footer: 
+  +108s status:  | live:  | footer: 
+  +113s status:  | live:  | footer: 
+  +118s status:  | live:  | footer: 
+  +124s status:  | live:  | footer: 
+  +129s status:  | live:  | footer: 
+  +134s status:  | live:  | footer: 
+  +139s status:  | live:  | footer: 
+  +144s status:  | live:  | footer: 
+  +149s status:  | live:  | footer: 
+  +154s status:  | live:  | footer: 
+  +159s status:  | live:  | footer: 
+  +165s status:  | live:  | footer: 
+  +170s status:  | live:  | footer: 
+  +175s status:  | live:  | footer: 
+  +180s status:  | live:  | footer: 
+  +185s status:  | live:  | footer: 
+  +190s status:  | live:  | footer: 
+  +195s status:  | live:  | footer: 
+  +201s status:  | live:  | footer: 
+  +206s status:  | live:  | footer: 
+  +211s status:  | live:  | footer: 
+  +216s status:  | live:  | footer: 
+  +221s status:  | live:  | footer: 
+  +226s status:  | live:  | footer: 
+  +231s status:  | live:  | footer: 
+  +236s status:  | live:  | footer: 
+  +242s status:  | live:  | footer: 
+  +247s status:  | live:  | footer: 
+  +252s status:  | live:  | footer: 
+  +257s status:  | live:  | footer: 
+  +262s status:  | live:  | footer: 
+  +267s status:  | live:  | footer: 
+  +272s status:  | live:  | footer: 
+  +278s status:  | live:  | footer: 
+  +283s status:  | live:  | footer: 
+  +288s status:  | live:  | footer: 
+  +293s status:  | live:  | footer: 
+  +298s status:  | live:  | footer: 
+  +303s status:  | live:  | footer: 
+  +308s status:  | live:  | footer: 
+  board after ~308s
+  status:  | live:  | footer: 
+  rows:
+    (none)
+  hang note: none
+  most frames skipped at once: 0
+--- a minute later
+  another app isn't responding
+  status:  | live:  | footer: 
+  rows:
+    (none)
+  hang note: none
+  most frames skipped at once: 0
+--- the first Bullish row's chart
+  header:     | live:  | status: 
+  plan: entry  stop  target  rr 
+  hang note: none
+  most frames skipped at once: 0
+--- data: 5 minutes on the boards (market hours)
+  so far on the screen (first reads, a minute, the chart): app 758069 B, device 54070 B
+  another app isn't responding
+  5 minutes: app 0 B, device 352056 B
+  status:  | live:  | footer: 
+  hang note: none
+  most frames skipped at once: 0
+--- back to the main screen
+  another app isn't responding
+  modeBreakout not on screen
+  modeSupport not on screen
+  modeOrderBlock not on screen
+--- background: 2 minutes with the app behind the launcher
+  another app isn't responding
+  could not find Order Block
+  2 minutes in the background: app 0 B
+  hang note: none
+  most frames skipped at once: 59
+  'isn't responding' boxes: 0
+done
