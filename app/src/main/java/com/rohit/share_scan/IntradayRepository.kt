@@ -158,6 +158,33 @@ object IntradayRepository {
         return quotes
     }
 
+    /**
+     * Each of [tickers]' day at 5-minute steps for the बाज़ार screen's lines ([LiveQuotes.parseSparkLines]): one paced
+     * spark request per [LiveQuotes.SPARK_SYMBOLS] tickers, reporting the tickers done to [progress]. A ticker Yahoo
+     * did not answer for is left out.
+     */
+    fun lines(tickers: List<String>, progress: (Int) -> Unit = {}): Map<String, MarketSeries.Line> {
+        val lines = HashMap<String, MarketSeries.Line>()
+        var done = 0
+        for (chunk in tickers.chunked(LiveQuotes.SPARK_SYMBOLS)) {
+            fetch(LiveQuotes.sparkLinesAddress(chunk))?.let { body ->
+                runCatching { LiveQuotes.parseSparkLines(body) }.getOrNull()?.let { lines.putAll(it) }
+            }
+            done += chunk.size
+            progress(done)
+        }
+        return lines
+    }
+
+    /** An index's live level (Nifty 50 is "^NSEI") from one spark request, kept [maxAgeMs]; null when Yahoo did not answer. */
+    fun indexQuote(ticker: String, maxAgeMs: Long, now: Long = System.currentTimeMillis()): LiveQuote? {
+        keptQuotes[ticker]?.let { (at, quote) -> if (now - at < maxAgeMs) return quote }
+        val quote = fetch(LiveQuotes.sparkAddress(listOf(ticker)))
+            ?.let { runCatching { LiveQuotes.parseSpark(it) }.getOrNull() }?.get(ticker) ?: return null
+        keptQuotes[ticker] = now to quote
+        return quote
+    }
+
     /** One paced Yahoo request, tried twice; a 429 pauses every request. Null on another error or when stopped. */
     private fun fetch(address: String, isStopped: () -> Boolean = { false }): String? {
         repeat(2) {
