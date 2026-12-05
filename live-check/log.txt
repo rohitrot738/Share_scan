@@ -6,19 +6,19 @@ Success
 shot 00-start
 === a scan
 could not find startButton
-  scan done after ~20s
-  load 8.86 6.54 2.76 1/2733 7101 · 09:42:15 UTC
+  scan done after ~50s
+  load 6.56 8.91 4.39 1/2753 7138 · 09:43:53 UTC
 === the list: first live round (within 30 s of the scan), then a minute later
   | ● LIVE · 15:30 का भाव · AUTO हर 30 मिनट
   card FLUOROCHEM: ₹5,190.10 · ▲ 4.18% आज · ▲ 7.37% 5D
   a minute later:
   | ● LIVE · 15:30 का भाव · AUTO हर 30 मिनट
   card FLUOROCHEM: ₹5,190.10 · ▲ 4.18% आज · ▲ 7.37% 5D
-  DATA on the list: 35 KB in 60 s
+  DATA on the list: 4 KB in 60 s
 shot 01-list
 === scrolling the list while live runs
-  Total frames rendered: 52
-  Janky frames: 51 (98.08%)
+  Total frames rendered: 54
+  Janky frames: 54 (100.00%)
   'Skipped frames' lines: 0
 === a share's detail: live time, today's chart
 tapped symbol
@@ -42,7 +42,7 @@ shot 03-detail-chart
   | आज +4.18%
   | आज
   | 3 महीने
-  DATA on the detail: 52 KB in 60 s
+  DATA on the detail: 35 KB in 60 s
   | ▲ 4.18% आज · ▲ 7.37% 5D ● LIVE 15:30:02
 === 3 months, then today again
 tapped 3 महीने
@@ -59,11 +59,29 @@ shot 06-flow
   | 15:25 की candle · Volume 12.6K · Delta +5.6K · Cum Δ +40.1K · POC ₹5192.00
   | ये सिर्फ़ price-volume पर आधारित अनुमान हैं — निवेश सलाह नहीं।
 === Home: nothing live in the background
-  DATA in the background: 0 KB in 120 s (224 bytes)
+  DATA in the background: 0 KB in 120 s (408 bytes)
 === back to the app: live again
   | ● LIVE · 15:30 का भाव · AUTO हर 30 मिनट
 === the app's own hang note (should be none)
-cat: /data/data/com.rohit.share_scan/files/last_hang.txt: No such file or directory
-
+1796377202959
+Stuck 4s · RUNNABLE · Java heap 41/192 MB · native 35 MB
+  at android.graphics.HardwareRenderer.nSetStopped(Native Method)
+  at android.graphics.HardwareRenderer.setStopped(HardwareRenderer.java:525)
+  at android.view.ViewRootImpl.performDraw(ViewRootImpl.java:4676)
+  at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:3822)
+  at android.view.ViewRootImpl.doTraversal(ViewRootImpl.java:2465)
+  at android.view.ViewRootImpl$TraversalRunnable.run(ViewRootImpl.java:9305)
+  at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1339)
+  at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1348)
+  at android.view.Choreographer.doCallbacks(Choreographer.java:952)
+  at android.view.Choreographer.doFrame(Choreographer.java:882)
+  at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:1322)
+  at android.os.Handler.handleCallback(Handler.java:958)
+  at android.os.Handler.dispatchMessage(Handler.java:99)
+  at android.os.Looper.loopOnce(Looper.java:205)
+  at android.os.Looper.loop(Looper.java:294)
+  at android.app.ActivityThread.main(ActivityThread.java:8177)
+  at java.lang.reflect.Method.invoke(Native Method)
+  at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
   'Share Scan isn't responding' findings: 0
 done

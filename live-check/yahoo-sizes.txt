@@ -1,4 +1,4 @@
 200 1312 bytes  v8/finance/chart/RELIANCE.NS?range=1d&interval=1d
-200 5529 bytes  v8/finance/chart/RELIANCE.NS?range=1d&interval=1m
-200 837 bytes  v7/finance/spark?symbols=RELIANCE.NS,TCS.NS,INFY.NS&range=1d&interval=1d
+200 5523 bytes  v8/finance/chart/RELIANCE.NS?range=1d&interval=1m
+200 835 bytes  v7/finance/spark?symbols=RELIANCE.NS,TCS.NS,INFY.NS&range=1d&interval=1d
 200 725 bytes  v8/finance/spark?symbols=RELIANCE.NS,TCS.NS,INFY.NS&range=1d&interval=1d
