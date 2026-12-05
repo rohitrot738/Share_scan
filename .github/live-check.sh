@@ -8,6 +8,7 @@ set -uo pipefail
 PKG=com.rohit.share_scan
 OUT=live-check
 mkdir -p "$OUT"
+rm -rf "$OUT"/*.png "$OUT"/anr-* "$OUT/other-anr"
 LOG="$OUT/log.txt"
 : > "$LOG"
 adb root > /dev/null 2>&1; sleep 3
@@ -40,6 +41,23 @@ for n in re.finditer(r'<node [^>]*>', xml):
 sys.exit(1)
 PY
 }
+# The device's load now: is the whole emulator starved, or only the app stuck?
+load() { echo "  load $(adb shell cat /proc/loadavg | tr -d '\r') · $(adb shell date -u +%H:%M:%S | tr -d '\r') UTC" >> "$LOG"; }
+# Evidence for an "isn't responding" box: Android's own trace of the stuck process (its main thread comes first), the
+# app's own note (HangWatch), the busiest processes and the log just before.
+evidence() {
+  local d="$OUT/anr-$(date +%s)-$1"
+  mkdir -p "$d"
+  adb exec-out screencap -p > "$d/screen.png"
+  adb shell cat /proc/loadavg > "$d/load.txt" 2>&1
+  adb shell top -b -n 1 -m 15 >> "$d/load.txt" 2>&1
+  adb shell cat "/data/data/$PKG/files/last_hang.txt" > "$d/last_hang.txt" 2>&1
+  adb shell ls -lt /data/anr/ > "$d/anr-files.txt" 2>&1
+  local f; f=$(adb shell 'ls -t /data/anr/ | head -1' | tr -d '\r')
+  [ -n "$f" ] && adb shell "cat /data/anr/$f" | head -400 > "$d/trace-head.txt" 2>&1
+  adb logcat -d -t 600 > "$d/logcat.txt" 2>&1
+  echo "  evidence in $d" >> "$LOG"
+}
 # Other apps' "isn't responding" boxes (the emulator's launcher) are waited out; the app's own is a finding.
 unstall() {
   for k in 1 2 3; do
@@ -47,7 +65,10 @@ unstall() {
     grep -q "t responding" /tmp/ui.xml || return 0
     if grep -q "Share Scan isn" /tmp/ui.xml; then
       echo "FINDING: Share Scan isn't responding" | tee -a "$LOG"
-      adb exec-out screencap -p > "$OUT/anr-$(date +%s).png"
+      evidence app
+    else
+      echo "  another app isn't responding: $(grep -o '[A-Za-z ]* isn&apos;t responding' /tmp/ui.xml | head -1)" >> "$LOG"
+      [ -d "$OUT/other-anr" ] || { evidence other; mv "$(ls -dt "$OUT"/anr-*-other | head -1)" "$OUT/other-anr"; }
     fi
     local xy; xy=$(center text "Wait") && adb shell input tap $xy
     sleep 3
@@ -134,7 +155,17 @@ for i in $(seq 1 120); do
   sleep 10
   unstall
   if center text "दोबारा स्कैन करें" > /dev/null; then echo "  scan done after ~$((i * 10))s" >> "$LOG"; done_scan=1; break; fi
+  if [ $((i % 6)) -eq 0 ]; then
+    load
+    python3 - >> "$LOG" <<'PY'
+import html, re
+xml = open('/tmp/ui.xml', encoding='utf-8').read()
+for t in re.findall(r' text="([^"]*stocks[^"]*)"', xml)[:1]:
+    print("    progress: " + html.unescape(t))
+PY
+  fi
 done
+load
 if [ "$done_scan" = 0 ]; then
   echo "  the scan did not finish in 20 minutes" | tee -a "$LOG"
   shot 00-scan-stuck
@@ -217,4 +248,5 @@ step "the app's own hang note (should be none)"
 adb shell cat "/data/data/$PKG/files/last_hang.txt" >> "$LOG" 2>&1 || true
 echo >> "$LOG"
 echo "  'Share Scan isn't responding' findings: $(grep -c 'FINDING' "$LOG")" >> "$LOG"
+adb shell dumpsys activity exit-info "$PKG" | grep -E "reason=|description=|timestamp=" | head -9 | sed 's/^/  exit-info: /' >> "$LOG"
 echo "done" | tee -a "$LOG"
