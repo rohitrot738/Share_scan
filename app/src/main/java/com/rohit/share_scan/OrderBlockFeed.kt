@@ -38,7 +38,10 @@ class OrderBlockFeed(context: Context) {
     }
 
     private val app = context.applicationContext
-    private var stocks: Map<String, ScanResult> = emptyMap()
+    @Volatile private var stocks: Map<String, ScanResult> = emptyMap()
+
+    /** The boards from the last round ([rank]); null before any. Read on the main thread by बाज़ार's tap ([boardNow]). */
+    @Volatile private var board: OrderBlockBoard.Board? = null
     private val openings = ConcurrentHashMap<String, OrderBlockMerge.Opening>()
     private val ranges = HashMap<String, OrderBlockMerge.DayRange>()
     private val quotes = HashMap<String, LiveQuote>()
@@ -108,6 +111,7 @@ class OrderBlockFeed(context: Context) {
             quotes.clear()
             lines.clear()
             linesTriedAt = 0L
+            board = null
             flow.clear()
             nifty = null
             loadedOn = today
@@ -168,8 +172,8 @@ class OrderBlockFeed(context: Context) {
     }
 
     /**
-     * बाज़ार at this moment ([MarketSnapshot]): each F&O share's move today from its latest quote, else its line, else
-     * its opening read (a share with none is left out), its sector name ([FnoSectors]) and its flow.
+     * बाज़ार at this moment ([MarketSnapshot]): each F&O share's price and move today from its latest quote, else its
+     * line, else its opening read (a share with none is left out), its sector name ([FnoSectors]) and its flow.
      */
     suspend fun market(): MarketSnapshot = lock.withLock {
         withContext(Dispatchers.Default) {
@@ -177,11 +181,16 @@ class OrderBlockFeed(context: Context) {
             val shares = stocks.values.mapNotNull { stock ->
                 val symbol = stock.symbol
                 val line = lines[symbol]
-                val change = quotes[symbol]?.change
-                    ?: line?.let { MarketSeries.change(it) }
-                    ?: openings[symbol]?.let { (it.candle.close / it.previousClose - 1.0) * 100.0 }
-                    ?: return@mapNotNull null
-                MarketSnapshot.Share(symbol, FnoSectors.label(symbol, stock.sector, fine), change, line, flow.net(symbol, now))
+                val quote = quotes[symbol]
+                val last = line?.points?.lastOrNull()
+                val opening = openings[symbol]
+                val (price, change) = when {
+                    quote != null -> quote.price to quote.change
+                    line != null && last != null -> last.price to (last.price / line.previousClose - 1.0) * 100.0
+                    opening != null -> opening.candle.close to (opening.candle.close / opening.previousClose - 1.0) * 100.0
+                    else -> return@mapNotNull null
+                }
+                MarketSnapshot.Share(symbol, FnoSectors.label(symbol, stock.sector, fine), change, line, flow.net(symbol, now), price)
             }
             MarketSnapshot.of(shares, nifty?.change, flow.ready())
         }
@@ -193,8 +202,16 @@ class OrderBlockFeed(context: Context) {
             OrderBlockMerge.row(symbol, stock.structure?.atr14, opening, quotes[symbol], ranges[symbol])
         }
         val asOf = quotes.values.maxOfOrNull { it.at } ?: openings.values.maxOfOrNull { it.candle.at * 1000L } ?: 0L
-        return State.Ready(OrderBlockBoard.rank(rows), asOf, stocks.size, openings.size, stocks)
+        val board = OrderBlockBoard.rank(rows)
+        this.board = board.takeIf { it.bullish.isNotEmpty() || it.bearish.isNotEmpty() }
+        return State.Ready(board, asOf, stocks.size, openings.size, stocks)
     }
+
+    /** [symbol]'s scan row, for its chart; null when it is not among the F&O shares. Any thread. */
+    fun stockOf(symbol: String): ScanResult? = stocks[symbol]
+
+    /** The boards as last ranked, for a share's rank on its chart; null before the boards were read. Any thread. */
+    fun boardNow(): OrderBlockBoard.Board? = board
 
     private fun openingOf(session: IntradayRepository.Session): OrderBlockMerge.Opening? {
         val candle = session.candles.lastOrNull() ?: return null

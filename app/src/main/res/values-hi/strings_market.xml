@@ -17,7 +17,7 @@
     <string name="mk_strip_desc">बाज़ार: %1$d शेयर ऊपर, %2$d नीचे। पूरा बाज़ार खोलने के लिए छुएँ</string>
     <string name="mk_swarm_desc">बाज़ार: %1$d शेयर ऊपर, %2$d नीचे</string>
     <string name="mk_no_scan">पहले एक scan करें: बाज़ार F&amp;O शेयर उसी scan से लेता है</string>
-    <string name="mk_lines_desc">हर F&amp;O शेयर की आज की चाल की lines, %1$d शेयर</string>
+    <string name="mk_lines_desc">हर F&amp;O शेयर की आज की चाल की lines, %1$d शेयर। किसी line या bar को दबाएँ तो उस शेयर का chart खुलता है</string>
     <string name="mk_breadth_desc">%1$d%% शेयर ऊपर</string>
     <string name="mk_sector_desc">%1$s, %2$s, %3$d ऊपर, %4$d नीचे</string>
     <string name="mk_sector_buying">, खरीदारी</string>

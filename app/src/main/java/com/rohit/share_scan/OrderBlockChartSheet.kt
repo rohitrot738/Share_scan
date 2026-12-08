@@ -37,8 +37,11 @@ object OrderBlockChartSheet {
 
     private val CLOCK: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss", Locale.US)
 
-    /** Opens [stock]'s chart for its board [entry], [rank] on its board (1 first). */
-    fun show(activity: AppCompatActivity, stock: ScanResult, entry: OrderBlockBoard.Entry, rank: Int) {
+    /**
+     * Opens [stock]'s chart for its [entry]: [rank] on its board (1 first), or null for a share opened from बाज़ार that is
+     * on neither board, whose chip then shows today's direction.
+     */
+    fun show(activity: AppCompatActivity, stock: ScanResult, entry: OrderBlockBoard.Entry, rank: Int?) {
         val dialog = BottomSheetDialog(activity, R.style.ThemeOverlay_ShareScan_TerminalSheet)
         val ui = SheetOrderBlockChartBinding.inflate(activity.layoutInflater)
         dialog.setContentView(ui.root)
@@ -53,7 +56,12 @@ object OrderBlockChartSheet {
         val density = activity.resources.displayMetrics.density
 
         ui.symbol.text = entry.symbol
-        ui.rank.text = activity.getString(if (bullish) R.string.ob_rank_bull else R.string.ob_rank_bear, rank)
+        ui.rank.text = when {
+            rank != null -> activity.getString(if (bullish) R.string.ob_rank_bull else R.string.ob_rank_bear, rank)
+            entry.change > 0.0 -> activity.getString(R.string.ob_today_up)
+            entry.change < 0.0 -> activity.getString(R.string.ob_today_down)
+            else -> activity.getString(R.string.ob_today_flat)
+        }
         ui.rank.setTextColor(side)
         ui.rank.background = GradientDrawable().apply {
             cornerRadius = 10 * density

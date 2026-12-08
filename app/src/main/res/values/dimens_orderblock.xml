@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The Order Block chart sheet's chart (sheet_order_block_chart). -->
+    <dimen name="ob_chart_height">300dp</dimen>
+</resources>
