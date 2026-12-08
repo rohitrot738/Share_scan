@@ -1,6 +1,17 @@
 [
   {
     "version": "",
+    "date": "2026-12-09",
+    "items": [
+      "Menu में नया \"Angel One live data\": अपनी Angel One SmartAPI keys (API Key, Client ID, PIN, TOTP key) एक बार जोड़ें; app एक बार login करके देखता है और \"✓ जुड़ गया\" आने पर ही keys इसी phone में ताले में रखता है, backup में भी नहीं। \"हटाएँ\" से मिटा सकते हैं",
+      "Angel One जुड़ा हो तो बाज़ार के समय (9:15–3:30) किसी NSE शेयर के Order Flow tab में \"● LIVE · Angel One\": हर पल के भाव और Bid/Ask से गिना गया असली footprint, हर सेकंड तक ताज़ा। Tab खोलने से पहले की candles धूसर, \"अनुमान\" लिखकर; Cum Δ, LIVE से गिना जाता है",
+      "Tab बदलने, detail बंद करने, phone lock करने या 3:30 बजने पर Angel One से connection अपने-आप बंद; app सिर्फ़ भाव पढ़ता है, कभी order नहीं डालता",
+      "Menu → Footprint और Order Flow में \"Footprint Chart\" और \"Order Flow Scanner\" बटन अब साफ़ पढ़ने में आते हैं: चुना हुआ बटन भरा हुआ दिखता है",
+      "शुरुआती गाइड में नया भाग 19 \"Angel One से live order flow\": keys कहाँ से लाएँ, कैसे जोड़ें, LIVE footprint कैसे पढ़ें, उदाहरण और सावधानी; शब्दकोश में Bid/Ask, SmartAPI, TOTP, Live feed; तीन नए सवाल"
+    ]
+  },
+  {
+    "version": "1.2.157",
     "date": "2026-12-08",
     "items": [
       "बाज़ार screen पर किसी शेयर की line या दाईं ओर उसकी bar दबाएँ, तो वह line एक पल सफ़ेद चमकती है, साथ में \"SBIN +1.24%\" जैसा tag आता है, और उसी शेयर का Order Block chart खुल जाता है (वही sheet जो board की row दबाने पर खुलती है)",

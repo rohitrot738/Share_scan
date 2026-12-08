@@ -202,6 +202,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
         <li><a href="#live">🔴 Live भाव</a></li>
         <li><a href="#orderblock">📊 Order Block screen</a></li>
         <li><a href="#bazaar">🌐 बाज़ार: पूरा F&amp;O बाज़ार एक नज़र में</a></li>
+        <li><a href="#angel">🔗 Angel One से live order flow</a></li>
         <li><a href="#menu">Menu की हर चीज़</a></li>
         <li><a href="#routine">रोज़ का आसान तरीका</a></li>
         <li><a href="#glossary">शब्दकोश</a></li>
@@ -727,7 +728,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
           <h3>शेयर का Order Flow tab</h3>
           <ol>
             <li>List में किसी NSE शेयर को दबाएँ, फिर detail में ऊपर तीसरा tab <span class="ui">Order Flow</span>।</li>
-            <li>उस शेयर की CSV import नहीं की है, तो पीले अक्षरों में "अनुमान: Yahoo की 1-minute candles से बना…" लिखा आता है और app आख़िरी session की 1-minute candles लाकर footprint बनाता है (बाज़ार खुला हो तो आज की)। Import की गई CSV में उस शेयर के trades हों, तो हरे अक्षरों में "असली executed trades" और footprint उन्हीं से।</li>
+            <li>उस शेयर की CSV import नहीं की है, तो पीले अक्षरों में "अनुमान: Yahoo की 1-minute candles से बना…" लिखा आता है और app आख़िरी session की 1-minute candles लाकर footprint बनाता है (बाज़ार खुला हो तो आज की)। Import की गई CSV में उस शेयर के trades हों, तो हरे अक्षरों में "असली executed trades" और footprint उन्हीं से। Angel One जुड़ा हो और बाज़ार खुला हो, तो हरे अक्षरों में "● LIVE · Angel One" और footprint Angel One के live भाव से (भाग 19)। Angel One न जुड़ा हो तो नीचे एक line यही याद दिलाती है।</li>
             <li>ऊपर <span class="ui">1 मिनट</span>, <span class="ui">3 मिनट</span>, <span class="ui">5 मिनट</span>, <span class="ui">15 मिनट</span>: हर candle कितने मिनट की बने। पहली बार 5 मिनट।</li>
             <li>हर candle के दो column: बाएँ <span class="bear">लाल</span> खाने = उस भाव पर बिक्री का volume, दाएँ <span class="bull">हरे</span> = ख़रीद का; रंग जितना गहरा, volume उतना ज़्यादा। बीच में candle (हरी = ऊपर बंद, लाल = नीचे बंद)। पीला डिब्बा = POC, यानी उस candle का सबसे ज़्यादा volume वाला भाव।</li>
             <li>Candle के ऊपर चार lines: समय, <b>Vol</b> (कुल volume), <b>Δ</b> (ख़रीद − बिक्री; हरा = ख़रीद ज़्यादा) और <b>Cum Δ</b> (आज 9:15 से अब तक के सब Δ का जोड़)। चार्ट के ऊपर की bold line सबसे नई candle का यही सब और उसका POC बताती है।</li>
@@ -743,7 +744,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
             <li><span class="ui">Footprint Chart</span> में symbol चुनें। हर 1-minute candle के बाएँ लाल खाने Bid पर हुई बिक्री, दाएँ हरे खाने Ask पर हुई ख़रीद; पीला डिब्बा उस minute का POC (सबसे ज़्यादा traded volume वाला price) है। Delta = Ask volume − Bid volume।</li>
             <li><span class="ui">Order Flow Scanner</span> में imported file के symbols उनके आख़िरी 1-minute bar के Delta% के आधार पर rank होते हैं। यह ranking सिर्फ़ file में मौजूद shares की है।</li>
           </ol>
-          <div class="callout warn"><b>बहुत ज़रूरी सीमा</b>अभी app का NSE live order/trade feed configured नहीं है। इसलिए यह screen live NSE data नहीं दिखाती; केवल आपके import किए गए normalized executed trades पर काम करती है। OHLCV candle से असली bid/ask volume, aggressor side या hidden orders पता नहीं चलते। गलत या अनुमानित buy/sell side वाली file import न करें।</div>
+          <div class="callout warn"><b>बहुत ज़रूरी सीमा</b>Menu की यह screen live NSE data नहीं दिखाती; केवल आपके import किए गए normalized executed trades पर काम करती है (live footprint शेयर के Order Flow tab में, Angel One जोड़कर: भाग 19)। ऊपर के <span class="ui">Footprint Chart</span> और <span class="ui">Order Flow Scanner</span> बटन में जो चुना है वह भरा हुआ दिखता है। OHLCV candle से असली bid/ask volume, aggressor side या hidden orders पता नहीं चलते। गलत या अनुमानित buy/sell side वाली file import न करें।</div>
         </div>
         <div class="shots">
           <figure><img src="img/orderflow.jpg" alt="Order Flow tab: हर 5 मिनट की candle के बाएँ लाल बिक्री और दाएँ हरे ख़रीद के खाने, बीच में candle, पीला POC, ऊपर Vol, Δ और Cum Δ, बाईं ओर भाव" loading="lazy" width="360" height="800"><figcaption>शेयर का Order Flow tab (अनुमान)</figcaption></figure>
@@ -917,8 +918,43 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
       </div>
     </section>
 
+    <section class="lesson" id="angel">
+      <div class="lesson-head"><span class="n">19</span><div><h2>🔗 Angel One से live order flow</h2><p>अपने Angel One account की SmartAPI keys एक बार जोड़ें, तो बाज़ार के समय शेयर के <span class="ui">Order Flow</span> tab में अनुमान की जगह असली, हर पल बनता footprint।</p></div></div>
+      <div class="cols has-shot">
+        <div>
+          <h3>पहले Angel One पर (एक बार)</h3>
+          <ol>
+            <li>Angel One की SmartAPI site पर अपने Angel One login से जाएँ और <b>ADD APP</b> से एक app बनाएँ। नाम कुछ भी (जैसे Sharescan)। Redirect URL में localhost नहीं चलता: कोई भी https पता डालें। Static IP में अपने internet का IP। ये दोनों सिर्फ़ order के काम आते हैं; Share Scan order नहीं डालता। App बनते ही उसकी <b>API Key</b> मिलती है।</li>
+            <li>उसी site पर <b>Enable TOTP</b> वाले page पर Client ID, PIN और OTP डालें। एक QR code दिखेगा और उसके नीचे अक्षरों की लंबी key (A–Z और 2–7)। यही <b>TOTP key</b> है। चाहें तो वही QR Google Authenticator में भी जोड़ लें।</li>
+          </ol>
+          <h3>App में keys जोड़ें</h3>
+          <ol>
+            <li><span class="ui">Menu</span> → <span class="ui">Angel One live data</span>।</li>
+            <li>चार खाने: <b>API Key</b> (SmartAPI app वाली), <b>Client ID</b> (आपका Angel One client code, जैसे A123456), <b>PIN</b> (Angel One login का 4 अंकों वाला PIN) और <b>TOTP key</b> (QR के नीचे वाले अक्षर; 6 अंकों वाला code नहीं, वह app हर बार ख़ुद बनाता है)। आँख वाला बटन दबाकर लिखा हुआ देख सकते हैं।</li>
+            <li><span class="ui">जोड़ें</span> दबाएँ। App एक बार Angel One में login करके देखता है। हरे अक्षरों में <b>✓ जुड़ गया</b> = keys ठीक हैं और phone में ताले में रख दी गईं। कुछ ग़लत हो तो पीले अक्षरों में Angel One का अपना कारण, जैसे "Angel One ने मना किया: Invalid totp", और keys नहीं रखी जातीं।</li>
+            <li>इसके बाद Menu की उसी line में "जुड़ा है · Client ••56" (client code के आख़िरी दो अक्षर)। Keys बदलनी हों तो चारों खाने फिर भरें; मिटानी हों तो <span class="ui">हटाएँ</span>।</li>
+          </ol>
+          <h3>Order Flow tab में live</h3>
+          <ol>
+            <li>बाज़ार के समय (9:15–3:30) किसी NSE शेयर का detail खोलें और <span class="ui">Order Flow</span> tab। पहले "Angel One से जुड़ रहे हैं…", फिर हरे अक्षरों में <b>● LIVE · Angel One</b>।</li>
+            <li>Tab खोलने से पहले की candles धूसर (फीकी) दिखती हैं और उनके Cum Δ की जगह "अनुमान" लिखा होता है: वे पहले जैसा Yahoo की candles का अनुमान हैं।</li>
+            <li>पहली live candle के ऊपर <b>● LIVE 10:42</b> जैसा समय, और उससे पहले एक हरी खड़ी line। यहाँ से आगे हर खाना Angel One के भाव से गिना गया है, और Cum Δ यहीं से 0 से गिनना शुरू होता है।</li>
+            <li>Chart हर सेकंड तक ताज़ा होता है। आप सबसे दाएँ (नई candle पर) हैं तो chart नई candle के साथ आगे बढ़ता है; पुरानी candles देख रहे हैं तो वहीं रुका रहता है। 1/3/5/15 मिनट वाले बटन पहले जैसे काम करते हैं।</li>
+            <li>दूसरा tab खोलें, detail बंद करें या phone lock करें, तो Angel One से connection बंद। Tab फिर खोलने पर live हिस्सा नए सिरे से शुरू होता है। 3:30 पर अपने-आप बंद।</li>
+          </ol>
+          <h3>ख़रीद या बिक्री कैसे गिनी जाती है</h3>
+          <p>Angel One हर पल उस शेयर की तस्वीर भेजता है: आख़िरी भाव, आज का कुल volume, और सबसे अच्छे 5 ख़रीद (Bid) और 5 बिक्री (Ask) भाव। दो तस्वीरों के बीच volume जितना बढ़ा, उतने शेयर का सौदा हुआ। सौदा पिछली तस्वीर के Ask भाव पर या ऊपर हुआ तो ख़रीदार ने लपका (हरा खाना); Bid पर या नीचे हुआ तो बेचने वाले ने दिया (लाल खाना); दोनों के बीच हुआ तो भाव ऊपर गया = ख़रीद, नीचे गया = बिक्री।</p>
+          <div class="callout tip"><b>उदाहरण</b>SBIN का पिछला Bid ₹812.30 और Ask ₹812.40, आज का volume 12,00,000। अगली तस्वीर में भाव ₹812.40 और volume 12,03,000: 3,000 शेयर Ask पर बिके, तो ₹812.40 वाली row के हरे खाने में +3,000 और उस candle का Δ +3,000। फिर भाव ₹812.30 और volume 12,04,500: 1,500 शेयर Bid पर, ₹812.30 वाले लाल खाने में, और Δ घटकर +1,500।</div>
+          <div class="callout warn"><b>सावधानी</b>Keys सिर्फ़ इसी phone में ताले में (Android Keystore) रहती हैं, phone के backup में भी नहीं; app सिर्फ़ भाव पढ़ता है, कभी order नहीं डालता। TOTP key password जैसी है: screenshot, chat या किसी को न भेजें; कहीं दिख गई हो तो Angel One पर TOTP नए सिरे से बनाएँ और app में नई key जोड़ें। Angel One हर सौदा अलग से नहीं भेजता, पल-पल की तस्वीर भेजता है: दो तस्वीरों के बीच के सारे सौदे बाद वाले भाव पर, एक ही तरफ़ गिने जाते हैं। इसलिए यह exchange के हर-सौदे वाले data जितना सटीक नहीं, पर Yahoo के अनुमान से कहीं असली है। Internet टूटे तो app अपने-आप फिर जुड़ता है; बीच के मिनट chart में नहीं होते। सिर्फ़ NSE cash शेयर; BSE या F&amp;O contract नहीं।</div>
+        </div>
+        <div class="shots">
+          <figure><img src="img/angel-one.jpg" alt="Menu → Angel One live data: API Key, Client ID, PIN और TOTP key के खाने, जोड़ें बटन और keys के ताले में रहने की बात" loading="lazy" width="360" height="800"><figcaption>Menu → Angel One live data</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
     <section class="lesson" id="menu">
-      <div class="lesson-head"><span class="n">19</span><div><h2>Menu की हर चीज़</h2><p>ऊपर दाएँ ≡ बटन।</p></div></div>
+      <div class="lesson-head"><span class="n">20</span><div><h2>Menu की हर चीज़</h2><p>ऊपर दाएँ ≡ बटन।</p></div></div>
       <div class="cols has-shot">
         <div>
           <ul>
@@ -928,7 +964,8 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
             <li><b>स्कैन</b>: कौन से exchanges (NSE, NSE SME, BSE) और हर एक के कौन से sectors; auto-scan और उसका समय; alerts; Background में चलने दें।</li>
             <li><b>Paper Trading</b>: भाग 10।</li>
             <li><b>आज के Intraday</b>: भाग 9।</li>
-            <li><b>Footprint और Order Flow</b>: licensed vendor की normalized trade CSV import करके bid × ask footprint, Delta, POC और imported symbols की ranking देखें। अभी live NSE feed नहीं जुड़ा है। हर NSE शेयर के detail का <b>Order Flow</b> tab CSV न हो तो 1-minute candles से अनुमानित footprint दिखाता है: भाग 15।</li>
+            <li><b>Footprint और Order Flow</b>: licensed vendor की normalized trade CSV import करके bid × ask footprint, Delta, POC और imported symbols की ranking देखें। हर NSE शेयर के detail का <b>Order Flow</b> tab CSV न हो तो 1-minute candles से अनुमानित footprint दिखाता है, और Angel One जुड़ा हो तो बाज़ार के समय live: भाग 15।</li>
+            <li><b>Angel One live data</b>: अपने Angel One की SmartAPI keys (API Key, Client ID, PIN, TOTP key) एक बार जोड़ें, हटाएँ; जुड़ा हो तो "जुड़ा है · Client ••56": भाग 19।</li>
             <li><b>बड़े पैसे की चाल</b>: भाग 11।</li>
             <li><b>Trade log</b>: भाग 12।</li>
             <li><b>Track record</b>: हर दिन के top 10 STRONG picks 1, 5 और 10 दिन बाद कितने चले, Nifty 50 के मुकाबले। इससे पता चलता है score कितना काम कर रहा है।</li>
@@ -950,7 +987,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
 
     <!-- 17 -->
     <section class="lesson" id="routine">
-      <div class="lesson-head"><span class="n">20</span><div><h2>रोज़ का आसान तरीका</h2><p>शुरुआत करने वाले के लिए एक सीधा रोज़ का क्रम।</p></div></div>
+      <div class="lesson-head"><span class="n">21</span><div><h2>रोज़ का आसान तरीका</h2><p>शुरुआत करने वाले के लिए एक सीधा रोज़ का क्रम।</p></div></div>
       <div class="routine">
         <div><span class="t">8:00–9:15</span><p>Watchlist की ख़बरें देखें। Events (नतीजे, dividend) की तारीख़ें नोट करें।</p></div>
         <div><span class="t">9:15–9:30</span><p>कुछ न करें। Opening range बनने दें; पहले 15 मिनट सबसे ज़्यादा उछाल वाले होते हैं।</p></div>
@@ -964,7 +1001,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
 
     <!-- 18 -->
     <section class="lesson" id="glossary">
-      <div class="lesson-head"><span class="n">21</span><div><h2>शब्दकोश</h2><p>App में आने वाले शब्द, आसान भाषा में।</p></div></div>
+      <div class="lesson-head"><span class="n">22</span><div><h2>शब्दकोश</h2><p>App में आने वाले शब्द, आसान भाषा में।</p></div></div>
       <dl class="terms">
         <div><dt>Breakout</dt><dd>भाव का किसी पुराने ऊँचे स्तर (जैसे 20 दिन का high) के ऊपर निकलना।</dd></div>
         <div><dt>Support (सहारा)</dt><dd>वह भाव जहाँ बार-बार गिरकर भी stock रुक जाता है, जैसे फ़र्श।</dd></div>
@@ -977,6 +1014,10 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
         <div><dt>RVOL</dt><dd>आज का volume ÷ पिछले 20 दिनों का औसत volume।</dd></div>
         <div><dt>Footprint / Order flow</dt><dd>हर candle के अंदर, हर भाव पर कितनी ख़रीद और कितनी बिक्री हुई, उसकी तस्वीर। App में शेयर के Order Flow tab में (CSV न हो तो अनुमान)।</dd></div>
         <div><dt>Delta (Δ) / Cum Δ</dt><dd>Δ = ख़रीद का volume − बिक्री का volume, एक candle में; Cum Δ = दिन की शुरुआत से सब Δ का जोड़। ऊपर = ख़रीदार भारी।</dd></div>
+        <div><dt>Bid / Ask</dt><dd>Bid = ख़रीदने वाले जिस भाव पर रुके हैं (सबसे ऊँचा ख़रीद भाव); Ask = बेचने वाले जिस भाव पर रुके हैं (सबसे नीचा बिक्री भाव)। सौदा Ask पर हो तो ख़रीदार ने लपका, Bid पर हो तो बेचने वाले ने दिया (भाग 19)।</dd></div>
+        <div><dt>SmartAPI / API Key</dt><dd>Angel One की मुफ़्त सेवा जिससे कोई app आपके account से भाव पढ़ सके। API Key उस app की पहचान है; उसे password जैसा रखें (भाग 19)।</dd></div>
+        <div><dt>TOTP</dt><dd>हर 30 सेकंड बदलने वाला 6 अंकों का login code, एक गुप्त key और phone के समय से बनता है। Share Scan वह key रखकर code ख़ुद बनाता है, इसलिए phone का समय सही (अपने-आप) होना चाहिए (भाग 19)।</dd></div>
+        <div><dt>Live feed</dt><dd>Angel One से खुला रहने वाला connection जिस पर शेयर का भाव, volume और Bid/Ask हर पल आते हैं; Order Flow tab खुला रहने तक ही चलता है (भाग 19)।</dd></div>
         <div><dt>POC</dt><dd>Point of Control: candle में सबसे ज़्यादा volume वाला भाव (footprint में पीला डिब्बा)।</dd></div>
         <div><dt>ATR</dt><dd>Stock रोज़ औसतन कितना ऊपर-नीचे चलता है।</dd></div>
         <div><dt>VWAP</dt><dd>दिन का volume से तौला गया औसत भाव। इसके ऊपर = ख़रीदार मज़बूत।</dd></div>
@@ -1037,7 +1078,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
 
     <!-- 19 -->
     <section class="lesson" id="faq">
-      <div class="lesson-head"><span class="n">22</span><div><h2>आम सवाल</h2><p>जो बातें अक्सर पूछी जाती हैं।</p></div></div>
+      <div class="lesson-head"><span class="n">23</span><div><h2>आम सवाल</h2><p>जो बातें अक्सर पूछी जाती हैं।</p></div></div>
       <div class="faq">
         <div><h3>Scan बहुत धीमा है या रुक जाता है।</h3><p>Internet देखें। BSE और SME भी चालू हों तो scan लंबा होता है; <span class="ui">Menu</span> → <span class="ui">स्कैन</span> में सिर्फ़ NSE रखें। Screen बंद होने पर भी scan notification के साथ चलता है।</p></div>
         <div><h3>"कोई stock match नहीं हुआ" लिखा आता है।</h3><p>Filters बहुत कड़े हैं। <span class="ui">Filters</span> → <span class="ui">Reset</span> करें, या sector filter हटाएँ।</p></div>
@@ -1054,7 +1095,10 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
         <div><h3>किसी company के ब्रांड क्यों नहीं दिखते?</h3><p>Brands की तस्वीरें company की अपनी website से एक-एक करके जोड़ी जाती हैं। अभी ITC के 59 brands app में हैं; बाक़ी companies के अगले updates में जुड़ते जाएँगे। तब तक "क्या बनाती है" में उसके products दिखते हैं।</p></div>
         <div><h3>"Share Scan keeps stopping" या "Share Scan isn't responding" लिखकर app बंद हो गया।</h3><p>App दोबारा खोलें। ऊपर "पिछली बार app बंद हो गया था" की window आएगी, जिसमें गड़बड़ी का ब्योरा है (कौन सा version, कौन सा phone, और app के अंदर ठीक किस जगह गड़बड़ हुई)। <span class="ui">भेजें</span> दबाकर उसे WhatsApp, mail वगैरह से developer को भेजें, या <span class="ui">Copy करें</span> दबाकर कहीं paste करें। इसमें आपकी कोई निजी जानकारी, watchlist या पैसे का हिसाब नहीं होता। यह window एक ही बार आती है; बंद कर दी हो तो वही ब्योरा <span class="ui">Menu</span> → <span class="ui">सूचनाएँ</span> में "पिछली बार app बंद हो गया था" वाले card में मिलता है। Android 11 और नए phones पर यह window तब भी आती है जब app अटक गया हो और Android ने "isn't responding" कहकर उसे बंद किया हो (आपने <span class="ui">Close app</span> दबाया हो), या Android के अपने हिस्से (जैसे screen बनाने वाले हिस्से) में गड़बड़ी हुई हो: तब ब्योरे की दूसरी line में लिखा होता है कि app कैसे बंद हुआ, जैसे "ANR" (अटक गया था) या "Native crash"। Update के बाद पहली बार खोलने पर पिछले 7 दिन में हुई ऐसी आख़िरी गड़बड़ी की window भी आ सकती है: उसे भी भेज दें। Scan चलते समय (ख़ासकर बाज़ार के live scan में) app के अटकने की एक वजह ठीक हो चुकी है: scan हर शेयर पर पूरी list दोबारा बनाता था, अब नहीं। दूसरी वजह भी: scan पूरा होते ही नए क्रम वाली 2,600 शेयरों की list को app हर शेयर एक-एक करके नई जगह खिसकाकर दिखाता था, जिसमें वह 10 सेकंड से ज़्यादा फँस जाता था; अब ऐसी लंबी list एक बार में नई बनती है। App अटके तो वह ख़ुद भी नोट कर लेता है कि उस पल किस काम में फँसा था और कितनी memory लगी थी; यह ब्योरे में "The app's own look at its stuck screen thread" के नीचे आता है (कुछ phones, जैसे नए Samsung, Android की तरफ़ से यह नहीं बताते)। इसलिए "ANR" वाला ब्योरा ज़रूर भेजें: उसी से अटकने की असली जगह पता चलती है।</p></div>
         <div><h3>मेरी भाषा (বাংলা, मराठी, தமிழ்…) कहाँ गई?</h3><p>अब app सिर्फ़ तीन भाषाओं में है: Hinglish, हिन्दी और English। जिनकी app हटाई गई किसी भाषा में थी, update के बाद वह अपने-आप Hinglish में खुलती है। हिन्दी या English चाहिए तो <span class="ui">Menu</span> → <span class="ui">भाषा और Font</span> में चुनें।</p></div>
-        <div><h3>Order Flow tab का footprint असली है?</h3><p>CSV import न की हो तो नहीं: वह Yahoo की 1-minute candles से बना <b>अनुमान</b> है, और tab पर पीले अक्षरों में यही लिखा रहता है। Candles में यह नहीं होता कि सौदा ख़रीदार ने लपका या बेचने वाले ने, इसलिए app minute के close की जगह से अंदाज़ा लगाता है। असली footprint के लिए licensed vendor की trade CSV import करें; तब tab हरे अक्षरों में "असली executed trades" लिखता है।</p></div>
+        <div><h3>Order Flow tab का footprint असली है?</h3><p>Angel One जुड़ा हो और बाज़ार खुला हो, तो "● LIVE" के बाद वाली candles असली भाव से गिनी हैं (भाग 19)। वरना, CSV import न की हो तो नहीं: वह Yahoo की 1-minute candles से बना <b>अनुमान</b> है, और tab पर पीले अक्षरों में यही लिखा रहता है। Candles में यह नहीं होता कि सौदा ख़रीदार ने लपका या बेचने वाले ने, इसलिए app minute के close की जगह से अंदाज़ा लगाता है। असली footprint के लिए licensed vendor की trade CSV import करें; तब tab हरे अक्षरों में "असली executed trades" लिखता है।</p></div>
+        <div><h3>Angel One जोड़ने में पैसे लगते हैं?</h3><p>Share Scan कुछ नहीं लेता। SmartAPI Angel One की मुफ़्त सेवा है; बस Angel One account चाहिए। Keys आपके phone से सीधे Angel One जाती हैं, किसी और server पर नहीं।</p></div>
+        <div><h3>जोड़ें दबाने पर "Invalid totp" आता है।</h3><p>TOTP key के खाने में QR के नीचे वाले लंबे अक्षर डालें, 6 अंकों वाला code नहीं। फिर भी आए तो phone का समय देखें: code समय से बनता है, इसलिए Settings → Date &amp; time में "अपने-आप" चालू रखें। TOTP नए सिरे से बनाई हो तो पुरानी key नहीं चलेगी: नई डालें।</p></div>
+        <div><h3>Order Flow tab में LIVE क्यों नहीं आ रहा?</h3><p>Tab पर नाम के नीचे की line कारण बताती है: बाज़ार बंद है (9:15–3:30 के बाहर, छुट्टी या शनिवार-रविवार), Angel One की सूची में वह शेयर नहीं (कोई बिल्कुल नया शेयर), keys नहीं जुड़ीं, या Angel One ने मना किया (तब Menu → Angel One live data में keys फिर जोड़ें)। LIVE लिखा हो पर नई candle न बने, तो उस शेयर में अभी सौदा नहीं हो रहा।</p></div>
         <div><h3>App का भाव Kite या Groww से थोड़ा अलग या पीछे क्यों है?</h3><p>App का live भाव मुफ़्त Yahoo से आता है, जो हर सौदे पर नहीं बदलता और कुछ सेकंड से लगभग एक मिनट तक पीछे हो सकता है। Broker apps को exchange से हर सौदे का भाव सीधे मिलता है (वह data paid होता है)। भाव के आगे लिखा समय देखें ("· लाइव 10:42:15")। Order देने से पहले भाव broker app में ही देखें।</p></div>
         <div><h3>Live भाव कब बदलना बंद हो जाता है?</h3><p>बाज़ार बंद होने पर (3:30 के बाद, शनिवार-रविवार), app पीछे जाने पर, scan चलते समय (list का), या internet जाने पर। Internet जाने के 2 मिनट बाद "LIVE" हट जाता है और scan वाला भाव लौट आता है।</p></div>
         <div><h3>Notification ग़लती से हटा दिया, अब कहाँ देखूँ?</h3><p><span class="ui">Menu</span> → <span class="ui">सूचनाएँ</span>। पिछले 30 दिन के सारे alerts वहाँ समय के साथ रहते हैं, phone की पट्टी से हटने के बाद भी; card दबाने पर वही शेयर या हिस्सा खुलता है। Phone पर notifications बंद हों, तब भी alerts वहाँ जमा होते रहते हैं।</p></div>
