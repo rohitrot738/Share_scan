@@ -95,6 +95,11 @@ class AngelPacketTest {
     }
 
     @Test
+    fun `an exchange time in seconds is read as milliseconds`() {
+        assertEquals(1_765_000_000_000, AngelPacket.parse(frame(3, "3045", 1_765_000_000, 81_235, 1, bids, asks))!!.exchangeMillis)
+    }
+
+    @Test
     fun `short and unknown frames are ignored`() {
         assertNull(AngelPacket.parse(ByteArray(0)))
         assertNull(AngelPacket.parse("pong".toByteArray()))

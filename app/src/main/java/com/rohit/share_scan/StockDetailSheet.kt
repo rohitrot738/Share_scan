@@ -1555,7 +1555,12 @@ class StockDetailSheet internal constructor(
                             if (state == AngelFeed.State.Connecting) footprint.resetBaseline()
                             feedState = state
                             bindOrderFlow()
-                        }) { tick -> if (footprint.add(tick)) liveDirty = true }
+                        }) { tick ->
+                            // A snapshot stamped far from now (a feed glitch) is counted at the phone's time.
+                            val now = System.currentTimeMillis()
+                            val stamped = if (abs(tick.exchangeMillis - now) > TICK_SKEW_MS) tick.copy(exchangeMillis = now) else tick
+                            if (footprint.add(stamped)) liveDirty = true
+                        }
                     }
                     drawer.cancel()
                 }
@@ -2349,5 +2354,8 @@ class StockDetailSheet internal constructor(
 
         /** The live footprint is drawn again at most this often. */
         const val LIVE_DRAW_MS = 1_000L
+
+        /** A live snapshot's exchange time further than this from the phone's clock is not trusted. */
+        const val TICK_SKEW_MS = 10 * 60_000L
     }
 }

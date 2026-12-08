@@ -50,7 +50,7 @@ internal object AngelPacket {
         return AngelTick(
             token = token,
             mode = mode,
-            exchangeMillis = buffer.getLong(35),
+            exchangeMillis = millis(buffer.getLong(35)),
             price = rupees(buffer.getLong(43)),
             dayVolume = if (mode >= QUOTE) buffer.getLong(67) else null,
             bestBid = book?.first,
@@ -75,6 +75,9 @@ internal object AngelPacket {
     }
 
     private fun rupees(paise: Long): BigDecimal = BigDecimal.valueOf(paise, 2)
+
+    /** The exchange time in milliseconds; a time below 10^11 (1973 in milliseconds) can only be seconds, so is scaled. */
+    private fun millis(raw: Long): Long = if (raw in 1 until 100_000_000_000L) raw * 1000 else raw
 
     /** The message that subscribes [token] on NSE's cash market in SNAP_QUOTE mode. */
     fun subscribe(token: String, correlationId: String): String = JSONObject()
