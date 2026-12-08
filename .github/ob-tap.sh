@@ -164,7 +164,8 @@ PY
 top() { adb shell dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity' | grep -oE '\.[A-Za-z]+Activity' | tr -d '.'; }
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; echo "  screenshot $1" >> "$LOG"; }
 # The chart sheet is open when its rank chip is on screen (the last dump); prints "SYMBOL · chip".
-sheet() { dump; grep -q ':id/rank"' /tmp/ui.xml && echo "$(textof symbol) · $(textof rank)"; }
+# The open sheet's "SYMBOL · chip · plan to y=N" (N: the Entry value's bottom edge; on screen when under 1080).
+sheet() { dump; grep -q ':id/rank"' /tmp/ui.xml && echo "$(textof symbol) · $(textof rank) · plan to y=$(boundsof entryValue | awk '{print $4}')"; }
 close_sheet() { adb shell input keyevent KEYCODE_BACK; sleep 2; }
 # Taps down the lines view at x (percent of its width) until a sheet opens; prints "x y SYMBOL · chip" of the first hit.
 sweep() {
