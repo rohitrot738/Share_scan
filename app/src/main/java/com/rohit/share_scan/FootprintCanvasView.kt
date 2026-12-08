@@ -65,6 +65,10 @@ internal class FootprintCanvasView(context: Context) : View(context) {
     private var rows: List<BigDecimal> = emptyList()
     private var step: BigDecimal = OrderFlowBars.TICK
     private var largest = 1L
+    /** The first [estimateCount] bars are the Yahoo estimate, drawn faint; with [live], the rest came from Angel One. */
+    private var estimateCount = 0
+    private var live = false
+    private val estimateTag = context.getString(R.string.orderflow_estimate_tag)
 
     /** How far the candles are scrolled; the price column is drawn there, so it stays in view. */
     var stickyX = 0
@@ -73,11 +77,22 @@ internal class FootprintCanvasView(context: Context) : View(context) {
             invalidate()
         }
 
-    /** [value]'s levels must already be in rows of [rowStep] ([OrderFlowBars.rebin]). */
-    fun setBars(value: List<OrderFlowBar>, rowStep: BigDecimal, cumulativeDeltas: List<Long> = OrderFlowBars.cumulativeDeltas(value)) {
+    /**
+     * [value]'s levels must already be in rows of [rowStep] ([OrderFlowBars.rebin]). The first [estimateCount] bars
+     * are estimates, drawn faint with "अनुमान" for their Cum Δ; when [liveFeed], the first bar after them is marked LIVE.
+     */
+    fun setBars(
+        value: List<OrderFlowBar>,
+        rowStep: BigDecimal,
+        cumulativeDeltas: List<Long> = OrderFlowBars.cumulativeDeltas(value),
+        estimateCount: Int = 0,
+        liveFeed: Boolean = false,
+    ) {
         bars = value
         cumulative = cumulativeDeltas
         step = rowStep
+        this.estimateCount = estimateCount
+        live = liveFeed
         val prices = value.flatMap { bar -> listOfNotNull(bar.high, bar.low) + bar.levels.keys }.map { OrderFlowBars.row(it, rowStep) }
         rows = if (prices.isEmpty()) emptyList() else generateSequence(prices.max()) { (it - rowStep).takeIf { next -> next >= prices.min() } }.toList()
         largest = max(1L, value.flatMap { bar -> bar.levels.values.flatMap { listOf(it.bidVolume, it.askVolume) } }.maxOrNull() ?: 1L)
@@ -94,7 +109,24 @@ internal class FootprintCanvasView(context: Context) : View(context) {
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
         if (bars.isEmpty() || rows.isEmpty()) return
-        bars.forEachIndexed { index, bar -> drawBar(canvas, bar, cumulative.getOrElse(index) { 0L }, axisWidth + index * barWidth) }
+        bars.forEachIndexed { index, bar ->
+            val left = axisWidth + index * barWidth
+            val delta = cumulative.getOrElse(index) { 0L }
+            if (index < estimateCount) {
+                // The estimate, faint: everything drawn into a layer that is put down at 40% opacity.
+                val layer = canvas.saveLayerAlpha(left, 0f, left + barWidth, height.toFloat(), ESTIMATE_ALPHA)
+                drawBar(canvas, bar, delta, left, estimate = true, firstLive = false)
+                canvas.restoreToCount(layer)
+            } else {
+                val firstLive = live && index == estimateCount
+                if (firstLive && index > 0) {
+                    line.color = buy
+                    line.strokeWidth = dp(1.5f)
+                    canvas.drawLine(left - barGap / 2f, dp(4f), left - barGap / 2f, height.toFloat(), line)
+                }
+                drawBar(canvas, bar, delta, left, estimate = false, firstLive = firstLive)
+            }
+        }
         drawAxis(canvas)
     }
 
@@ -103,19 +135,24 @@ internal class FootprintCanvasView(context: Context) : View(context) {
         return headerHeight + index * rowHeight
     }
 
-    private fun drawBar(canvas: Canvas, bar: OrderFlowBar, cumulativeDelta: Long, left: Float) {
+    private fun drawBar(canvas: Canvas, bar: OrderFlowBar, cumulativeDelta: Long, left: Float, estimate: Boolean, firstLive: Boolean) {
         val centre = left + cellWidth + candleWidth / 2f
         // The header: time, volume, delta and cumulative delta.
         label.textSize = 9f * scaled
-        label.color = muted
-        canvas.drawText(time.format(bar.start), centre, dp(13f), label)
+        label.color = if (firstLive) buy else muted
+        canvas.drawText(if (firstLive) "● LIVE ${time.format(bar.start)}" else time.format(bar.start), centre, dp(13f), label)
         label.color = primary
         label.textSize = 9.5f * scaled
         canvas.drawText("Vol ${compact(bar.totalVolume)}", centre, dp(28f), label)
         label.color = if (bar.delta >= 0) buy else sell
         canvas.drawText("Δ ${signed(bar.delta)}", centre, dp(42f), label)
-        label.color = if (cumulativeDelta >= 0) buy else sell
-        canvas.drawText("Cum Δ ${signed(cumulativeDelta)}", centre, dp(56f), label)
+        if (estimate) {
+            label.color = muted
+            canvas.drawText(estimateTag, centre, dp(56f), label)
+        } else {
+            label.color = if (cumulativeDelta >= 0) buy else sell
+            canvas.drawText("Cum Δ ${signed(cumulativeDelta)}", centre, dp(56f), label)
+        }
 
         // The cells, from the candle's high to its low.
         val prices = bar.levels.keys
@@ -180,6 +217,9 @@ internal class FootprintCanvasView(context: Context) : View(context) {
     }
 
     companion object {
+        /** The estimate bars' opacity in live mode, out of 255. */
+        private const val ESTIMATE_ALPHA = 105
+
         /** Shares in short: 650, 15.0K, 1.25L, 2.10Cr. */
         fun compact(value: Long): String {
             val v = abs(value).toDouble()
@@ -208,9 +248,11 @@ internal class FootprintCanvasView(context: Context) : View(context) {
             step: BigDecimal,
             cumulativeDeltas: List<Long> = OrderFlowBars.cumulativeDeltas(bars),
             description: String,
-        ): View {
+            estimateCount: Int = 0,
+            liveFeed: Boolean = false,
+        ): HorizontalScrollView {
             val chart = FootprintCanvasView(context).apply {
-                setBars(bars, step, cumulativeDeltas)
+                setBars(bars, step, cumulativeDeltas, estimateCount, liveFeed)
                 contentDescription = description
             }
             return HorizontalScrollView(context).apply {
