@@ -1,33 +1,25 @@
 Success
   tapped startButton
-  scan done after ~344s
+  scan done after ~207s
 --- बाज़ार, opened twice so the lines Yahoo left out are read again
-  lines: Today's line of every F&O share, 218 shares. Tap a line or a bar to open that share's chart
+  lines: हर F&O शेयर की आज की चाल की lines, 218 शेयर। किसी line या bar को दबाएँ तो उस शेयर का chart खुलता है
   screenshot market
 --- a lit sector, then a tap on one of its lines
-  lit:     DEFENCE, +2.18%, 6 up, 2 down
+  lit:     DEFENCE, +2.18%, 6 ऊपर, 2 नीचे
   screenshot market-lit
-  line tap at 1908,690 opened: SOLARINDS · ↗ Up today
+  line tap at 1908,480 opened: DATAPATTNS · ↗ आज ऊपर · plan to y=885
   screenshot chart-from-line
-  again: SOLARINDS · ↗ Up today
+  again: DATAPATTNS · ↗ आज ऊपर · plan to y=885
   screenshot chart-again
 --- a drag across the lines opens nothing
   the drag opened nothing
 --- the sector cleared, then a tap on the top bar
-  bar tap opened: ATHERENERG · ↗ Up today
+  bar tap opened: ATHERENERG · ↗ आज ऊपर · plan to y=867
   screenshot chart-from-bar
-  HANG NOTE:
-    Stuck 4s · RUNNABLE · Java heap 21/192 MB · native 36 MB
-      at android.graphics.HardwareRenderer.nSetStopped(Native Method)
-      at android.graphics.HardwareRenderer.setStopped(HardwareRenderer.java:525)
-      at android.view.ViewRootImpl.performDraw(ViewRootImpl.java:4676)
-      at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:3822)
-      at android.view.ViewRootImpl.doTraversal(ViewRootImpl.java:2465)
-      at android.view.ViewRootImpl$TraversalRunnable.run(ViewRootImpl.java:9305)
-      at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1339)
-  most frames skipped at once: 278
+  hang note: none
+  most frames skipped at once: 299
 --- animations off: a lit sector's line still opens
-  opened: 1667 630 SOLARINDS · ↗ Up today
+  opened: 1667 450 DATAPATTNS · ↗ आज ऊपर · plan to y=885
   hang note: none
   most frames skipped at once: 0
 done
