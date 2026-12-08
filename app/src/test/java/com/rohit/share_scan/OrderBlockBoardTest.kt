@@ -3,6 +3,7 @@ package com.rohit.share_scan
 import com.rohit.share_scan.OrderBlockBoard.Row
 import com.rohit.share_scan.OrderBlockBoard.Side
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -73,5 +74,33 @@ class OrderBlockBoardTest {
     fun equalStrengthsGoInSymbolOrder() {
         val rows = listOf("ZED", "ABC").map { Row(it, 100.0, 105.0, 100.0, 105.0, 100.0, 5.0) }
         assertEquals(listOf("ABC", "ZED"), OrderBlockBoard.rank(rows).bullish.map { it.symbol })
+    }
+
+    @Test
+    fun pickOnTheBoardKeepsItsRankAndSide() {
+        val board = OrderBlockBoard.Board(
+            bullish = listOf(OrderBlockBoard.Entry("SBIN", Side.BULLISH, 1.6, 2.1, 1140.0), OrderBlockBoard.Entry("PNB", Side.BULLISH, 1.2, 1.9, 118.0)),
+            bearish = listOf(OrderBlockBoard.Entry("ASTRAL", Side.BEARISH, 1.4, -2.85, 1390.0)),
+            choppy = 0,
+            missing = 0,
+        )
+        val pnb = OrderBlockBoard.pick(board, "PNB", price = 118.4, change = 2.2)
+        assertEquals(2, pnb.rank)
+        assertEquals(Side.BULLISH, pnb.entry.side)
+        assertEquals(118.4, pnb.entry.price, 0.0)
+        val astral = OrderBlockBoard.pick(board, "ASTRAL", price = 1388.0, change = -2.9)
+        assertEquals(1, astral.rank)
+        assertEquals(Side.BEARISH, astral.entry.side)
+    }
+
+    @Test
+    fun pickOffTheBoardSidesByTodaysMove() {
+        val up = OrderBlockBoard.pick(null, "ITC", price = 412.5, change = 0.4)
+        assertNull(up.rank)
+        assertEquals(Side.BULLISH, up.entry.side)
+        assertEquals(0.4, up.entry.change, 0.0)
+        assertEquals(412.5, up.entry.price, 0.0)
+        assertEquals(Side.BEARISH, OrderBlockBoard.pick(null, "ITC", 410.0, -0.2).entry.side)
+        assertEquals(Side.CHOPPY, OrderBlockBoard.pick(null, "ITC", 411.0, 0.0).entry.side)
     }
 }
