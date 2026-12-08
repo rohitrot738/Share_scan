@@ -3,7 +3,7 @@
     "version": "",
     "date": "2026-12-09",
     "items": [
-      "Menu में नया \"Angel One live data\": अपनी Angel One SmartAPI keys (API Key, Client ID, PIN, TOTP key) एक बार जोड़ें; app एक बार login करके देखता है और \"✓ जुड़ गया\" आने पर ही keys इसी phone में ताले में रखता है, backup में भी नहीं। \"हटाएँ\" से मिटा सकते हैं",
+      "Menu में नया \"Angel One live data\", सिर्फ़ app बनाने वाले के अपने account (उसी email से login) में; बाक़ी phones पर Order Flow tab पहले जैसा अनुमान दिखाता है: अपनी Angel One SmartAPI keys (API Key, Client ID, PIN, TOTP key) एक बार जोड़ें; app एक बार login करके देखता है और \"✓ जुड़ गया\" आने पर ही keys इसी phone में ताले में रखता है, backup में भी नहीं। \"हटाएँ\" से मिटा सकते हैं",
       "Angel One जुड़ा हो तो बाज़ार के समय (9:15–3:30) किसी NSE शेयर के Order Flow tab में \"● LIVE · Angel One\": हर पल के भाव और Bid/Ask से गिना गया असली footprint, हर सेकंड तक ताज़ा। Tab खोलने से पहले की candles धूसर, \"अनुमान\" लिखकर; Cum Δ, LIVE से गिना जाता है",
       "Tab बदलने, detail बंद करने, phone lock करने या 3:30 बजने पर Angel One से connection अपने-आप बंद; app सिर्फ़ भाव पढ़ता है, कभी order नहीं डालता",
       "Menu → Footprint और Order Flow में \"Footprint Chart\" और \"Order Flow Scanner\" बटन अब साफ़ पढ़ने में आते हैं: चुना हुआ बटन भरा हुआ दिखता है",
