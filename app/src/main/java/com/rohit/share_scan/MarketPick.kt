@@ -3,8 +3,9 @@ package com.rohit.share_scan
 import kotlin.math.sqrt
 
 /**
- * Which share a tap on बाज़ार lands on: the line passing nearest the finger, or the bar on that row. Free of Android
- * types so it can be unit tested.
+ * Which share a tap on बाज़ार lands on: the line passing nearest the finger. A bar row is a line across the bars, so the
+ * same rule picks bars (rows are a few pixels tall; a finger covers several). Free of Android types so it can be unit
+ * tested.
  */
 object MarketPick {
     /** A share's line on screen: the x and y of each point, oldest first. */
@@ -22,12 +23,6 @@ object MarketPick {
             }
         }
         return best
-    }
-
-    /** The row (0 first) of [count] equal rows from [top] to [bottom] at [y]; null outside them. */
-    fun row(count: Int, top: Float, bottom: Float, y: Float): Int? {
-        if (count <= 0 || y < top || y >= bottom || bottom <= top) return null
-        return ((y - top) / (bottom - top) * count).toInt().coerceIn(0, count - 1)
     }
 
     /** How far ([x], [y]) is from [trace]'s nearest segment (or its only point). */

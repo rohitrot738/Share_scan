@@ -36,8 +36,11 @@ data class MarketSnapshot(
     val firstAt: Long,
     val lastAt: Long,
 ) {
-    /** A share: its [sector] name ([FnoSectors]), today's [change] (%), its [line] when read, its net [flow] (₹). */
-    data class Share(val symbol: String, val sector: String, val change: Double, val line: MarketSeries.Line?, val flow: Double)
+    /**
+     * A share: its [sector] name ([FnoSectors]), today's [change] (%), its [line] when read, its net [flow] (₹), and the
+     * [price] the change is from.
+     */
+    data class Share(val symbol: String, val sector: String, val change: Double, val line: MarketSeries.Line?, val flow: Double, val price: Double)
 
     /** A sector: its mean [change], shares [up] and [down], net [flow], and its [symbols] by move, highest first. */
     data class Sector(val name: String, val change: Double, val up: Int, val down: Int, val flow: Double, val symbols: List<String>)

@@ -13,7 +13,7 @@ class MarketSnapshotTest {
     private val nine15 = 1_796_355_900L
 
     private fun share(symbol: String, sector: String, change: Double, flow: Double = 0.0, line: Line? = null) =
-        Share(symbol, sector, change, line, flow)
+        Share(symbol, sector, change, line, flow, price = 100.0 * (1 + change / 100.0))
 
     private val market = listOf(
         share("SBIN", "PSU BANK", 1.2, flow = 9e7),

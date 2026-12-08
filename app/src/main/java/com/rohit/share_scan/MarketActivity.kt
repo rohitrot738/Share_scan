@@ -45,6 +45,9 @@ class MarketActivity : AppCompatActivity() {
     private val sectors = SectorCardAdapter(::toggle)
     private var highlight: String? = null
 
+    /** The market as last shown, for a tapped share's price and move. */
+    private var market = MarketSnapshot.EMPTY
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge(SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(Color.TRANSPARENT))
         super.onCreate(savedInstanceState)
@@ -66,6 +69,7 @@ class MarketActivity : AppCompatActivity() {
         }
         ui.sectors.layoutManager = LinearLayoutManager(this)
         ui.sectors.adapter = sectors
+        ui.lines.onPick = ::openChart
         ui.flow.text = getString(R.string.ob_starting)
         highlight = savedInstanceState?.getString(KEY_HIGHLIGHT)
 
@@ -136,6 +140,7 @@ class MarketActivity : AppCompatActivity() {
     }
 
     private fun show(market: MarketSnapshot, open: Boolean, status: Boolean = true) {
+        this.market = market
         if (highlight != null && market.sectors.none { it.name == highlight }) highlight = null
         ui.strip.setSnapshot(market)
         ui.lines.setSnapshot(market)
@@ -178,6 +183,18 @@ class MarketActivity : AppCompatActivity() {
         side(R.string.mk_buyers, market.buyers, R.color.terminal_bull)
         side(R.string.mk_sellers, market.sellers, R.color.terminal_bear)
         return line
+    }
+
+    /**
+     * The tapped share's Order Block chart ([OrderBlockChartSheet]), with its rank when it is on a board; from what the
+     * screen already holds, so no request is made before the sheet's own.
+     */
+    private fun openChart(symbol: String) {
+        if (!lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) return
+        val share = market.shares.firstOrNull { it.symbol == symbol } ?: return
+        val stock = feed.stockOf(symbol) ?: return
+        val pick = OrderBlockBoard.pick(feed.boardNow(), symbol, share.price, share.change)
+        OrderBlockChartSheet.show(this, stock, pick.entry, pick.rank)
     }
 
     private fun toggle(sector: String) {

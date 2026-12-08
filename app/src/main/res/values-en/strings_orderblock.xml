@@ -21,6 +21,9 @@
     <!-- Order Block chart sheet (OrderBlockChartSheet) -->
     <string name="ob_rank_bull">#%1$d Bullish</string>
     <string name="ob_rank_bear">#%1$d Bearish</string>
+    <string name="ob_today_up">↗ Up today</string>
+    <string name="ob_today_down">↘ Down today</string>
+    <string name="ob_today_flat">→ Unchanged today</string>
     <string name="ob_no_block">No open order block yet</string>
     <string name="ob_chart_failed">The chart did not come. Check the internet; it tries again shortly</string>
     <string name="ob_entry">Entry</string>

@@ -12,6 +12,8 @@ import android.graphics.PathMeasure
 import android.graphics.RectF
 import android.graphics.Shader
 import android.util.AttributeSet
+import android.view.MotionEvent
+import android.view.ViewConfiguration
 import androidx.core.graphics.ColorUtils
 import java.time.Instant
 import java.time.LocalTime
@@ -33,8 +35,9 @@ import kotlin.math.sqrt
  * and drifting sparkles around the ten highest and ten lowest. While the screen loops a shimmer sweeps the matrix and
  * particles run along the lines of the shares with the most net buying (green) and selling (red). The lines and the
  * matrix are drawn once per snapshot into a bitmap; each frame only lays the moving parts over it. On the first
- * snapshot the lines draw in from the left; on a later one each line's new stretch draws in. Callers set the content
- * description.
+ * snapshot the lines draw in from the left; on a later one each line's new stretch draws in. A tap on a line or a bar
+ * ([MarketPick], only the lit sector's while one is lit) flashes it white with the share's name, then reports the share
+ * to [onPick]. Callers set the content description.
  */
 class MarketLinesView @JvmOverloads constructor(
     context: Context,
@@ -43,6 +46,9 @@ class MarketLinesView @JvmOverloads constructor(
 ) : TickingView(context, attrs, defStyleAttr) {
     private var snapshot = MarketSnapshot.EMPTY
     private var highlight: String? = null
+
+    /** Called with a share's symbol when a tap picks its line or bar; null leaves the view untouchable. */
+    var onPick: ((String) -> Unit)? = null
 
     // Geometry, built in layoutLines().
     private var plotLeft = 0f
@@ -65,6 +71,7 @@ class MarketLinesView @JvmOverloads constructor(
     private var rowLengths = FloatArray(0)
     private var rowColors = IntArray(0)
     private var rowThickness = 1f
+    private var rowMembers = BooleanArray(0)
     private var brightRows = 0
     private val topBracket = RectF()
     private val bottomBracket = RectF()
@@ -78,6 +85,31 @@ class MarketLinesView @JvmOverloads constructor(
     private var introAt = 0L
     private var growAt = 0L
     private var growFromX = 0f
+
+    // The tap: each pickable share's line and bar row on screen (the lit sector's while one is lit), and the pick.
+    private val lineTraces = ArrayList<MarketPick.Trace>()
+    private val barTraces = ArrayList<MarketPick.Trace>()
+    private val touchSlop = ViewConfiguration.get(context).scaledTouchSlop.toFloat()
+    private var downX = 0f
+    private var downY = 0f
+    private var tapping = false
+    private var pickedSymbol: String? = null
+    private var pickedPath: Path? = null
+    private var pickedRow = -1
+    private var pickedText = ""
+    private var pickedX = 0f
+    private var pickedY = 0f
+    private var pickedAt = 0L
+    private val openPicked = Runnable {
+        pickedSymbol?.let { onPick?.invoke(it) }
+        postDelayed(clearPicked, PICK_FADE_MS - PICK_OPEN_MS)
+    }
+    private val clearPicked = Runnable {
+        pickedSymbol = null
+        pickedPath = null
+        pickedRow = -1
+        invalidate()
+    }
 
     private val linePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
@@ -96,6 +128,17 @@ class MarketLinesView @JvmOverloads constructor(
         strokeCap = Paint.Cap.SQUARE
     }
     private val sparkPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
+    private val pickPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeJoin = Paint.Join.ROUND
+        strokeCap = Paint.Cap.ROUND
+    }
+    private val tagPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        typeface = monoBold
+        textSize = sp(10f)
+        color = Color.WHITE
+        fontFeatureSettings = "tnum"
+    }
     private val pillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
         color = ColorUtils.setAlphaComponent(ink, 0xD0)
@@ -144,8 +187,68 @@ class MarketLinesView @JvmOverloads constructor(
 
     override fun onDetachedFromWindow() {
         super.onDetachedFromWindow()
+        removeCallbacks(openPicked)
+        removeCallbacks(clearPicked)
+        clearPicked.run()
         layer?.recycle()
         layer = null
+    }
+
+    /** A tap (not a drag) picks a line or a bar; nothing else is handled. */
+    override fun onTouchEvent(event: MotionEvent): Boolean {
+        if (onPick == null) return super.onTouchEvent(event)
+        when (event.actionMasked) {
+            MotionEvent.ACTION_DOWN -> {
+                downX = event.x
+                downY = event.y
+                tapping = true
+            }
+            MotionEvent.ACTION_MOVE -> if (abs(event.x - downX) > touchSlop || abs(event.y - downY) > touchSlop) tapping = false
+            MotionEvent.ACTION_UP -> if (tapping) {
+                tapping = false
+                if (pick(event.x, event.y)) performClick()
+            }
+            MotionEvent.ACTION_CANCEL -> tapping = false
+        }
+        return true
+    }
+
+    override fun performClick(): Boolean = super.performClick()
+
+    /**
+     * Picks the bar row or the line nearest ([x], [y]); flashes it with the share's name and reports the share to
+     * [onPick] a moment later. False when nothing is near, or a pick is still showing.
+     */
+    private fun pick(x: Float, y: Float): Boolean {
+        if (pickedSymbol != null) return false
+        val reach = dp(REACH_DP)
+        val onBars = x >= panelLeft - dp(6f)
+        val symbol = when {
+            onBars -> MarketPick.nearest(barTraces, x.coerceIn(panelLeft, panelRight), y, reach)
+            x >= plotLeft - dp(8f) -> MarketPick.nearest(lineTraces, x, y, reach)
+            else -> null
+        } ?: return false
+        val index = snapshot.shares.indexOfFirst { it.symbol == symbol }
+        val share = snapshot.shares.getOrNull(index) ?: return false
+        pickedSymbol = symbol
+        pickedText = symbol + " " + SectorCardAdapter.percent(share.change)
+        if (onBars) {
+            pickedRow = index
+            pickedPath = null
+            pickedX = nowX - dp(8f)
+            pickedY = rowYs.getOrElse(index) { y }
+        } else {
+            pickedRow = -1
+            pickedPath = share.line?.let { pathOf(it) }
+            pickedX = x
+            pickedY = y
+        }
+        pickedAt = now()
+        animateFor(PICK_FADE_MS)
+        removeCallbacks(clearPicked)
+        postDelayed(openPicked, PICK_OPEN_MS)
+        invalidate()
+        return true
     }
 
     override fun onAttachedToWindow() {
@@ -236,6 +339,25 @@ class MarketLinesView @JvmOverloads constructor(
                 change < 0.0 -> bear
                 else -> muted
             }
+        }
+        val lit = highlight
+        rowMembers = BooleanArray(n) { lit == null || s.shares[it].sector == lit }
+
+        // What a tap can pick: the lit sector's lines and bars while one is lit, else every share's.
+        lineTraces.clear()
+        barTraces.clear()
+        for (i in 0 until n) {
+            if (!rowMembers[i]) continue
+            val share = s.shares[i]
+            barTraces += MarketPick.Trace(share.symbol, floatArrayOf(panelLeft, panelRight), floatArrayOf(rowYs[i], rowYs[i]))
+            val line = share.line ?: continue
+            val xs = FloatArray(line.points.size)
+            val ys = FloatArray(line.points.size)
+            line.points.forEachIndexed { k, p ->
+                xs[k] = xOf(p.at)
+                ys[k] = yOf((p.price / line.previousClose - 1.0) * 100.0)
+            }
+            lineTraces += MarketPick.Trace(share.symbol, xs, ys)
         }
         brightRows = min(BRACKET_ROWS, n / 2)
         val pad = dp(3f)
@@ -417,7 +539,12 @@ class MarketLinesView @JvmOverloads constructor(
         // The bars, growing in with the lines.
         for (i in rowYs.indices) {
             val bright = i < brightRows || i >= rowYs.size - brightRows
-            barPaint.color = ColorUtils.setAlphaComponent(rowColors[i], if (bright) 0xF0 else 0x80)
+            val alpha = when {
+                !rowMembers[i] -> 0x22
+                highlight != null || bright -> 0xF0
+                else -> 0x80
+            }
+            barPaint.color = ColorUtils.setAlphaComponent(rowColors[i], alpha)
             val y = rowYs[i]
             canvas.drawRect(panelLeft, y - rowThickness / 2f, panelLeft + rowLengths[i] * intro, y + rowThickness / 2f, barPaint)
         }
@@ -431,6 +558,44 @@ class MarketLinesView @JvmOverloads constructor(
             labelPaint.textAlign = Paint.Align.RIGHT
             canvas.drawText(endTime, max(lastX, plotLeft + dp(60f)), plotBottom + dp(13f), labelPaint)
         }
+
+        drawPick(canvas, t)
+    }
+
+    /** The picked line or bar, white and fading, with the share's name on a dark tag. */
+    private fun drawPick(canvas: Canvas, t: Long) {
+        if (pickedSymbol == null) return
+        val fade = if (animationsOn) 1f - 0.6f * ((t - pickedAt).toFloat() / PICK_FADE_MS).coerceIn(0f, 1f) else 1f
+        pickedPath?.let { path ->
+            pickPaint.strokeWidth = dp(6f)
+            pickPaint.color = ColorUtils.setAlphaComponent(Color.WHITE, (0x48 * fade).toInt())
+            canvas.drawPath(path, pickPaint)
+            pickPaint.strokeWidth = dp(2f)
+            pickPaint.color = ColorUtils.setAlphaComponent(Color.WHITE, (0xF0 * fade).toInt())
+            canvas.drawPath(path, pickPaint)
+        }
+        val row = pickedRow
+        if (row in rowYs.indices) {
+            val y = rowYs[row]
+            val half = max(rowThickness, dp(2f)) / 2f
+            barPaint.color = ColorUtils.setAlphaComponent(Color.WHITE, (0x48 * fade).toInt())
+            canvas.drawRect(panelLeft, y - half - dp(2f), panelRight, y + half + dp(2f), barPaint)
+            barPaint.color = ColorUtils.setAlphaComponent(Color.WHITE, (0xF0 * fade).toInt())
+            canvas.drawRect(panelLeft, y - half, panelLeft + max(rowLengths[row], dp(6f)), y + half, barPaint)
+        }
+        // The tag: above the finger on a line, left of the now-line beside a bar; kept inside the plot.
+        val width = tagPaint.measureText(pickedText)
+        val pad = dp(4f)
+        val right = if (row >= 0) pickedX else (pickedX + width / 2f).coerceAtMost(nowX - pad).coerceAtLeast(plotLeft + width + pad)
+        val baseline = (if (row >= 0) pickedY + tagPaint.textSize * 0.35f else pickedY - dp(12f))
+            .coerceAtMost(plotBottom - pad).coerceAtLeast(plotTop + tagPaint.textSize + pad)
+        pill.set(right - width - pad, baseline - tagPaint.textSize - dp(1f), right + pad, baseline + dp(4f))
+        pillPaint.alpha = (0xE0 * fade).toInt()
+        canvas.drawRoundRect(pill, dp(4f), dp(4f), pillPaint)
+        pillPaint.alpha = 0xD0
+        tagPaint.alpha = (0xFF * fade).toInt()
+        tagPaint.textAlign = Paint.Align.RIGHT
+        canvas.drawText(pickedText, right, baseline, tagPaint)
     }
 
     /** A blue level line across the plot, glowing, with its [label] at the left. */
@@ -492,6 +657,13 @@ class MarketLinesView @JvmOverloads constructor(
         private const val SHIMMER_MS = 5_200L
         private const val FLOW_MS = 3_200L
         private const val PULSE_MS = 2_000L
+
+        /** How near (dp) a tap must land to a line or a bar row to pick it. */
+        private const val REACH_DP = 14f
+
+        /** The pick flashes this long before the share opens, and fades out over [PICK_FADE_MS]. */
+        private const val PICK_OPEN_MS = 280L
+        private const val PICK_FADE_MS = 700L
         private val TIME: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm", Locale.US)
     }
 }

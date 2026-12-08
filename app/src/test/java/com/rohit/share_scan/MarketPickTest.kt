@@ -36,14 +36,4 @@ class MarketPickTest {
         assertEquals("ITC", MarketPick.nearest(listOf(dot), 43f, 44f, reach = 6f))
         assertNull(MarketPick.nearest(listOf(dot), 50f, 50f, reach = 6f))
     }
-
-    @Test
-    fun rowFromY() {
-        assertEquals(0, MarketPick.row(10, 0f, 100f, 5f))
-        assertEquals(5, MarketPick.row(10, 0f, 100f, 50f))
-        assertEquals(9, MarketPick.row(10, 0f, 100f, 99.9f))
-        assertNull(MarketPick.row(10, 0f, 100f, -1f))
-        assertNull(MarketPick.row(10, 0f, 100f, 100f))
-        assertNull(MarketPick.row(0, 0f, 100f, 50f))
-    }
 }

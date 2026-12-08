@@ -17,7 +17,7 @@
     <string name="mk_strip_desc">Market: %1$d shares up, %2$d down. Tap to open the whole market</string>
     <string name="mk_swarm_desc">Market: %1$d shares up, %2$d down</string>
     <string name="mk_no_scan">Run a scan first: the market view takes the F&amp;O shares from the kept scan</string>
-    <string name="mk_lines_desc">Today\'s line of every F&amp;O share, %1$d shares</string>
+    <string name="mk_lines_desc">Today\'s line of every F&amp;O share, %1$d shares. Tap a line or a bar to open that share\'s chart</string>
     <string name="mk_breadth_desc">%1$d%% of shares up</string>
     <string name="mk_sector_desc">%1$s, %2$s, %3$d up, %4$d down</string>
     <string name="mk_sector_buying">, buying</string>
