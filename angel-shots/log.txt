@@ -1,0 +1,34 @@
+Success
+--- Menu → Angel One live data
+  tapped menuButton
+  screenshot menu
+  tapped Angel One live data
+  screenshot angel-one
+    Angel One live data
+    अपनी Angel One SmartAPI keys एक बार डालें। बाज़ार के समय शेयर के Order Flow tab में इन्हीं से live footprint बनेगा। सिर्फ़ भाव पढ़े जाते हैं, कोई order नहीं।
+    अभी कोई keys नहीं जुड़ीं।
+    API Key
+    Client ID
+    PIN (4 अंक)
+    TOTP key (QR के नीचे लिखे अक्षर)
+    जोड़ें
+    Keys सिर्फ़ इसी phone पर, ताले में (Android Keystore) रहती हैं; backup या किसी server पर नहीं जातीं। App सिर्फ़ भाव पढ़ता है, कभी order नहीं डालता। TOTP key किसी को न दिखाएँ; दिख जाए तो Angel One पर नई बनाएँ।
+--- an empty submit, then a TOTP key that is not Base32 (both turned down on the phone)
+  tapped angelAdd
+  screenshot angel-empty
+  tapped angelApiKey
+  tapped angelClientCode
+  tapped angelPin
+  tapped angelTotpKey
+  tapped angelAdd
+  screenshot angel-bad-totp
+text="TOTP key सही नहीं लगती: QR code के नीचे लिखे अक्षर (A–Z और 2–7) डालें, 6 अंकों वाला code नहीं।"
+text="Keys सिर्फ़ इसी phone पर, ताले में (Android Keystore) रहती हैं; backup या किसी server पर नहीं जातीं। App सिर्फ़ भाव पढ़ता है, कभी order नहीं डालता। TOTP key किसी को न दिखाएँ; दिख जाए तो Angel One पर नई बनाएँ।"
+--- Menu → Footprint और Order Flow buttons
+  tapped menuButton
+  tapped Footprint और Order Flow
+  screenshot orderflow-sheet
+  tapped Scanner
+  screenshot orderflow-sheet-scanner
+--- a scan, then the first NSE share's Order Flow tab
+  could not find symbol
