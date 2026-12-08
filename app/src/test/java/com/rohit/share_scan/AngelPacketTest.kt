@@ -1,0 +1,116 @@
+package com.rohit.share_scan
+
+import org.json.JSONObject
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Test
+import java.math.BigDecimal
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
+
+/** [AngelPacket]: Angel One's binary feed frames, read the way its own SDK reads them. */
+class AngelPacketTest {
+    /**
+     * A frame as Angel One sends it: [bids] and [asks] are (price in paise, quantity), written with flag 1 for bids
+     * and 0 for asks unless [swapFlags].
+     */
+    private fun frame(
+        mode: Int,
+        token: String,
+        time: Long,
+        ltpPaise: Long,
+        volume: Long,
+        bids: List<Pair<Long, Long>> = emptyList(),
+        asks: List<Pair<Long, Long>> = emptyList(),
+        swapFlags: Boolean = false,
+    ): ByteArray {
+        val size = when (mode) {
+            1 -> 51
+            2 -> 123
+            else -> 379
+        }
+        val buffer = ByteBuffer.allocate(size).order(ByteOrder.LITTLE_ENDIAN)
+        buffer.put(0, mode.toByte())
+        buffer.put(1, 1)
+        token.toByteArray().forEachIndexed { index, byte -> buffer.put(2 + index, byte) }
+        buffer.putLong(27, 42)
+        buffer.putLong(35, time)
+        buffer.putLong(43, ltpPaise)
+        if (mode >= 2) {
+            buffer.putLong(51, 10)
+            buffer.putLong(59, ltpPaise)
+            buffer.putLong(67, volume)
+            buffer.putDouble(75, 1000.0)
+            buffer.putDouble(83, 900.0)
+        }
+        if (mode == 3) {
+            val levels = bids.map { Triple(if (swapFlags) 0 else 1, it.first, it.second) } +
+                asks.map { Triple(if (swapFlags) 1 else 0, it.first, it.second) }
+            levels.forEachIndexed { index, (flag, price, quantity) ->
+                val at = 147 + index * 20
+                buffer.putShort(at, flag.toShort())
+                buffer.putLong(at + 2, quantity)
+                buffer.putLong(at + 10, price)
+                buffer.putShort(at + 18, 3)
+            }
+        }
+        return buffer.array()
+    }
+
+    private val bids = listOf(81_230L to 50L, 81_225L to 10L)
+    private val asks = listOf(81_240L to 70L, 81_245L to 5L)
+
+    @Test
+    fun `snap quote gives price volume and the best bid and ask`() {
+        val tick = AngelPacket.parse(frame(3, "3045", 1_765_000_000_000, 81_235, 1_200_000, bids, asks))!!
+        assertEquals("3045", tick.token)
+        assertEquals(3, tick.mode)
+        assertEquals(1_765_000_000_000, tick.exchangeMillis)
+        assertEquals(BigDecimal("812.35"), tick.price)
+        assertEquals(1_200_000L, tick.dayVolume)
+        assertEquals(BigDecimal("812.30"), tick.bestBid)
+        assertEquals(BigDecimal("812.40"), tick.bestAsk)
+    }
+
+    @Test
+    fun `bids and asks are told apart by price whatever the flag`() {
+        val tick = AngelPacket.parse(frame(3, "3045", 1, 81_235, 1, bids, asks, swapFlags = true))!!
+        assertEquals(BigDecimal("812.30"), tick.bestBid)
+        assertEquals(BigDecimal("812.40"), tick.bestAsk)
+    }
+
+    @Test
+    fun `quote mode has volume but no book`() {
+        val tick = AngelPacket.parse(frame(2, "3045", 1, 81_235, 777))!!
+        assertEquals(777L, tick.dayVolume)
+        assertNull(tick.bestBid)
+        assertNull(tick.bestAsk)
+    }
+
+    @Test
+    fun `ltp mode has only the price`() {
+        val tick = AngelPacket.parse(frame(1, "3045", 1, 81_235, 0))!!
+        assertEquals(BigDecimal("812.35"), tick.price)
+        assertNull(tick.dayVolume)
+    }
+
+    @Test
+    fun `short and unknown frames are ignored`() {
+        assertNull(AngelPacket.parse(ByteArray(0)))
+        assertNull(AngelPacket.parse("pong".toByteArray()))
+        assertNull(AngelPacket.parse(frame(3, "3045", 1, 1, 1).copyOf(200)))
+        assertNull(AngelPacket.parse(frame(3, "3045", 1, 1, 1).also { it[0] = 9 }))
+    }
+
+    @Test
+    fun `subscribe asks for one nse token in snap quote mode`() {
+        val json = JSONObject(AngelPacket.subscribe("3045", "ss1"))
+        assertEquals(1, json.getInt("action"))
+        assertEquals("ss1", json.getString("correlationID"))
+        val params = json.getJSONObject("params")
+        assertEquals(3, params.getInt("mode"))
+        val list = params.getJSONArray("tokenList").getJSONObject(0)
+        assertEquals(1, list.getInt("exchangeType"))
+        assertEquals("3045", list.getJSONArray("tokens").getString(0))
+    }
+}
