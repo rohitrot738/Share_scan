@@ -20,6 +20,8 @@ internal object AngelVault {
     private const val PREFS = "angel_one"
     private const val BLOB = "blob"
     private const val IV = "iv"
+    /** The client ID's last two characters, shown beside "जुड़ा है"; not a secret. */
+    private const val TAIL = "tail"
     private const val ALIAS = "angel_one"
     private const val KEYSTORE = "AndroidKeyStore"
     private const val CIPHER = "AES/GCM/NoPadding"
@@ -30,6 +32,9 @@ internal object AngelVault {
 
     /** Whether keys are saved; reads no secret. */
     fun isSaved(context: Context): Boolean = prefs(context).contains(BLOB)
+
+    /** The saved client ID's last two characters, for "जुड़ा है · Client ••42". */
+    fun clientTail(context: Context): String = prefs(context).getString(TAIL, "").orEmpty()
 
     /** The saved keys, or null when none are saved or they no longer decrypt (then they are deleted). */
     @Synchronized
@@ -56,6 +61,7 @@ internal object AngelVault {
         prefs(context).edit()
             .putString(BLOB, Base64.encodeToString(blob, Base64.NO_WRAP))
             .putString(IV, Base64.encodeToString(cipher.iv, Base64.NO_WRAP))
+            .putString(TAIL, credentials.clientCode.takeLast(2))
             .commit()
         cached = null
     }

@@ -223,7 +223,7 @@ private val rfc = "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ" // "12345678901234567890"
 
 **Files:**
 - Create: `AngelOneSheet.kt`, `res/layout/sheet_angel_one.xml`, `res/values{,-en,-hi}/strings_angel.xml`
-- Modify: `MenuSheets.kt` (`Entry.ANGEL_ONE` after `ORDER_FLOW`, icon `R.drawable.ic_broker_angel_one`, title `R.string.menu_angel`), `MainActivity.kt` (`MenuSheet.Entry.ANGEL_ONE -> showMenuSheet { AngelOneSheet(this, ::openMenu).show() }`)
+- Modify: `MenuSheets.kt` (`Entry.ANGEL_ONE` after `ORDER_FLOW`, icon `R.drawable.ic_link`, title `R.string.menu_angel`), `MainActivity.kt` (`MenuSheet.Entry.ANGEL_ONE -> showMenuSheet { AngelOneSheet(this, ::openMenu).show() }`)
 
 **Interfaces:**
 - Consumes: `AngelVault`, `AngelLogin`, `AngelCredentials`.
