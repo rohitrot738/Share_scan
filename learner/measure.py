@@ -2,9 +2,12 @@
 # each kind of "going up", how sure learning can be about which shares will do it, judged only on months it never
 # learned from.
 #
-# Round two, stricter than the first:
-# - a share named in the evening is bought at the next session's open, so every gain is counted from that open;
-# - a share locked at its price limit all of the next session (high = low) could not be bought: counted apart;
+# Round three, as round two (bought at the next open, four windows) with two corrections:
+# - only a share locked all the next session at its UPPER limit (high = low, opened above the close) could not be
+#   bought; one locked at its lower limit is bought at that price like any other (sellers wait, a buy fills);
+# - in round two half the top names were locked shares nobody could buy. Now a second model learns the chance a share
+#   is locked at its upper limit next session, and the evening ranks by the chance it can be bought and reaches the
+#   target (p_target x (1 - p_locked)); the round-two ranking (p_target alone) is shown beside it.
 # - four separate three-month windows (each learned only from what came before it), not one;
 # - the result a trade: the target when it was reached, else the close at the end (no stop; daily candles do not say
 #   whether the low came before the high).
@@ -66,8 +69,9 @@ def load():
         col = (mask >> bit) & 1
         if col.any():
             d[f"c{bit}"] = col.astype(np.int8)
-    # Locked all the next session at one price (a circuit): nobody could buy it at the open.
-    d["locked"] = (d.n_high1 - d.n_low1).abs() < 1e-6
+    # Locked all the next session at its upper limit (a circuit, opened above the close): nobody could buy it.
+    # Locked at the lower limit, a buy at the open fills: that one counts as bought.
+    d["locked"] = ((d.n_high1 - d.n_low1).abs() < 1e-6) & (d.n_open1 > 0)
     return d
 
 
@@ -119,6 +123,7 @@ def evaluate(name, d, feats, out):
     days = np.sort(d["day"].unique())
     out.append(f"\n## {name}: {meaning}")
     pooled_top = {k: [] for k in KS}
+    pooled_raw = {k: [] for k in KS}
     pooled_rand = {k: [] for k in KS}
     pooled_all = []
     rng = np.random.default_rng(7)
@@ -130,10 +135,15 @@ def evaluate(name, d, feats, out):
             out.append(f"window {w + 1}: too few sessions before it")
             continue
         test = d[(d.day >= days[start]) & (d.day < days[end - 1] + 1)]
-        train = d[(d.day < days[train_end]) & ~d.locked]
+        before = d[d.day < days[train_end]]
+        train = before[~before.locked]
         m = model()
         m.fit(train[feats], (train.best >= target).to_numpy())
-        test = test.assign(p=m.predict_proba(test[feats])[:, 1])
+        lock = model()
+        lock.fit(before[feats], before.locked.to_numpy())
+        p_hit = m.predict_proba(test[feats])[:, 1]
+        p_lock = lock.predict_proba(test[feats])[:, 1]
+        test = test.assign(p=p_hit * (1 - p_lock), p_raw=p_hit)
         all_o = outcome(test, target)
         out.append(f"window {w + 1}: {pd.to_datetime(days[start], unit='D').date()} to "
                    f"{pd.to_datetime(days[end - 1], unit='D').date()}, learned on {len(train):,} closes before "
@@ -142,11 +152,13 @@ def evaluate(name, d, feats, out):
         out.append("  any " + line(all_o))
         pooled_all.append(test)
         ranked = test.sort_values("p", ascending=False)
+        ranked_raw = test.sort_values("p_raw", ascending=False)
         shuffled = test.assign(r=rng.random(len(test))).sort_values("r")
         for k in KS:
             top = ranked.groupby("day").head(k)
             rnd = shuffled.groupby("day").head(k)
             pooled_top[k].append(top)
+            pooled_raw[k].append(ranked_raw.groupby("day").head(k))
             pooled_rand[k].append(rnd)
             if k in (1, 3, 5):
                 out.append(f"  top{k:<2}" + line(outcome(top, target)) + f"   random {k}: target "
@@ -164,6 +176,10 @@ def evaluate(name, d, feats, out):
         days_hit = top[~top.locked].assign(h=lambda x: x.best >= target).groupby("day").h.any().mean()
         out.append(f"  top{k:<2}" + line(o) + f"   evenings with a hit {pct(days_hit)}; random {k}: target "
                    f"{pct(outcome(rnd, target)['hit'])}" + ("   ← meets the bar" if meets(o) else ""))
+    out.append("  ranked as in round two (the chance of the target alone, locked or not):")
+    for k in (1, 3, 5):
+        o = outcome(pd.concat(pooled_raw[k]), target)
+        out.append(f"  top{k:<2}" + line(o) + ("   ← meets the bar" if meets(o) else ""))
     out.append("  by how sure the learning was (every close, all windows):")
     for lo in (0.5, 0.6, 0.7, 0.8, 0.9):
         s = allw[allw.p >= lo]
@@ -176,18 +192,21 @@ def evaluate(name, d, feats, out):
 
 def main():
     d = load()
-    out = [f"# Round two: can learning pick the shares that go up next? ({len(d):,} closes of {d.symbol.nunique():,} "
+    out = [f"# Round three: can learning pick the shares that go up next? ({len(d):,} closes of {d.symbol.nunique():,} "
            f"shares, {pd.to_datetime(d.day.min(), unit='D').date()} to {pd.to_datetime(d.day.max(), unit='D').date()})",
            "bought at the next open; a trade's result is the target when reached, else the close at the end; "
            "the bar: target 60%+ and lost 20% or less, on at least 30 bought",
-           f"shares locked all the next session (couldn't be bought): {pct(d.locked.mean())} of all closes"]
+           f"shares locked all the next session at the upper limit (couldn't be bought): {pct(d.locked.mean())} "
+           f"of all closes; at the lower limit (bought): "
+           f"{pct((((d.n_high1 - d.n_low1).abs() < 1e-6) & (d.n_open1 <= 0)).mean())}",
+           "ranked by the chance a share can be bought and reaches the target; 'p' below is that chance"]
     feats = features(d)
     liquid = d[d.turnover_cr >= MIN_TURNOVER_CR]
     out.append(f"traded enough (median ≥ {MIN_TURNOVER_CR} crore a session): {len(liquid):,} closes of "
                f"{liquid.symbol.nunique():,} shares")
     print("\n".join(out), flush=True)
     out.clear()
-    for name in TARGETS:
+    for name in ("spike1", "spike5", "day", "swing"):  # month failed rounds one and two
         try:
             evaluate(name, liquid, feats, out)
         except Exception as e:  # one target's failure leaves the others
