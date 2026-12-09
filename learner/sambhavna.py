@@ -99,6 +99,21 @@ def meets(o):
     return o is not None and o["named"] >= BAR_NAMED and o["hit"] >= BAR_HIT and o["lost"] <= BAR_LOST
 
 
+def rules():
+    """Each target's rule as the kept check stores it: [top, floor, target, sessions]."""
+    return {tid: [t[4].top, t[4].floor, t[2], t[3]] for tid, t in TARGETS.items()}
+
+
+def check_due(kept, session, forced):
+    """Whether to run the check tonight: asked to, none kept, over [CHECK_DAYS] old, or kept for other rules."""
+    made = kept.get("made")
+    if forced or made is None:
+        return True
+    if (datetime.date.fromisoformat(session) - datetime.date.fromisoformat(made)).days > CHECK_DAYS:
+        return True
+    return set(kept.get("targets", {})) != set(ORDER) or kept.get("rules") != rules()
+
+
 def live_ok(record):
     """A live record too short to judge stands; one with enough names must meet the bar."""
     return record is None or record["named"] < BAR_NAMED or meets(record)
@@ -339,9 +354,7 @@ def main():
     print(f"{len(d):,} closes of {d.symbol.nunique():,} shares, latest session {session}", flush=True)
 
     kept = read_json(args.check_file, {})
-    made = kept.get("made")
-    stale = made is None or (datetime.date.fromisoformat(session) - datetime.date.fromisoformat(made)).days > CHECK_DAYS
-    if args.check or stale or set(kept.get("targets", {})) != set(ORDER):
+    if check_due(kept, session, args.check):
         targets = {}
         for tid in ORDER:
             try:
@@ -349,7 +362,7 @@ def main():
             except Exception as e:  # one target's failure leaves the others
                 print(f"check of {tid} failed: {e!r}", flush=True)
                 targets[tid] = None
-        kept = {"made": session, "targets": targets}
+        kept = {"made": session, "rules": rules(), "targets": targets}
         write_json(args.check_file, kept)
     checks = kept["targets"]
 

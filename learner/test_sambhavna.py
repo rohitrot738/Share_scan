@@ -165,6 +165,24 @@ class Shown(unittest.TestCase):
         self.assertEqual(s.hidden(good, {"named": 40, "hit": 0.4, "lost": 0.3}), "record")
 
 
+class CheckDue(unittest.TestCase):
+    def kept(self, made="2026-12-05"):
+        return {"made": made, "rules": s.rules(), "targets": {t: None for t in s.ORDER}}
+
+    def test_a_recent_check_of_the_same_rules_stands(self):
+        self.assertFalse(s.check_due(self.kept(), "2026-12-09", forced=False))
+
+    def test_forced_old_or_missing_reruns(self):
+        self.assertTrue(s.check_due(self.kept(), "2026-12-09", forced=True))
+        self.assertTrue(s.check_due(self.kept("2026-12-01"), "2026-12-09", forced=False))
+        self.assertTrue(s.check_due({}, "2026-12-09", forced=False))
+
+    def test_a_changed_rule_reruns(self):
+        kept = self.kept()
+        kept["rules"]["swing"] = [3, 0.0, 0.05, 20]
+        self.assertTrue(s.check_due(kept, "2026-12-09", forced=False))
+
+
 class Close(unittest.TestCase):
     def test_close_from_the_log_price(self):
         self.assertAlmostEqual(s.close_of({"log_price": math.log(123.45)}), 123.45, places=2)
