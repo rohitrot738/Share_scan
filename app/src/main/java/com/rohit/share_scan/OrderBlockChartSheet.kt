@@ -28,7 +28,8 @@ import java.util.Locale
  *
  * While the sheet is shown and the screen started, the session is read every 15 s in market hours (once with the market
  * closed); a new price moves the chart's dot and forming candle and flashes the header price green (up) or red (down)
- * for 0.9 s. Closing the sheet stops the reads and every move.
+ * for 0.9 s. With Angel One keys on the phone, the share's live Bid/Ask shows above the chart ([AngelWatch]). Closing
+ * the sheet stops the reads, the feed and every move.
  */
 object OrderBlockChartSheet {
     /** How often the chart reads the session in market hours; the LIVE bar fills over it. */
@@ -70,6 +71,23 @@ object OrderBlockChartSheet {
         }
         ui.chart.contentDescription = activity.getString(R.string.ob_chart_desc, entry.symbol)
         ui.liveRow.isVisible = false
+        ui.bidAsk.setPalette(
+            text,
+            ContextCompat.getColor(activity, R.color.terminal_muted),
+            bull,
+            bear,
+            ContextCompat.getColor(activity, R.color.terminal_line),
+        )
+        val strip = BidAskShown(
+            ui.bidAsk,
+            entry.symbol,
+            ContextCompat.getColor(activity, R.color.terminal_muted),
+            ContextCompat.getColor(activity, R.color.terminal_amber),
+        )
+        // Without keys the chart sheet stays as it was; the detail sheet says where to add them.
+        val feed = AngelWatch.start(activity, stock, strip)
+        ui.bidAsk.isVisible = feed != null
+        if (feed != null) strip.begin()
         showPrice(ui, entry.price, entry.change, bull, bear)
         showPlan(ui, null)
 
@@ -133,6 +151,7 @@ object OrderBlockChartSheet {
         }
         dialog.setOnDismissListener {
             job.cancel()
+            feed?.cancel()
             flash?.cancel()
             ui.chart.setRunning(false)
             ui.liveBar.stop()

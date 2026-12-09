@@ -86,10 +86,19 @@
         </LinearLayout>
     </LinearLayout>
 
+    <!-- Angel One's live Bid/Ask for this share, or where to add keys for it (StockDetailSheet.startFeed). -->
+    <com.rohit.share_scan.BidAskView
+        android:id="@+id/detailBidAsk"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="2dp" />
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="14dp"
+        android:layout_marginTop="10dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingHorizontal="20dp">

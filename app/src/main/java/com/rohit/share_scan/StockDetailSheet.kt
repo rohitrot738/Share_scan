@@ -47,11 +47,9 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.withTimeoutOrNull
 import java.time.Instant
 import java.time.LocalDate
 import java.util.Locale
@@ -165,6 +163,7 @@ class StockDetailSheet internal constructor(
      * estimate kept fresh every [DETAIL_MS] ([refreshLive]). Ends when the sheet closes.
      */
     private fun watchLive() {
+        startFeed()
         liveJob = activity.lifecycleScope.launch {
             activity.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 while (true) {
@@ -1475,11 +1474,11 @@ class StockDetailSheet internal constructor(
         val flow = position == TAB_ORDER_FLOW && stock.market == Market.NSE
         ui.detailOrderFlowSection.isVisible = flow
         ui.detailScroll.scrollTo(0, 0)
-        // Angel One's feed runs only while this tab is on the screen.
-        if (flow) startFeed() else stopFeed()
+        // Angel One's feed runs while the sheet is open ([startFeed]); its footprint is drawn only on this tab.
+        flowShown = flow
         // The estimate's candles are read the first time the tab is opened, for a stock with no imported trades.
         val imported = orderFlowDataset?.barsBySymbol?.get(stock.symbol.uppercase(Locale.US)).orEmpty()
-        if (flow && imported.isEmpty() && flowCandles == null && !flowLoading) loadFlow()
+        if (flow && imported.isEmpty() && flowCandles == null && !flowLoading) loadFlow() else if (flow) bindOrderFlow()
     }
 
     /** Reads the latest session's one-minute candles for the estimate, then draws the tab again. */
@@ -1496,9 +1495,13 @@ class StockDetailSheet internal constructor(
         }
     }
 
-    /** Angel One's live footprint while the Order Flow tab is open and the feed runs ([startFeed]); else null. */
+    /** Angel One's live footprint of this NSE share while the feed runs ([startFeed]); else null. */
     private var liveFlow: LiveFootprint? = null
     private var feedJob: Job? = null
+    /** Redraws the footprint at most once a second while its tab shows. */
+    private var drawJob: Job? = null
+    /** The Order Flow tab is the one on the screen. */
+    private var flowShown = false
     private var feedState: AngelFeed.State? = null
     /** Angel One lists no NSE cash share by this symbol. */
     private var liveNoToken = false
@@ -1513,70 +1516,70 @@ class StockDetailSheet internal constructor(
     private var liveChartIsLive = false
 
     /**
-     * Opens Angel One's feed for this NSE share when the user has added keys: while the app is on the screen and
-     * the market open, the feed runs ([AngelFeed.run]) and the chart is redrawn at most once a second; at 15:30, on
-     * another tab, on closing the sheet or locking the phone it is closed.
+     * Opens Angel One's feed for this share when the user has added keys ([AngelWatch]): the live Bid/Ask strip under
+     * the price on every tab, and for an NSE share the Order Flow tab's footprint, redrawn at most once a second while
+     * that tab shows. Without keys the strip says where to add them. Closed with the sheet ([stopFeed]).
      */
     private fun startFeed() {
-        if (feedJob != null || stock.market != Market.NSE || !AngelVault.isSaved(activity)) return
-        val app = activity.applicationContext
-        feedJob = activity.lifecycleScope.launch {
-            val token = withContext(Dispatchers.IO) { runCatching { AngelTokens.book(app).token(stock.symbol) }.getOrNull() }
-            launch(Dispatchers.IO) { runCatching { AngelTokens.refreshIfStale(app) } }
-            if (token == null) {
-                liveNoToken = true
-                bindOrderFlow()
-                return@launch
-            }
-            val footprint = LiveFootprint(stock.symbol)
-            liveFlow = footprint
+        if (feedJob != null) return
+        val strip = BidAskShown(ui.detailBidAsk, stock.symbol, color(R.color.text_secondary), color(R.color.warn), also = flowFeed)
+        val job = AngelWatch.start(activity, stock, strip)
+        if (job == null) {
+            strip.noKeys()
+            return
+        }
+        strip.begin()
+        feedJob = job
+        if (stock.market == Market.NSE) liveFlow = LiveFootprint(stock.symbol)
+        drawJob = activity.lifecycleScope.launch {
             activity.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                val now = MarketClock.now()
-                liveClosed = !MarketClock.isOpen(now)
-                if (liveClosed) {
-                    feedState = null
-                    bindOrderFlow()
-                    return@repeatOnLifecycle
-                }
-                val untilClose = java.time.Duration.between(now, now.with(MarketClock.CLOSE)).toMillis()
-                coroutineScope {
-                    val drawer = launch {
-                        while (true) {
-                            delay(LIVE_DRAW_MS)
-                            if (liveDirty) {
-                                liveDirty = false
-                                drawLive()
-                            }
-                        }
+                while (true) {
+                    delay(LIVE_DRAW_MS)
+                    if (liveDirty && flowShown) {
+                        liveDirty = false
+                        drawLive()
                     }
-                    withTimeoutOrNull(untilClose) {
-                        AngelFeed.run(app, token, onState = { state ->
-                            // A new connection's first snapshot only sets the baseline: the gap is not counted.
-                            if (state == AngelFeed.State.Connecting) footprint.resetBaseline()
-                            feedState = state
-                            bindOrderFlow()
-                        }) { tick ->
-                            // A snapshot stamped far from now (a feed glitch) is counted at the phone's time.
-                            val now = System.currentTimeMillis()
-                            val stamped = if (abs(tick.exchangeMillis - now) > TICK_SKEW_MS) tick.copy(exchangeMillis = now) else tick
-                            if (footprint.add(stamped)) liveDirty = true
-                        }
-                    }
-                    drawer.cancel()
-                }
-                if (!MarketClock.isOpen(MarketClock.now())) {
-                    liveClosed = true
-                    feedState = null
-                    bindOrderFlow()
                 }
             }
         }
     }
 
-    /** Closes the feed and forgets its bars: the next time the tab opens, the live part starts again. */
+    /** The feed's news for the Order Flow tab: its line ([angelLine]) and the footprint's ticks. */
+    private val flowFeed = object : AngelWatch.Listener {
+        override fun onNoToken() {
+            liveNoToken = true
+            if (flowShown) bindOrderFlow()
+        }
+
+        override fun onClosed() {
+            liveClosed = true
+            feedState = null
+            if (flowShown) bindOrderFlow()
+        }
+
+        override fun onState(state: AngelFeed.State) {
+            liveClosed = false
+            // A new connection's first snapshot only sets the baseline: the gap is not counted.
+            if (state == AngelFeed.State.Connecting) liveFlow?.resetBaseline()
+            feedState = state
+            if (flowShown) bindOrderFlow()
+        }
+
+        override fun onTick(tick: AngelTick) {
+            val footprint = liveFlow ?: return
+            // A snapshot stamped far from now (a feed glitch) is counted at the phone's time.
+            val now = System.currentTimeMillis()
+            val stamped = if (abs(tick.exchangeMillis - now) > TICK_SKEW_MS) tick.copy(exchangeMillis = now) else tick
+            if (footprint.add(stamped)) liveDirty = true
+        }
+    }
+
+    /** Closes the feed and forgets its bars. */
     private fun stopFeed() {
         feedJob?.cancel()
         feedJob = null
+        drawJob?.cancel()
+        drawJob = null
         liveFlow = null
         feedState = null
         liveNoToken = false
@@ -1639,12 +1642,7 @@ class StockDetailSheet internal constructor(
             null -> null
             AngelFeed.State.Connecting -> activity.getString(R.string.angel_connecting) to R.color.text_secondary
             AngelFeed.State.Live -> if (live) null else activity.getString(R.string.angel_live) to R.color.bull
-            is AngelFeed.State.Failed -> when (state.code) {
-                "AUTH" -> activity.getString(R.string.angel_failed_auth)
-                "ELSEWHERE" -> activity.getString(R.string.angel_failed_elsewhere)
-                "NO_KEYS" -> activity.getString(R.string.angel_failed_keys)
-                else -> activity.getString(R.string.angel_failed, state.message.ifBlank { state.code })
-            } to R.color.warn
+            is AngelFeed.State.Failed -> angelFailure(activity, state) to R.color.warn
         }
     }
 
