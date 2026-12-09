@@ -115,7 +115,7 @@ class BidAskView @JvmOverloads constructor(
     }
 
     /** The book ([depth] null until the first snapshot comes), its mark bright while [live]. */
-    fun showBook(depth: MarketDepth?, live: Boolean) {
+    internal fun showBook(depth: MarketDepth?, live: Boolean) {
         val wasMessage = message != null
         message = null
         messageLayout = null
