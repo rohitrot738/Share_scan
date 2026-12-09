@@ -46,6 +46,18 @@ The 1% target passes the bar, but its average trade is about nothing: the misses
 stays (it meets the bar the user set) and says so twice: the rule line warns that misses lose more than 1%, and the
 check line gives the average trade for every tab. Told to the user on 10 Dec.
 
+The app's own check on its first evening (9 Dec 2026's close, run on the branch; 1,612,327 closes of 2,835 shares)
+judged the rules as shipped. It agrees on three targets and not on 5 दिन में 8%, whose top 5 of p ≥ 0.7 are far
+fewer than all of p ≥ 0.7 and lost more often:
+
+| Target (rule) | Named | Reached | Ended at a loss | Average trade | Shown? |
+|---|---|---|---|---|---|
+| आज 1% (top 3) | 752 | 82.3% | 17.6% | 0.0% | yes |
+| 4 हफ़्ते 5% (top 3 of p ≥ 0.8) | 504 | 79.4% | 19.6% | +1.1% | yes, just; none named that evening |
+| 5 दिन में 8% (top 5 of p ≥ 0.7) | 45 | 64.4% | 31.1% | +2.8% | no |
+| कल 8% उछाल (top 1) | 252 | 23.8% | 55.6% | +0.8% | no |
+| 6 महीने 20% (top 1) | 251 | 58.2% | 40.2% | +3.4% | no |
+
 ## Goals
 
 - **Evening job** (GitHub Actions, every market evening): daily candles of every share the app scans, the app's own
