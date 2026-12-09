@@ -34,9 +34,11 @@ import kotlin.math.sqrt
  * and drifting sparkles around the ten highest and ten lowest. While the screen loops a shimmer sweeps the matrix and
  * particles run along the lines of the shares with the most net buying (green) and selling (red). The lines and the
  * matrix are drawn once per snapshot into a bitmap; each frame only lays the moving parts over it. On the first
- * snapshot the lines draw in from the left; on a later one each line's new stretch draws in. A tap on a line or a bar
- * ([MarketPick], only the lit sector's while one is lit) flashes it white with the share's name, then reports the share
- * to [onPick]. Callers set the content description.
+ * snapshot the lines draw in from the left; on a later one each line's new stretch draws in. While a sector is lit
+ * the lines give up a column right of them for its shares' name tags ("INDUSINDBK +4.05%", [MarketLabels]), each at
+ * its line's end, and the other sectors' particle lines fade. A tap on a tag, a line or a bar ([MarketPick], the lit
+ * sector's first) flashes it white with the share's name, then reports the share to [onPick]. Callers set the content
+ * description.
  */
 class MarketLinesView @JvmOverloads constructor(
     context: Context,
@@ -78,16 +80,30 @@ class MarketLinesView @JvmOverloads constructor(
     private val flowPaths = ArrayList<Path>()
     private val flowMeasures = ArrayList<PathMeasure>()
     private val flowColors = ArrayList<Int>()
+    /** Whether each particle line is the lit sector's (all are while none is lit). */
+    private val flowLit = ArrayList<Boolean>()
     private val position = FloatArray(2)
+
+    // A lit sector's name tags, in the column between its lines and the bars.
+    private var tags: List<MarketLabels.Placed> = emptyList()
+    private var tagTexts: List<String> = emptyList()
+    private var tagWidths = FloatArray(0)
+    private var tagColors = IntArray(0)
+    /** Where each tagged share's line ends (x); its height is the tag's lineY. */
+    private var tagLineXs = FloatArray(0)
+    private var tagLeft = 0f
+    private var tagHeight = 0f
     private val shimmerMatrix = Matrix()
     private var shimmerWidth = 0f
     private var introAt = 0L
     private var growAt = 0L
     private var growFromX = 0f
 
-    // The tap: each pickable share's line and bar row on screen (the lit sector's while one is lit), and the pick.
+    // The tap: each share's line and bar row on screen (the lit sector's first while one is lit), and the pick.
     private val lineTraces = ArrayList<MarketPick.Trace>()
     private val barTraces = ArrayList<MarketPick.Trace>()
+    private val otherLineTraces = ArrayList<MarketPick.Trace>()
+    private val otherBarTraces = ArrayList<MarketPick.Trace>()
     private val touchSlop = ViewConfiguration.get(context).scaledTouchSlop.toFloat()
     private var downX = 0f
     private var downY = 0f
@@ -147,6 +163,15 @@ class MarketLinesView @JvmOverloads constructor(
         textSize = sp(8.5f)
         color = muted
         fontFeatureSettings = "tnum"
+    }
+    private val nameTagPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        typeface = monoBold
+        textSize = sp(TAG_SP)
+        fontFeatureSettings = "tnum"
+    }
+    private val leaderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeWidth = dp(0.8f)
     }
     private val flowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
@@ -222,16 +247,29 @@ class MarketLinesView @JvmOverloads constructor(
         if (pickedSymbol != null) return false
         val reach = dp(REACH_DP)
         val onBars = x >= panelLeft - dp(6f)
+        // A lit sector's tag: the one whose row the finger is on.
+        val tag = if (!onBars && x >= nowX && tags.isNotEmpty()) {
+            tags.minByOrNull { abs(it.y - y) }?.takeIf { abs(it.y - y) <= tagHeight / 2f + dp(3f) }
+        } else {
+            null
+        }
         val symbol = when {
-            onBars -> MarketPick.nearest(barTraces, x.coerceIn(panelLeft, panelRight), y, reach)
-            x >= plotLeft - dp(8f) -> MarketPick.nearest(lineTraces, x, y, reach)
+            tag != null -> tag.symbol
+            onBars -> MarketPick.nearest(barTraces, otherBarTraces, x.coerceIn(panelLeft, panelRight), y, reach)
+            x >= plotLeft - dp(8f) -> MarketPick.nearest(lineTraces, otherLineTraces, x, y, reach)
             else -> null
         } ?: return false
         val index = snapshot.shares.indexOfFirst { it.symbol == symbol }
         val share = snapshot.shares.getOrNull(index) ?: return false
         pickedSymbol = symbol
         pickedText = symbol + " " + SectorCardAdapter.percent(share.change)
-        if (onBars) {
+        if (tag != null) {
+            // The tagged line flashes, its name over its end.
+            pickedRow = -1
+            pickedPath = share.line?.let { pathOf(it) }
+            pickedX = tagLineXs.getOrElse(tags.indexOf(tag)) { nowX }
+            pickedY = tag.lineY.coerceIn(plotTop, plotBottom)
+        } else if (onBars) {
             pickedRow = index
             pickedPath = null
             pickedX = nowX - dp(8f)
@@ -270,15 +308,33 @@ class MarketLinesView @JvmOverloads constructor(
         flowPaths.clear()
         flowMeasures.clear()
         flowColors.clear()
+        flowLit.clear()
+        tags = emptyList()
         if (width == 0 || height == 0) return
         val s = snapshot
+        val lit = highlight
         plotLeft = paddingLeft + dp(30f)
         plotTop = paddingTop + dp(8f)
         plotBottom = height - paddingBottom - dp(16f)
         panelRight = width - paddingRight - dp(8f)
         val panelWidth = (width * 0.22f).coerceIn(dp(64f), dp(190f))
         panelLeft = panelRight - panelWidth
-        nowX = panelLeft - dp(10f)
+
+        // A lit sector's tags take a column as wide as the longest, shrunk to fit at most TAG_SHARE of the width.
+        val tagged = if (lit == null) emptyList() else s.shares.filter { it.sector == lit && it.line?.points?.isNotEmpty() == true }
+        val texts = tagged.associate { it.symbol to it.symbol + " " + SectorCardAdapter.percent(it.change) }
+        nameTagPaint.textSize = sp(TAG_SP)
+        val extras = dp(TAG_LEADER_DP + 2 * TAG_PAD_DP)
+        var column = 0f
+        if (tagged.isNotEmpty()) {
+            val widest = texts.values.maxOf { nameTagPaint.measureText(it) }
+            val room = width * TAG_SHARE - extras
+            if (widest > room && widest > 0f) nameTagPaint.textSize = max(sp(TAG_MIN_SP), nameTagPaint.textSize * room / widest)
+            column = texts.values.maxOf { nameTagPaint.measureText(it) } + extras
+        }
+        nowX = panelLeft - dp(10f) - column
+        tagLeft = nowX + dp(TAG_LEADER_DP)
+        tagHeight = nameTagPaint.textSize + dp(4f)
 
         // Time: 9:15 of the lines' day to the newest price, so the lines end at the "now" line.
         val (from, to) = MarketSeries.window(s.firstAt, s.lastAt)
@@ -320,7 +376,27 @@ class MarketLinesView @JvmOverloads constructor(
             flowPaths += path
             flowMeasures += PathMeasure(path, false)
             flowColors += color
+            flowLit += lit == null || share.sector == lit
         }
+
+        // The lit sector's tags, each at its line's end.
+        val items = tagged.map { share ->
+            val line = share.line!!
+            val last = line.points.last()
+            MarketLabels.Item(share.symbol, share.change, yOf((last.price / line.previousClose - 1.0) * 100.0))
+        }
+        tags = MarketLabels.place(items, plotTop, plotBottom, tagHeight)
+        tagTexts = tags.map { texts.getValue(it.symbol) }
+        tagWidths = FloatArray(tags.size) { nameTagPaint.measureText(tagTexts[it]) }
+        tagColors = IntArray(tags.size) {
+            when {
+                tags[it].change > 0.0 -> bull
+                tags[it].change < 0.0 -> bear
+                else -> muted
+            }
+        }
+        val ends = tagged.associate { share -> share.symbol to xOf(share.line!!.points.last().at) }
+        tagLineXs = FloatArray(tags.size) { ends.getValue(tags[it].symbol) }
 
         // One bar per share, by move, highest at the top.
         val n = s.shares.size
@@ -337,16 +413,17 @@ class MarketLinesView @JvmOverloads constructor(
                 else -> muted
             }
         }
-        val lit = highlight
         rowMembers = BooleanArray(n) { lit == null || s.shares[it].sector == lit }
 
-        // What a tap can pick: the lit sector's lines and bars while one is lit, else every share's.
+        // What a tap can pick: the lit sector's lines and bars first while one is lit, then every other share's.
         lineTraces.clear()
         barTraces.clear()
+        otherLineTraces.clear()
+        otherBarTraces.clear()
         for (i in 0 until n) {
-            if (!rowMembers[i]) continue
             val share = s.shares[i]
-            barTraces += MarketPick.Trace(share.symbol, floatArrayOf(panelLeft, panelRight), floatArrayOf(rowYs[i], rowYs[i]))
+            val bars = if (rowMembers[i]) barTraces else otherBarTraces
+            bars += MarketPick.Trace(share.symbol, floatArrayOf(panelLeft, panelRight), floatArrayOf(rowYs[i], rowYs[i]))
             val line = share.line ?: continue
             val xs = FloatArray(line.points.size)
             val ys = FloatArray(line.points.size)
@@ -354,7 +431,7 @@ class MarketLinesView @JvmOverloads constructor(
                 xs[k] = xOf(p.at)
                 ys[k] = yOf((p.price / line.previousClose - 1.0) * 100.0)
             }
-            lineTraces += MarketPick.Trace(share.symbol, xs, ys)
+            (if (rowMembers[i]) lineTraces else otherLineTraces) += MarketPick.Trace(share.symbol, xs, ys)
         }
         brightRows = min(BRACKET_ROWS, n / 2)
         val pad = dp(3f)
@@ -505,9 +582,11 @@ class MarketLinesView @JvmOverloads constructor(
         canvas.save()
         canvas.clipRect(plotLeft, plotTop - dp(4f), revealX, plotBottom + dp(4f))
         for (i in flowPaths.indices) {
-            flowPaint.color = ColorUtils.setAlphaComponent(flowColors[i], 0xD0)
+            // Another sector's, while one is lit: faint, without particles.
+            val own = flowLit[i]
+            flowPaint.color = ColorUtils.setAlphaComponent(flowColors[i], if (own) 0xD0 else 0x22)
             canvas.drawPath(flowPaths[i], flowPaint)
-            if (!loops) continue
+            if (!loops || !own) continue
             val measure = flowMeasures[i]
             val length = measure.length
             if (length <= 0f) continue
@@ -533,6 +612,8 @@ class MarketLinesView @JvmOverloads constructor(
         nowPaint.color = ColorUtils.setAlphaComponent(Color.WHITE, 0xD8)
         canvas.drawLine(nowX, plotTop - dp(4f), nowX, plotBottom + dp(4f), nowPaint)
 
+        drawTags(canvas, intro)
+
         // The bars, growing in with the lines.
         for (i in rowYs.indices) {
             val bright = i < brightRows || i >= rowYs.size - brightRows
@@ -557,6 +638,23 @@ class MarketLinesView @JvmOverloads constructor(
         }
 
         drawPick(canvas, t)
+    }
+
+    /** A lit sector's name tags, each on a dark pill with a thin line to its line's end, fading in with the lines. */
+    private fun drawTags(canvas: Canvas, shown: Float) {
+        if (tags.isEmpty()) return
+        val pad = dp(TAG_PAD_DP)
+        for (i in tags.indices) {
+            val tag = tags[i]
+            leaderPaint.color = ColorUtils.setAlphaComponent(tagColors[i], (0x90 * shown).toInt())
+            canvas.drawLine(tagLineXs[i], tag.lineY.coerceIn(plotTop, plotBottom), tagLeft, tag.y, leaderPaint)
+            pill.set(tagLeft, tag.y - tagHeight / 2f + dp(0.5f), tagLeft + tagWidths[i] + 2 * pad, tag.y + tagHeight / 2f - dp(0.5f))
+            pillPaint.alpha = (0xD0 * shown).toInt()
+            canvas.drawRoundRect(pill, dp(3f), dp(3f), pillPaint)
+            nameTagPaint.color = ColorUtils.setAlphaComponent(tagColors[i], (0xFF * shown).toInt())
+            canvas.drawText(tagTexts[i], tagLeft + pad, tag.y + nameTagPaint.textSize * 0.35f, nameTagPaint)
+        }
+        pillPaint.alpha = 0xD0
     }
 
     /** The picked line or bar, white and fading, with the share's name on a dark tag. */
@@ -655,6 +753,13 @@ class MarketLinesView @JvmOverloads constructor(
 
         /** How near (dp) a tap must land to a line or a bar row to pick it. */
         private const val REACH_DP = 14f
+        /** A lit sector's name tags: text size, smallest when shrunk to fit, padding, the leader's run to the tag. */
+        private const val TAG_SP = 9.5f
+        private const val TAG_MIN_SP = 7f
+        private const val TAG_PAD_DP = 3f
+        private const val TAG_LEADER_DP = 8f
+        /** The most of the view's width the tag column takes. */
+        private const val TAG_SHARE = 0.24f
 
         /** The pick flashes this long before the share opens, and fades out over [PICK_FADE_MS]. */
         private const val PICK_OPEN_MS = 280L
