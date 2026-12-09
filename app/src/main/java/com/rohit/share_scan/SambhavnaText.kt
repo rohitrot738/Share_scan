@@ -37,12 +37,9 @@ object SambhavnaText {
         },
     )
 
-    /** "68%" of a share 0..1; "—" when unknown. */
-    fun pct(value: Double?): String = value?.let { String.format(Locale.US, "%.0f%%", it * 100) } ?: "—"
+    fun pct(value: Double?): String = SambhavnaNumbers.pct(value)
 
-    /** "+7.2%" / "−3.1%" of a share 0..1. */
-    private fun signed(value: Double): String =
-        String.format(Locale.US, "%s%.1f%%", if (value >= 0) "+" else "−", kotlin.math.abs(value) * 100)
+    private fun signed(value: Double): String = SambhavnaNumbers.signed(value)
 
     /** The target's price from the close the share was named at: about, since it is counted from the next open. */
     fun targetPrice(pick: SambhavnaBook.Pick, target: SambhavnaBook.Target): String = StockFormat.price(pick.close * (1 + target.gain))

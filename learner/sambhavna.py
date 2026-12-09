@@ -52,8 +52,8 @@ def from_open(gain, d):
 # id: (gain to the best price, gain at the end, target, sessions, the rule)
 TARGETS = {
     "day": (lambda d: d.n_o2h1, lambda d: d.n_o2c1, 0.01, 1, Rule(top=3)),
-    "swing": (lambda d: from_open(d.n_high20, d), lambda d: from_open(d.n_close20, d), 0.05, 20, Rule(top=3)),
-    "spike5": (lambda d: from_open(d.n_high5, d), lambda d: from_open(d.n_close5, d), 0.08, 5, Rule(top=5, floor=0.8)),
+    "swing": (lambda d: from_open(d.n_high20, d), lambda d: from_open(d.n_close20, d), 0.05, 20, Rule(top=3, floor=0.8)),
+    "spike5": (lambda d: from_open(d.n_high5, d), lambda d: from_open(d.n_close5, d), 0.08, 5, Rule(top=5, floor=0.7)),
     "spike1": (lambda d: d.n_o2h1, lambda d: d.n_o2c1, 0.08, 1, Rule(top=1)),
     "month": (lambda d: from_open(d.n_high125, d), lambda d: from_open(d.n_close125, d), 0.20, 125, Rule(top=1)),
 }

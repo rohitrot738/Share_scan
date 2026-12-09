@@ -71,7 +71,10 @@ class SambhavnaSheet(
             text(SambhavnaText.body(activity, target.kind), R.color.text_secondary, 13f, top = 12)
             target.check?.let { c ->
                 text(
-                    activity.getString(R.string.sambhavna_check, c.named, SambhavnaText.pct(c.hit), SambhavnaText.pct(c.lost), SambhavnaText.pct(c.random)),
+                    activity.getString(
+                        R.string.sambhavna_check, c.named, SambhavnaText.pct(c.hit), SambhavnaText.pct(c.lost), SambhavnaText.pct(c.random),
+                        SambhavnaNumbers.signed(c.mean),
+                    ),
                     R.color.text_secondary,
                     12.5f,
                     top = 6,

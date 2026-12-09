@@ -27,7 +27,7 @@
     <string name="sambhavna_body_day" formatted="false">Intraday: buy at the next day\'s open and at once place a sell order 1% above the open; if 1% does not come that day, sell by 3:15.</string>
     <string name="sambhavna_body_swing" formatted="false">Buy at the next day\'s open; sell 5% above the open within 20 trading days, or on the 20th day if it does not get there.</string>
     <string name="sambhavna_body_month" formatted="false">Buy at the next day\'s open; sell 20% above the open within 125 trading days, or on that day if it does not get there.</string>
-    <string name="sambhavna_check">Check: 4 periods of the past 2 years that the learning had never seen. Of %1$d names, %2$s reached the target and %3$s closed at a loss. Any share picked at random: %4$s reached it.</string>
+    <string name="sambhavna_check">Check: 4 periods of the past 2 years that the learning had never seen. Of %1$d names, %2$s reached the target and %3$s closed at a loss. Any share picked at random: %4$s reached it. The average trade: %5$s.</string>
     <string name="sambhavna_held">No tab for these, as they did not pass their check: %1$s</string>
     <string name="sambhavna_held_record">Held back, as their recent names fell below the bar: %1$s</string>
 

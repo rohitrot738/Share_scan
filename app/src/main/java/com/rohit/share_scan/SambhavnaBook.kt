@@ -6,6 +6,7 @@ import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZonedDateTime
+import java.util.Locale
 
 /**
  * 🎯 संभावना: the evening's file (learner/sambhavna.py, published by .github/workflows/sambhavna.yml): for each
@@ -181,6 +182,17 @@ class SambhavnaBook(
 }
 
 /** When the app fetches the evening's file, and when its names are worth a notice. */
+/** The numbers the screen prints, from shares 0..1. */
+object SambhavnaNumbers {
+    /** "68%"; "—" when unknown. */
+    fun pct(value: Double?): String = value?.let { String.format(Locale.US, "%.0f%%", it * 100) } ?: "—"
+
+    /** "+7.2%" / "−3.1%"; "—" when unknown. */
+    fun signed(value: Double?): String = value?.let {
+        String.format(Locale.US, "%s%.1f%%", if (it >= 0) "+" else "−", kotlin.math.abs(it) * 100)
+    } ?: "—"
+}
+
 object SambhavnaSchedule {
     /** The job starts at 18:41 and takes about 40 minutes. */
     val EVENING: LocalTime = LocalTime.of(19, 30)
