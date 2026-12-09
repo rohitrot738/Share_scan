@@ -1,0 +1,52 @@
+# Temporary: 🎯 संभावना on an emulator, from a real evening file. Removed before merging.
+name: Sambhavna shots
+on:
+  push:
+    branches: ['claude/no-learned-setups-*']
+    paths: ['.github/sambhavna-shots.json']  # the evening's file starts a run
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sambhavna-shots-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Debug APK of this branch
+        run: |
+          curl -sSL https://services.gradle.org/distributions/gradle-8.10.2-bin.zip -o gradle.zip
+          unzip -q gradle.zip -d "$RUNNER_TEMP"
+          "$RUNNER_TEMP/gradle-8.10.2/bin/gradle" -q :app:assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk app.apk
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Take the screens
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: bash .github/sambhavna-shots.sh
+      - name: Commit them to the branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sambhavna-shots
+          git commit -m "Add sambhavna shots" || exit 0
+          git pull --rebase -X theirs origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
