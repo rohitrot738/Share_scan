@@ -1,11 +1,9 @@
 # Temporary: 🎯 संभावना on an emulator, from a real evening file. Removed before merging.
 name: Sambhavna shots
 on:
-  workflow_dispatch:
-    inputs:
-      run:
-        description: 'The Sambhavna run whose file to show'
-        required: true
+  push:
+    branches: ['claude/no-learned-setups-*']
+    paths: ['.github/sambhavna-shots.run']  # the Sambhavna run whose file to show
 permissions:
   contents: write
   actions: read
@@ -28,11 +26,13 @@ jobs:
           unzip -q gradle.zip -d "$RUNNER_TEMP"
           "$RUNNER_TEMP/gradle-8.10.2/bin/gradle" -q :app:assembleDebug
           cp app/build/outputs/apk/debug/app-debug.apk app.apk
+      - id: run
+        run: echo "id=$(tr -dc 0-9 < .github/sambhavna-shots.run)" >> "$GITHUB_OUTPUT"
       - name: The evening's file
         uses: actions/download-artifact@v4
         with:
           name: sambhavna
-          run-id: ${{ inputs.run }}
+          run-id: ${{ steps.run.outputs.id }}
           github-token: ${{ github.token }}
           path: evening
       - run: cp evening/sambhavna.json .github/sambhavna-shots.json
