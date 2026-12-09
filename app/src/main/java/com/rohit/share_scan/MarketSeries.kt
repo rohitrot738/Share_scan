@@ -27,6 +27,18 @@ object MarketSeries {
     }
 
     /**
+     * [line] with a live feed's [price] at [at] (epoch seconds), which comes every few seconds: one in the same minute
+     * as the last point replaces it, one in a later minute adds a point, so the line keeps a point a minute and its end
+     * follows the price; an older one is ignored.
+     */
+    fun tick(line: Line, at: Long, price: Double): Line {
+        val last = line.points.lastOrNull() ?: return line.copy(points = listOf(Point(at, price)))
+        if (at <= last.at || !price.isFinite() || price <= 0.0) return line
+        val kept = if (at / 60L == last.at / 60L) line.points.dropLast(1) else line.points
+        return line.copy(points = kept + Point(at, price))
+    }
+
+    /**
      * True when the lines must be read (again): none yet, or in market hours ([open]) their newest point is older than
      * ten minutes or from another day (IST) than [nowS].
      */

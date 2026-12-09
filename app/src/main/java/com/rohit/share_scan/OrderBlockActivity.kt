@@ -39,6 +39,7 @@ import java.util.Locale
 class OrderBlockActivity : AppCompatActivity() {
     private lateinit var ui: ActivityOrderBlockBinding
     private val feed by lazy { OrderBlockFeed.shared(this) }
+    private val rounds by lazy { AngelRounds(this, feed) }
     private var stocks: Map<String, ScanResult> = emptyMap()
     private var board: OrderBlockBoard.Board? = null
     private val bullish = OrderBlockBoardAdapter(::open)
@@ -73,9 +74,10 @@ class OrderBlockActivity : AppCompatActivity() {
     }
 
     /**
-     * Reads the openings, then a round a minute while the market is open. With the market closed the boards are shown
-     * once and nothing is asked until it opens (checked every [CLOSED_CHECK_MS], no requests), when the openings are read
-     * again for the new session. Every move stops when the screen stops.
+     * Reads the openings, then a round a minute while the market is open (every 5 seconds while Angel One gives the
+     * prices, [AngelRounds]). With the market closed the boards are shown once and nothing is asked until it opens
+     * (checked every [CLOSED_CHECK_MS], no requests), when the openings are read again for the new session. Every move
+     * stops when the screen stops.
      */
     private suspend fun follow() {
         try {
@@ -87,6 +89,7 @@ class OrderBlockActivity : AppCompatActivity() {
                 }
                 show(loaded, open = MarketClock.isOpen(MarketClock.now()))
                 showStrip(running = false)
+                rounds.open()
                 while (true) {
                     val open = MarketClock.isOpen(MarketClock.now())
                     if (open && feed.needsReading()) feed.load { _, _ -> }
@@ -98,10 +101,10 @@ class OrderBlockActivity : AppCompatActivity() {
                     show(state, open)
                     showStrip(running = open)
                     if (!open) break
-                    ui.liveBar.restart(REFRESH_MS)
+                    ui.liveBar.restart(rounds.waitMs(state.angel))
                     bullish.live = true
                     bearish.live = true
-                    delay(REFRESH_MS)
+                    rounds.pause(state.angel)
                 }
                 ui.liveBar.stop()
                 bullish.live = false
@@ -114,6 +117,7 @@ class OrderBlockActivity : AppCompatActivity() {
             bullish.live = false
             bearish.live = false
             ui.strip.running = false
+            rounds.close()
         }
     }
 
@@ -163,7 +167,10 @@ class OrderBlockActivity : AppCompatActivity() {
         ui.bearishEmpty.isVisible = board.bearish.isEmpty() && state.read > 0
 
         ui.liveRow.isVisible = open && state.read > 0
-        if (state.asOf > 0L) ui.asOf.text = CLOCK.format(Instant.ofEpochMilli(state.asOf).atZone(MarketClock.INDIA))
+        if (state.asOf > 0L) {
+            val time = CLOCK.format(Instant.ofEpochMilli(state.asOf).atZone(MarketClock.INDIA))
+            ui.asOf.text = if (state.angel && open) getString(R.string.angel_as_of, time) else time
+        }
         when {
             state.read == 0 -> {
                 ui.status.isVisible = true
@@ -195,9 +202,6 @@ class OrderBlockActivity : AppCompatActivity() {
     companion object {
         /** Set when बाज़ार opened this screen: its switch then goes back instead of opening another. */
         const val EXTRA_FROM_MARKET = "com.rohit.share_scan.FROM_MARKET"
-
-        /** A round a minute: the boards' refresh and the LIVE bar's fill. */
-        private const val REFRESH_MS = 60_000L
 
         /** How often a screen left open with the market closed looks at the clock (no requests). */
         private const val CLOSED_CHECK_MS = 30_000L

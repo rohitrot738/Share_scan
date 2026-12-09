@@ -42,6 +42,7 @@ import kotlin.math.roundToInt
 class MarketActivity : AppCompatActivity() {
     private lateinit var ui: ActivityMarketBinding
     private val feed by lazy { OrderBlockFeed.shared(this) }
+    private val rounds by lazy { AngelRounds(this, feed) }
     private val sectors = SectorCardAdapter(::toggle)
     private var highlight: String? = null
 
@@ -84,9 +85,10 @@ class MarketActivity : AppCompatActivity() {
     }
 
     /**
-     * Reads the shares and their day's lines, then a round a minute while the market is open, the loops running. With
-     * the market closed the last session is shown once and nothing is asked until it opens (the clock is checked every
-     * [CLOSED_CHECK_MS], no requests). Every move stops when the screen stops.
+     * Reads the shares and their day's lines, then a round a minute while the market is open (every 5 seconds while
+     * Angel One gives the prices, [AngelRounds]), the loops running. With the market closed the last session is shown
+     * once and nothing is asked until it opens (the clock is checked every [CLOSED_CHECK_MS], no requests). Every move
+     * stops when the screen stops.
      */
     private suspend fun follow() {
         try {
@@ -95,28 +97,30 @@ class MarketActivity : AppCompatActivity() {
                     showNoScan()
                     return
                 }
+                rounds.open()
                 feed.loadSeries { done, total -> withContext(Dispatchers.Main) { showReading(done, total) } }
                 var open = MarketClock.isOpen(MarketClock.now())
-                feed.refresh()
-                show(feed.market(), open)
+                var angel = feed.refresh().fromAngel()
+                show(feed.market(), open, angel)
                 while (open) {
                     setRunning(true)
-                    ui.liveBar.restart(REFRESH_MS)
-                    delay(REFRESH_MS)
+                    ui.liveBar.restart(rounds.waitMs(angel))
+                    rounds.pause(angel)
                     open = MarketClock.isOpen(MarketClock.now())
                     if (!open) {
                         show(feed.market(), open = false)
                         break
                     }
                     feed.loadSeries { _, _ -> }
-                    feed.refresh()
-                    show(feed.market(), open)
+                    angel = feed.refresh().fromAngel()
+                    show(feed.market(), open, angel)
                 }
                 setRunning(false)
                 while (!MarketClock.isOpen(MarketClock.now())) delay(CLOSED_CHECK_MS)
             }
         } finally {
             setRunning(false)
+            rounds.close()
         }
     }
 
@@ -139,7 +143,8 @@ class MarketActivity : AppCompatActivity() {
         show(MarketSnapshot.EMPTY, open = false, status = false)
     }
 
-    private fun show(market: MarketSnapshot, open: Boolean, status: Boolean = true) {
+    /** [angel]: the prices came from Angel One's feed, so the time says so. */
+    private fun show(market: MarketSnapshot, open: Boolean, angel: Boolean = false, status: Boolean = true) {
         this.market = market
         if (highlight != null && market.sectors.none { it.name == highlight }) highlight = null
         ui.strip.setSnapshot(market)
@@ -157,7 +162,10 @@ class MarketActivity : AppCompatActivity() {
         ui.status.isVisible = empty
         if (empty) ui.status.text = getString(R.string.ob_no_prices)
         ui.liveRow.isVisible = open && !empty
-        if (market.lastAt > 0L) ui.asOf.text = CLOCK.format(Instant.ofEpochSecond(market.lastAt).atZone(MarketClock.INDIA))
+        if (market.lastAt > 0L) {
+            val time = CLOCK.format(Instant.ofEpochSecond(market.lastAt).atZone(MarketClock.INDIA))
+            ui.asOf.text = if (angel && open) getString(R.string.angel_as_of, time) else time
+        }
         ui.flow.text = when {
             !open && market.lastAt > 0L -> getString(R.string.ob_closed, DAY.format(Instant.ofEpochSecond(market.lastAt).atZone(MarketClock.INDIA)))
             !open -> getString(R.string.ob_closed_plain)
@@ -216,9 +224,6 @@ class MarketActivity : AppCompatActivity() {
         const val EXTRA_FROM_BOARDS = "com.rohit.share_scan.FROM_BOARDS"
 
         private const val KEY_HIGHLIGHT = "highlight"
-
-        /** A round a minute, with the Order Block screen's: the same shared feed. */
-        private const val REFRESH_MS = 60_000L
 
         /** How often a screen left open with the market closed looks at the clock (no requests). */
         private const val CLOSED_CHECK_MS = 30_000L

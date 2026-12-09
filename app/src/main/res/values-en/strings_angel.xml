@@ -29,7 +29,6 @@
     <string name="angel_connecting">Connecting to Angel One…</string>
     <string name="angel_failed">Angel One live did not start: %1$s</string>
     <string name="angel_failed_auth">Angel One refused the live data; add the keys again in Menu → Angel One.</string>
-    <string name="angel_failed_elsewhere">Live data is running on another share; open this share again.</string>
     <string name="angel_failed_keys">Angel One keys not found; add them again in Menu → Angel One.</string>
     <string name="angel_market_closed">Angel One is connected; live data comes in market hours (9:15–3:30).</string>
     <string name="angel_no_token">%1$s is not in Angel One’s list; showing the estimate.</string>
@@ -48,4 +47,5 @@
     <string name="bidask_hint">Add keys in Menu → Angel One for live Bid/Ask</string>
     <string name="bidask_no_token">%1$s is not in Angel One’s list, so no live Bid/Ask.</string>
     <string name="bidask_closed">Live Bid/Ask shows in market hours (9:15–3:30).</string>
+    <string name="angel_as_of">%1$s · Angel One</string>
 </resources>

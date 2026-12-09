@@ -96,4 +96,31 @@ class MarketSeriesTest {
         assertEquals(nine15 to nine15 + 6 * 3600, MarketSeries.window(nine15 + 300, nine15 + 6 * 3600))
         assertEquals(0L to 300L, MarketSeries.window(0L, 0L))
     }
+
+    @Test
+    fun aTickInTheSameMinuteReplacesTheLastPoint() {
+        val grown = MarketSeries.tick(line, nine15 + 305, 1119.5)
+        assertEquals(listOf(nine15, nine15 + 305), grown.points.map { it.at })
+        assertEquals(1119.5, grown.points.last().price, 0.0)
+    }
+
+    @Test
+    fun aTickInALaterMinuteAddsAPoint() {
+        val grown = MarketSeries.tick(MarketSeries.tick(line, nine15 + 305, 1119.5), nine15 + 365, 1120.0)
+        assertEquals(listOf(nine15, nine15 + 305, nine15 + 365), grown.points.map { it.at })
+        assertEquals(listOf(nine15, nine15 + 305, nine15 + 370), MarketSeries.tick(grown, nine15 + 370, 1120.5).points.map { it.at })
+    }
+
+    @Test
+    fun fiveSecondTicksKeepOnePointAMinute() {
+        val grown = (1..36).fold(line) { l, i -> MarketSeries.tick(l, nine15 + 300 + i * 5L, 1119.0 + i) }
+        assertEquals(listOf(nine15, nine15 + 355, nine15 + 415, nine15 + 475, nine15 + 480), grown.points.map { it.at })
+        assertEquals(1155.0, grown.points.last().price, 0.0)
+    }
+
+    @Test
+    fun anOlderOrBrokenTickIsIgnored() {
+        assertSame(line, MarketSeries.tick(line, nine15 + 200, 1118.0))
+        assertSame(line, MarketSeries.tick(line, nine15 + 305, Double.NaN))
+    }
 }

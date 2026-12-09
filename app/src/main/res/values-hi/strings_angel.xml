@@ -29,7 +29,6 @@
     <string name="angel_connecting">Angel One से जुड़ रहे हैं…</string>
     <string name="angel_failed">Angel One लाइव नहीं चला: %1$s</string>
     <string name="angel_failed_auth">Angel One ने लाइव डेटा से मना किया; मेन्यू → Angel One में कुंजियाँ फिर जोड़ें।</string>
-    <string name="angel_failed_elsewhere">लाइव डेटा अभी दूसरे शेयर पर चल रहा है; यह शेयर फिर खोलें।</string>
     <string name="angel_failed_keys">Angel One की कुंजियाँ नहीं मिलीं; मेन्यू → Angel One में फिर जोड़ें।</string>
     <string name="angel_market_closed">Angel One जुड़ा है; लाइव डेटा बाज़ार के समय (9:15–3:30) आएगा।</string>
     <string name="angel_no_token">Angel One की सूची में %1$s नहीं मिला; अनुमान दिखा रहे हैं।</string>
@@ -48,4 +47,5 @@
     <string name="bidask_hint">मेन्यू → Angel One में कुंजियाँ जोड़ें तो लाइव Bid/Ask</string>
     <string name="bidask_no_token">Angel One की सूची में %1$s नहीं मिला, इसलिए लाइव Bid/Ask नहीं।</string>
     <string name="bidask_closed">लाइव Bid/Ask बाज़ार के समय (9:15–3:30) दिखेगा।</string>
+    <string name="angel_as_of">%1$s · Angel One</string>
 </resources>
