@@ -33,13 +33,6 @@ internal object AngelVault {
     /** Whether keys are saved; reads no secret. */
     fun isSaved(context: Context): Boolean = prefs(context).contains(BLOB)
 
-    /**
-     * Whether this phone offers Angel One at all: to the app maker's account ([OwnerEmail]) alone, or wherever keys
-     * are already saved, so they can still be removed after signing out.
-     */
-    fun isOffered(context: Context): Boolean =
-        isSaved(context) || OwnerEmail.matches(AccountManager.verifiedEmails(context))
-
     /** The saved client ID's last two characters, for "जुड़ा है · Client ••42". */
     fun clientTail(context: Context): String = prefs(context).getString(TAIL, "").orEmpty()
 
