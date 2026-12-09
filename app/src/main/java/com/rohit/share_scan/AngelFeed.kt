@@ -27,8 +27,8 @@ import java.util.concurrent.atomic.AtomicLong
 /**
  * The app's one connection to Angel One's live feed (SmartAPI WebSocket 2.0), shared by every screen: each asks for
  * the shares it shows with [watch] and closes the handle when it leaves the screen. The connection runs while any
- * watch is open and the market is open (before 9:15 it waits for the open), closes at 15:30 and 10 seconds after the
- * last watch closes, and subscribes each share in the highest mode asked ([AngelSubscriptions]). It logs in with the
+ * watch is open and the market is open (a watch opened while it is shut waits for the open), closes at 15:30 and 10
+ * seconds after the last watch closes, and subscribes each share in the highest mode asked ([AngelSubscriptions]). It logs in with the
  * saved keys ([AngelVault.session]), sends "ping" every 10 seconds, reconnects after a drop (2, 4, 8, 16, then every
  * 30 seconds) and subscribes everything again. Call [watch] and close handles on the main thread; listeners hear
  * there too. Market data only; nothing here can place an order.
@@ -42,6 +42,8 @@ internal object AngelFeed {
     private const val LAST_RETRY_MS = 30_000L
     /** How long the connection waits for a new watch after the last one closes (a sheet closing, another opening). */
     private const val LINGER_MS = 10_000L
+    /** How often a connection waiting for the market to open looks at the clock. */
+    private const val CLOSED_CHECK_MS = 60_000L
     /** Tokens per subscribe message. */
     private const val PER_MESSAGE = 100
     private const val CORRELATION = "sharescan"
@@ -61,7 +63,7 @@ internal object AngelFeed {
     interface Listener {
         fun onState(state: State) {}
 
-        /** The market is shut: no connection runs (before 9:15 one opens at the open). */
+        /** The market is shut: no connection runs until it opens. */
         fun onClosed() {}
 
         /** A snapshot of one of this watch's shares. */
@@ -190,23 +192,24 @@ internal object AngelFeed {
         }
     }
 
-    /** Connects and reconnects until cancelled, the market shuts, or the login is refused. */
+    /** Connects and reconnects (and waits out the market's shut hours) until cancelled or the login is refused. */
     private suspend fun run(app: Context) {
         var retry = FIRST_RETRY_MS
         var refusedOnce = false
         while (true) {
             val now = MarketClock.now()
-            when (MarketClock.phase(now)) {
-                MarketClock.Phase.OPEN -> Unit
-                MarketClock.Phase.BEFORE_OPEN -> {
-                    publishClosed()
-                    delay(Duration.between(now, now.with(MarketClock.OPEN)).toMillis() + 1_000L)
-                    continue
+            val phase = MarketClock.phase(now)
+            if (phase != MarketClock.Phase.OPEN) {
+                // Shut: nothing runs, the clock is looked at now and then (a screen left open overnight); at the open
+                // it connects. The watches' closing ends this.
+                if (!closed) publishClosed()
+                val untilOpen = if (phase == MarketClock.Phase.BEFORE_OPEN) {
+                    Duration.between(now, now.with(MarketClock.OPEN)).toMillis() + 1_000L
+                } else {
+                    CLOSED_CHECK_MS
                 }
-                else -> {
-                    publishClosed()
-                    return
-                }
+                delay(untilOpen.coerceAtMost(CLOSED_CHECK_MS))
+                continue
             }
             publish(State.Connecting)
             val login = withContext(Dispatchers.IO) { runCatching { AngelVault.session(app, fresh = refusedOnce) } }
