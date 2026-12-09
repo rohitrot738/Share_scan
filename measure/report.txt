@@ -1,0 +1,229 @@
+# Can learning pick the shares that go up next? (4,163,600 closes of 4,374 shares, 2022-06-09 to 2026-12-08)
+shares whose next session's high was 8%+ over the close, a day (all shares): median 140, fewest 0; that closed 8%+ up: median 50
+traded enough for the app (median ≥ 0.5 crore a session): 1,611,606 closes of 2,837 shares
+
+## spike1: next session's high 8%+ above today's close
+learned on 1,506,864 closes (2022-06-09 to 2026-09-02), judged on 103,045 closes of the 63 sessions from 2026-09-04 it never saw
+any share, no learning: target 2.8%; of the rest, ended up 43.7%; lost 54.7%
+by how sure the learning was (its own number) → what really happened:
+  sure     closes   days with one   target   rest up   lost
+  ≥0.3      196    55/63         38.3%    45.5%    33.7%
+  ≥0.4      107    51/63         46.7%    36.8%    33.6%
+  ≥0.5       58    39/63         55.2%    30.8%    31.0%
+  ≥0.6       18    16/63         61.1%    28.6%    27.8%
+  ≥0.7        2     2/63          0.0%     0.0%   100.0%
+  ≥0.8   0
+  ≥0.9   0
+the K most likely shares each evening:
+   K   target   rest up   lost   days at least one hit   random K: target / days with a hit
+   1    54.0%    41.4%    27.0%    54.0%                  0.0% / 0.0%
+   2    42.1%    41.1%    34.1%    71.4%                  2.4% / 4.8%
+   3    34.4%    42.7%    37.6%    73.0%                  2.6% / 7.9%
+   5    31.2%    43.5%    38.9%    81.0%                  4.8% / 19.0%
+  10    24.7%    38.9%    46.0%    93.7%                  1.8% / 15.9%
+meets the bar (target 60%+, rest up 40%+, at least 30 closes): no
+before the hits, against the rest (median), the clearest differences:
+  range              0.0473 vs    0.03312   (gap 0.82 sd)
+  f_base_width        16.41 vs      11.89   (gap 0.64 sd)
+  spikes60                3 vs          1   (gap 0.59 sd)
+  vol1_50            0.9223 vs     0.6733   (gap 0.51 sd)
+  vs_low10          0.07869 vs     0.0499   (gap 0.47 sd)
+  since_spike            11 vs         32   (gap 0.46 sd)
+  vol5_50             1.013 vs      0.813   (gap 0.42 sd)
+  c24                     0 vs          0   (gap 0.41 sd)
+  c2                      0 vs          0   (gap 0.38 sd)
+  upper_wick        0.01149 vs   0.008144   (gap 0.37 sd)
+
+## spike5: a one-day jump of 8%+ within 5 sessions, 8%+ above today's close
+learned on 1,493,307 closes (2022-06-09 to 2026-08-21), judged on 103,377 closes of the 63 sessions from 2026-08-31 it never saw
+any share, no learning: target 9.5%; of the rest, ended up 38.7%; lost 55.5%
+by how sure the learning was (its own number) → what really happened:
+  sure     closes   days with one   target   rest up   lost
+  ≥0.3    1,546    62/63         34.6%    32.3%    44.2%
+  ≥0.4      346    61/63         48.6%    32.6%    34.7%
+  ≥0.5      117    51/63         57.3%    30.0%    29.9%
+  ≥0.6       52    41/63         71.2%    20.0%    23.1%
+  ≥0.7       13    12/63         84.6%    50.0%     7.7%
+  ≥0.8   0
+  ≥0.9   0
+the K most likely shares each evening:
+   K   target   rest up   lost   days at least one hit   random K: target / days with a hit
+   1    63.5%    17.4%    30.2%    63.5%                  4.8% / 4.8%
+   2    54.8%    29.8%    31.7%    82.5%                  11.1% / 19.0%
+   3    52.4%    28.9%    33.9%    87.3%                  8.5% / 22.2%
+   5    46.5%    26.8%    39.2%    92.1%                  8.3% / 34.9%
+  10    40.5%    26.7%    43.6%    95.2%                  10.7% / 63.5%
+meets the bar (target 60%+, rest up 40%+, at least 30 closes): no
+before the hits, against the rest (median), the clearest differences:
+  range             0.04226 vs    0.03259   (gap 0.52 sd)
+  spikes60                3 vs          1   (gap 0.50 sd)
+  since_spike            14 vs         34   (gap 0.44 sd)
+  f_base_width        14.95 vs      11.73   (gap 0.44 sd)
+  f_swing             4.641 vs      3.915   (gap 0.32 sd)
+  c6                      0 vs          0   (gap 0.31 sd)
+  upper_wick        0.01096 vs   0.007968   (gap 0.30 sd)
+  c5                      0 vs          0   (gap 0.29 sd)
+  vs_low10          0.06725 vs    0.04914   (gap 0.29 sd)
+  log_price           5.488 vs      5.904   (gap 0.28 sd)
+
+## day: bought at next open: 1%+ above it during that session (daily candles; whether the low came first is unknown)
+learned on 1,506,864 closes (2022-06-09 to 2026-09-02), judged on 103,045 closes of the 63 sessions from 2026-09-04 it never saw
+any share, no learning: target 58.3%; of the rest, ended up 8.4%; lost 38.2%
+by how sure the learning was (its own number) → what really happened:
+  sure     closes   days with one   target   rest up   lost
+  ≥0.3  100,759    63/63         58.9%     8.1%    37.8%
+  ≥0.4   93,524    63/63         60.4%     7.2%    36.8%
+  ≥0.5   76,422    63/63         62.9%     6.1%    34.9%
+  ≥0.6   45,926    63/63         66.8%     4.8%    31.7%
+  ≥0.7   16,131    62/63         72.4%     3.3%    26.7%
+  ≥0.8    2,960    60/63         79.2%     3.2%    20.2%
+  ≥0.9      193     5/63         90.7%    16.7%     7.8%
+the K most likely shares each evening:
+   K   target   rest up   lost   days at least one hit   random K: target / days with a hit
+   1    79.4%     0.0%    20.6%    79.4%                  55.6% / 55.6%
+   2    82.5%     0.0%    17.5%    98.4%                  53.2% / 77.8%
+   3    83.6%     0.0%    16.4%   100.0%                  57.7% / 84.1%
+   5    84.1%     0.0%    15.9%   100.0%                  61.5% / 96.8%
+  10    79.8%     0.0%    20.2%   100.0%                  58.5% / 100.0%
+meets the bar (target 60%+, rest up 40%+, at least 30 closes): no
+before the hits, against the rest (median), the clearest differences:
+  range             0.03647 vs     0.0296   (gap 0.34 sd)
+  c5                      0 vs          0   (gap 0.27 sd)
+  c6                      0 vs          0   (gap 0.26 sd)
+  f_base_width        12.86 vs      10.86   (gap 0.25 sd)
+  since_spike            26 vs         40   (gap 0.23 sd)
+  spikes60                2 vs          1   (gap 0.23 sd)
+  upper_wick       0.009016 vs   0.007246   (gap 0.19 sd)
+  f_swing             4.181 vs      3.719   (gap 0.17 sd)
+  high_close_20    -0.07919 vs   -0.06985   (gap 0.15 sd)
+  atr_pct             4.121 vs      3.569   (gap 0.15 sd)
+
+## swing: 5%+ above today's close within 20 sessions
+learned on 1,444,475 closes (2022-06-09 to 2026-07-10), judged on 103,829 closes of the 63 sessions from 2026-08-10 it never saw
+any share, no learning: target 58.8%; of the rest, ended up 6.2%; lost 38.7%
+by how sure the learning was (its own number) → what really happened:
+  sure     closes   days with one   target   rest up   lost
+  ≥0.3  103,298    63/63         59.0%     6.2%    38.5%
+  ≥0.4   98,306    63/63         60.2%     6.0%    37.4%
+  ≥0.5   83,853    63/63         63.0%     5.6%    34.9%
+  ≥0.6   59,471    63/63         66.9%     5.1%    31.4%
+  ≥0.7   28,383    63/63         72.3%     4.5%    26.5%
+  ≥0.8    7,413    59/63         81.7%     4.1%    17.6%
+  ≥0.9      479    14/63         93.3%     3.1%     6.5%
+the K most likely shares each evening:
+   K   target   rest up   lost   days at least one hit   random K: target / days with a hit
+   1    88.9%     0.0%    11.1%    88.9%                  65.1% / 65.1%
+   2    84.9%     0.0%    15.1%    98.4%                  60.3% / 84.1%
+   3    83.6%     0.0%    16.4%    98.4%                  54.5% / 85.7%
+   5    84.3%     4.1%    15.0%   100.0%                  54.0% / 98.4%
+  10    81.7%     2.6%    17.8%   100.0%                  59.4% / 100.0%
+meets the bar (target 60%+, rest up 40%+, at least 30 closes): no
+before the hits, against the rest (median), the clearest differences:
+  c6                      0 vs          0   (gap 0.24 sd)
+  f_base_width        12.74 vs      10.85   (gap 0.23 sd)
+  range             0.03535 vs    0.03033   (gap 0.23 sd)
+  c5                      0 vs          0   (gap 0.23 sd)
+  f_swing             4.156 vs      3.684   (gap 0.22 sd)
+  since_spike            27 vs         39   (gap 0.21 sd)
+  spikes60                1 vs          1   (gap 0.19 sd)
+  log_price           5.775 vs      6.001   (gap 0.14 sd)
+  vs_low10          0.05402 vs    0.04576   (gap 0.13 sd)
+  atr_pct             4.074 vs      3.572   (gap 0.12 sd)
+
+## month: 20%+ above today's close within 125 sessions
+learned on 1,116,520 closes (2022-06-09 to 2025-09-04), judged on 98,114 closes of the 63 sessions from 2026-03-09 it never saw
+any share, no learning: target 63.1%; of the rest, ended up 12.9%; lost 32.1%
+by how sure the learning was (its own number) → what really happened:
+  sure     closes   days with one   target   rest up   lost
+  ≥0.3   94,101    63/63         64.4%    11.7%    31.4%
+  ≥0.4   81,835    63/63         66.5%    10.7%    29.9%
+  ≥0.5   59,686    63/63         69.6%     9.9%    27.4%
+  ≥0.6   35,100    63/63         73.1%     9.7%    24.3%
+  ≥0.7   14,866    61/63         77.5%     8.6%    20.6%
+  ≥0.8    3,356    52/63         82.9%     6.6%    16.0%
+  ≥0.9       70    18/63         80.0%     0.0%    20.0%
+the K most likely shares each evening:
+   K   target   rest up   lost   days at least one hit   random K: target / days with a hit
+   1    49.2%     3.1%    49.2%    49.2%                  69.8% / 69.8%
+   2    52.4%     3.4%    46.0%    65.1%                  65.3% / 90.5%
+   3    56.5%     2.5%    42.4%    76.2%                  62.5% / 92.1%
+   5    61.5%     1.7%    37.8%    93.7%                  65.5% / 98.4%
+  10    67.1%     1.5%    32.5%    98.4%                  63.6% / 98.4%
+meets the bar (target 60%+, rest up 40%+, at least 30 closes): no
+before the hits, against the rest (median), the clearest differences:
+  log_price            5.68 vs      6.008   (gap 0.19 sd)
+  turnover_cr         5.601 vs      7.345   (gap 0.15 sd)
+  c6                      0 vs          0   (gap 0.14 sd)
+  f_base_width        12.73 vs      11.55   (gap 0.14 sd)
+  range             0.03533 vs    0.03213   (gap 0.13 sd)
+  c5                      0 vs          0   (gap 0.13 sd)
+  since_spike            27 vs         34   (gap 0.12 sd)
+  f_swing             4.189 vs      3.897   (gap 0.12 sd)
+  c19                     0 vs          0   (gap 0.11 sd)
+  vs_low10          0.05614 vs    0.04909   (gap 0.10 sd)
+
+# Spikes again, with every share (also the thinly traded ones)
+
+## spike1: next session's high 8%+ above today's close
+learned on 3,910,972 closes (2022-06-09 to 2026-09-09), judged on 248,304 closes of the 63 sessions from 2026-09-11 it never saw
+any share, no learning: target 4.5%; of the rest, ended up 39.9%; lost 57.4%
+by how sure the learning was (its own number) → what really happened:
+  sure     closes   days with one   target   rest up   lost
+  ≥0.3    4,254    57/63         42.0%    44.2%    32.4%
+  ≥0.4    2,240    57/63         51.9%    46.1%    25.9%
+  ≥0.5    1,190    57/63         60.9%    46.9%    20.8%
+  ≥0.6      599    57/63         70.3%    43.8%    16.7%
+  ≥0.7      233    57/63         79.0%    30.6%    14.6%
+  ≥0.8       38    26/63         89.5%    25.0%     7.9%
+  ≥0.9   0
+the K most likely shares each evening:
+   K   target   rest up   lost   days at least one hit   random K: target / days with a hit
+   1    74.6%    31.2%    17.5%    74.6%                  3.2% / 3.2%
+   2    77.8%    39.3%    13.5%    90.5%                  3.2% / 6.3%
+   3    74.6%    33.3%    16.9%    90.5%                  4.8% / 14.3%
+   5    70.2%    42.6%    17.1%    90.5%                  3.5% / 17.5%
+  10    65.2%    46.3%    18.7%    90.5%                  3.2% / 23.8%
+meets the bar (target 60%+, rest up 40%+, at least 30 closes): sure ≥0.50: 1190 closes on 57 of 63 days, target 60.9%, rest up 46.9%; sure ≥0.55: 879 closes on 57 of 63 days, target 65.6%, rest up 44.7%; sure ≥0.60: 599 closes on 57 of 63 days, target 70.3%, rest up 43.8%
+before the hits, against the rest (median), the clearest differences:
+  range             0.06102 vs    0.03519   (gap 0.95 sd)
+  spikes60                4 vs          1   (gap 0.91 sd)
+  f_base_width        19.35 vs      13.41   (gap 0.64 sd)
+  since_spike             5 vs         36   (gap 0.62 sd)
+  upper_wick       0.008403 vs   0.004498   (gap 0.48 sd)
+  vol1_50            0.8543 vs     0.5854   (gap 0.40 sd)
+  c2                      0 vs          0   (gap 0.37 sd)
+  c6                      0 vs          0   (gap 0.37 sd)
+  c3                      0 vs          0   (gap 0.36 sd)
+  c24                     0 vs          0   (gap 0.36 sd)
+
+## spike5: a one-day jump of 8%+ within 5 sessions, 8%+ above today's close
+learned on 3,876,424 closes (2022-06-09 to 2026-08-28), judged on 248,088 closes of the 63 sessions from 2026-09-07 it never saw
+any share, no learning: target 12.8%; of the rest, ended up 36.3%; lost 55.5%
+by how sure the learning was (its own number) → what really happened:
+  sure     closes   days with one   target   rest up   lost
+  ≥0.3   22,698    58/63         42.0%    33.3%    38.7%
+  ≥0.4   11,892    58/63         51.2%    35.1%    31.7%
+  ≥0.5    6,375    57/63         60.0%    37.8%    24.9%
+  ≥0.6    3,299    57/63         70.0%    39.9%    18.0%
+  ≥0.7    1,418    57/63         78.2%    42.1%    12.6%
+  ≥0.8      391    57/63         86.2%    42.6%     7.9%
+  ≥0.9       24    16/63         95.8%     0.0%     4.2%
+the K most likely shares each evening:
+   K   target   rest up   lost   days at least one hit   random K: target / days with a hit
+   1    82.5%    45.5%     9.5%    82.5%                  17.5% / 17.5%
+   2    81.7%    47.8%     9.5%    92.1%                  13.5% / 25.4%
+   3    81.0%    41.7%    11.1%    92.1%                  13.2% / 34.9%
+   5    78.7%    50.7%    10.5%    92.1%                  8.6% / 38.1%
+  10    76.4%    45.9%    12.8%    92.1%                  10.9% / 66.7%
+meets the bar (target 60%+, rest up 40%+, at least 30 closes): sure ≥0.65: 2247 closes on 57 of 63 days, target 73.7%, rest up 40.7%; sure ≥0.70: 1418 closes on 57 of 63 days, target 78.2%, rest up 42.1%; sure ≥0.75: 802 closes on 57 of 63 days, target 82.5%, rest up 42.1%
+before the hits, against the rest (median), the clearest differences:
+  spikes60                4 vs          1   (gap 0.73 sd)
+  range             0.05042 vs    0.03416   (gap 0.65 sd)
+  since_spike             9 vs         40   (gap 0.59 sd)
+  f_base_width        17.24 vs      13.18   (gap 0.44 sd)
+  upper_wick       0.008393 vs   0.004202   (gap 0.37 sd)
+  c5                      0 vs          0   (gap 0.33 sd)
+  c6                      0 vs          0   (gap 0.33 sd)
+  high_close_20     -0.1061 vs   -0.08496   (gap 0.24 sd)
+  calm                1.021 vs     0.9578   (gap 0.23 sd)
+  f_calmed            57.85 vs      64.22   (gap 0.23 sd)
