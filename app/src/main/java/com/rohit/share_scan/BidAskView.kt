@@ -109,6 +109,8 @@ class BidAskView @JvmOverloads constructor(
         messageColor = color
         messageLayout = null
         expanded = false
+        // Only a book opens on a tap.
+        isClickable = false
         contentDescription = text
         requestLayout()
         invalidate()
@@ -117,11 +119,13 @@ class BidAskView @JvmOverloads constructor(
     /** The book ([depth] null until the first snapshot comes), its mark bright while [live]. */
     internal fun showBook(depth: MarketDepth?, live: Boolean) {
         val wasMessage = message != null
+        val wasExpanded = expanded
         message = null
         messageLayout = null
         this.depth = depth
         this.live = live
         if (depth == null) expanded = false
+        isClickable = depth != null
         val bid = depth?.bids?.firstOrNull()
         val ask = depth?.asks?.firstOrNull()
         contentDescription = context.getString(
@@ -131,7 +135,7 @@ class BidAskView @JvmOverloads constructor(
             BidAskFormat.price(ask?.price),
             ask?.let { BidAskFormat.grouped(it.quantity) } ?: "—",
         )
-        if (wasMessage) requestLayout()
+        if (wasMessage || wasExpanded != expanded) requestLayout()
         invalidate()
     }
 
@@ -155,8 +159,9 @@ class BidAskView @JvmOverloads constructor(
     }
 
     override fun onDraw(canvas: Canvas) {
-        val layout = messageLayout
-        if (message != null && layout != null) {
+        if (message != null) {
+            // Laid out in [onMeasure], which a new message always asks for before it is drawn.
+            val layout = messageLayout ?: return
             layout.paint.color = messageColor
             canvas.save()
             canvas.translate(paddingLeft.toFloat(), paddingTop + dp(3f))
