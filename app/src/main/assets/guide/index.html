@@ -202,7 +202,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
         <li><a href="#live">🔴 Live भाव</a></li>
         <li><a href="#orderblock">📊 Order Block screen</a></li>
         <li><a href="#bazaar">🌐 बाज़ार: पूरा F&amp;O बाज़ार एक नज़र में</a></li>
-        <li><a href="#angel">🔗 Angel One से live order flow</a></li>
+        <li><a href="#angel">🔗 Angel One से live Bid/Ask और order flow</a></li>
         <li><a href="#menu">Menu की हर चीज़</a></li>
         <li><a href="#routine">रोज़ का आसान तरीका</a></li>
         <li><a href="#glossary">शब्दकोश</a></li>
@@ -388,7 +388,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
       <div class="lesson-head"><span class="n">6</span><div><h2>Stock का detail</h2><p>List में किसी stock को दबाने पर उसकी पूरी जानकारी एक sheet में।</p></div></div>
       <div class="cols has-shot">
         <div>
-          <p>सबसे ऊपर exchange, symbol, company और sector, आज का भाव, आज का और 5 दिन का बदलाव, और score की पट्टी (STRONG/WATCH/WEAK)। उसके नीचे दो tabs हैं:</p>
+          <p>सबसे ऊपर exchange, symbol, company और sector, आज का भाव, आज का और 5 दिन का बदलाव। उसके ठीक नीचे Angel One जुड़ा हो तो बाज़ार के समय उस शेयर की live Bid/Ask की पट्टी (भाग 19), न जुड़ा हो तो उसकी याद दिलाती एक छोटी line। फिर score की पट्टी (STRONG/WATCH/WEAK)। उसके नीचे दो tabs हैं:</p>
           <h3>जानकारी tab</h3>
           <ul>
             <li><b>चार्ट</b>: <span class="ui">3 महीने</span> बटन पर पिछले 60 sessions का भाव, entry, stop-loss (SL), targets (T1, T2) और support की रेखाओं के साथ; <span class="ui">आज</span> बटन पर आज 9:15 से अब तक का हर मिनट का भाव, बाज़ार के समय हर 15 सेकंड ताज़ा (भाग 16)। <b>चार्ट या उसके नीचे की पट्टी "🎯 लक्ष्य, Trade plan…" दबाएँ</b> तो Trade window खुलती है (अगला भाग)।</li>
@@ -815,6 +815,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
           <p>नीचे से एक sheet उठती है, board पीछे दिखता रहता है। Sheet हर 15 सेकंड उस शेयर का ताज़ा भाव और आज की candles लाती है (बाज़ार खुला हो तो); "● LIVE" की bar उसी 15 सेकंड में भरती है।</p>
           <ul>
             <li><b>ऊपर</b>: "SBIN 842.35 +2.84%" और "#1 Bullish" (board पर उसका क्रम)। यही sheet बाज़ार screen पर किसी शेयर की line या bar दबाने से भी खुलती है (भाग 18); वहाँ का शेयर किसी board पर न हो, तो क्रम की जगह "↗ आज ऊपर", "↘ आज नीचे" या "→ आज बिना बदलाव"। नया भाव आते ही ऊपर का भाव 0.9 सेकंड हरा (ऊपर) या लाल (नीचे) होकर वापस सफ़ेद हो जाता है।</li>
+            <li><b>Bid/Ask</b> (सिर्फ़ Angel One जुड़ा हो तो): chart के ठीक ऊपर उस शेयर का live Bid और Ask, कुल ख़रीद और कुल बिक्री; पट्टी दबाने पर 5-5 भाव की गहराई (भाग 19)।</li>
             <li><b>Candles</b>: आज की 5-minute candles, हरी = उन 5 मिनट में भाव चढ़ा, लाल = गिरा। बाईं ओर भाव, नीचे समय। आख़िरी candle अभी बन रही है और नए भाव के साथ बढ़ती है।</li>
             <li><b>Zone ("Bullish OB" की हरी या "Bearish OB" की लाल पट्टी)</b>: order block, यानी तेज़ चाल से ठीक पहले की उल्टी candle, जहाँ बड़े ख़रीदारों (या बेचने वालों) ने सौदे किए माने जाते हैं। भाव लौटकर यहाँ अक्सर रुकता है। पट्टी उस candle से दाएँ किनारे तक जाती है। Sheet खुलते ही यह 1.2 सेकंड में बाएँ से दाएँ खिंचती है, फिर हर 4 सेकंड के आसपास इसमें रोशनी की एक लहर गुज़रती है।</li>
             <li><b>Resistance और Support</b> (हल्की नीली कटी-कटी lines, भाव के साथ लिखे): ऊपर की छत और नीचे का फ़र्श, आज की 5-minute candles के swing high और swing low से।</li>
@@ -919,7 +920,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
     </section>
 
     <section class="lesson" id="angel">
-      <div class="lesson-head"><span class="n">19</span><div><h2>🔗 Angel One से live order flow</h2><p>अपने Angel One account की SmartAPI keys एक बार जोड़ें, तो बाज़ार के समय शेयर के <span class="ui">Order Flow</span> tab में अनुमान की जगह असली, हर पल बनता footprint। हर व्यक्ति अपने ही Angel One account की keys डालता है; जिसके पास Angel One account नहीं, उसका Order Flow tab पहले जैसा अनुमान दिखाता है।</p></div></div>
+      <div class="lesson-head"><span class="n">19</span><div><h2>🔗 Angel One से live Bid/Ask और order flow</h2><p>अपने Angel One account की SmartAPI keys एक बार जोड़ें, तो बाज़ार के समय जो शेयर खोलें, उसका live Bid/Ask (कौन किस भाव पर कितने शेयर ख़रीदने या बेचने को खड़ा है) भाव के ठीक नीचे, और NSE शेयर के <span class="ui">Order Flow</span> tab में अनुमान की जगह असली, हर पल बनता footprint। हर व्यक्ति अपने ही Angel One account की keys डालता है; जिसके पास Angel One account नहीं, उसके लिए सब पहले जैसा, बस detail में भाव के नीचे एक छोटी line याद दिलाती है।</p></div></div>
       <div class="cols has-shot">
         <div>
           <h3>पहले Angel One पर (एक बार)</h3>
@@ -934,21 +935,33 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
             <li><span class="ui">जोड़ें</span> दबाएँ। App एक बार Angel One में login करके देखता है। हरे अक्षरों में <b>✓ जुड़ गया</b> = keys ठीक हैं और phone में ताले में रख दी गईं। कुछ ग़लत हो तो पीले अक्षरों में Angel One का अपना कारण, जैसे "Angel One ने मना किया: Invalid totp", और keys नहीं रखी जातीं।</li>
             <li>इसके बाद Menu की उसी line में "जुड़ा है · Client ••56" (client code के आख़िरी दो अक्षर)। Keys बदलनी हों तो चारों खाने फिर भरें; मिटानी हों तो <span class="ui">हटाएँ</span>।</li>
           </ol>
+          <h3>शेयर का live Bid/Ask</h3>
+          <ol>
+            <li>बाज़ार के समय (9:15–3:30) list से कोई भी शेयर खोलें: NSE, NSE SME या BSE, F&amp;O वाला भी। नाम और भाव के ठीक नीचे पहले "Angel One से जुड़ रहे हैं…", फिर दो lines की पट्टी। यह हर tab (जानकारी, खबरें, Order Flow) पर दिखती है।</li>
+            <li><b>पहली line</b>: <b>Bid ₹812.30 × 1,250</b> (हरा) = अभी का सबसे ऊँचा ख़रीद भाव ₹812.30, और उस भाव पर 1,250 शेयर ख़रीदने को खड़े हैं। <b>Ask ₹812.40 × 980</b> (लाल) = सबसे नीचा बिक्री भाव ₹812.40, उस पर 980 शेयर बिकने को। दाएँ हरा <b>● LIVE</b> = भाव हर पल आ रहे हैं; बिंदु धूसर हो तो connection दोबारा जुड़ रहा है और पट्टी पिछले भाव दिखा रही है।</li>
+            <li><b>दूसरी line</b>: <b>कुल ख़रीद 1,85,000</b> = सिर्फ़ ऊपर के 5 भाव नहीं, हर भाव पर ख़रीदने को खड़े कुल शेयर; <b>कुल बिक्री 1,40,000</b> = बेचने को कुल। बीच की पट्टी का हरा हिस्सा ख़रीद का हिस्सा है, लाल बिक्री का।</li>
+            <li><b>पट्टी दबाएँ</b> (▾): नीचे 5-5 भाव की गहराई (market depth) खुलती है। बाएँ Bid: सबसे ऊँचा ख़रीद भाव सबसे ऊपर; दाएँ Ask: सबसे नीचा बिक्री भाव सबसे ऊपर। हर row में भाव, कितने <b>ऑर्डर</b> और कुल <b>मात्रा</b> (शेयर); पीछे की हल्की पट्टी जितनी लंबी, उस भाव पर उतने ज़्यादा शेयर। फिर दबाएँ (▴) तो बंद।</li>
+            <li>Order Block board या 🌐 बाज़ार screen से खुलने वाली chart sheet में यही पट्टी chart के ऊपर आती है, दबाने पर वही गहराई। Angel One न जुड़ा हो तो वहाँ कुछ नहीं बदलता।</li>
+            <li>एक समय में सिर्फ़ खुले हुए एक शेयर का connection, पूरी list का नहीं। Detail या chart बंद करें तो connection बंद; phone lock करें तो बंद और खोलने पर फिर जुड़ता है; 3:30 पर अपने-आप बंद, और पट्टी पर "Live Bid/Ask बाज़ार के समय (9:15–3:30) दिखेगा।"</li>
+          </ol>
+          <div class="callout tip"><b>उदाहरण: पट्टी पढ़ना</b>SBIN की पट्टी: Bid ₹812.30 × 1,250 │ Ask ₹812.40 × 980, कुल ख़रीद 1,85,000, कुल बिक्री 1,40,000। Bid और Ask के बीच 10 पैसे का फ़र्क (spread) है: अभी market order से ख़रीदें तो लगभग ₹812.40 लगेंगे, बेचें तो लगभग ₹812.30 मिलेंगे। 500 शेयर ख़रीदने हों तो ₹812.40 पर 980 खड़े हैं, सो पूरा order इसी भाव पर भर सकता है; 2,000 चाहिए हों तो 980 ₹812.40 पर और बाक़ी अगले Ask भावों (₹812.45, ₹812.50…) पर, जो पट्टी दबाकर दिखते हैं। हरा हिस्सा 1,85,000 ÷ (1,85,000 + 1,40,000) = 57%: इस पल ख़रीदने को ज़्यादा शेयर खड़े हैं।</div>
+          <div class="callout warn"><b>सावधानी</b>Bid/Ask पल-पल बदलता है, और बड़े खिलाड़ी order दिखाकर हटा भी लेते हैं: कुल ख़रीद ज़्यादा होने का मतलब यह नहीं कि भाव बढ़ेगा ही। Order देने से पहले भाव अपने broker app में ही देखें। पट्टी cash बाज़ार की है (F&amp;O वाले शेयर का भी cash वाला भाव), futures या options contract की गहराई नहीं। जो शेयर Angel One की सूची में नहीं (जैसे कोई बिल्कुल नया शेयर), उस पर "Angel One की सूची में … नहीं मिला, इसलिए live Bid/Ask नहीं।"</div>
           <h3>Order Flow tab में live</h3>
           <ol>
-            <li>बाज़ार के समय (9:15–3:30) किसी NSE शेयर का detail खोलें और <span class="ui">Order Flow</span> tab। पहले "Angel One से जुड़ रहे हैं…", फिर हरे अक्षरों में <b>● LIVE · Angel One</b>।</li>
-            <li>Tab खोलने से पहले की candles धूसर (फीकी) दिखती हैं और उनके Cum Δ की जगह "अनुमान" लिखा होता है: वे पहले जैसा Yahoo की candles का अनुमान हैं।</li>
+            <li>बाज़ार के समय (9:15–3:30) किसी NSE शेयर का detail खोलें और <span class="ui">Order Flow</span> tab। Detail खुलते ही Bid/Ask वाला वही connection जुड़ता है: पहले "Angel One से जुड़ रहे हैं…", फिर हरे अक्षरों में <b>● LIVE · Angel One</b>।</li>
+            <li>Detail खोलने से पहले की candles धूसर (फीकी) दिखती हैं और उनके Cum Δ की जगह "अनुमान" लिखा होता है: वे पहले जैसा Yahoo की candles का अनुमान हैं।</li>
             <li>पहली live candle के ऊपर <b>● LIVE 10:42</b> जैसा समय, और उससे पहले एक हरी खड़ी line। यहाँ से आगे हर खाना Angel One के भाव से गिना गया है, और Cum Δ यहीं से 0 से गिनना शुरू होता है।</li>
             <li>Chart हर सेकंड तक ताज़ा होता है। आप सबसे दाएँ (नई candle पर) हैं तो chart नई candle के साथ आगे बढ़ता है; पुरानी candles देख रहे हैं तो वहीं रुका रहता है। 1/3/5/15 मिनट वाले बटन पहले जैसे काम करते हैं।</li>
-            <li>दूसरा tab खोलें, detail बंद करें या phone lock करें, तो Angel One से connection बंद। Tab फिर खोलने पर live हिस्सा नए सिरे से शुरू होता है। 3:30 पर अपने-आप बंद।</li>
+            <li>दूसरे tab पर जाने से live गिनती नहीं रुकती: Order Flow पर लौटें तो तब तक की सारी live candles मिलती हैं। Phone lock करें तो connection बंद और खोलने पर फिर जुड़ता है (बीच के मिनट chart में नहीं)। Detail बंद करें तो बंद; फिर खोलने पर live हिस्सा नए सिरे से शुरू होता है। 3:30 पर अपने-आप बंद।</li>
           </ol>
           <h3>ख़रीद या बिक्री कैसे गिनी जाती है</h3>
           <p>Angel One हर पल उस शेयर की तस्वीर भेजता है: आख़िरी भाव, आज का कुल volume, और सबसे अच्छे 5 ख़रीद (Bid) और 5 बिक्री (Ask) भाव। दो तस्वीरों के बीच volume जितना बढ़ा, उतने शेयर का सौदा हुआ। सौदा पिछली तस्वीर के Ask भाव पर या ऊपर हुआ तो ख़रीदार ने लपका (हरा खाना); Bid पर या नीचे हुआ तो बेचने वाले ने दिया (लाल खाना); दोनों के बीच हुआ तो भाव ऊपर गया = ख़रीद, नीचे गया = बिक्री।</p>
           <div class="callout tip"><b>उदाहरण</b>SBIN का पिछला Bid ₹812.30 और Ask ₹812.40, आज का volume 12,00,000। अगली तस्वीर में भाव ₹812.40 और volume 12,03,000: 3,000 शेयर Ask पर बिके, तो ₹812.40 वाली row के हरे खाने में +3,000 और उस candle का Δ +3,000। फिर भाव ₹812.30 और volume 12,04,500: 1,500 शेयर Bid पर, ₹812.30 वाले लाल खाने में, और Δ घटकर +1,500।</div>
-          <div class="callout warn"><b>सावधानी</b>Keys सिर्फ़ इसी phone में ताले में (Android Keystore) रहती हैं, phone के backup में भी नहीं; app सिर्फ़ भाव पढ़ता है, कभी order नहीं डालता। हर व्यक्ति अपनी ही keys डाले: किसी और की keys न लें, न अपनी किसी को दें। TOTP key password जैसी है: screenshot, chat या किसी को न भेजें; कहीं दिख गई हो तो Angel One पर TOTP नए सिरे से बनाएँ और app में नई key जोड़ें। Angel One हर सौदा अलग से नहीं भेजता, पल-पल की तस्वीर भेजता है: दो तस्वीरों के बीच के सारे सौदे बाद वाले भाव पर, एक ही तरफ़ गिने जाते हैं। इसलिए यह exchange के हर-सौदे वाले data जितना सटीक नहीं, पर Yahoo के अनुमान से कहीं असली है। Internet टूटे तो app अपने-आप फिर जुड़ता है; बीच के मिनट chart में नहीं होते। सिर्फ़ NSE cash शेयर; BSE या F&amp;O contract नहीं।</div>
+          <div class="callout warn"><b>सावधानी</b>Keys सिर्फ़ इसी phone में ताले में (Android Keystore) रहती हैं, phone के backup में भी नहीं; app सिर्फ़ भाव पढ़ता है, कभी order नहीं डालता। हर व्यक्ति अपनी ही keys डाले: किसी और की keys न लें, न अपनी किसी को दें। TOTP key password जैसी है: screenshot, chat या किसी को न भेजें; कहीं दिख गई हो तो Angel One पर TOTP नए सिरे से बनाएँ और app में नई key जोड़ें। Angel One हर सौदा अलग से नहीं भेजता, पल-पल की तस्वीर भेजता है: दो तस्वीरों के बीच के सारे सौदे बाद वाले भाव पर, एक ही तरफ़ गिने जाते हैं। इसलिए यह exchange के हर-सौदे वाले data जितना सटीक नहीं, पर Yahoo के अनुमान से कहीं असली है। Internet टूटे तो app अपने-आप फिर जुड़ता है; बीच के मिनट chart में नहीं होते। Live footprint सिर्फ़ NSE शेयरों के Order Flow tab में; Bid/Ask NSE और BSE दोनों के cash शेयरों का। F&amp;O contract (futures, options) का नहीं।</div>
         </div>
         <div class="shots">
           <figure><img src="img/angel-one.jpg" alt="Menu → Angel One live data: API Key, Client ID, PIN और TOTP key के खाने, जोड़ें बटन और keys के ताले में रहने की बात" loading="lazy" width="360" height="800"><figcaption>Menu → Angel One live data</figcaption></figure>
+          <figure><img src="img/bid-ask.jpg" alt="SBIN के detail में भाव के ठीक नीचे Bid ₹1132.40 × 1,250 और Ask ₹1132.50 × 980 की पट्टी, कुल ख़रीद और कुल बिक्री की हरी-लाल पट्टी, और नीचे खुली 5-5 भाव की गहराई" loading="lazy" width="360" height="800"><figcaption>Detail में live Bid/Ask; पट्टी दबाने पर 5-5 भाव (नमूने के भाव)</figcaption></figure>
         </div>
       </div>
     </section>
@@ -965,7 +978,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
             <li><b>Paper Trading</b>: भाग 10।</li>
             <li><b>आज के Intraday</b>: भाग 9।</li>
             <li><b>Footprint और Order Flow</b>: licensed vendor की normalized trade CSV import करके bid × ask footprint, Delta, POC और imported symbols की ranking देखें। हर NSE शेयर के detail का <b>Order Flow</b> tab CSV न हो तो 1-minute candles से अनुमानित footprint दिखाता है, और Angel One जुड़ा हो तो बाज़ार के समय live: भाग 15।</li>
-            <li><b>Angel One live data</b>: अपने Angel One की SmartAPI keys (API Key, Client ID, PIN, TOTP key) एक बार जोड़ें, हटाएँ; जुड़ा हो तो "जुड़ा है · Client ••56": भाग 19।</li>
+            <li><b>Angel One live data</b>: अपने Angel One की SmartAPI keys (API Key, Client ID, PIN, TOTP key) एक बार जोड़ें, हटाएँ; जुड़ा हो तो "जुड़ा है · Client ••56"। इन्हीं से खोले गए शेयर का live Bid/Ask और Order Flow का live footprint: भाग 19।</li>
             <li><b>बड़े पैसे की चाल</b>: भाग 11।</li>
             <li><b>Trade log</b>: भाग 12।</li>
             <li><b>Track record</b>: हर दिन के top 10 STRONG picks 1, 5 और 10 दिन बाद कितने चले, Nifty 50 के मुकाबले। इससे पता चलता है score कितना काम कर रहा है।</li>
@@ -1017,7 +1030,10 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
         <div><dt>Bid / Ask</dt><dd>Bid = ख़रीदने वाले जिस भाव पर रुके हैं (सबसे ऊँचा ख़रीद भाव); Ask = बेचने वाले जिस भाव पर रुके हैं (सबसे नीचा बिक्री भाव)। सौदा Ask पर हो तो ख़रीदार ने लपका, Bid पर हो तो बेचने वाले ने दिया (भाग 19)।</dd></div>
         <div><dt>SmartAPI / API Key</dt><dd>Angel One की मुफ़्त सेवा जिससे कोई app आपके account से भाव पढ़ सके। API Key उस app की पहचान है; उसे password जैसा रखें (भाग 19)।</dd></div>
         <div><dt>TOTP</dt><dd>हर 30 सेकंड बदलने वाला 6 अंकों का login code, एक गुप्त key और phone के समय से बनता है। Share Scan वह key रखकर code ख़ुद बनाता है, इसलिए phone का समय सही (अपने-आप) होना चाहिए (भाग 19)।</dd></div>
-        <div><dt>Live feed</dt><dd>Angel One से खुला रहने वाला connection जिस पर शेयर का भाव, volume और Bid/Ask हर पल आते हैं; Order Flow tab खुला रहने तक ही चलता है (भाग 19)।</dd></div>
+        <div><dt>Live feed</dt><dd>Angel One से खुला रहने वाला connection जिस पर शेयर का भाव, volume और Bid/Ask हर पल आते हैं; एक समय में एक ही शेयर का, उसका detail या chart खुला रहने तक (भाग 19)।</dd></div>
+        <div><dt>Market depth (गहराई)</dt><dd>सबसे अच्छे 5 ख़रीद भाव और 5 बिक्री भाव, हर एक पर कितने ऑर्डर और कितने शेयर। App में Bid/Ask की पट्टी दबाने पर (भाग 19)।</dd></div>
+        <div><dt>कुल ख़रीद / कुल बिक्री</dt><dd>उस पल हर भाव पर ख़रीदने (या बेचने) के लिए खड़े सारे शेयर, सिर्फ़ ऊपर के 5 भाव नहीं (भाग 19)।</dd></div>
+        <div><dt>Spread</dt><dd>Ask और Bid के बीच का फ़र्क। जितना छोटा, उतना आसानी से ख़रीद-बिक्री होने वाला शेयर।</dd></div>
         <div><dt>POC</dt><dd>Point of Control: candle में सबसे ज़्यादा volume वाला भाव (footprint में पीला डिब्बा)।</dd></div>
         <div><dt>ATR</dt><dd>Stock रोज़ औसतन कितना ऊपर-नीचे चलता है।</dd></div>
         <div><dt>VWAP</dt><dd>दिन का volume से तौला गया औसत भाव। इसके ऊपर = ख़रीदार मज़बूत।</dd></div>
@@ -1099,6 +1115,8 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
         <div><h3>Angel One जोड़ने में पैसे लगते हैं?</h3><p>Share Scan कुछ नहीं लेता। SmartAPI Angel One की मुफ़्त सेवा है; बस Angel One account चाहिए। Keys आपके phone से सीधे Angel One जाती हैं, किसी और server पर नहीं।</p></div>
         <div><h3>मेरे पास Angel One account नहीं है, या किसी दोस्त की keys डाल लूँ?</h3><p>Angel One account के बिना live नहीं आता: Order Flow tab पहले जैसा Yahoo की 1-minute candles से अनुमान दिखाता है, और licensed vendor की trade CSV import करें तो असली footprint (भाग 15)। किसी और की keys न लें और अपनी किसी को न दें: PIN और TOTP key से उस account में login होकर order तक डाले जा सकते हैं, और एक account का data दूसरों को दिखाना Angel One के नियमों में नहीं। हर व्यक्ति अपने ही account की keys डाले; वे सिर्फ़ उसी phone में रहती हैं, किसी और phone या server पर नहीं जातीं।</p></div>
         <div><h3>जोड़ें दबाने पर "Invalid totp" आता है।</h3><p>TOTP key के खाने में QR के नीचे वाले लंबे अक्षर डालें, 6 अंकों वाला code नहीं। फिर भी आए तो phone का समय देखें: code समय से बनता है, इसलिए Settings → Date &amp; time में "अपने-आप" चालू रखें। TOTP नए सिरे से बनाई हो तो पुरानी key नहीं चलेगी: नई डालें।</p></div>
+        <div><h3>शेयर के भाव के नीचे Bid/Ask की पट्टी क्यों नहीं दिख रही?</h3><p>पट्टी की जगह एक line कारण बताती है: "Menu → Angel One में keys जोड़ें तो live Bid/Ask" (keys नहीं जुड़ीं, भाग 19), "Live Bid/Ask बाज़ार के समय (9:15–3:30) दिखेगा।" (बाज़ार बंद, छुट्टी या शनिवार-रविवार), "Angel One की सूची में … नहीं मिला" (बिल्कुल नया शेयर; सूची हर हफ़्ते ताज़ा होती है), या Angel One ने मना किया (तब Menu → Angel One live data में keys फिर जोड़ें)। Bid या Ask की जगह "—" हो तो उस तरफ़ अभी कोई order नहीं, जैसे upper circuit पर बिकवाल नहीं होते।</p></div>
+        <div><h3>कुल ख़रीद, कुल बिक्री से ज़्यादा है: क्या भाव बढ़ेगा?</h3><p>ज़रूरी नहीं। यह सिर्फ़ इस पल खड़े orders की गिनती है; orders रद्द भी होते हैं, और बड़े खिलाड़ी कभी-कभी दिखाने के लिए order लगाकर हटा लेते हैं। इसे chart, volume और Order Flow के साथ मिलाकर पढ़ें, अकेले इसके भरोसे trade न लें।</p></div>
         <div><h3>Order Flow tab में LIVE क्यों नहीं आ रहा?</h3><p>Tab पर नाम के नीचे की line कारण बताती है: बाज़ार बंद है (9:15–3:30 के बाहर, छुट्टी या शनिवार-रविवार), Angel One की सूची में वह शेयर नहीं (कोई बिल्कुल नया शेयर), keys नहीं जुड़ीं, या Angel One ने मना किया (तब Menu → Angel One live data में keys फिर जोड़ें)। LIVE लिखा हो पर नई candle न बने, तो उस शेयर में अभी सौदा नहीं हो रहा।</p></div>
         <div><h3>App का भाव Kite या Groww से थोड़ा अलग या पीछे क्यों है?</h3><p>App का live भाव मुफ़्त Yahoo से आता है, जो हर सौदे पर नहीं बदलता और कुछ सेकंड से लगभग एक मिनट तक पीछे हो सकता है। Broker apps को exchange से हर सौदे का भाव सीधे मिलता है (वह data paid होता है)। भाव के आगे लिखा समय देखें ("· लाइव 10:42:15")। Order देने से पहले भाव broker app में ही देखें।</p></div>
         <div><h3>Live भाव कब बदलना बंद हो जाता है?</h3><p>बाज़ार बंद होने पर (3:30 के बाद, शनिवार-रविवार), app पीछे जाने पर, scan चलते समय (list का), या internet जाने पर। Internet जाने के 2 मिनट बाद "LIVE" हट जाता है और scan वाला भाव लौट आता है।</p></div>

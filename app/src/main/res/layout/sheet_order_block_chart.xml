@@ -91,6 +91,16 @@
                 android:textSize="11sp" />
         </LinearLayout>
 
+        <!-- Angel One's live Bid/Ask for this share, when the phone has keys (OrderBlockChartSheet). -->
+        <com.rohit.share_scan.BidAskView
+            android:id="@+id/bidAsk"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:paddingHorizontal="4dp"
+            android:paddingVertical="2dp"
+            android:visibility="gone" />
+
         <com.rohit.share_scan.OrderBlockChartView
             android:id="@+id/chart"
             android:layout_width="match_parent"

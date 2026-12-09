@@ -12,7 +12,7 @@ import java.nio.ByteOrder
 class AngelPacketTest {
     /**
      * A frame as Angel One sends it: [bids] and [asks] are (price in paise, quantity), written with flag 1 for bids
-     * and 0 for asks unless [swapFlags].
+     * and 0 for asks unless [swapFlags]; each level's order count is its place in the frame, from 1.
      */
     private fun frame(
         mode: Int,
@@ -23,6 +23,7 @@ class AngelPacketTest {
         bids: List<Pair<Long, Long>> = emptyList(),
         asks: List<Pair<Long, Long>> = emptyList(),
         swapFlags: Boolean = false,
+        exchange: Int = 1,
     ): ByteArray {
         val size = when (mode) {
             1 -> 51
@@ -31,7 +32,7 @@ class AngelPacketTest {
         }
         val buffer = ByteBuffer.allocate(size).order(ByteOrder.LITTLE_ENDIAN)
         buffer.put(0, mode.toByte())
-        buffer.put(1, 1)
+        buffer.put(1, exchange.toByte())
         token.toByteArray().forEachIndexed { index, byte -> buffer.put(2 + index, byte) }
         buffer.putLong(27, 42)
         buffer.putLong(35, time)
@@ -51,7 +52,7 @@ class AngelPacketTest {
                 buffer.putShort(at, flag.toShort())
                 buffer.putLong(at + 2, quantity)
                 buffer.putLong(at + 10, price)
-                buffer.putShort(at + 18, 3)
+                buffer.putShort(at + 18, (index + 1).toShort())
             }
         }
         return buffer.array()
@@ -83,6 +84,7 @@ class AngelPacketTest {
     fun `quote mode has volume but no book`() {
         val tick = AngelPacket.parse(frame(2, "3045", 1, 81_235, 777))!!
         assertEquals(777L, tick.dayVolume)
+        assertNull(tick.depth)
         assertNull(tick.bestBid)
         assertNull(tick.bestAsk)
     }
@@ -109,7 +111,7 @@ class AngelPacketTest {
 
     @Test
     fun `subscribe asks for one nse token in snap quote mode`() {
-        val json = JSONObject(AngelPacket.subscribe("3045", "ss1"))
+        val json = JSONObject(AngelPacket.subscribe("3045", AngelPacket.NSE_CM, "ss1"))
         assertEquals(1, json.getInt("action"))
         assertEquals("ss1", json.getString("correlationID"))
         val params = json.getJSONObject("params")
@@ -117,5 +119,44 @@ class AngelPacketTest {
         val list = params.getJSONArray("tokenList").getJSONObject(0)
         assertEquals(1, list.getInt("exchangeType"))
         assertEquals("3045", list.getJSONArray("tokens").getString(0))
+    }
+
+    @Test
+    fun `snap quote carries every level of the book best first`() {
+        val depth = AngelPacket.parse(
+            frame(3, "3045", 1, 81_235, 1, bids = listOf(81_225L to 10L, 81_230L to 50L), asks = listOf(81_245L to 5L, 81_240L to 70L)),
+        )!!.depth!!
+        assertEquals(listOf(DepthLevel(BigDecimal("812.30"), 50, 2), DepthLevel(BigDecimal("812.25"), 10, 1)), depth.bids)
+        assertEquals(listOf(DepthLevel(BigDecimal("812.40"), 70, 4), DepthLevel(BigDecimal("812.45"), 5, 3)), depth.asks)
+    }
+
+    @Test
+    fun `snap quote carries the day's total buy and sell quantity`() {
+        val depth = AngelPacket.parse(frame(3, "3045", 1, 81_235, 1, bids, asks))!!.depth!!
+        assertEquals(1000L, depth.totalBuy)
+        assertEquals(900L, depth.totalSell)
+    }
+
+    @Test
+    fun `a one sided book keeps the other side empty`() {
+        val tick = AngelPacket.parse(frame(3, "3045", 1, 81_235, 1, asks = asks))!!
+        assertEquals(emptyList<DepthLevel>(), tick.depth!!.bids)
+        assertEquals(2, tick.depth!!.asks.size)
+        assertNull(tick.bestBid)
+        assertEquals(BigDecimal("812.40"), tick.bestAsk)
+    }
+
+    @Test
+    fun `the exchange comes from the second byte`() {
+        assertEquals(1, AngelPacket.parse(frame(3, "3045", 1, 81_235, 1, bids, asks))!!.exchange)
+        assertEquals(3, AngelPacket.parse(frame(3, "500325", 1, 81_235, 1, bids, asks, exchange = 3))!!.exchange)
+    }
+
+    @Test
+    fun `subscribe names the exchange`() {
+        val json = JSONObject(AngelPacket.subscribe("500325", AngelPacket.BSE_CM, "ss1"))
+        val list = json.getJSONObject("params").getJSONArray("tokenList").getJSONObject(0)
+        assertEquals(3, list.getInt("exchangeType"))
+        assertEquals("500325", list.getJSONArray("tokens").getString(0))
     }
 }

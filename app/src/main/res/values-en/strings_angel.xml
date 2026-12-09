@@ -5,7 +5,7 @@
     <string name="menu_angel_body">Add your SmartAPI keys • live footprint on the Order Flow tab</string>
     <string name="menu_angel_body_saved">Connected · Client ••%1$s • live footprint on the Order Flow tab</string>
     <string name="angel_title">Angel One live data</string>
-    <string name="angel_subtitle">Enter your Angel One SmartAPI keys once. In market hours a share\'s Order Flow tab builds a live footprint with them. Prices are only read; no order is ever placed.</string>
+    <string name="angel_subtitle">Enter your Angel One SmartAPI keys once. In market hours the share you open shows live Bid/Ask, and its Order Flow tab a live footprint, from them. Prices are only read; no order is ever placed.</string>
     <string name="angel_api_key">API Key</string>
     <string name="angel_client_code">Client ID</string>
     <string name="angel_pin">PIN (4 digits)</string>
@@ -21,7 +21,7 @@
     <string name="angel_refused">Angel One said no: %1$s</string>
     <string name="angel_network">Could not reach Angel One. Check the internet and try again.</string>
     <string name="angel_remove_title">Remove the Angel One keys?</string>
-    <string name="angel_remove_body">The keys will be erased from this phone; the Order Flow tab goes back to the estimate.</string>
+    <string name="angel_remove_body">The keys will be erased from this phone; live Bid/Ask stops and the Order Flow tab goes back to the estimate.</string>
     <string name="angel_cancel">Keep them</string>
     <string name="angel_removed">Keys removed.</string>
     <string name="angel_safety">The keys stay only on this phone, locked (Android Keystore); they go to no backup and no server. The app only reads prices and never places an order. Show the TOTP key to no one; if anyone sees it, make a new one on Angel One.</string>
@@ -29,11 +29,23 @@
     <string name="angel_connecting">Connecting to Angel One…</string>
     <string name="angel_failed">Angel One live did not start: %1$s</string>
     <string name="angel_failed_auth">Angel One refused the live data; add the keys again in Menu → Angel One.</string>
-    <string name="angel_failed_elsewhere">Live data is running on another share; open this tab again.</string>
+    <string name="angel_failed_elsewhere">Live data is running on another share; open this share again.</string>
     <string name="angel_failed_keys">Angel One keys not found; add them again in Menu → Angel One.</string>
     <string name="angel_market_closed">Angel One is connected; live data comes in market hours (9:15–3:30).</string>
     <string name="angel_no_token">%1$s is not in Angel One’s list; showing the estimate.</string>
     <string name="angel_hint">Add your keys in Menu → Angel One to see a real live footprint here in market hours.</string>
     <string name="angel_live_note">LIVE bars are counted from Angel One’s snapshots; all trades between two snapshots are counted at the later price. Grey bars are estimates; Cum Δ counts from LIVE.</string>
     <string name="orderflow_estimate_tag">estimate</string>
+    <!-- The live Bid/Ask strip (BidAskView). -->
+    <string name="bidask_bid">Bid</string>
+    <string name="bidask_ask">Ask</string>
+    <string name="bidask_total_buy">Total buy</string>
+    <string name="bidask_total_sell">Total sell</string>
+    <string name="bidask_col_price">price</string>
+    <string name="bidask_col_orders">Orders</string>
+    <string name="bidask_col_qty">Qty</string>
+    <string name="bidask_desc">Bid ₹%1$s × %2$s, Ask ₹%3$s × %4$s. Tap for five prices each side.</string>
+    <string name="bidask_hint">Add keys in Menu → Angel One for live Bid/Ask</string>
+    <string name="bidask_no_token">%1$s is not in Angel One’s list, so no live Bid/Ask.</string>
+    <string name="bidask_closed">Live Bid/Ask shows in market hours (9:15–3:30).</string>
 </resources>

@@ -20,7 +20,7 @@ import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicLong
 
 /**
- * Angel One's live feed for one NSE share (SmartAPI WebSocket 2.0, SNAP_QUOTE mode), for as long as [run] is not
+ * Angel One's live feed for one NSE or BSE share (SmartAPI WebSocket 2.0, SNAP_QUOTE mode), for as long as [run] is not
  * cancelled. It logs in with the saved keys ([AngelVault.session]), sends "ping" every 10 seconds, and reconnects
  * after a drop (2, 4, 8, 16, then every 30 seconds). Only one feed runs in the app: a newer [run] closes the older
  * one's connection and the older one stops. Market data only; nothing here can place an order.
@@ -64,10 +64,10 @@ internal object AngelFeed {
     @Volatile private var current: WebSocket? = null
 
     /**
-     * Streams [token]'s snapshots to [onTick] and the connection's state to [onState] until cancelled; both are
+     * Streams [instrument]'s snapshots to [onTick] and the connection's state to [onState] until cancelled; both are
      * called in the caller's context (the main thread from a lifecycle scope). Returns after [State.Failed].
      */
-    suspend fun run(context: Context, token: String, onState: (State) -> Unit, onTick: (AngelTick) -> Unit) {
+    suspend fun run(context: Context, instrument: AngelInstrument, onState: (State) -> Unit, onTick: (AngelTick) -> Unit) {
         val app = context.applicationContext
         val mine = generation.incrementAndGet()
         current?.cancel()
@@ -88,7 +88,7 @@ internal object AngelFeed {
                 }
                 is AngelLoginResult.Ok -> {
                     var heard = false
-                    val end = connect(result.session, token, mine, onState) { tick ->
+                    val end = connect(result.session, instrument, mine, onState) { tick ->
                         heard = true
                         onTick(tick)
                     }
@@ -121,7 +121,7 @@ internal object AngelFeed {
     /** One connection, until it drops or is refused; the pair carries Angel One's error code and message. */
     private suspend fun connect(
         session: AngelSession,
-        token: String,
+        instrument: AngelInstrument,
         mine: Int,
         onState: (State) -> Unit,
         onTick: (AngelTick) -> Unit,
@@ -137,7 +137,7 @@ internal object AngelFeed {
             .build()
         val socket = client.newWebSocket(request, object : WebSocketListener() {
             override fun onOpen(webSocket: WebSocket, response: Response) {
-                webSocket.send(AngelPacket.subscribe(token, "sharescan"))
+                webSocket.send(AngelPacket.subscribe(instrument.token, instrument.exchange, "sharescan"))
                 events.trySend(Event.Open)
             }
 
@@ -174,7 +174,7 @@ internal object AngelFeed {
             for (event in events) {
                 when (event) {
                     Event.Open -> onState(State.Live)
-                    is Event.Tick -> if (event.tick.token == token) onTick(event.tick)
+                    is Event.Tick -> if (event.tick.token == instrument.token && event.tick.exchange == instrument.exchange) onTick(event.tick)
                     is Event.Error -> return@coroutineScope End.ERROR to (event.code to event.message)
                     is Event.Closed -> return@coroutineScope (if (event.refused) End.REFUSED else End.DROPPED) to ("" to "")
                 }

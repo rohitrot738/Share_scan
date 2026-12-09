@@ -1,4 +1,4 @@
-# Keeps app/src/main/assets/angel-tokens.json, the token Angel One's live feed subscribes each NSE share by, current
+# Keeps app/src/main/assets/angel-tokens.json, the token Angel One's live feed subscribes each NSE and BSE share by, current
 # from Angel One's public scrip master. Shipped with the app, and the app downloads the main branch's copy weekly.
 name: Angel One tokens
 on:
@@ -9,6 +9,7 @@ on:
   push:
     paths:
       - build_angel_tokens.py
+      - tests/test_build_angel_tokens.py
       - .github/workflows/angel-tokens.yml
 permissions:
   contents: write
@@ -21,6 +22,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: Test the builder
+        run: python3 -m unittest discover -s tests -p 'test_build_angel_tokens.py' -v
       - name: Build the token list
         run: python3 build_angel_tokens.py app/src/main/assets/angel-tokens.json
       - name: Commit it
