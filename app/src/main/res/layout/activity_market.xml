@@ -85,7 +85,7 @@
                 android:ellipsize="end"
                 android:fontFamily="@font/mukta"
                 android:gravity="end"
-                android:maxLines="1"
+                android:maxLines="2"
                 android:textColor="@color/terminal_muted"
                 android:textSize="12sp" />
         </LinearLayout>

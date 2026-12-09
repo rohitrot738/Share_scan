@@ -16,7 +16,6 @@ import android.view.MotionEvent
 import android.view.ViewConfiguration
 import androidx.core.graphics.ColorUtils
 import java.time.Instant
-import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 import kotlin.math.PI
@@ -281,12 +280,10 @@ class MarketLinesView @JvmOverloads constructor(
         panelLeft = panelRight - panelWidth
         nowX = panelLeft - dp(10f)
 
-        // Time: 9:15 of the lines' day to now, at least an hour wide.
-        val first = s.firstAt
-        startAt = if (first > 0L) {
-            MarketClock.dayOf(first).atTime(OPEN).atZone(MarketClock.INDIA).toEpochSecond().coerceAtMost(first)
-        } else 0L
-        endAt = max(s.lastAt, startAt + MIN_SPAN_S)
+        // Time: 9:15 of the lines' day to the newest price, so the lines end at the "now" line.
+        val (from, to) = MarketSeries.window(s.firstAt, s.lastAt)
+        startAt = from
+        endAt = to
         endTime = if (s.lastAt > 0L) TIME.format(Instant.ofEpochSecond(s.lastAt).atZone(MarketClock.INDIA)) else ""
         lastX = if (s.lastAt > 0L) xOf(s.lastAt) else nowX
 
@@ -645,9 +642,7 @@ class MarketLinesView @JvmOverloads constructor(
     }
 
     companion object {
-        private val OPEN: LocalTime = LocalTime.of(9, 15)
         private const val OPEN_TEXT = "9:15"
-        private const val MIN_SPAN_S = 3_600L
         private const val CELL_DP = 4.5f
         private const val BRACKET_ROWS = 10
         private const val PARTICLES = 3

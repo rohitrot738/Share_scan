@@ -50,6 +50,22 @@ object MarketSeries {
     /** How long (seconds) a share without a line waits before it is asked again. */
     private const val RETRY_S = 120L
 
+    /** The narrowest time axis (seconds): one 5-minute step, so a lone first point is not stretched across the screen. */
+    private const val MIN_SPAN_S = 300L
+
+    /**
+     * The lines' time axis (epoch seconds): from 9:15 (IST) of [firstAt]'s day, or [firstAt] if earlier, to [lastAt],
+     * the newest price, so the lines always end at the screen's "now" line; at least [MIN_SPAN_S] wide.
+     */
+    fun window(firstAt: Long, lastAt: Long): Pair<Long, Long> {
+        val start = if (firstAt > 0L) {
+            MarketClock.dayOf(firstAt).atTime(MarketClock.OPEN).atZone(MarketClock.INDIA).toEpochSecond().coerceAtMost(firstAt)
+        } else {
+            0L
+        }
+        return start to maxOf(lastAt, start + MIN_SPAN_S)
+    }
+
     /** Today's move of [line]'s last price, in percent of the previous close; null without a price. */
     fun change(line: Line): Double? = line.points.lastOrNull()?.let { (it.price / line.previousClose - 1.0) * 100.0 }
 }
