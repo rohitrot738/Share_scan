@@ -297,6 +297,17 @@
                     app:chipIcon="@drawable/ic_market"
                     app:chipIconVisible="true"
                     app:checkedIconVisible="false" />
+
+                <!-- Not a mode: opens 🎯 संभावना (the evening's likely risers), leaving the picked mode as it is. -->
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/modeSambhavna"
+                    style="@style/ShareScanChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checkable="false"
+                    android:text="@string/mode_sambhavna"
+                    app:chipIconVisible="false"
+                    app:checkedIconVisible="false" />
             </com.google.android.material.chip.ChipGroup>
         </HorizontalScrollView>
 

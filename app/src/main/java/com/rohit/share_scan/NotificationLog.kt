@@ -14,10 +14,10 @@ object NotificationLog {
     const val KEEP_DAYS = 30L
     private const val DAY_MS = 24 * 3_600_000L
 
-    enum class Kind { LIVE, WATCH, NEWS, BIG_MONEY, PAPER, SQUARE_OFF, CRASH }
+    enum class Kind { LIVE, WATCH, NEWS, BIG_MONEY, PAPER, SQUARE_OFF, CRASH, SAMBHAVNA }
 
     /** What a tap on the entry opens. */
-    enum class Opens { STOCK, NEWS, PAPER, BIG_MONEY, CRASH, NOTHING }
+    enum class Opens { STOCK, NEWS, PAPER, BIG_MONEY, CRASH, NOTHING, SAMBHAVNA }
 
     data class Entry(
         /** Epoch millis. */

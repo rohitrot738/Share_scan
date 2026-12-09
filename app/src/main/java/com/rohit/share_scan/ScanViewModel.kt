@@ -80,6 +80,14 @@ class ScanViewModel(application: Application) : AndroidViewModel(application) {
                 state.update { it.copy(bigMoney = BigMoneyRepository.current()) }
             }
         }
+        // 🎯 संभावना: the kept evening file first, then a fresh one once the evening's names are out.
+        viewModelScope.launch(Dispatchers.IO) {
+            val book = SambhavnaRepository.book(application)
+            state.update { it.copy(sambhavna = book) }
+            if (runCatching { SambhavnaRepository.refreshIfStale(application) }.getOrDefault(false)) {
+                state.update { it.copy(sambhavna = SambhavnaRepository.current()) }
+            }
+        }
         // The list's 📰 marks: NSE's filings of the last day, read again every 15 minutes while the screen lives.
         viewModelScope.launch(Dispatchers.IO) {
             while (true) {
@@ -273,6 +281,18 @@ class ScanViewModel(application: Application) : AndroidViewModel(application) {
 
     /** Clears the kept scan and its ranks ([ScanEngine.clear]); false while a scan runs. */
     fun clearScans(): Boolean = ScanEngine.clear(getApplication())
+
+    /** 🎯 संभावना's evening file again when one is due (the screen came back, say, after the evening's names came out). */
+    fun refreshSambhavna() {
+        viewModelScope.launch(Dispatchers.IO) {
+            if (runCatching { SambhavnaRepository.refreshIfStale(getApplication()) }.getOrDefault(false)) setSambhavna(SambhavnaRepository.current())
+        }
+    }
+
+    /** A fresh 🎯 संभावना file the sheet fetched: the list's marks follow it. */
+    fun setSambhavna(book: SambhavnaBook) {
+        state.update { if (it.sambhavna === book || book.session == null) it else it.copy(sambhavna = book) }
+    }
 
     /**
      * Takes [fresh] live prices ([LiveQuotes]) in with those already in, and drops any no longer fresh at [now], so a

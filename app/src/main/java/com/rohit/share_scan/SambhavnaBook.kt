@@ -1,0 +1,214 @@
+package com.rohit.share_scan
+
+import org.json.JSONArray
+import org.json.JSONObject
+import java.time.DayOfWeek
+import java.time.LocalDate
+import java.time.LocalTime
+import java.time.ZonedDateTime
+
+/**
+ * 🎯 संभावना: the evening's file (learner/sambhavna.py, published by .github/workflows/sambhavna.yml): for each
+ * target, its check (the rule judged on four three-month windows the learning never saw), its live track record, and
+ * the shares named for the next session. Only targets whose check met the bar, and whose record has not fallen below
+ * it, are [shown]. Free of Android types so it can be unit tested.
+ */
+class SambhavnaBook(
+    /** The close the names were learned from; the names are for the session after it. */
+    val session: LocalDate?,
+    /** When the check was last run. */
+    val checked: LocalDate?,
+    /** "19:42": when the job wrote the file, India time. */
+    val madeTime: String?,
+    /** In the file's order, only the targets the app knows. */
+    val targets: List<Target>,
+) {
+    /** The targets, in the order the screen shows them (jumps first, as the approved screen has them). */
+    enum class Kind(val id: String) {
+        SPIKE1("spike1"),
+        SPIKE5("spike5"),
+        DAY("day"),
+        SWING("swing"),
+        MONTH("month"),
+        ;
+
+        companion object {
+            fun of(id: String): Kind? = entries.firstOrNull { it.id == id }
+        }
+    }
+
+    /** Of the names: how many could be bought, and of those, the share that reached the target and so on. */
+    data class Figures(
+        val named: Int,
+        val hit: Double?,
+        val restUp: Double?,
+        val lost: Double?,
+        /** Of all names, the share locked at the upper limit all the next session: could not be bought. */
+        val locked: Double?,
+        /** The mean result of a name: the target when reached, else the close at the end. */
+        val mean: Double?,
+        /** The check's evenings, and how a share picked at random did. */
+        val evenings: Int? = null,
+        val random: Double? = null,
+        /** The record's names still waiting for their sessions to pass, and the sessions it covers. */
+        val pending: Int? = null,
+        val sessions: Int? = null,
+    )
+
+    /** One reason a card gives: a code the learner wrote and its value. */
+    data class Reason(val code: String, val value: Double)
+
+    data class Pick(
+        val symbol: String,
+        val market: String,
+        /** The close the share was named at; the target is counted from the next open, so a price from it is about. */
+        val close: Double,
+        /** The learning's own chance that it can be bought and reaches the target. */
+        val chance: Double,
+        /** Of the checked closes with a like chance: how many, and the share that reached the target. */
+        val pastNamed: Int,
+        val pastHit: Double,
+        val why: List<Reason>,
+    )
+
+    data class Target(
+        val kind: Kind,
+        /** The gain over the next open, e.g. 0.05. */
+        val gain: Double,
+        /** Sessions the target has to be reached in. */
+        val sessions: Int,
+        /** "check" or "record" when not shown; null when it is. */
+        val hidden: String?,
+        val check: Figures?,
+        val record: Figures?,
+        val picks: List<Pick>,
+    ) {
+        val shown: Boolean get() = hidden == null && check != null
+    }
+
+    val shown: List<Target> = targets.filter { it.shown }.sortedBy { it.kind.ordinal }
+
+    /** Targets the app knows that failed their check or record: the screen names them, without tabs. */
+    val held: List<Target> = targets.filter { !it.shown }.sortedBy { it.kind.ordinal }
+
+    /** Names across the shown targets. */
+    val count: Int get() = shown.sumOf { it.picks.size }
+
+    /** The named shares, each once, in the shown targets' order. */
+    val symbols: List<String> get() = shown.flatMap { t -> t.picks.map { it.symbol } }.distinct()
+
+    /** The shown targets naming [symbol], with its name in each. */
+    fun of(symbol: String): List<Pair<Target, Pick>> =
+        shown.mapNotNull { t -> t.picks.firstOrNull { it.symbol == symbol }?.let { t to it } }
+
+    /** The name a list card marks: the one whose like closes did best. */
+    fun best(symbol: String): Pair<Target, Pick>? = of(symbol).maxByOrNull { it.second.pastHit }
+
+    companion object {
+        val EMPTY = SambhavnaBook(null, null, null, emptyList())
+
+        /** Reason codes the app can say. */
+        val REASONS = setOf("spikes60", "since_spike", "range", "vol5_50", "chg5", "chg20", "trend")
+
+        fun parse(text: String?): SambhavnaBook = text?.let { raw ->
+            runCatching {
+                val root = JSONObject(raw)
+                if (root.optInt("version") != 1) return EMPTY
+                val targets = root.getJSONArray("targets").objects().mapNotNull { target(it) }
+                SambhavnaBook(
+                    session = LocalDate.parse(root.getString("session")),
+                    checked = root.text("checked")?.let(LocalDate::parse),
+                    madeTime = root.text("made")?.let { made -> runCatching { ZonedDateTime.parse(made).toLocalTime() }.getOrNull() }
+                        ?.let { String.format(java.util.Locale.US, "%02d:%02d", it.hour, it.minute) },
+                    targets = targets,
+                )
+            }.getOrNull()
+        } ?: EMPTY
+
+        private fun target(o: JSONObject): Target? {
+            val kind = Kind.of(o.optString("id")) ?: return null
+            return Target(
+                kind = kind,
+                gain = o.getDouble("target"),
+                sessions = o.getInt("sessions"),
+                hidden = o.text("hidden"),
+                check = o.optJSONObject("check")?.let(::figures),
+                record = o.optJSONObject("record")?.let(::figures),
+                picks = o.optJSONArray("picks")?.objects()?.map(::pick).orEmpty(),
+            )
+        }
+
+        private fun figures(o: JSONObject) = Figures(
+            named = o.optInt("named"),
+            hit = o.number("hit"),
+            restUp = o.number("rest_up"),
+            lost = o.number("lost"),
+            locked = o.number("locked"),
+            mean = o.number("mean"),
+            evenings = o.number("evenings")?.toInt(),
+            random = o.number("random"),
+            pending = o.number("pending")?.toInt(),
+            sessions = o.number("sessions")?.toInt(),
+        )
+
+        private fun pick(o: JSONObject): Pick {
+            val past = o.getJSONObject("past")
+            val why = o.optJSONArray("why")?.let { a ->
+                (0 until a.length()).mapNotNull { i ->
+                    val pair = a.optJSONArray(i) ?: return@mapNotNull null
+                    val code = pair.optString(0)
+                    val value = pair.optDouble(1)
+                    if (code in REASONS && value.isFinite()) Reason(code, value) else null
+                }
+            }.orEmpty()
+            return Pick(
+                symbol = o.getString("symbol"),
+                market = o.optString("market", "NSE"),
+                close = o.getDouble("close"),
+                chance = o.getDouble("chance"),
+                pastNamed = past.getInt("named"),
+                pastHit = past.getDouble("hit"),
+                why = why,
+            )
+        }
+
+        private fun JSONArray.objects(): List<JSONObject> = (0 until length()).mapNotNull { optJSONObject(it) }
+
+        private fun JSONObject.text(key: String): String? = if (isNull(key)) null else optString(key).takeIf { it.isNotEmpty() }
+
+        private fun JSONObject.number(key: String): Double? = if (!has(key) || isNull(key)) null else optDouble(key).takeIf { it.isFinite() }
+    }
+}
+
+/** When the app fetches the evening's file, and when its names are worth a notice. */
+object SambhavnaSchedule {
+    /** The job starts at 18:41 and takes about 40 minutes. */
+    val EVENING: LocalTime = LocalTime.of(19, 30)
+    const val REFRESH_MS = 3L * 60 * 60 * 1000
+    const val RETRY_MS = 30L * 60 * 1000
+    private val OPEN: LocalTime = LocalTime.of(9, 15)
+
+    /**
+     * Whether to fetch: with no file, with a file [REFRESH_MS] old, or on a weekday evening when the kept file
+     * ([session]) is of an earlier session and the last try was [RETRY_MS] ago.
+     */
+    fun due(session: LocalDate?, fileAgeMs: Long, now: ZonedDateTime): Boolean {
+        if (session == null || fileAgeMs >= REFRESH_MS) return true
+        val today = now.toLocalDate()
+        return MarketClock.isWeekday(today) && now.toLocalTime() >= EVENING && session < today && fileAgeMs >= RETRY_MS
+    }
+
+    /** Whether to tell of [book]'s names: something is named, not told before ([told]), and the next session has not opened. */
+    fun notify(book: SambhavnaBook, told: LocalDate?, now: ZonedDateTime): Boolean {
+        val session = book.session ?: return false
+        if (book.count == 0 || (told != null && told >= session)) return false
+        return now.toLocalDateTime() < nextOpen(session).atTime(OPEN)
+    }
+
+    /** The weekday after [session] (exchange holidays aside). */
+    private fun nextOpen(session: LocalDate): LocalDate {
+        var day = session.plusDays(1)
+        while (day.dayOfWeek == DayOfWeek.SATURDAY || day.dayOfWeek == DayOfWeek.SUNDAY) day = day.plusDays(1)
+        return day
+    }
+}

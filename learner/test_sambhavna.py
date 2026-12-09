@@ -1,0 +1,174 @@
+# Tests of learner/sambhavna.py's own rules (no learning, no network):  python3 -I -m unittest learner/test_sambhavna.py
+import math
+import os
+import sys
+import unittest
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sambhavna as s  # noqa: E402
+
+
+def frame(rows):
+    return pd.DataFrame(rows)
+
+
+class Naming(unittest.TestCase):
+    def test_top_takes_the_surest_of_each_evening(self):
+        d = frame([
+            {"day": 1, "symbol": "A", "p": 0.9}, {"day": 1, "symbol": "B", "p": 0.5}, {"day": 1, "symbol": "C", "p": 0.7},
+            {"day": 2, "symbol": "D", "p": 0.2}, {"day": 2, "symbol": "E", "p": 0.4},
+        ])
+        named = s.name(d, s.Rule(top=2))
+        self.assertEqual(sorted(named.symbol), ["A", "C", "D", "E"])
+
+    def test_floor_leaves_an_evening_with_none(self):
+        d = frame([{"day": 1, "symbol": "A", "p": 0.85}, {"day": 1, "symbol": "B", "p": 0.81},
+                   {"day": 1, "symbol": "C", "p": 0.95}, {"day": 2, "symbol": "D", "p": 0.79}])
+        named = s.name(d, s.Rule(top=2, floor=0.8))
+        self.assertEqual(sorted(named.symbol), ["A", "C"])
+
+
+class Outcomes(unittest.TestCase):
+    def test_locked_at_the_upper_limit_is_counted_apart(self):
+        d = frame([
+            {"best": 0.02, "end": 0.01, "locked": False},   # reached
+            {"best": 0.005, "end": 0.003, "locked": False},  # missed, ended up
+            {"best": 0.0, "end": -0.02, "locked": False},   # missed, lost
+            {"best": 0.0, "end": 0.0, "locked": False},     # missed, flat: a loss (nothing gained, costs paid)
+            {"best": 0.0, "end": 0.0, "locked": True},      # could not be bought
+        ])
+        o = s.outcome(d, 0.01)
+        self.assertEqual(o["named"], 4)
+        self.assertAlmostEqual(o["hit"], 0.25)
+        self.assertAlmostEqual(o["rest_up"], 1 / 3)
+        self.assertAlmostEqual(o["lost"], 0.5)
+        self.assertAlmostEqual(o["locked"], 0.2)
+        self.assertAlmostEqual(o["mean"], (0.01 + 0.003 - 0.02 + 0.0) / 4, places=6)
+
+    def test_none_bought(self):
+        self.assertIsNone(s.outcome(frame([{"best": 0.0, "end": 0.0, "locked": True}]), 0.01))
+
+    def test_the_bar(self):
+        self.assertTrue(s.meets({"named": 30, "hit": 0.60, "lost": 0.20}))
+        self.assertFalse(s.meets({"named": 29, "hit": 0.90, "lost": 0.05}))
+        self.assertFalse(s.meets({"named": 100, "hit": 0.59, "lost": 0.10}))
+        self.assertFalse(s.meets({"named": 100, "hit": 0.70, "lost": 0.21}))
+        self.assertFalse(s.meets(None))
+
+
+class Locked(unittest.TestCase):
+    def test_only_a_lock_above_the_close_is_unbuyable(self):
+        d = frame([
+            {"n_high1": 0.05, "n_low1": 0.05, "n_open1": 0.05},    # upper limit all day
+            {"n_high1": -0.05, "n_low1": -0.05, "n_open1": -0.05},  # lower limit all day: a buy fills
+            {"n_high1": 0.03, "n_low1": -0.01, "n_open1": 0.01},   # traded
+            {"n_high1": np.nan, "n_low1": np.nan, "n_open1": np.nan},  # not yet traded
+        ])
+        self.assertEqual(list(s.locked(d)), [True, False, False, False])
+
+
+class Why(unittest.TestCase):
+    def test_reasons_where_the_share_stands_out_today(self):
+        today = frame([{"symbol": f"S{i}", "spikes60": i % 3, "since_spike": 999, "range": 0.02, "vol5_50": 1.0,
+                        "chg5": 0.0, "chg20": 0.0, "vs_sma20": -0.01, "vs_sma50": -0.01} for i in range(20)])
+        today.loc[0, ["spikes60", "since_spike", "range", "vol5_50", "chg5"]] = [4, 3, 0.07, 2.1, 0.09]
+        reasons = s.why(today, today.iloc[0])
+        self.assertEqual([code for code, _ in reasons], ["spikes60", "since_spike", "range"])
+        self.assertEqual(reasons[0][1], 4)
+        self.assertLessEqual(len(s.why(today, today.iloc[0], most=5)), 5)
+
+    def test_nothing_stands_out(self):
+        today = frame([{"symbol": f"S{i}", "spikes60": 1, "since_spike": 999, "range": 0.02, "vol5_50": 1.0,
+                        "chg5": 0.0, "chg20": 0.0, "vs_sma20": -0.01, "vs_sma50": -0.01} for i in range(20)])
+        self.assertEqual(s.why(today, today.iloc[0]), [])
+
+    def test_trend_is_one_reason(self):
+        today = frame([{"symbol": f"S{i}", "spikes60": 0, "since_spike": 999, "range": 0.02, "vol5_50": 1.0,
+                        "chg5": 0.0, "chg20": 0.0, "vs_sma20": -0.01, "vs_sma50": -0.01} for i in range(20)])
+        today.loc[0, ["vs_sma20", "vs_sma50"]] = [0.03, 0.08]
+        self.assertEqual(s.why(today, today.iloc[0]), [("trend", 1)])
+
+
+class Buckets(unittest.TestCase):
+    def test_past_count_of_a_like_chance(self):
+        buckets = [{"lo": 0.8, "named": 40, "hit": 0.9}, {"lo": 0.7, "named": 120, "hit": 0.8}]
+        self.assertEqual(s.past(buckets, 0.85, {"named": 400, "hit": 0.7}), {"named": 40, "hit": 0.9})
+        self.assertEqual(s.past(buckets, 0.75, {"named": 400, "hit": 0.7}), {"named": 120, "hit": 0.8})
+
+    def test_too_few_like_it_falls_back_to_the_whole_check(self):
+        buckets = [{"lo": 0.9, "named": 12, "hit": 1.0}]
+        self.assertEqual(s.past(buckets, 0.93, {"named": 400, "hit": 0.7}), {"named": 400, "hit": 0.7})
+
+
+class Record(unittest.TestCase):
+    def rows(self):
+        # Day 10 is the pick's close; its outcomes are known. Day 11's are not yet.
+        return frame([
+            {"symbol": "A", "market": "NSE", "day": 10, "n_open1": 0.01, "n_high1": 0.03, "n_low1": 0.0, "n_o2h1": 0.0198,
+             "n_o2c1": 0.005, "n_high20": 0.02, "n_close20": 0.0},
+            {"symbol": "B", "market": "NSE", "day": 10, "n_open1": 0.05, "n_high1": 0.05, "n_low1": 0.05, "n_o2h1": 0.0,
+             "n_o2c1": 0.0, "n_high20": 0.2, "n_close20": 0.1},
+            {"symbol": "C", "market": "NSE", "day": 10, "n_open1": 0.0, "n_high1": 0.004, "n_low1": -0.03, "n_o2h1": 0.004,
+             "n_o2c1": -0.02, "n_high20": np.nan, "n_close20": np.nan},
+        ])
+
+    def test_outcomes_are_filled_once_known(self):
+        record = [
+            {"session": "1970-01-11", "target": "day", "symbol": "A", "market": "NSE"},
+            {"session": "1970-01-11", "target": "day", "symbol": "B", "market": "NSE"},
+            {"session": "1970-01-11", "target": "day", "symbol": "C", "market": "NSE"},
+            {"session": "1970-01-11", "target": "swing", "symbol": "C", "market": "NSE"},
+        ]
+        done = s.update_record(record, s.prepare_outcomes(self.rows()))
+        by = {(e["target"], e["symbol"]): e for e in done}
+        self.assertEqual(by[("day", "A")]["result"], "hit")
+        self.assertAlmostEqual(by[("day", "A")]["gain"], 0.01)
+        self.assertEqual(by[("day", "B")]["result"], "locked")
+        self.assertEqual(by[("day", "C")]["result"], "lost")
+        self.assertAlmostEqual(by[("day", "C")]["gain"], -0.02)
+        self.assertNotIn("result", by[("swing", "C")])  # 20 sessions have not passed
+
+    def test_summary_of_the_last_sessions(self):
+        record = [
+            {"session": "2026-12-01", "target": "day", "symbol": "A", "result": "hit", "gain": 0.01},
+            {"session": "2026-12-01", "target": "day", "symbol": "B", "result": "up", "gain": 0.004},
+            {"session": "2026-12-02", "target": "day", "symbol": "C", "result": "lost", "gain": -0.01},
+            {"session": "2026-12-02", "target": "day", "symbol": "D", "result": "locked"},
+            {"session": "2026-12-03", "target": "day", "symbol": "E"},
+            {"session": "2026-11-01", "target": "day", "symbol": "F", "result": "hit", "gain": 0.01},
+            {"session": "2026-12-02", "target": "swing", "symbol": "G", "result": "hit", "gain": 0.05},
+        ]
+        summary = s.record_summary(record, "day", ["2026-12-01", "2026-12-02", "2026-12-03"])
+        self.assertEqual(summary["named"], 3)
+        self.assertEqual(summary["pending"], 1)
+        self.assertAlmostEqual(summary["hit"], 1 / 3)
+        self.assertAlmostEqual(summary["rest_up"], 0.5)
+        self.assertAlmostEqual(summary["lost"], 1 / 3)
+        self.assertAlmostEqual(summary["locked"], 1 / 4)
+        self.assertEqual(summary["sessions"], 3)
+
+    def test_a_failing_live_record_hides_a_target_once_it_has_enough(self):
+        self.assertTrue(s.live_ok({"named": 29, "hit": 0.1, "lost": 0.8}))
+        self.assertFalse(s.live_ok({"named": 30, "hit": 0.5, "lost": 0.1}))
+        self.assertTrue(s.live_ok({"named": 30, "hit": 0.7, "lost": 0.1}))
+
+
+class Shown(unittest.TestCase):
+    def test_shown_only_when_check_and_record_pass(self):
+        good = {"named": 400, "hit": 0.9, "lost": 0.1}
+        self.assertEqual(s.hidden(good, {"named": 5, "hit": 0.0, "lost": 1.0}), None)
+        self.assertEqual(s.hidden({"named": 400, "hit": 0.5, "lost": 0.1}, None), "check")
+        self.assertEqual(s.hidden(None, None), "check")
+        self.assertEqual(s.hidden(good, {"named": 40, "hit": 0.4, "lost": 0.3}), "record")
+
+
+class Close(unittest.TestCase):
+    def test_close_from_the_log_price(self):
+        self.assertAlmostEqual(s.close_of({"log_price": math.log(123.45)}), 123.45, places=2)
+
+
+if __name__ == "__main__":
+    unittest.main()

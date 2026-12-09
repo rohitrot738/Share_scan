@@ -78,6 +78,8 @@ class StockDetailSheet internal constructor(
     private val cr360: Cr360Book.Entry? = null,
     /** The evening's बड़े पैसे की चाल file ([BigMoneyBook]); its card says when the file or the stock is missing. */
     private val bigMoney: BigMoneyBook = BigMoneyBook.EMPTY,
+    /** The evening's 🎯 संभावना names ([SambhavnaBook]); a named share says so under its score. */
+    private val sambhavna: SambhavnaBook = SambhavnaBook.EMPTY,
     /** The learned setups: they place the plan's stop and targets and give its record, without words of their own. */
     private val setups: SetupBook = SetupBook.EMPTY,
     /** Opens on the खबरें tab (from a 📰 mark or a news notification) rather than on जानकारी. */
@@ -282,6 +284,9 @@ class StockDetailSheet internal constructor(
         ui.detailName.text = name
         bindPrice(null)
 
+        val named = SambhavnaText.detail(activity, sambhavna, stock.symbol)
+        ui.detailSambhavna.isVisible = named != null
+        named?.let { ui.detailSambhavna.text = it }
         ui.detailTier.setText(tierLabel)
         ui.detailTier.setTextColor(color(tierColor))
         ui.detailTier.backgroundTintList = ColorStateList.valueOf(color(tierContainer))

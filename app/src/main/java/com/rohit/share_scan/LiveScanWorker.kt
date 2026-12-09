@@ -25,6 +25,8 @@ class LiveScanWorker(context: Context, params: WorkerParameters) : Worker(contex
         if (settings.newsAlerts) runCatching { NewsAlerts.check(app) }
         // The evening's बड़े पैसे की चाल file, and what it tells the watchlist: evenings and before the open.
         if (settings.bigMoneyAlerts) runCatching { BigMoneyNotices.check(app) }
+        // 🎯 संभावना's evening names, once a session.
+        if (settings.sambhavnaAlerts) runCatching { SambhavnaNotices.check(app) }
         if (!settings.liveScan && !settings.watchAlerts) return Result.success()
         val now = MarketClock.now()
         if (!LiveSchedule.inHours(now)) return Result.success()
@@ -82,13 +84,13 @@ object LiveSchedule {
         MarketClock.isOpen(at) && MarketClock.minutesSinceOpen(at) > 20.0 && output.results.isNotEmpty() && !output.live
 
     /**
-     * Schedules the work when live scans, watchlist alerts, news alerts or बड़े पैसे की चाल alerts are on, and cancels
+     * Schedules the work when live scans, watchlist alerts, news alerts, बड़े पैसे की चाल or 🎯 संभावना alerts are on, and cancels
      * it when all are off.
      */
     fun sync(context: Context) {
         val settings = AppSettings(context)
         val work = WorkManager.getInstance(context)
-        if (!settings.liveScan && !settings.watchAlerts && !settings.newsAlerts && !settings.bigMoneyAlerts) {
+        if (!settings.liveScan && !settings.watchAlerts && !settings.newsAlerts && !settings.bigMoneyAlerts && !settings.sambhavnaAlerts) {
             work.cancelUniqueWork(WORK)
             return
         }

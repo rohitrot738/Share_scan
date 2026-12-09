@@ -231,6 +231,11 @@ class AppSettings(context: Context) {
         get() = prefs.getBoolean(Prefs.BIG_MONEY_ALERTS, true)
         set(value) = prefs.edit { putBoolean(Prefs.BIG_MONEY_ALERTS, value) }
 
+    /** 🎯 संभावना: the evening's notice of the shares named for the next session ([SambhavnaNotices]). */
+    var sambhavnaAlerts: Boolean
+        get() = prefs.getBoolean(Prefs.SAMBHAVNA_ALERTS, true)
+        set(value) = prefs.edit { putBoolean(Prefs.SAMBHAVNA_ALERTS, value) }
+
     /** Watchlisted stocks' news: the morning's round-up and big filings as they come ([NewsAlerts]). */
     var newsAlerts: Boolean
         get() = prefs.getBoolean(Prefs.NEWS_ALERTS, true)

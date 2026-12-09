@@ -58,6 +58,9 @@ class StockAdapter(
     /** The evening's बड़े पैसे की चाल ([BigMoneyBook]); the card's meta line marks accumulation and churn. */
     var bigMoney: BigMoneyBook = BigMoneyBook.EMPTY
 
+    /** The evening's 🎯 संभावना names ([SambhavnaBook]); a named share's card says its best target and chance. */
+    var sambhavna: SambhavnaBook = SambhavnaBook.EMPTY
+
     /** Each stock's 📰 mark: its exchange filings of the last day ([NewsRepository.badges]). */
     var news: Map<String, NewsBadge> = emptyMap()
 
@@ -283,6 +286,9 @@ class StockAdapter(
         val setupDescription = setupText(context, stock)?.first
         ui.setupLine.isVisible = setupDescription != null
         setupDescription?.let { ui.setupLine.text = it }
+        val sambhavnaDescription = SambhavnaText.mark(context, sambhavna, stock.symbol)
+        ui.sambhavnaLine.isVisible = sambhavnaDescription != null
+        sambhavnaDescription?.let { ui.sambhavnaLine.text = it }
 
         // A starred stock no chart has come in for yet: its symbol, and a word that its prices are on their way. A
         // listed share Yahoo had no chart for: its name and exchange, and why.
@@ -317,6 +323,7 @@ class StockAdapter(
             context.getString(exchange.description),
             supportDescription,
             setupDescription,
+            sambhavnaDescription,
             researchDescription,
             moneyDescription,
             newsDescription,
