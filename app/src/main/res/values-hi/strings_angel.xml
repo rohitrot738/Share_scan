@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Menu → Angel One (AngelOneSheet) and the Order Flow tab's live mode (StockDetailSheet). -->
+<resources>
+    <string name="menu_angel">Angel One लाइव डेटा</string>
+    <string name="menu_angel_body">अपनी SmartAPI कुंजियाँ जोड़ें • ऑर्डर फ्लो टैब में लाइव फुटप्रिंट</string>
+    <string name="menu_angel_body_saved">जुड़ा है · क्लाइंट ••%1$s • ऑर्डर फ्लो टैब में लाइव फुटप्रिंट</string>
+    <string name="angel_title">Angel One लाइव डेटा</string>
+    <string name="angel_subtitle">अपनी Angel One SmartAPI कुंजियाँ एक बार डालें। बाज़ार के समय शेयर के ऑर्डर फ्लो टैब में इन्हीं से लाइव फुटप्रिंट बनेगा। सिर्फ़ भाव पढ़े जाते हैं, कोई ऑर्डर नहीं।</string>
+    <string name="angel_api_key">API कुंजी (API Key)</string>
+    <string name="angel_client_code">क्लाइंट ID</string>
+    <string name="angel_pin">PIN (4 अंक)</string>
+    <string name="angel_totp_key">TOTP कुंजी (QR के नीचे लिखे अक्षर)</string>
+    <string name="angel_add">जोड़ें</string>
+    <string name="angel_remove">हटाएँ</string>
+    <string name="angel_testing">Angel One से जाँच रहे हैं…</string>
+    <string name="angel_status_empty">अभी कोई कुंजी नहीं जुड़ी।</string>
+    <string name="angel_status_saved">✓ जुड़ा है · क्लाइंट ••%1$s। बदलनी हों तो चारों खाने फिर भरें।</string>
+    <string name="angel_status_ok">✓ जुड़ गया</string>
+    <string name="angel_missing">चारों खाने भरें।</string>
+    <string name="angel_bad_totp">TOTP कुंजी सही नहीं लगती: QR कोड के नीचे लिखे अक्षर (A–Z और 2–7) डालें, 6 अंकों वाला कोड नहीं।</string>
+    <string name="angel_refused">Angel One ने मना किया: %1$s</string>
+    <string name="angel_network">Angel One तक नहीं पहुँच पाए। इंटरनेट देखकर फिर कोशिश करें।</string>
+    <string name="angel_remove_title">Angel One की कुंजियाँ हटाएँ?</string>
+    <string name="angel_remove_body">इस फ़ोन से कुंजियाँ मिट जाएँगी; ऑर्डर फ्लो टैब फिर अनुमान दिखाएगा।</string>
+    <string name="angel_cancel">रहने दें</string>
+    <string name="angel_removed">कुंजियाँ हटा दीं।</string>
+    <string name="angel_safety">कुंजियाँ सिर्फ़ इसी फ़ोन पर, ताले में (Android Keystore) रहती हैं; किसी बैकअप या सर्वर पर नहीं जातीं। ऐप सिर्फ़ भाव पढ़ता है, कभी ऑर्डर नहीं डालता। TOTP कुंजी किसी को न दिखाएँ; दिख जाए तो Angel One पर नई बनाएँ।</string>
+    <string name="angel_live">● लाइव · Angel One</string>
+    <string name="angel_connecting">Angel One से जुड़ रहे हैं…</string>
+    <string name="angel_failed">Angel One लाइव नहीं चला: %1$s</string>
+    <string name="angel_failed_auth">Angel One ने लाइव डेटा से मना किया; मेन्यू → Angel One में कुंजियाँ फिर जोड़ें।</string>
+    <string name="angel_failed_elsewhere">लाइव डेटा अभी दूसरे शेयर पर चल रहा है; यह टैब फिर खोलें।</string>
+    <string name="angel_failed_keys">Angel One की कुंजियाँ नहीं मिलीं; मेन्यू → Angel One में फिर जोड़ें।</string>
+    <string name="angel_market_closed">Angel One जुड़ा है; लाइव डेटा बाज़ार के समय (9:15–3:30) आएगा।</string>
+    <string name="angel_no_token">Angel One की सूची में %1$s नहीं मिला; अनुमान दिखा रहे हैं।</string>
+    <string name="angel_hint">मेन्यू → Angel One में अपनी कुंजियाँ जोड़ें, तो बाज़ार के समय यहाँ असली लाइव फुटप्रिंट दिखेगा।</string>
+    <string name="angel_live_note">लाइव वाले बार Angel One के हर पल के भाव से गिने गए हैं; दो पलों के बीच के सारे सौदे बाद वाले भाव पर गिने जाते हैं। धूसर बार अनुमान हैं; Cum Δ लाइव से गिना गया है।</string>
+    <string name="orderflow_estimate_tag">अनुमान</string>
+</resources>

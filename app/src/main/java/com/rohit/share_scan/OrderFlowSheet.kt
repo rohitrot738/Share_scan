@@ -141,13 +141,19 @@ internal class OrderFlowSheet(
         gravity = Gravity.CENTER_VERTICAL
     }
 
+    /** Outlined and checkable, as the Order Flow tab's minute buttons: the picked one is filled, in every theme. */
     private fun button(label: String, action: () -> Unit, selected: Boolean = false) =
-        MaterialButton(activity).apply {
+        MaterialButton(activity, null, com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {
             text = label
             isAllCaps = false
             textSize = 12f
-            setOnClickListener { action() }
-            if (selected) setTextColor(ContextCompat.getColor(activity, R.color.bull))
+            isCheckable = true
+            isChecked = selected
+            setOnClickListener {
+                // The sheet redraws with the new pick; until then the button keeps its state.
+                isChecked = selected
+                action()
+            }
         }
 
     private fun text(value: String, size: Float, bold: Boolean = false) = TextView(activity).apply {

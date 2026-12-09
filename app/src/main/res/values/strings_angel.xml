@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Menu → Angel One (AngelOneSheet) and the Order Flow tab's live mode (StockDetailSheet). -->
+<resources>
+    <string name="menu_angel">Angel One live data</string>
+    <string name="menu_angel_body">अपनी SmartAPI keys जोड़ें • Order Flow tab में live footprint</string>
+    <string name="menu_angel_body_saved">जुड़ा है · Client ••%1$s • Order Flow tab में live footprint</string>
+    <string name="angel_title">Angel One live data</string>
+    <string name="angel_subtitle">अपनी Angel One SmartAPI keys एक बार डालें। बाज़ार के समय शेयर के Order Flow tab में इन्हीं से live footprint बनेगा। सिर्फ़ भाव पढ़े जाते हैं, कोई order नहीं।</string>
+    <string name="angel_api_key">API Key</string>
+    <string name="angel_client_code">Client ID</string>
+    <string name="angel_pin">PIN (4 अंक)</string>
+    <string name="angel_totp_key">TOTP key (QR के नीचे लिखे अक्षर)</string>
+    <string name="angel_add">जोड़ें</string>
+    <string name="angel_remove">हटाएँ</string>
+    <string name="angel_testing">Angel One से जाँच रहे हैं…</string>
+    <string name="angel_status_empty">अभी कोई keys नहीं जुड़ीं।</string>
+    <string name="angel_status_saved">✓ जुड़ा है · Client ••%1$s। बदलनी हों तो चारों खाने फिर भरें।</string>
+    <string name="angel_status_ok">✓ जुड़ गया</string>
+    <string name="angel_missing">चारों खाने भरें।</string>
+    <string name="angel_bad_totp">TOTP key सही नहीं लगती: QR code के नीचे लिखे अक्षर (A–Z और 2–7) डालें, 6 अंकों वाला code नहीं।</string>
+    <string name="angel_refused">Angel One ने मना किया: %1$s</string>
+    <string name="angel_network">Angel One तक नहीं पहुँच पाए। Internet देखकर फिर कोशिश करें।</string>
+    <string name="angel_remove_title">Angel One keys हटाएँ?</string>
+    <string name="angel_remove_body">इस phone से keys मिट जाएँगी; Order Flow tab फिर अनुमान दिखाएगा।</string>
+    <string name="angel_cancel">रहने दें</string>
+    <string name="angel_removed">Keys हटा दीं।</string>
+    <string name="angel_safety">Keys सिर्फ़ इसी phone पर, ताले में (Android Keystore) रहती हैं; backup या किसी server पर नहीं जातीं। App सिर्फ़ भाव पढ़ता है, कभी order नहीं डालता। TOTP key किसी को न दिखाएँ; दिख जाए तो Angel One पर नई बनाएँ।</string>
+    <string name="angel_live">● LIVE · Angel One</string>
+    <string name="angel_connecting">Angel One से जुड़ रहे हैं…</string>
+    <string name="angel_failed">Angel One live नहीं चला: %1$s</string>
+    <string name="angel_failed_auth">Angel One ने live data से मना किया; Menu → Angel One में keys फिर जोड़ें।</string>
+    <string name="angel_failed_elsewhere">Live data अभी दूसरे शेयर पर चल रहा है; इस tab को फिर खोलें।</string>
+    <string name="angel_failed_keys">Angel One keys नहीं मिलीं; Menu → Angel One में फिर जोड़ें।</string>
+    <string name="angel_market_closed">Angel One जुड़ा है; live data बाज़ार के समय (9:15–3:30) आएगा।</string>
+    <string name="angel_no_token">Angel One की सूची में %1$s नहीं मिला; अनुमान दिखा रहे हैं।</string>
+    <string name="angel_hint">Menu → Angel One में अपनी keys जोड़ें, तो बाज़ार के समय यहाँ असली live footprint दिखेगा।</string>
+    <string name="angel_live_note">LIVE वाले bars Angel One के हर पल के भाव से गिने गए हैं; दो पलों के बीच के सारे सौदे बाद वाले भाव पर गिने जाते हैं। धूसर bars अनुमान हैं; Cum Δ, LIVE से गिना गया है।</string>
+    <string name="orderflow_estimate_tag">अनुमान</string>
+</resources>

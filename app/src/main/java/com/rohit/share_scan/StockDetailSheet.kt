@@ -47,9 +47,11 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import java.time.Instant
 import java.time.LocalDate
 import java.util.Locale
@@ -171,7 +173,10 @@ class StockDetailSheet internal constructor(
                 }
             }
         }
-        dialog.setOnDismissListener { liveJob?.cancel() }
+        dialog.setOnDismissListener {
+            liveJob?.cancel()
+            stopFeed()
+        }
     }
 
     /** Reads the latest session once, then shows it: price, the आज chart when picked, the Order Flow tab when open. */
@@ -185,7 +190,8 @@ class StockDetailSheet internal constructor(
         if (ui.detailOrderFlowSection.isVisible && imported.isEmpty() && fresh.candles.isNotEmpty() && now - flowDrawnAt >= FLOW_MS) {
             flowCandles = fresh.candles
             flowDrawnAt = now
-            bindOrderFlow()
+            // Live bars redraw themselves ([drawLive]); the estimate before them does not change.
+            if (liveBars() == null) bindOrderFlow()
         }
     }
 
@@ -1469,6 +1475,8 @@ class StockDetailSheet internal constructor(
         val flow = position == TAB_ORDER_FLOW && stock.market == Market.NSE
         ui.detailOrderFlowSection.isVisible = flow
         ui.detailScroll.scrollTo(0, 0)
+        // Angel One's feed runs only while this tab is on the screen.
+        if (flow) startFeed() else stopFeed()
         // The estimate's candles are read the first time the tab is opened, for a stock with no imported trades.
         val imported = orderFlowDataset?.barsBySymbol?.get(stock.symbol.uppercase(Locale.US)).orEmpty()
         if (flow && imported.isEmpty() && flowCandles == null && !flowLoading) loadFlow()
@@ -1488,6 +1496,159 @@ class StockDetailSheet internal constructor(
         }
     }
 
+    /** Angel One's live footprint while the Order Flow tab is open and the feed runs ([startFeed]); else null. */
+    private var liveFlow: LiveFootprint? = null
+    private var feedJob: Job? = null
+    private var feedState: AngelFeed.State? = null
+    /** Angel One lists no NSE cash share by this symbol. */
+    private var liveNoToken = false
+    /** Angel One is set up but the market is shut, so no feed runs. */
+    private var liveClosed = false
+    /** Ticks came since the chart was last drawn. */
+    private var liveDirty = false
+    /** The drawn chart, its scroll and summary line, for [drawLive] to update in place; set by [bindOrderFlow]. */
+    private var liveChart: FootprintCanvasView? = null
+    private var liveScroll: HorizontalScrollView? = null
+    private var liveSummary: TextView? = null
+    private var liveChartIsLive = false
+
+    /**
+     * Opens Angel One's feed for this NSE share when the user has added keys: while the app is on the screen and
+     * the market open, the feed runs ([AngelFeed.run]) and the chart is redrawn at most once a second; at 15:30, on
+     * another tab, on closing the sheet or locking the phone it is closed.
+     */
+    private fun startFeed() {
+        if (feedJob != null || stock.market != Market.NSE || !AngelVault.isSaved(activity)) return
+        val app = activity.applicationContext
+        feedJob = activity.lifecycleScope.launch {
+            val token = withContext(Dispatchers.IO) { runCatching { AngelTokens.book(app).token(stock.symbol) }.getOrNull() }
+            launch(Dispatchers.IO) { runCatching { AngelTokens.refreshIfStale(app) } }
+            if (token == null) {
+                liveNoToken = true
+                bindOrderFlow()
+                return@launch
+            }
+            val footprint = LiveFootprint(stock.symbol)
+            liveFlow = footprint
+            activity.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                val now = MarketClock.now()
+                liveClosed = !MarketClock.isOpen(now)
+                if (liveClosed) {
+                    feedState = null
+                    bindOrderFlow()
+                    return@repeatOnLifecycle
+                }
+                val untilClose = java.time.Duration.between(now, now.with(MarketClock.CLOSE)).toMillis()
+                coroutineScope {
+                    val drawer = launch {
+                        while (true) {
+                            delay(LIVE_DRAW_MS)
+                            if (liveDirty) {
+                                liveDirty = false
+                                drawLive()
+                            }
+                        }
+                    }
+                    withTimeoutOrNull(untilClose) {
+                        AngelFeed.run(app, token, onState = { state ->
+                            // A new connection's first snapshot only sets the baseline: the gap is not counted.
+                            if (state == AngelFeed.State.Connecting) footprint.resetBaseline()
+                            feedState = state
+                            bindOrderFlow()
+                        }) { tick ->
+                            // A snapshot stamped far from now (a feed glitch) is counted at the phone's time.
+                            val now = System.currentTimeMillis()
+                            val stamped = if (abs(tick.exchangeMillis - now) > TICK_SKEW_MS) tick.copy(exchangeMillis = now) else tick
+                            if (footprint.add(stamped)) liveDirty = true
+                        }
+                    }
+                    drawer.cancel()
+                }
+                if (!MarketClock.isOpen(MarketClock.now())) {
+                    liveClosed = true
+                    feedState = null
+                    bindOrderFlow()
+                }
+            }
+        }
+    }
+
+    /** Closes the feed and forgets its bars: the next time the tab opens, the live part starts again. */
+    private fun stopFeed() {
+        feedJob?.cancel()
+        feedJob = null
+        liveFlow = null
+        feedState = null
+        liveNoToken = false
+        liveClosed = false
+        liveDirty = false
+    }
+
+    /** The live bars and when the feed started, once some volume has been counted; null otherwise. */
+    private fun liveBars(): Pair<List<OrderFlowBar>, java.time.Instant>? {
+        val flow = liveFlow ?: return null
+        val since = flow.liveSince ?: return null
+        return flow.bars().takeIf { it.isNotEmpty() }?.let { it to since }
+    }
+
+    /** The estimate up to the feed's start, then the live bars, in the chosen candle length. */
+    private fun liveDrawn(live: Pair<List<OrderFlowBar>, java.time.Instant>): LiveFlow.Drawn {
+        val estimate = flowCandles?.let { OrderFlowBars.estimate(stock.symbol, it, flowMinutes, Int.MAX_VALUE) }.orEmpty()
+        return LiveFlow.combine(estimate, live.first, live.second, flowMinutes, FLOW_BARS)
+    }
+
+    /** New ticks: the chart and its summary updated in place, following the latest bar when already at the end. */
+    private fun drawLive() {
+        val chart = liveChart
+        val scroll = liveScroll
+        val summary = liveSummary
+        val live = liveBars()
+        if (chart == null || scroll == null || summary == null || live == null || !liveChartIsLive || !chart.isAttachedToWindow) {
+            bindOrderFlow()
+            return
+        }
+        val drawn = liveDrawn(live)
+        val step = OrderFlowBars.rowStep(drawn.bars)
+        val rows = OrderFlowBars.rebin(drawn.bars, step)
+        val atEnd = scroll.scrollX + scroll.width >= chart.width - scroll.width / 4
+        chart.setBars(rows, step, drawn.cumulative, drawn.estimateCount, liveFeed = true)
+        summary.text = flowSummary(rows, drawn.cumulative)
+        if (atEnd) scroll.post { scroll.fullScroll(View.FOCUS_RIGHT) }
+    }
+
+    /** "10:42 · Vol … · Δ … · Cum Δ … · POC …" for the latest of [rows]. */
+    private fun flowSummary(rows: List<OrderFlowBar>, cumulative: List<Long>): String {
+        val latest = rows.last()
+        return activity.getString(
+            R.string.orderflow_summary,
+            MarketClock.now(latest.start.toEpochMilli()).toLocalTime().toString(),
+            FootprintCanvasView.compact(latest.totalVolume),
+            FootprintCanvasView.signed(latest.delta),
+            FootprintCanvasView.signed(cumulative.lastOrNull() ?: 0L),
+            latest.poc?.setScale(2)?.toPlainString() ?: "—",
+        )
+    }
+
+    /** Angel One's line on the tab, with its colour; null when there is nothing to say. */
+    private fun angelLine(live: Boolean): Pair<String, Int>? = when {
+        stock.market != Market.NSE -> null
+        !AngelVault.isSaved(activity) ->
+            if (AngelVault.isOffered(activity)) activity.getString(R.string.angel_hint) to R.color.text_secondary else null
+        liveNoToken -> activity.getString(R.string.angel_no_token, stock.symbol) to R.color.text_secondary
+        liveClosed -> activity.getString(R.string.angel_market_closed) to R.color.text_secondary
+        else -> when (val state = feedState) {
+            null -> null
+            AngelFeed.State.Connecting -> activity.getString(R.string.angel_connecting) to R.color.text_secondary
+            AngelFeed.State.Live -> if (live) null else activity.getString(R.string.angel_live) to R.color.bull
+            is AngelFeed.State.Failed -> when (state.code) {
+                "AUTH" -> activity.getString(R.string.angel_failed_auth)
+                "ELSEWHERE" -> activity.getString(R.string.angel_failed_elsewhere)
+                "NO_KEYS" -> activity.getString(R.string.angel_failed_keys)
+                else -> activity.getString(R.string.angel_failed, state.message.ifBlank { state.code })
+            } to R.color.warn
+        }
+    }
+
     /** The Order Flow tab's candle length, in minutes ([FLOW_MINUTES]). */
     private var flowMinutes = FLOW_MINUTES_DEFAULT
 
@@ -1504,28 +1665,37 @@ class StockDetailSheet internal constructor(
     private fun bindOrderFlow() {
         val content = ui.detailOrderFlow
         content.removeAllViews()
+        liveChart = null
+        liveScroll = null
+        liveSummary = null
+        liveChartIsLive = false
         val density = activity.resources.displayMetrics.density
         fun dp(value: Int) = (value * density).roundToInt()
-        fun line(value: String, size: Float = 13f, bold: Boolean = false, @ColorRes tone: Int = R.color.text_primary) {
-            content.addView(TextView(activity).apply {
+        fun line(value: String, size: Float = 13f, bold: Boolean = false, @ColorRes tone: Int = R.color.text_primary): TextView =
+            TextView(activity).apply {
                 text = value
                 textSize = size
                 setTextColor(color(tone))
                 if (bold) setTypeface(typeface, Typeface.BOLD)
                 setPadding(dp(8), dp(6), dp(8), dp(6))
-            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
-        }
+            }.also { content.addView(it, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)) }
 
         line(activity.getString(R.string.orderflow_stock_title, stock.symbol), 18f, true)
         val imported = orderFlowDataset?.barsBySymbol?.get(stock.symbol.uppercase(Locale.US)).orEmpty()
-        val real = imported.isNotEmpty()
+        // Angel One's live bars first, while the feed has counted some; then imported trades; then the estimate.
+        val live = liveBars()
+        val real = imported.isNotEmpty() && live == null
         line(
-            if (real) activity.getString(R.string.orderflow_source_csv, orderFlowDataset?.sourceName.orEmpty())
-            else activity.getString(R.string.orderflow_source_estimate),
+            when {
+                live != null -> activity.getString(R.string.angel_live)
+                real -> activity.getString(R.string.orderflow_source_csv, orderFlowDataset?.sourceName.orEmpty())
+                else -> activity.getString(R.string.orderflow_source_estimate)
+            },
             12f,
-            tone = if (real) R.color.bull else R.color.warn,
+            tone = if (live != null || real) R.color.bull else R.color.warn,
         )
-        if (orderFlowDataset != null && !real) line(activity.getString(R.string.orderflow_stock_csv_missing, stock.symbol), 12f)
+        angelLine(live != null)?.let { (text, tone) -> line(text, 12f, tone = tone) }
+        if (orderFlowDataset != null && !real && live == null) line(activity.getString(R.string.orderflow_stock_csv_missing, stock.symbol), 12f)
 
         // The candle length: 1, 3, 5 or 15 minutes.
         val lengths = LinearLayout(activity).apply { orientation = LinearLayout.HORIZONTAL }
@@ -1549,14 +1719,18 @@ class StockDetailSheet internal constructor(
             setMargins(dp(8), dp(4), dp(8), dp(4))
         })
 
-        // Every candle of the session, for the cumulative delta from the open; the last few are drawn.
+        // Every candle of the session, for the cumulative delta from the open; the last few are drawn. Live: the
+        // estimate up to the feed's start, faint, then the live bars, the cumulative delta counted from LIVE.
+        val mixed = live?.let { liveDrawn(it) }
         val session = if (real) {
             OrderFlowBars.aggregate(imported, flowMinutes)
         } else {
             flowCandles?.let { OrderFlowBars.estimate(stock.symbol, it, flowMinutes, Int.MAX_VALUE) }.orEmpty()
         }
-        val cumulative = OrderFlowBars.cumulativeDeltas(session).takeLast(FLOW_BARS)
-        val drawn = if (real) {
+        val cumulative = mixed?.cumulative ?: OrderFlowBars.cumulativeDeltas(session).takeLast(FLOW_BARS)
+        val drawn = if (mixed != null) {
+            mixed.bars
+        } else if (real) {
             session.takeLast(FLOW_BARS)
         } else {
             flowCandles?.let { OrderFlowBars.estimate(stock.symbol, it, flowMinutes, FLOW_BARS) }.orEmpty()
@@ -1566,26 +1740,31 @@ class StockDetailSheet internal constructor(
             latest != null -> {
                 val step = OrderFlowBars.rowStep(drawn)
                 val rows = OrderFlowBars.rebin(drawn, step)
-                line(activity.getString(
-                    R.string.orderflow_summary,
-                    MarketClock.now(latest.start.toEpochMilli()).toLocalTime().toString(),
-                    FootprintCanvasView.compact(latest.totalVolume),
-                    FootprintCanvasView.signed(latest.delta),
-                    FootprintCanvasView.signed(cumulative.lastOrNull() ?: 0L),
-                    rows.last().poc?.setScale(2)?.toPlainString() ?: "—",
-                ), 13f, true)
-                content.addView(
-                    FootprintCanvasView.panel(activity, rows, step, cumulative, activity.getString(R.string.orderflow_read_note)),
-                    LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT),
+                liveSummary = line(flowSummary(rows, cumulative), 13f, true)
+                val panel = FootprintCanvasView.panel(
+                    activity,
+                    rows,
+                    step,
+                    cumulative,
+                    activity.getString(R.string.orderflow_read_note),
+                    estimateCount = mixed?.estimateCount ?: 0,
+                    liveFeed = mixed != null,
                 )
+                content.addView(panel, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+                liveScroll = panel
+                liveChart = panel.getChildAt(0) as? FootprintCanvasView
+                liveChartIsLive = mixed != null
                 line(activity.getString(R.string.orderflow_read_note), 12f, tone = R.color.text_secondary)
-                if (!real) line(activity.getString(R.string.orderflow_estimate_note), 12f, tone = R.color.text_secondary)
+                when {
+                    mixed != null -> line(activity.getString(R.string.angel_live_note), 12f, tone = R.color.text_secondary)
+                    !real -> line(activity.getString(R.string.orderflow_estimate_note), 12f, tone = R.color.text_secondary)
+                }
             }
             flowLoading -> line(activity.getString(R.string.orderflow_loading), 13f)
             flowFailed -> line(activity.getString(R.string.orderflow_failed), 13f, tone = R.color.warn)
             flowCandles != null -> line(activity.getString(R.string.orderflow_no_candles), 13f)
         }
-        if (!real) {
+        if (!real && live == null) {
             val refresh = com.google.android.material.button.MaterialButton(
                 activity,
                 null,
@@ -2173,5 +2352,11 @@ class StockDetailSheet internal constructor(
 
         /** Candles drawn on the Order Flow tab; older ones scroll in sideways. */
         const val FLOW_BARS = 12
+
+        /** The live footprint is drawn again at most this often. */
+        const val LIVE_DRAW_MS = 1_000L
+
+        /** A live snapshot's exchange time further than this from the phone's clock is not trusted. */
+        const val TICK_SKEW_MS = 10 * 60_000L
     }
 }

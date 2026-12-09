@@ -1403,6 +1403,7 @@ class MainActivity : AppCompatActivity() {
                 IntradaySheet(this, scan.uiState.value.results, { openChart(it) }, ::openMenu).show()
             }
             MenuSheet.Entry.ORDER_FLOW -> openOrderFlow(fromMenu = true)
+            MenuSheet.Entry.ANGEL_ONE -> showMenuSheet { AngelOneSheet(this, ::openMenu).show() }
             MenuSheet.Entry.PAPER -> openPaper(fromMenu = true)
             MenuSheet.Entry.BIG_MONEY -> openBigMoney(fromMenu = true)
             MenuSheet.Entry.TRADE_LOG -> showMenuSheet {
