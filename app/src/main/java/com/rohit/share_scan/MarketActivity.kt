@@ -166,14 +166,17 @@ class MarketActivity : AppCompatActivity() {
         }
     }
 
-    /** "खरीदार ➜ BANK · AUTO   बेचने वाले ➜ PHARMA · IT", the names in green and red; or why there are none yet. */
+    /**
+     * "खरीदार ➜ BANK · AUTO" over "बेचने वाले ➜ PHARMA · IT", one side a line so neither is cut short, the names in
+     * green and red; or why there are none yet.
+     */
     private fun flowLine(market: MarketSnapshot): CharSequence {
         if (!market.flowReady) return getString(R.string.mk_flow_counting)
         if (market.buyers.isEmpty() && market.sellers.isEmpty()) return getString(R.string.mk_flow_quiet)
         val line = SpannableStringBuilder()
         fun side(label: Int, names: List<MarketSnapshot.Sector>, color: Int) {
             if (names.isEmpty()) return
-            if (line.isNotEmpty()) line.append("   ")
+            if (line.isNotEmpty()) line.append('\n')
             line.append(getString(label)).append(' ')
             val start = line.length
             line.append(names.joinToString(" · ") { it.name })

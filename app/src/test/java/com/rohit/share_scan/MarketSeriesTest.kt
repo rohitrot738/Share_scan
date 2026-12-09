@@ -77,4 +77,23 @@ class MarketSeriesTest {
         assertEquals(1.0, MarketSeries.change(Line(1116.0, listOf(Point(nine15, 1127.16)))) ?: Double.NaN, 1e-9)
         assertNull(MarketSeries.change(Line(1116.0, emptyList())))
     }
+
+    @Test
+    fun theLinesReachNowEarlyInTheDay() {
+        // 9:33: the lines run 9:15 → 9:33, not out to an hour that has not come yet.
+        assertEquals(nine15 to nine15 + 18 * 60, MarketSeries.window(nine15, nine15 + 18 * 60))
+    }
+
+    @Test
+    fun aLoneFirstPointGetsFiveMinutes() {
+        assertEquals(nine15 to nine15 + 300, MarketSeries.window(nine15, nine15))
+        assertEquals(nine15 to nine15 + 300, MarketSeries.window(nine15, nine15 + 60))
+    }
+
+    @Test
+    fun theWindowStartsAtNineFifteenOfTheLinesDay() {
+        // The first point at 9:20 (Yahoo's spark skipped 9:15): the axis still starts at 9:15.
+        assertEquals(nine15 to nine15 + 6 * 3600, MarketSeries.window(nine15 + 300, nine15 + 6 * 3600))
+        assertEquals(0L to 300L, MarketSeries.window(0L, 0L))
+    }
 }
