@@ -1632,8 +1632,7 @@ class StockDetailSheet internal constructor(
     /** Angel One's line on the tab, with its colour; null when there is nothing to say. */
     private fun angelLine(live: Boolean): Pair<String, Int>? = when {
         stock.market != Market.NSE -> null
-        !AngelVault.isSaved(activity) ->
-            if (AngelVault.isOffered(activity)) activity.getString(R.string.angel_hint) to R.color.text_secondary else null
+        !AngelVault.isSaved(activity) -> activity.getString(R.string.angel_hint) to R.color.text_secondary
         liveNoToken -> activity.getString(R.string.angel_no_token, stock.symbol) to R.color.text_secondary
         liveClosed -> activity.getString(R.string.angel_market_closed) to R.color.text_secondary
         else -> when (val state = feedState) {

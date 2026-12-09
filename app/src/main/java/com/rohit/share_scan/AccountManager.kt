@@ -132,18 +132,6 @@ object AccountManager {
         )
     }
 
-    /**
-     * Emails the signed-in account has shown it owns: Firebase's own once verified, and those Google or GitHub vouch
-     * for. Empty when signed out or login is not set up.
-     */
-    fun verifiedEmails(context: Context): List<String> {
-        val user = auth(context)?.currentUser ?: return emptyList()
-        val vouched = user.providerData
-            .filter { it.providerId == PROVIDER_GOOGLE || it.providerId == PROVIDER_GITHUB }
-            .mapNotNull { it.email }
-        return listOfNotNull(user.email?.takeIf { user.isEmailVerified }) + vouched
-    }
-
     /** The menu row's subtitle: the signed-in email, else name; null when signed out or login is not set up. */
     fun summary(context: Context): String? {
         val profile = profile(context) ?: return null
