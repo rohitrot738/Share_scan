@@ -1,6 +1,15 @@
 [
   {
     "version": "",
+    "date": "2026-12-10",
+    "items": [
+      "Stocks के card से \"🎯 सीखा setup\", \"📈 तेज़ी setup\" और \"⚠ सीखी गलती\" वाली lines हटा दीं। App का अपना \"🎯 High-probability breakout\" पहले जैसा दिखता है",
+      "Trade window से \"🧠 सीखा plan\", सीखा stop और सीखे setup की बातें हटा दीं। Stop और targets अब हमेशा app के अपने plan से, और ★ watchlist के stop/target alerts भी उन्हीं पर; इसलिए किसी शेयर का stop या target पहले से थोड़ा अलग दिख सकता है",
+      "Menu → Score कैसे बनता है (Help) से सीखे setups वाला हिस्सा हटा दिया"
+    ]
+  },
+  {
+    "version": "1.2.163",
     "date": "2026-12-09",
     "items": [
       "Angel One keys जुड़ी हों तो 🌐 बाज़ार और 📊 Order Block screen पर F&O के सारे शेयरों के भाव हर 5 सेकंड पर Angel One से। पहले हर मिनट Yahoo से आते थे। LIVE के आगे समय के साथ \"· Angel One\" लिखा आता है, और साथ की bar 5 सेकंड में भरती है",

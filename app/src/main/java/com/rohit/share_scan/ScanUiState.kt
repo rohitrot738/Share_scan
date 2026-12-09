@@ -92,8 +92,6 @@ data class ScanUiState(
     val products: ProductBook = ProductBook.EMPTY,
     /** Pictures for the products section, carried in the app ([ProductRepository.photos]); empty until read. */
     val photos: ProductPhotos = ProductPhotos.EMPTY,
-    /** The learned setups, from the daily learner ([SetupRepository]); empty until read, when the app's own apply. */
-    val setups: SetupBook = SetupBook.EMPTY,
     /** Live mode's background scan is under way (the list still shows the previous scan). */
     val runningAuto: Boolean = false,
     /** The latest run was stopped before any stock was scored; [results] are the scan before it. */

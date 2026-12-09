@@ -341,13 +341,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
             <tr><td>Support bonus</td><td class="num">+5 तक</td><td>Stock किसी पक्के support (फ़र्श) के ऊपर टिका हो तो थोड़ा अतिरिक्त।</td></tr>
           </table></div>
           <p>Stock के detail में "Score कैसे बना" के हर हिस्से को दबाएँ, उसका पूरा हिसाब नीचे खुल जाता है।</p>
-          <h3>App पिछले data से सीखता भी है</h3>
-          <ul>
-            <li><b>सीखे हुए setups</b>: हर शाम app पूरे बाज़ार के पिछले 2 साल के हर दिन पर वही plan बनाकर देखता है कि आगे क्या हुआ। जिन शर्तों के मेल (जैसे "Breakout आज + volume 2×") पर trades औसत से साफ़ ज़्यादा सफल रहे, वे card पर अपने असली success % के साथ दिखते हैं।</li>
-            <li><b>⚠ सीखी गलती</b>: जिन मेलों पर trades बार-बार उल्टे गए, उन पर चेतावनी।</li>
-            <li><b>📈 तेज़ी setup</b>: जिन शर्तों के बाद 20 दिन में तेज़ चढ़ाई औसत से ज़्यादा आई।</li>
-          </ul>
-          <div class="callout warn"><b>याद रखें</b>ये पिछले data के आँकड़े हैं। ऊँचा score मतलब "setup अच्छा दिखता है", यह नहीं कि भाव ज़रूर चढ़ेगा।</div>
+          <div class="callout warn"><b>याद रखें</b>ऊँचा score मतलब "setup अच्छा दिखता है", यह नहीं कि भाव ज़रूर चढ़ेगा।</div>
         </div>
       </div>
     </section>
@@ -441,7 +435,6 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
             <li><b>Entry</b>: 20 दिन का high + थोड़ा सा (0.1 ATR), ताकि breakout पक्का हो।</li>
             <li><b>Stop-loss</b>: 10 दिन का low, entry से 1 से 2 ATR के बीच रखा जाता है।</li>
             <li><b>Targets</b>: जोखिम (R) का 1.5, 2.5 और 4 गुना, साथ में लगभग कितने कारोबारी दिनों में लगते हैं।</li>
-            <li>App पिछले data से सीखकर stop और target बदल सकता है; ऐसा हो तो वहीं लिखा होता है।</li>
           </ul>
           <h3>कितने शेयर लें</h3>
           <ol>
@@ -1120,6 +1113,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
         <div><h3>Paper order भरा नहीं।</h3><p>Limit, SL और SL-M orders तभी भरते हैं जब भाव वहाँ पहुँचे; दिन ख़त्म होने पर रद्द। बाज़ार बंद में दिया order अगली सुबह भरता है। Intraday order सिर्फ़ 9:15 से 15:15 तक।</p></div>
         <div><h3>बड़े पैसे की चाल में आज का data नहीं दिख रहा।</h3><p>NSE की delivery file शाम को आती है; app की file शाम 7:15 के बाद (कभी रात 12:15 के बाद) ताज़ा होती है। छुट्टी के दिन नया data नहीं होता। ऊपर लिखी तारीख़ देखें।</p></div>
         <div><h3>किसी शेयर के card में "data नहीं" लिखा है।</h3><p>BSE-only और trade-to-trade (BE, BZ) शेयरों का delivery data NSE नहीं देता, और जिस दिन शेयर में सौदा ही न हुआ हो उस दिन भी नहीं।</p></div>
+        <div><h3>Card पर पहले "🎯 सीखा setup", "📈 तेज़ी setup" या "⚠ सीखी गलती" लिखा आता था, अब नहीं आता।</h3><p>ये lines हटा दी गई हैं। ये app के अपने trade plan की पुरानी जीत-हार से बनती थीं, और यह नहीं बताती थीं कि कौन-सा शेयर आगे चढ़ेगा। अब card पर सिर्फ़ app का अपना <b>🎯 High-probability breakout</b> दिखता है (आज breakout, volume दोगुने से ज़्यादा, और कल STRONG)। Trade window में stop और targets भी अब हमेशा app के अपने plan से बनते हैं (भाग 7), और ★ watchlist के alerts उन्हीं पर आते हैं। इसलिए किसी शेयर का stop या target पहले से थोड़ा अलग दिख सकता है।</p></div>
         <div><h3>Scan ने 2,630 शेयर जाँचे, पर score 2,359 का ही: list में कम शेयर क्यों?</h3><p>बाक़ी शेयरों का chart Yahoo Finance से नहीं मिला। चार वजहें होती हैं: (1) Yahoo ने उस समय जवाब नहीं दिया (internet धीमा हो या Yahoo व्यस्त हो); अब scan ऐसे शेयर आख़िर में एक बार और माँगता है, इसलिए ये बहुत कम रह जाते हैं; (2) शेयर कुछ ही दिन पहले listed हुआ, और score के लिए कम से कम 21 सत्र का data चाहिए; (3) trading रुकी हुई है या नाम बदला है; (4) Yahoo उसे रखता ही नहीं (कई SME शेयर)। ये शेयर भी list में हैं: सबसे नीचे, "Chart नहीं मिला" और वजह के साथ, और 🔍 खोज में मिलते हैं (कोई filter या top 25/50/100/200 चुना हो तो नहीं दिखते)। दबाने पर app उसी समय chart लाने की कोशिश करता है; न मिले तो उसकी अपनी window, जिसमें Groww, Angel One, Zerodha और chart site पर खोलने के बटन हैं (बड़े पैसे की चाल का नया शेयर हो तो उसका card और अब तक का छोटा chart भी)। ज़्यादा जानकारी: <a href="#list">Stocks की list पढ़ना</a>।</p></div>
         <div><h3>बाज़ार screen पर BANK दबाया, पर SBI, PNB जैसे बैंक उसमें नहीं हैं।</h3><p>सरकारी बैंक अलग <span class="ui">PSU BANK</span> डिब्बे में हैं, BANK में निजी बैंक (HDFCBANK, ICICIBANK, AXISBANK, KOTAKBANK…)। दोनों अक्सर अलग चलते हैं, इसलिए अलग रखे हैं। PSU BANK का डिब्बा दबाएँ तो उसके हर शेयर का नाम chart के दाएँ आता है; नाम दबाकर उसका chart खोलें (<a href="#bazaar">भाग 18</a>)।</p></div>
         <div><h3>Promoter tab खाली क्यों है?</h3><p>Promoters के trades NSE की insider filings से आते हैं, और NSE यह data कभी-कभी महीनों तक नहीं देता। तब tab में लिखा आता है कि data किस तारीख़ तक का है। Delivery और deals वाले signal इससे नहीं रुकते।</p></div>

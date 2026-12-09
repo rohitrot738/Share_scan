@@ -55,9 +55,6 @@ class StockAdapter(
     /** The cards put the pictures of what each company makes ([ProductLabels.image]) before its name. */
     var productIcons: Boolean = true
 
-    /** The learned setups ([SetupBook]); once there are some, the card names the stock's in place of the app's own. */
-    var setups: SetupBook = SetupBook.EMPTY
-
     /** The evening's बड़े पैसे की चाल ([BigMoneyBook]); the card's meta line marks accumulation and churn. */
     var bigMoney: BigMoneyBook = BigMoneyBook.EMPTY
 
@@ -283,39 +280,9 @@ class StockAdapter(
             context.getString(R.string.item_support_description, StockFormat.price(it.level), age, it.touches)
         }
 
-        val setupDescription = if (setups.rules.isNotEmpty()) {
-            // A learned setup takes the place of the app's own: the best one whose conditions all hold today.
-            // Else the best rally setup: what came before stocks went up.
-            val learned = setups.best(stock.setupMask)
-            val rally = if (learned == null) setups.rallySetup(stock.setupMask) else null
-            ui.setupLine.isVisible = learned != null || rally != null
-            when {
-                learned != null -> context.getString(
-                    R.string.item_setup_learned,
-                    SetupBook.percent(setups.shown(learned)),
-                    SetupLabels.describe(context, learned.conditions),
-                )
-                rally != null -> context.getString(R.string.item_setup_rally, SetupBook.percent(rally.all), SetupLabels.describe(context, rally.conditions))
-                else -> null
-            }?.also { text -> ui.setupLine.text = text }
-        } else {
-            val setup = stock.structure?.let { TradePlan.of(stock.price, it) }?.let { BreakoutSetup.of(stock, it) }
-            val highProbability = setup == BreakoutSetup.Kind.HIGH_PROBABILITY
-            ui.setupLine.isVisible = highProbability
-            if (highProbability) {
-                context.getString(R.string.item_setup_high, StockFormat.rvol(stock.rvol)).also { ui.setupLine.text = it }
-            } else {
-                null
-            }
-        }
-
-        // A mistake learned from trades that went the wrong way, whose conditions all hold today.
-        val mistake = setups.mistake(stock.setupMask)
-        ui.mistakeLine.isVisible = mistake != null
-        val mistakeDescription = mistake?.let {
-            context.getString(R.string.item_setup_mistake, SetupBook.percent(it.all), SetupLabels.describe(context, it.conditions))
-                .also { text -> ui.mistakeLine.text = text }
-        }
+        val setupDescription = setupText(context, stock)?.first
+        ui.setupLine.isVisible = setupDescription != null
+        setupDescription?.let { ui.setupLine.text = it }
 
         // A starred stock no chart has come in for yet: its symbol, and a word that its prices are on their way. A
         // listed share Yahoo had no chart for: its name and exchange, and why.
@@ -350,7 +317,6 @@ class StockAdapter(
             context.getString(exchange.description),
             supportDescription,
             setupDescription,
-            mistakeDescription,
             researchDescription,
             moneyDescription,
             newsDescription,
@@ -688,21 +654,8 @@ class StockAdapter(
         }
     }
 
-    /** The learned (or the app's own) setup line, as the card shows it, with its colour; null without one. */
+    /** The app's own setup line, as the card shows it, with its colour; null without one. */
     private fun setupText(context: Context, stock: ScanResult): Pair<String, Int>? {
-        setups.mistake(stock.setupMask)?.let {
-            return context.getString(R.string.item_setup_mistake, SetupBook.percent(it.all), SetupLabels.describe(context, it.conditions)) to
-                R.color.bear
-        }
-        if (setups.rules.isNotEmpty()) {
-            setups.best(stock.setupMask)?.let {
-                return context.getString(R.string.item_setup_learned, SetupBook.percent(setups.shown(it)), SetupLabels.describe(context, it.conditions)) to
-                    R.color.bull
-            }
-            return setups.rallySetup(stock.setupMask)?.let {
-                context.getString(R.string.item_setup_rally, SetupBook.percent(it.all), SetupLabels.describe(context, it.conditions)) to R.color.bull
-            }
-        }
         val setup = stock.structure?.let { TradePlan.of(stock.price, it) }?.let { BreakoutSetup.of(stock, it) }
         return if (setup == BreakoutSetup.Kind.HIGH_PROBABILITY) {
             context.getString(R.string.item_setup_high, StockFormat.rvol(stock.rvol)) to R.color.bull

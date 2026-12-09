@@ -353,12 +353,12 @@ class MainActivity : AppCompatActivity() {
         if (lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) openPending(scan.uiState.value)
         lifecycleScope.launch {
             // On a fresh start the whole list takes seconds to read; the stock's own row is found first, and opens
-            // once the R/S and learned-setup files are in (or a moment has passed without them).
+            // once the R/S file is in (or a moment has passed without it).
             if (!ScanEngine.read.value) {
                 val row = withContext(Dispatchers.IO) { ScanEngine.peek(this@MainActivity, symbol) }
                 if (row != null && pendingSymbol == symbol) {
                     withTimeoutOrNull(BOOKS_WAIT_MS) {
-                        scan.uiState.first { it.cr360 !== Cr360Book.EMPTY && it.setups !== SetupBook.EMPTY }
+                        scan.uiState.first { it.cr360 !== Cr360Book.EMPTY }
                     }
                     lifecycle.withStarted {
                         if (pendingSymbol == symbol) {
@@ -884,12 +884,11 @@ class MainActivity : AppCompatActivity() {
         // A fresh 360CR file redraws the cards' scores, and reorders a list sorted by them.
         val freshCr360 = state.cr360 !== shownCr360
         val freshMoney = state.bigMoney !== adapter.bigMoney
-        if (freshCr360 || freshMoney || state.setups !== adapter.setups || state.news !== adapter.news || state.products !== adapter.products) {
+        if (freshCr360 || freshMoney || state.news !== adapter.news || state.products !== adapter.products) {
             shownCr360 = state.cr360
             adapter.cr360 = state.cr360
             adapter.bigMoney = state.bigMoney
             adapter.products = state.products
-            adapter.setups = state.setups
             adapter.news = state.news
             adapter.notifyItemRangeChanged(0, adapter.itemCount)
         }
@@ -1315,7 +1314,6 @@ class MainActivity : AppCompatActivity() {
             bigMoney = state.bigMoney,
             products = state.products.of(stock.symbol, state.cr360),
             photos = state.photos.of(stock.symbol),
-            setups = state.setups,
             openOnNews = onNews,
             openOnOrderFlow = onOrderFlow,
             orderFlowDataset = orderFlowDataset,
