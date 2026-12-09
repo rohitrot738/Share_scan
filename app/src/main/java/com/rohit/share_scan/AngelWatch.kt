@@ -7,28 +7,27 @@ import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.withTimeoutOrNull
-import java.time.Duration
 
 /**
- * Angel One's live feed for the one share a sheet shows (the detail sheet, the Order Block chart sheet): a single
- * connection ([AngelFeed]) while the app is on the screen and the market open. It closes at 15:30, when the phone is
- * locked (and opens again when it is unlocked in market hours), and when the returned job is cancelled, which the
- * sheet does on closing. Market data only.
+ * Angel One's live feed for the one share a sheet shows (the detail sheet, the Order Block chart sheet): a watch of
+ * it on the app's shared connection ([AngelFeed]) in SNAP_QUOTE mode while the app is on the screen. The watch closes
+ * when the phone is locked (and opens again when it is unlocked) and when the returned job is cancelled, which the
+ * sheet does on closing; the connection itself closes at 15:30. Market data only.
  */
 internal object AngelWatch {
     /** What the sheet hears, on the main thread. */
-    interface Listener {
+    interface Listener : AngelFeed.Listener {
         /** Angel One's list has no such share, so nothing is fetched. */
         fun onNoToken()
 
-        /** The market is shut: no feed runs until the screen starts again in market hours. */
-        fun onClosed()
+        /** The market is shut: no feed runs until the market opens. */
+        override fun onClosed()
 
-        fun onState(state: AngelFeed.State)
+        override fun onState(state: AngelFeed.State)
 
-        fun onTick(tick: AngelTick)
+        override fun onTick(tick: AngelTick)
     }
 
     /** Starts watching [stock]; null, with nothing started, when no Angel One keys are saved on this phone. */
@@ -45,16 +44,12 @@ internal object AngelWatch {
                 return@launch
             }
             activity.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                val now = MarketClock.now()
-                if (!MarketClock.isOpen(now)) {
-                    listener.onClosed()
-                    return@repeatOnLifecycle
+                val handle = AngelFeed.watch(app, setOf(instrument), AngelPacket.SNAP_QUOTE, listener)
+                try {
+                    awaitCancellation()
+                } finally {
+                    handle.close()
                 }
-                val untilClose = Duration.between(now, now.with(MarketClock.CLOSE)).toMillis()
-                withTimeoutOrNull(untilClose) {
-                    AngelFeed.run(app, instrument, listener::onState, listener::onTick)
-                }
-                if (!MarketClock.isOpen(MarketClock.now())) listener.onClosed()
             }
         }
     }
@@ -63,7 +58,6 @@ internal object AngelWatch {
 /** What to tell the user when Angel One's feed stopped with [state]. */
 internal fun angelFailure(context: android.content.Context, state: AngelFeed.State.Failed): String = when (state.code) {
     "AUTH" -> context.getString(R.string.angel_failed_auth)
-    "ELSEWHERE" -> context.getString(R.string.angel_failed_elsewhere)
     "NO_KEYS" -> context.getString(R.string.angel_failed_keys)
     else -> context.getString(R.string.angel_failed, state.message.ifBlank { state.code })
 }

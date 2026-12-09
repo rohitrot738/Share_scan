@@ -78,11 +78,51 @@ object OrderBlockChartSheet {
             bear,
             ContextCompat.getColor(activity, R.color.terminal_line),
         )
+        var flash: ValueAnimator? = null
+        var shownPrice = entry.price
+        var shownCandles = -1
+        var shownSetup: OrderBlockSetup.Setup? = null
+        /** Angel One's latest quote of the share while its feed runs; shown over Yahoo's when newer. */
+        var angel: LiveQuote? = null
+
+        /** Shows [price] and [change], the price flashing green or red when it moved. */
+        fun moved(price: Double, change: Double) {
+            showPrice(ui, price, change, bull, bear)
+            if (price != shownPrice && ValueAnimator.areAnimatorsEnabled()) {
+                flash?.cancel()
+                flash = ValueAnimator.ofObject(ArgbEvaluator(), if (price > shownPrice) bull else bear, text).apply {
+                    duration = FLASH_MS
+                    addUpdateListener { ui.price.setTextColor(it.animatedValue as Int) }
+                    start()
+                }
+            }
+            shownPrice = price
+        }
+
+        // Each tick of Angel One's feed moves the price, and the chart's price line once the chart is drawn.
+        val ticks = object : AngelWatch.Listener {
+            override fun onNoToken() = Unit
+
+            override fun onClosed() {
+                angel = null
+            }
+
+            override fun onState(state: AngelFeed.State) = Unit
+
+            override fun onTick(tick: AngelTick) {
+                val quote = AngelLive.quoteOf(tick, System.currentTimeMillis()) ?: return
+                angel = quote
+                moved(quote.price, quote.change)
+                if (shownCandles >= 0) ui.chart.setPrice(quote.price)
+                ui.asOf.text = activity.getString(R.string.angel_as_of, CLOCK.format(Instant.ofEpochMilli(quote.at).atZone(MarketClock.INDIA)))
+            }
+        }
         val strip = BidAskShown(
             ui.bidAsk,
             entry.symbol,
             ContextCompat.getColor(activity, R.color.terminal_muted),
             ContextCompat.getColor(activity, R.color.terminal_amber),
+            also = ticks,
         )
         // Without keys the chart sheet stays as it was; the detail sheet says where to add them.
         val feed = AngelWatch.start(activity, stock, strip)
@@ -91,11 +131,6 @@ object OrderBlockChartSheet {
         showPrice(ui, entry.price, entry.change, bull, bear)
         showPlan(ui, null)
 
-        var flash: ValueAnimator? = null
-        var shownPrice = entry.price
-        var shownCandles = -1
-        var shownSetup: OrderBlockSetup.Setup? = null
-
         val job: Job = activity.lifecycleScope.launch {
             activity.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 try {
@@ -103,7 +138,8 @@ object OrderBlockChartSheet {
                         val open = MarketClock.isOpen(MarketClock.now())
                         val session = withContext(Dispatchers.IO) { IntradayRepository.session(stock, LIVE_MS) }
                         val candles = OrderBlockSetup.fiveMinute(session?.candles.orEmpty())
-                        val price = session?.quote?.price ?: candles.lastOrNull()?.close
+                        val quote = AngelLive.newer(angel, session?.quote)
+                        val price = quote?.price ?: candles.lastOrNull()?.close
                         if (session == null || price == null) {
                             if (shownCandles < 0) {
                                 ui.status.isVisible = true
@@ -111,17 +147,8 @@ object OrderBlockChartSheet {
                             }
                         } else {
                             val setup = OrderBlockSetup.setup(candles, price, bullish)
-                            val previous = session.quote?.previousClose?.takeIf { it > 0.0 }
-                            showPrice(ui, price, previous?.let { (price / it - 1.0) * 100.0 } ?: entry.change, bull, bear)
-                            if (price != shownPrice && ValueAnimator.areAnimatorsEnabled()) {
-                                flash?.cancel()
-                                flash = ValueAnimator.ofObject(ArgbEvaluator(), if (price > shownPrice) bull else bear, text).apply {
-                                    duration = FLASH_MS
-                                    addUpdateListener { ui.price.setTextColor(it.animatedValue as Int) }
-                                    start()
-                                }
-                            }
-                            shownPrice = price
+                            val previous = quote?.previousClose?.takeIf { it > 0.0 }
+                            moved(price, previous?.let { (price / it - 1.0) * 100.0 } ?: entry.change)
                             if (candles.size != shownCandles || setup != shownSetup) {
                                 ui.chart.setData(candles, setup, bullish, price)
                                 if (setup != null && setup.zone != shownSetup?.zone) ui.chart.replayIntro()
@@ -133,8 +160,9 @@ object OrderBlockChartSheet {
                             showPlan(ui, setup)
                             ui.status.isVisible = setup == null
                             if (setup == null) ui.status.text = activity.getString(R.string.ob_no_block)
-                            session.quote?.at?.takeIf { it > 0L }?.let {
-                                ui.asOf.text = CLOCK.format(Instant.ofEpochMilli(it).atZone(MarketClock.INDIA))
+                            quote?.at?.takeIf { it > 0L }?.let {
+                                val time = CLOCK.format(Instant.ofEpochMilli(it).atZone(MarketClock.INDIA))
+                                ui.asOf.text = if (quote === angel) activity.getString(R.string.angel_as_of, time) else time
                             }
                         }
                         ui.liveRow.isVisible = open
