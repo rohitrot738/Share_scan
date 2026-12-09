@@ -25,6 +25,13 @@ object MarketPick {
         return best
     }
 
+    /**
+     * The [preferred] share (a lit sector's) whose line passes nearest ([x], [y]) within [reach]; when none does, the
+     * nearest of [others].
+     */
+    fun nearest(preferred: List<Trace>, others: List<Trace>, x: Float, y: Float, reach: Float): String? =
+        nearest(preferred, x, y, reach) ?: nearest(others, x, y, reach)
+
     /** How far ([x], [y]) is from [trace]'s nearest segment (or its only point). */
     private fun distance(trace: Trace, x: Float, y: Float): Float {
         val n = minOf(trace.xs.size, trace.ys.size)
