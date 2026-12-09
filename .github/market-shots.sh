@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Temporary: बाज़ार with a sector lit on an emulator in market hours (a scan, बाज़ार, BANK lit, its name tags tapped).
+# Temporary: बाज़ार with every sector lit in turn on an emulator in market hours (a scan, बाज़ार, each sector card,
+# its first and last name tags tapped, how long each took, frame timings).
 # Removed before merging.
 set -uo pipefail
 PKG=com.rohit.share_scan
@@ -80,25 +81,48 @@ echo "--- बाज़ार" >> "$LOG"
 adb shell am start -n "$PKG/.MarketActivity" > /dev/null
 sleep 150; unstall
 shot market-all
-
-echo "--- BANK lit" >> "$LOG"
-found=""
-for i in 1 2 3 4 5 6 7 8; do
-  if xy=$(find_node desc "BANK, "); then adb shell input tap $xy; echo "  tapped BANK card" >> "$LOG"; found=1; break; fi
-  b=$(find_node id sectors bounds) || break
-  read -r x1 y1 x2 y2 <<< "$b"
-  adb shell input swipe $(( (x1 + x2) / 2 )) $(( y1 + (y2 - y1) * 4 / 5 )) $(( (x1 + x2) / 2 )) $(( y1 + (y2 - y1) / 5 )) 400
-  sleep 2
-done
-[ -z "$found" ] && echo "FINDING: no BANK card" | tee -a "$LOG"
-sleep 4
-shot bank-lit
-
-# The name tags in the lit screenshot: rows of green or red text in the tag column, left of the bars.
 DPI=$(adb shell wm density | grep -o '[0-9]\+' | tail -1)
 LB=$(find_node id lines bounds)
-echo "  density $DPI, lines $LB" >> "$LOG"
-python3 - "$OUT/bank-lit.png" "$DPI" $LB > /tmp/tags.txt <<'PY'
+SB=$(find_node id sectors bounds)
+echo "  density $DPI, lines $LB, sectors $SB" >> "$LOG"
+read -r sx1 sy1 sx2 sy2 <<< "$SB"
+scroll_sectors() { # $1 = up (towards the list's end) or down (back to its start)
+  local mid=$(( (sx1 + sx2) / 2 )) a=$(( sy1 + (sy2 - sy1) * 4 / 5 )) b=$(( sy1 + (sy2 - sy1) / 5 ))
+  if [ "$1" = up ]; then adb shell input swipe $mid $a $mid $b 400; else adb shell input swipe $mid $b $mid $a 400; fi
+  sleep 1
+}
+names_now() { dump; python3 - <<'PY'
+import html, re
+xml = open('/tmp/ui.xml', encoding='utf-8').read()
+for d in re.findall(r'content-desc="([^"]*)"', xml):
+    d = html.unescape(d)
+    m = re.match(r'^(.+?), [+\-−]?\d+(\.\d+)?%', d)
+    if m: print(m.group(1))
+PY
+}
+for i in 1 2 3 4 5 6; do scroll_sectors down; done
+: > /tmp/names.txt
+for i in $(seq 1 14); do
+  before=$(wc -l < /tmp/names.txt)
+  names_now >> /tmp/names.txt; sort -u /tmp/names.txt -o /tmp/names.txt
+  [ "$(wc -l < /tmp/names.txt)" -eq "$before" ] && [ "$i" -gt 1 ] && break
+  scroll_sectors up
+done
+echo "  sectors: $(tr '\n' '|' < /tmp/names.txt)" >> "$LOG"
+for i in 1 2 3 4 5 6 7 8; do scroll_sectors down; done
+# Finds a sector card by name, scrolling down the list and then from its start again.
+card() {
+  local xy
+  for pass in 1 2; do
+    for i in $(seq 1 12); do
+      xy=$(find_node desc "$1, ") && { echo "$xy"; return 0; }
+      scroll_sectors up
+    done
+    for i in $(seq 1 10); do scroll_sectors down; done
+  done
+  return 1
+}
+tags() { python3 - "$1" "$DPI" $LB <<'PY'
 import sys
 from PIL import Image
 img = Image.open(sys.argv[1]).convert('RGB'); px = img.load()
@@ -124,28 +148,58 @@ if cur: clusters.append(cur)
 for c in clusters:
     print(int(sum(m for _, m in c) / len(c)), c[len(c) // 2][0], len(c))
 PY
-echo "  tag rows (x y height): $(tr '\n' ';' < /tmp/tags.txt)" >> "$LOG"
-n=$(wc -l < /tmp/tags.txt)
-echo "  tags found: $n" >> "$LOG"
-k=0
-for pick in 1 "$n"; do
-  [ "$n" -ge 1 ] || break
-  k=$((k + 1))
-  read -r tx ty th <<< "$(sed -n "${pick}p" /tmp/tags.txt)"
-  adb shell input tap "$tx" "$ty"; sleep 1; shot "tag-$k-flash"; sleep 3
-  echo "  tag $k at $tx,$ty opened: $(textof symbol) $(textof price)" >> "$LOG"
-  shot "tag-$k-open"
-  adb shell input keyevent 4; sleep 3
-done
-
-# A bar far from every BANK bar (the day's lowest mover) still opens while BANK is lit.
-read -r x1 y1 x2 y2 <<< "$LB"
-adb shell input tap $(( x2 - (x2 - x1) / 10 )) $(( y2 - DPI * 17 / 160 )); sleep 4
-echo "  lowest bar opened: $(textof symbol) $(textof price)" >> "$LOG"
-shot bar-open
-adb shell input keyevent 4; sleep 3
+}
+small() { python3 -c "
+from PIL import Image; import sys
+i = Image.open(sys.argv[1]).convert('RGB'); i.thumbnail((1200, 1200)); i.save(sys.argv[2], quality=80)" "$1" "$2"; rm -f "$1"; }
+# Waits for the chart sheet; prints the seconds it took and what it shows, or "none".
+opened() {
+  local t0=$(date +%s.%N) sym
+  for k in 1 2 3 4 5 6 7 8; do
+    sym=$(textof symbol)
+    if [ -n "$sym" ]; then echo "$(python3 -c "import time,sys; print(round(time.time() - float(sys.argv[1]), 1))" "$t0")s $sym $(textof price)"; return 0; fi
+    sleep 0.5
+  done
+  echo none
+}
+adb shell dumpsys gfxinfo "$PKG" reset > /dev/null
+n=0
+while read -r name; do
+  [ -n "$name" ] || continue
+  n=$((n + 1))
+  echo "--- $n $name" >> "$LOG"
+  xy=$(card "$name") || { echo "FINDING: no card for $name" | tee -a "$LOG"; continue; }
+  t0=$(date +%s)
+  adb shell input tap $xy; sleep 3; unstall
+  adb exec-out screencap -p > /tmp/lit.png
+  tags /tmp/lit.png > /tmp/tags.txt
+  t=$(wc -l < /tmp/tags.txt)
+  echo "  tags: $t" >> "$LOG"
+  python3 -c "
+from PIL import Image; import sys
+i = Image.open('/tmp/lit.png').convert('RGB'); i.thumbnail((1200, 1200)); i.save(sys.argv[1], quality=80)" "$OUT/sector-$(printf %02d $n).jpg"
+  [ "$t" -ge 1 ] || { echo "FINDING: $name lit with no name tags" | tee -a "$LOG"; continue; }
+  for pick in 1 "$t"; do
+    read -r tx ty th <<< "$(sed -n "${pick}p" /tmp/tags.txt)"
+    adb shell input tap "$tx" "$ty"
+    got=$(opened)
+    echo "  tag $pick ($tx,$ty) opened: $got" >> "$LOG"
+    [ "$got" = none ] && echo "FINDING: $name tag $pick opened nothing" | tee -a "$LOG"
+    [ "$got" = none ] || { adb shell input keyevent 4; sleep 2; }
+    [ "$t" -eq 1 ] && break
+  done
+  # A line of the lit sector, well left of the tags: the middle of the lines panel at the first tag's height.
+  read -r tx ty th <<< "$(sed -n 1p /tmp/tags.txt)"
+  read -r lx1 ly1 lx2 ly2 <<< "$LB"
+  adb shell input tap $(( lx1 + (lx2 - lx1) * 2 / 5 )) "$ty"
+  got=$(opened)
+  echo "  line tap opened: $got" >> "$LOG"
+  [ "$got" = none ] || { adb shell input keyevent 4; sleep 2; }
+  echo "  sector done in $(( $(date +%s) - t0 ))s" >> "$LOG"
+done < /tmp/names.txt
 shot back-to-market
-
+echo "--- frames" >> "$LOG"
+adb shell dumpsys gfxinfo "$PKG" | grep -E "Total frames rendered|Janky frames|50th|90th|95th|99th|Slow UI thread|Frame deadline missed" | sed 's/^/  /' >> "$LOG"
 adb logcat -d -b crash | tail -40 > "$OUT/crash.txt"
 [ -s "$OUT/crash.txt" ] && echo "FINDING: crash log in crash.txt" | tee -a "$LOG"
 exit 0

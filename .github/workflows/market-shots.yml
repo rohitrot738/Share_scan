@@ -1,5 +1,5 @@
 # Temporary: बाज़ार with a sector lit on an emulator in market hours. Removed before merging.
-name: Market sector shots
+name: Market every-sector shots
 on:
   push:
     branches: ['claude/market-lines-*']
