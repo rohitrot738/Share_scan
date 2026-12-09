@@ -137,7 +137,7 @@ internal object AngelFeed {
             .build()
         val socket = client.newWebSocket(request, object : WebSocketListener() {
             override fun onOpen(webSocket: WebSocket, response: Response) {
-                webSocket.send(AngelPacket.subscribe(token, "sharescan"))
+                webSocket.send(AngelPacket.subscribe(token, AngelPacket.NSE_CM, "sharescan"))
                 events.trySend(Event.Open)
             }
 
