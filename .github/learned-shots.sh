@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Temporary: the same stock's card and trade window before (main) and after (this branch), on an emulator.
+# Temporary: the same stock's card and trade window before (main) and after (this branch), on an emulator; the learner still works, unseen.
 # Removed before merging.
 set -uo pipefail
 PKG=com.rohit.share_scan

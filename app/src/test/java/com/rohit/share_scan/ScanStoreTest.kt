@@ -42,6 +42,7 @@ class ScanStoreTest {
         live = true,
         pastScores = listOf(DayScore(20_741L, 79.0), DayScore(20_740L, 70.5)),
         support = SupportFloor(level = 2_890.0, ageSessions = 118, touches = 4, unbroken = true, window = 124),
+        setupMask = SetupCondition.BREAKOUT_TODAY.flag or SetupCondition.VOLUME_2X.flag,
         // Figures within the decimals the store keeps, so they come back exactly; no 50-day terms.
         factors = ScoreFactors(
             swingPct = 2.125, highGap = 0.4, proximity = 92.0, baseWidthPct = 3.5, narrow = 110.6, calm = 0.8125,

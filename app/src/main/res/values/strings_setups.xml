@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- A stop placed by a plan shape (TradePlan.StopKind.LEARNED); the app itself always draws its own plan. -->
-    <string name="detail_plan_stop_learned">सीखा stop: entry से %1$s ATR नीचे</string>
+    <!-- Where a learned plan (SetupBook.planFor) puts the stop, and its targets' time; the learner itself is not named on screen. -->
+    <string name="detail_plan_stop_learned">Entry से %1$s ATR नीचे</string>
+    <string name="detail_plan_quick_time_learned">⏱ entry के बाद लगभग %1$d–%2$d दिन</string>
 </resources>

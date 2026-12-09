@@ -4,7 +4,7 @@
     "date": "2026-12-10",
     "items": [
       "Stocks के card से \"🎯 सीखा setup\", \"📈 तेज़ी setup\" और \"⚠ सीखी गलती\" वाली lines हटा दीं। App का अपना \"🎯 High-probability breakout\" पहले जैसा दिखता है",
-      "Trade window से \"🧠 सीखा plan\", सीखा stop और सीखे setup की बातें हटा दीं। Stop और targets अब हमेशा app के अपने plan से, और ★ watchlist के stop/target alerts भी उन्हीं पर; इसलिए किसी शेयर का stop या target पहले से थोड़ा अलग दिख सकता है",
+      "Trade window में \"🧠 सीखा plan\", सीखे setup, तेज़ी setup और सीखी गलती की बातें अब नहीं दिखतीं। शाम की सीख पीछे पहले की तरह चलती है: stop, targets और ★ watchlist के alerts उसी से लगते हैं, और ऐसे stop के नीचे अब बस \"Entry से 1.5 ATR नीचे\" जैसा लिखा आता है",
       "Menu → Score कैसे बनता है (Help) से सीखे setups वाला हिस्सा हटा दिया"
     ]
   },

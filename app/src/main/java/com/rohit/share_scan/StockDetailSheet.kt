@@ -78,6 +78,8 @@ class StockDetailSheet internal constructor(
     private val cr360: Cr360Book.Entry? = null,
     /** The evening's बड़े पैसे की चाल file ([BigMoneyBook]); its card says when the file or the stock is missing. */
     private val bigMoney: BigMoneyBook = BigMoneyBook.EMPTY,
+    /** The learned setups: they place the plan's stop and targets and give its record, without words of their own. */
+    private val setups: SetupBook = SetupBook.EMPTY,
     /** Opens on the खबरें tab (from a 📰 mark or a news notification) rather than on जानकारी. */
     private val openOnNews: Boolean = false,
     /** Opens directly on this stock's own Footprint tab. */
@@ -106,7 +108,9 @@ class StockDetailSheet internal constructor(
     private var tradeLevels: List<PriceChartView.Level> = emptyList()
     private var tradeTrend = 0
     private val structure: PriceStructure? = stock.structure
-    private val plan: TradePlan? = structure?.let { TradePlan.of(stock.price, it) }
+    /** The learned stop and Target 1 for this stock ([SetupBook.planFor]); null keeps the app's own. */
+    private val learnedPlan: PlanTuner.Choice? = setups.planFor(stock.setupMask)
+    private val plan: TradePlan? = structure?.let { TradePlan.of(stock.price, it, learnedPlan?.shape ?: PlanShape.OWN) }
     /** The R/S history once its file came (null before, or when there is none). */
     private var history: Cr360History? = null
     private var historyCame = false
@@ -533,7 +537,11 @@ class StockDetailSheet internal constructor(
         val breakout = plan.entryKind == TradePlan.EntryKind.BREAKOUT
         trade.detailPlanRule.setText(if (breakout) R.string.detail_plan_rule_breakout else R.string.detail_plan_rule_market)
         val setup = BreakoutSetup.of(stock, plan)
-        bindSetup(setup)
+        // The quick target's record: today's learned figures for breakouts like this one, else the app's own. It is the
+        // app's own plan's record; under a learned stop or target it would mislead, so neither line gives it then.
+        val (quickHits, quickHitsWide) = setups.quickHits(setup) ?: (setup.quickHits to setup.quickHitsWide)
+        val ownShape = plan.stopKind != TradePlan.StopKind.LEARNED && learnedPlan?.shape?.own != false
+        if (ownShape) bindSetup(setup, quickHits, quickHitsWide) else trade.detailPlanSetup.isVisible = false
 
         addLevel(
             plan,
@@ -578,13 +586,17 @@ class StockDetailSheet internal constructor(
             accent = R.color.bull,
             container = R.color.bull_container,
             onContainer = R.color.bull,
-            time = activity.getString(
-                R.string.detail_plan_quick_time,
-                plan.quickSessions.first,
-                plan.quickSessions.last,
-                setup.quickHits,
-                setup.quickHitsWide,
-            ),
+            time = if (!ownShape) {
+                activity.getString(R.string.detail_plan_quick_time_learned, plan.quickSessions.first, plan.quickSessions.last)
+            } else {
+                activity.getString(
+                    R.string.detail_plan_quick_time,
+                    plan.quickSessions.first,
+                    plan.quickSessions.last,
+                    quickHits,
+                    quickHitsWide,
+                )
+            },
             multiple = "+" + multiple(TradePlan.QUICK_TARGET_R),
         )
         plan.targets.forEachIndexed { index, target ->
@@ -613,16 +625,16 @@ class StockDetailSheet internal constructor(
         bindAlert()
     }
 
-    /** How breakouts like this one did: on volume, STRONG the day before, or still to come. */
-    private fun bindSetup(setup: BreakoutSetup.Kind) {
+    /** How breakouts like this one did ([quickHits] and [quickHitsWide]): on volume, STRONG the day before, or still to come. */
+    private fun bindSetup(setup: BreakoutSetup.Kind, quickHits: Int, quickHitsWide: Int) {
         val rvol = StockFormat.rvol(stock.rvol)
         val (text, tone) = when (setup) {
             BreakoutSetup.Kind.HIGH_PROBABILITY ->
-                activity.getString(R.string.detail_setup_high, rvol, setup.quickHits, setup.quickHitsWide) to R.color.bull
+                activity.getString(R.string.detail_setup_high, rvol, quickHits, quickHitsWide) to R.color.bull
             BreakoutSetup.Kind.VOLUME ->
-                activity.getString(R.string.detail_setup_volume, rvol, setup.quickHits, setup.quickHitsWide) to R.color.bull
+                activity.getString(R.string.detail_setup_volume, rvol, quickHits, quickHitsWide) to R.color.bull
             BreakoutSetup.Kind.LOW_VOLUME ->
-                activity.getString(R.string.detail_setup_low, rvol, setup.quickHits, setup.quickHitsWide) to R.color.warn
+                activity.getString(R.string.detail_setup_low, rvol, quickHits, quickHitsWide) to R.color.warn
             BreakoutSetup.Kind.WAITING -> activity.getString(
                 R.string.detail_setup_waiting,
                 BreakoutSetup.Kind.VOLUME.quickHits,
