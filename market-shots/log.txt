@@ -1,20 +1,29 @@
 Success
 --- a scan
-  scan done after ~119s
+  scan done after ~87s
 --- बाज़ार
-  screenshot market-all at 12:26:28 IST
---- BANK lit
-  tapped BANK card
-  screenshot bank-lit at 12:26:35 IST
-  density 420, lines 786 430 2389 1001
-  tag rows (x y height): 1851 481 18;1835 516 18;1848 627 18;1832 663 18;1849 727 18;1854 762 18;1848 798 18;1843 833 18;1838 869 18;1824 904 18;1834 939 18;
-  tags found: 11
-  screenshot tag-1-flash at 12:26:38 IST
-  tag 1 at 1851,481 opened: INDUSINDBK 973.60
-  screenshot tag-1-open at 12:26:45 IST
-  screenshot tag-2-flash at 12:26:50 IST
-  tag 2 at 1834,939 opened: HDFCBANK 864.55
-  screenshot tag-2-open at 12:26:57 IST
-  lowest bar opened: DIXON 12993.00
-  screenshot bar-open at 12:27:08 IST
-  screenshot back-to-market at 12:27:11 IST
+  screenshot market-all at 12:51:43 IST
+  density 420, lines 786 430 2389 1001, sectors 178 430 770 1001
+  sectors: AUTO|BANK|CAP GOODS|CAP MARKETS|CEMENT|CHEMICALS|CONSUMER|DEFENCE|FINANCE|FMCG|HEALTHCARE|INFRA|IT|METAL|NBFC|OIL & GAS|PHARMA|POWER|PSU BANK|REALTY|RETAIL|SERVICES|TELECOM|TEXTILES|
+--- 1 AUTO
+  tags: 14
+  tag 1 (1845,480) opened: 2.4s MOTHERSON 170.38
+  tag 14 (1844,941) opened: 2.5s HEROMOTOCO 5430.00
+  line tap opened: 2.5s TATAELXSI 4152.00
+  sector done in 25s
+  screenshot back-to-market at 12:53:11 IST
+--- frames
+  Total frames rendered: 100
+  Janky frames: 62 (62.00%)
+  Janky frames (legacy): 93 (93.00%)
+  50th percentile: 48ms
+  90th percentile: 121ms
+  95th percentile: 200ms
+  99th percentile: 250ms
+  Number Slow UI thread: 27
+  Number Frame deadline missed: 62
+  Number Frame deadline missed (legacy): 60
+  50th gpu percentile: 4950ms
+  90th gpu percentile: 4950ms
+  95th gpu percentile: 4950ms
+  99th gpu percentile: 4950ms
