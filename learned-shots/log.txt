@@ -1,3 +1,28 @@
 --- before (main)
 Success
   tapped startButton
+  scan done after ~319s
+  screenshot before-list
+  learned line on CPPLUS after 1 swipes
+  screenshot before-card
+  before card, learner's words:
+    🎯 सीखा setup • 39% सफल: 5 दिन में 5%+ ऊपर + 10 दिन से रोज़ का उतार-चढ़ाव कम
+  tapped detailChart
+  screenshot before-trade
+  before trade window, learner's words:
+    🧠 सीखा: app का अपना stop और target ही अब तक सबसे अच्छा रहा — 27% सफल, औसत −0.06R प्रति trade।
+    🎯 सीखा setup: 5 दिन में 5%+ ऊपर + 10 दिन से रोज़ का उतार-चढ़ाव कम। पिछले 2 साल में ऐसे 1366 plans में से 39% में Target 1 तय दिनों में stop से पहले लगा (सभी stocks का औसत 25%)।
+  screenshot before-trade-2
+  before trade window lower, learner's words:
+--- after (this branch), over the same install and scan
+Success
+  screenshot after-list
+  CPPLUS found after 0 swipes
+  screenshot after-card
+  after card, learner's words:
+  tapped detailChart
+  screenshot after-trade
+  after trade window, learner's words:
+  screenshot after-trade-2
+  after trade window lower, learner's words:
+FINDING: crash log in crash.txt
