@@ -181,7 +181,6 @@ class SambhavnaBook(
     }
 }
 
-/** When the app fetches the evening's file, and when its names are worth a notice. */
 /** The numbers the screen prints, from shares 0..1. */
 object SambhavnaNumbers {
     /** "68%"; "—" when unknown. */
@@ -193,6 +192,7 @@ object SambhavnaNumbers {
     } ?: "—"
 }
 
+/** When the app fetches the evening's file, and when its names are worth a notice. */
 object SambhavnaSchedule {
     /** The job starts at 18:41 and takes about 40 minutes. */
     val EVENING: LocalTime = LocalTime.of(19, 30)

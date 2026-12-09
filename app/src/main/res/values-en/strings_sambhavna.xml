@@ -24,7 +24,7 @@
     <string name="sambhavna_in_month">within 6 months (125 trading days)</string>
     <string name="sambhavna_body_spike1" formatted="false">Buy at the next day\'s open and sell 8% above the open the same day; if it does not get there, sell by 3:15.</string>
     <string name="sambhavna_body_spike5" formatted="false">Buy at the next day\'s open; sell 8% above the open within 5 trading days, or on the 5th day if it does not get there.</string>
-    <string name="sambhavna_body_day" formatted="false">Intraday: buy at the next day\'s open and at once place a sell order 1% above the open; if 1% does not come that day, sell by 3:15.</string>
+    <string name="sambhavna_body_day" formatted="false">Intraday: buy at the next day\'s open and at once place a sell order 1% above the open; if 1% does not come that day, sell by 3:15. Note: the ones that miss 1% often lose much more than 1%; see the average trade in the check below.</string>
     <string name="sambhavna_body_swing" formatted="false">Buy at the next day\'s open; sell 5% above the open within 20 trading days, or on the 20th day if it does not get there.</string>
     <string name="sambhavna_body_month" formatted="false">Buy at the next day\'s open; sell 20% above the open within 125 trading days, or on that day if it does not get there.</string>
     <string name="sambhavna_check">Check: 4 periods of the past 2 years that the learning had never seen. Of %1$d names, %2$s reached the target and %3$s closed at a loss. Any share picked at random: %4$s reached it. The average trade: %5$s.</string>
