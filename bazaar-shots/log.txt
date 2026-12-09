@@ -1,0 +1,9 @@
+Success
+--- a scan
+  scan done after ~117s
+  screenshot scan-end at 09:45:09 IST
+--- बाज़ार
+    flow: 'खरीदार ➜ IT · CAP MARKETS · RETAIL\nबेचने वाले ➜ POWER · FMCG · AUTO' [1455,67][2368,174]
+  screenshot market-1 at 09:47:44 IST
+    flow: 'खरीदार ➜ IT · CAP MARKETS · RETAIL\nबेचने वाले ➜ POWER · FMCG · AUTO' [1455,67][2368,174]
+  screenshot market-2 at 09:49:01 IST
