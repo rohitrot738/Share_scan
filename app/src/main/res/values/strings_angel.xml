@@ -2,10 +2,10 @@
 <!-- Menu → Angel One (AngelOneSheet) and the Order Flow tab's live mode (StockDetailSheet). -->
 <resources>
     <string name="menu_angel">Angel One live data</string>
-    <string name="menu_angel_body">अपनी SmartAPI keys जोड़ें • Order Flow tab में live footprint</string>
-    <string name="menu_angel_body_saved">जुड़ा है · Client ••%1$s • Order Flow tab में live footprint</string>
+    <string name="menu_angel_body">अपनी SmartAPI keys जोड़ें • live भाव, Bid/Ask और footprint</string>
+    <string name="menu_angel_body_saved">जुड़ा है · Client ••%1$s • live भाव, Bid/Ask और footprint</string>
     <string name="angel_title">Angel One live data</string>
-    <string name="angel_subtitle">अपनी Angel One SmartAPI keys एक बार डालें। बाज़ार के समय जो शेयर खोलें, उसका live Bid/Ask और Order Flow tab का live footprint इन्हीं से आएगा। सिर्फ़ भाव पढ़े जाते हैं, कोई order नहीं।</string>
+    <string name="angel_subtitle">अपनी Angel One SmartAPI keys एक बार डालें। बाज़ार के समय बाज़ार और Order Block screen के भाव हर 5 सेकंड, और जो शेयर खोलें उसका live भाव, Bid/Ask और Order Flow tab का live footprint इन्हीं से आएगा। सिर्फ़ भाव पढ़े जाते हैं, कोई order नहीं।</string>
     <string name="angel_api_key">API Key</string>
     <string name="angel_client_code">Client ID</string>
     <string name="angel_pin">PIN (4 अंक)</string>
@@ -29,7 +29,6 @@
     <string name="angel_connecting">Angel One से जुड़ रहे हैं…</string>
     <string name="angel_failed">Angel One live नहीं चला: %1$s</string>
     <string name="angel_failed_auth">Angel One ने live data से मना किया; Menu → Angel One में keys फिर जोड़ें।</string>
-    <string name="angel_failed_elsewhere">Live data अभी दूसरे शेयर पर चल रहा है; यह शेयर फिर खोलें।</string>
     <string name="angel_failed_keys">Angel One keys नहीं मिलीं; Menu → Angel One में फिर जोड़ें।</string>
     <string name="angel_market_closed">Angel One जुड़ा है; live data बाज़ार के समय (9:15–3:30) आएगा।</string>
     <string name="angel_no_token">Angel One की सूची में %1$s नहीं मिला; अनुमान दिखा रहे हैं।</string>
@@ -48,4 +47,5 @@
     <string name="bidask_hint">Menu → Angel One में keys जोड़ें तो live Bid/Ask</string>
     <string name="bidask_no_token">Angel One की सूची में %1$s नहीं मिला, इसलिए live Bid/Ask नहीं।</string>
     <string name="bidask_closed">Live Bid/Ask बाज़ार के समय (9:15–3:30) दिखेगा।</string>
+    <string name="angel_as_of">%1$s · Angel One</string>
 </resources>

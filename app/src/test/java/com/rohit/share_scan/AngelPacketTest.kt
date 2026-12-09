@@ -24,6 +24,9 @@ class AngelPacketTest {
         asks: List<Pair<Long, Long>> = emptyList(),
         swapFlags: Boolean = false,
         exchange: Int = 1,
+        highPaise: Long = 0,
+        lowPaise: Long = 0,
+        closePaise: Long = 0,
     ): ByteArray {
         val size = when (mode) {
             1 -> 51
@@ -43,6 +46,10 @@ class AngelPacketTest {
             buffer.putLong(67, volume)
             buffer.putDouble(75, 1000.0)
             buffer.putDouble(83, 900.0)
+            buffer.putLong(91, ltpPaise)
+            buffer.putLong(99, highPaise)
+            buffer.putLong(107, lowPaise)
+            buffer.putLong(115, closePaise)
         }
         if (mode == 3) {
             val levels = bids.map { Triple(if (swapFlags) 0 else 1, it.first, it.second) } +
@@ -158,5 +165,48 @@ class AngelPacketTest {
         val list = json.getJSONObject("params").getJSONArray("tokenList").getJSONObject(0)
         assertEquals(3, list.getInt("exchangeType"))
         assertEquals("500325", list.getJSONArray("tokens").getString(0))
+    }
+
+    @Test
+    fun `quote mode carries the day's high and low and the previous close`() {
+        val tick = AngelPacket.parse(frame(2, "3045", 1, 81_235, 777, highPaise = 82_000, lowPaise = 80_510, closePaise = 80_000))!!
+        assertEquals(BigDecimal("820.00"), tick.dayHigh)
+        assertEquals(BigDecimal("805.10"), tick.dayLow)
+        assertEquals(BigDecimal("800.00"), tick.previousClose)
+    }
+
+    @Test
+    fun `ltp mode and a zero close carry no previous close`() {
+        assertNull(AngelPacket.parse(frame(1, "3045", 1, 81_235, 0))!!.previousClose)
+        val zero = AngelPacket.parse(frame(2, "3045", 1, 81_235, 777))!!
+        assertNull(zero.previousClose)
+        assertNull(zero.dayHigh)
+        assertNull(zero.dayLow)
+    }
+
+    @Test
+    fun `subscribe groups many shares by exchange in the asked mode`() {
+        val shares = listOf(AngelInstrument(1, "3045"), AngelInstrument(3, "500325"), AngelInstrument(1, "2885"))
+        val json = JSONObject(AngelPacket.subscribe(shares, AngelPacket.QUOTE, "ss2"))
+        assertEquals(1, json.getInt("action"))
+        assertEquals("ss2", json.getString("correlationID"))
+        val params = json.getJSONObject("params")
+        assertEquals(2, params.getInt("mode"))
+        val lists = params.getJSONArray("tokenList")
+        assertEquals(2, lists.length())
+        val nse = lists.getJSONObject(0)
+        assertEquals(1, nse.getInt("exchangeType"))
+        assertEquals(listOf("3045", "2885"), List(nse.getJSONArray("tokens").length()) { nse.getJSONArray("tokens").getString(it) })
+        val bse = lists.getJSONObject(1)
+        assertEquals(3, bse.getInt("exchangeType"))
+        assertEquals("500325", bse.getJSONArray("tokens").getString(0))
+    }
+
+    @Test
+    fun `unsubscribe is the same message with action 0`() {
+        val json = JSONObject(AngelPacket.unsubscribe(listOf(AngelInstrument(1, "3045")), AngelPacket.SNAP_QUOTE, "ss3"))
+        assertEquals(0, json.getInt("action"))
+        assertEquals(3, json.getJSONObject("params").getInt("mode"))
+        assertEquals("3045", json.getJSONObject("params").getJSONArray("tokenList").getJSONObject(0).getJSONArray("tokens").getString(0))
     }
 }

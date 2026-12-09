@@ -182,7 +182,7 @@ class StockDetailSheet internal constructor(
     private suspend fun refreshLive() {
         val fresh = withContext(Dispatchers.IO) { runCatching { IntradayRepository.session(stock, DETAIL_MS) }.getOrNull() } ?: return
         session = fresh
-        bindPrice(fresh.quote)
+        bindPrice(AngelLive.newer(angelQuote, fresh.quote))
         if (chartToday) drawChart()
         val now = System.currentTimeMillis()
         val imported = orderFlowDataset?.barsBySymbol?.get(stock.symbol.uppercase(Locale.US)).orEmpty()
@@ -1495,6 +1495,9 @@ class StockDetailSheet internal constructor(
         }
     }
 
+    /** Angel One's latest quote of this share while its feed runs; the price shows it over Yahoo's when newer. */
+    private var angelQuote: LiveQuote? = null
+
     /** Angel One's live footprint of this NSE share while the feed runs ([startFeed]); else null. */
     private var liveFlow: LiveFootprint? = null
     private var feedJob: Job? = null
@@ -1554,6 +1557,7 @@ class StockDetailSheet internal constructor(
         override fun onClosed() {
             liveClosed = true
             feedState = null
+            angelQuote = null
             if (flowShown) bindOrderFlow()
         }
 
@@ -1566,6 +1570,10 @@ class StockDetailSheet internal constructor(
         }
 
         override fun onTick(tick: AngelTick) {
+            AngelLive.quoteOf(tick, System.currentTimeMillis())?.let { quote ->
+                angelQuote = quote
+                bindPrice(AngelLive.newer(quote, session?.quote))
+            }
             val footprint = liveFlow ?: return
             // A snapshot stamped far from now (a feed glitch) is counted at the phone's time.
             val now = System.currentTimeMillis()
@@ -1581,6 +1589,7 @@ class StockDetailSheet internal constructor(
         drawJob?.cancel()
         drawJob = null
         liveFlow = null
+        angelQuote = null
         feedState = null
         liveNoToken = false
         liveClosed = false

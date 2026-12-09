@@ -19,21 +19,26 @@ import java.util.concurrent.ConcurrentHashMap
  * share's opening read once per session ([IntradayRepository.day]) for the boards, every share's day at 5-minute steps
  * ([IntradayRepository.lines]) for बाज़ार's lines, then a spark round per refresh ([IntradayRepository.quotes]) merged
  * in ([OrderBlockMerge]), ranked ([OrderBlockBoard]), added to the lines ([MarketSeries]) and counted for buyers and
- * sellers ([MarketFlow]). One feed for the app's life ([shared]); only called while a screen is started; every request
- * goes through [IntradayRepository]'s paced, 429-aware gate.
+ * sellers ([MarketFlow]). With Angel One keys the screens watch every share on Angel One's feed ([angelShares]) and
+ * each round takes its prices first ([refresh]). One feed for the app's life ([shared]); only called while a screen is
+ * started; every request goes through [IntradayRepository]'s paced, 429-aware gate.
  */
 class OrderBlockFeed(context: Context) {
     sealed interface State {
         /** No kept scan (or none of its shares is in F&O): the boards need a scan's ATRs. */
         data object NoScan : State
 
-        /** [read] of [total] F&O shares have their opening read; [stocks] by symbol, for the chart. */
+        /**
+         * [read] of [total] F&O shares have their opening read; [stocks] by symbol, for the chart; [angel] when this
+         * round's prices came from Angel One's feed.
+         */
         data class Ready(
             val board: OrderBlockBoard.Board,
             val asOf: Long,
             val total: Int,
             val read: Int,
             val stocks: Map<String, ScanResult>,
+            val angel: Boolean = false,
         ) : State
     }
 
@@ -52,6 +57,12 @@ class OrderBlockFeed(context: Context) {
     private var linesTriedAt = 0L
     private val flow = MarketFlow()
     private var nifty: LiveQuote? = null
+
+    /** The shares Angel One's feed has, by symbol ([angelShares]); empty until asked for, which needs keys. */
+    private var angelOf: Map<String, AngelInstrument> = emptyMap()
+
+    /** When Yahoo was last asked for prices, so it is asked at most once a minute while Angel One gives them. */
+    private var yahooAt = 0L
     private val fine: Map<String, String> by lazy {
         runCatching { FnoSectors.parse(app.assets.open(FnoSectors.ASSET).bufferedReader().use { it.readText() }) }.getOrDefault(emptyMap())
     }
@@ -114,6 +125,7 @@ class OrderBlockFeed(context: Context) {
             board = null
             flow.clear()
             nifty = null
+            yahooAt = 0L
             loadedOn = today
         }
         return true
@@ -152,23 +164,54 @@ class OrderBlockFeed(context: Context) {
     }
 
     /**
-     * One spark round for every F&O share and one for Nifty 50, then the boards: each price also grows its share's
-     * line ([MarketSeries.append]) and counts to buyers or sellers ([MarketFlow]).
+     * The F&O shares as Angel One's feed subscribes them, for a screen to watch while it is started; empty without a
+     * scan. Needs Angel One keys (it reads Angel One's token list).
+     */
+    internal suspend fun angelShares(): Set<AngelInstrument> = lock.withLock {
+        withContext(Dispatchers.IO) {
+            val book = runCatching { AngelTokens.book(app) }.getOrNull() ?: return@withContext emptySet()
+            angelOf = stocks.keys.mapNotNull { symbol -> book.instrument(false, symbol)?.let { symbol to it } }.toMap()
+            angelOf.values.toSet()
+        }
+    }
+
+    /**
+     * A round of prices, then the boards: Angel One's for every share its feed has sent one for in the connection open
+     * now ([AngelFeed.latest]), Yahoo's spark for the rest (at most once a minute while Angel One gives some), and
+     * Yahoo's for Nifty 50. Each price also grows its share's line ([MarketSeries]) and counts to buyers or sellers
+     * ([MarketFlow]).
      */
     suspend fun refresh(): State = lock.withLock {
         withContext(Dispatchers.IO) {
             if (stocks.isEmpty()) return@withContext State.NoScan
-            val fresh = IntradayRepository.quotes(stocks.values.toList(), maxAgeMs = QUOTE_MAX_AGE_MS)
-            for ((symbol, quote) in fresh) {
-                quotes[symbol] = quote
-                lines[symbol]?.let { lines[symbol] = MarketSeries.append(it, quote.at / 1000L, quote.price) }
-                flow.take(symbol, quote.at, quote.price, quote.volume)
-                val date = openings[symbol]?.date ?: continue
-                ranges[symbol] = OrderBlockMerge.seen(ranges[symbol], quote.price, date)
+            val now = System.currentTimeMillis()
+            val angel = HashMap<String, LiveQuote>()
+            for ((symbol, instrument) in angelOf) {
+                if (symbol !in stocks) continue
+                AngelFeed.latest(instrument)?.let { AngelLive.quoteOf(it, now) }?.let { angel[symbol] = it }
             }
+            val yahoo = if (angel.isEmpty() || now - yahooAt >= YAHOO_MS) {
+                yahooAt = now
+                IntradayRepository.quotes(stocks.values.filter { it.symbol !in angel }, maxAgeMs = QUOTE_MAX_AGE_MS)
+            } else {
+                emptyMap()
+            }
+            for ((symbol, quote) in yahoo) take(symbol, quote, live = false)
+            for ((symbol, quote) in angel) take(symbol, quote, live = true)
             IntradayRepository.indexQuote(NIFTY, QUOTE_MAX_AGE_MS)?.let { nifty = it }
-            rank()
+            rank(angel = angel.isNotEmpty())
         }
+    }
+
+    /** [symbol]'s [quote] into the boards, its line ([live]: a feed's price every few seconds) and its flow. */
+    private fun take(symbol: String, quote: LiveQuote, live: Boolean) {
+        quotes[symbol] = quote
+        lines[symbol]?.let {
+            lines[symbol] = if (live) MarketSeries.tick(it, quote.at / 1000L, quote.price) else MarketSeries.append(it, quote.at / 1000L, quote.price)
+        }
+        flow.take(symbol, quote.at, quote.price, quote.volume)
+        val date = openings[symbol]?.date ?: return
+        ranges[symbol] = OrderBlockMerge.seen(ranges[symbol], quote.price, date)
     }
 
     /**
@@ -196,7 +239,7 @@ class OrderBlockFeed(context: Context) {
         }
     }
 
-    private fun rank(): State.Ready {
+    private fun rank(angel: Boolean = false): State.Ready {
         val rows = openings.mapNotNull { (symbol, opening) ->
             val stock = stocks[symbol] ?: return@mapNotNull null
             OrderBlockMerge.row(symbol, stock.structure?.atr14, opening, quotes[symbol], ranges[symbol])
@@ -204,7 +247,7 @@ class OrderBlockFeed(context: Context) {
         val asOf = quotes.values.maxOfOrNull { it.at } ?: openings.values.maxOfOrNull { it.candle.at * 1000L } ?: 0L
         val board = OrderBlockBoard.rank(rows)
         this.board = board.takeIf { it.bullish.isNotEmpty() || it.bearish.isNotEmpty() }
-        return State.Ready(board, asOf, stocks.size, openings.size, stocks)
+        return State.Ready(board, asOf, stocks.size, openings.size, stocks, angel)
     }
 
     /** [symbol]'s scan row, for its chart; null when it is not among the F&O shares. Any thread. */
@@ -238,5 +281,11 @@ class OrderBlockFeed(context: Context) {
 
         /** A share's quote younger than this is not asked for again (the boards refresh every minute). */
         private const val QUOTE_MAX_AGE_MS = 50_000L
+
+        /** While Angel One gives prices, Yahoo is asked for the shares it has not sent at most this often. */
+        private const val YAHOO_MS = 60_000L
     }
 }
+
+/** True when this round's prices came from Angel One's feed. */
+internal fun OrderBlockFeed.State.fromAngel(): Boolean = (this as? OrderBlockFeed.State.Ready)?.angel == true

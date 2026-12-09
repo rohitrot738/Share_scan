@@ -9,7 +9,8 @@ import java.nio.ByteOrder
 /**
  * One snapshot of a share from Angel One's live feed: [exchange] (1 NSE cash, 3 BSE cash), [price] and the best bid
  * and ask in rupees, [dayVolume] the shares traded today so far (null in LTP mode), [exchangeMillis] the exchange's
- * time of the snapshot, and in SNAP_QUOTE mode the order book's [depth].
+ * time of the snapshot, from QUOTE mode on the day's [dayHigh] and [dayLow] and the [previousClose] (null when Angel
+ * One sends 0), and in SNAP_QUOTE mode the order book's [depth].
  */
 internal data class AngelTick(
     val token: String,
@@ -21,6 +22,9 @@ internal data class AngelTick(
     val bestAsk: BigDecimal?,
     val exchange: Int = AngelPacket.NSE_CM,
     val depth: MarketDepth? = null,
+    val previousClose: BigDecimal? = null,
+    val dayHigh: BigDecimal? = null,
+    val dayLow: BigDecimal? = null,
 )
 
 /** One price in the order book: the shares waiting at [price] and how many [orders] they are. */
@@ -61,6 +65,7 @@ internal object AngelPacket {
         val buffer = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN)
         val token = String(bytes, 2, 25, Charsets.US_ASCII).substringBefore('\u0000')
         val depth = if (mode == SNAP_QUOTE) depth(buffer) else null
+        val quote = mode >= QUOTE
         return AngelTick(
             token = token,
             mode = mode,
@@ -71,8 +76,14 @@ internal object AngelPacket {
             bestAsk = depth?.asks?.firstOrNull()?.price,
             exchange = bytes[1].toInt(),
             depth = depth,
+            previousClose = if (quote) price(buffer.getLong(115)) else null,
+            dayHigh = if (quote) price(buffer.getLong(99)) else null,
+            dayLow = if (quote) price(buffer.getLong(107)) else null,
         )
     }
+
+    /** [paise] in rupees, or null for 0 or less (Angel One's "none"). */
+    private fun price(paise: Long): BigDecimal? = if (paise > 0) rupees(paise) else null
 
     /**
      * The book: the five levels each side and the day's totals. The levels are split by their flag, then told apart by
@@ -108,14 +119,26 @@ internal object AngelPacket {
     private fun millis(raw: Long): Long = if (raw in 1 until 100_000_000_000L) raw * 1000 else raw
 
     /** The message that subscribes [token] on [exchange] ([NSE_CM] or [BSE_CM]) in SNAP_QUOTE mode. */
-    fun subscribe(token: String, exchange: Int, correlationId: String): String = JSONObject()
-        .put("correlationID", correlationId)
-        .put("action", 1)
-        .put(
-            "params",
-            JSONObject()
-                .put("mode", SNAP_QUOTE)
-                .put("tokenList", JSONArray().put(JSONObject().put("exchangeType", exchange).put("tokens", JSONArray().put(token)))),
-        )
-        .toString()
+    fun subscribe(token: String, exchange: Int, correlationId: String): String =
+        subscribe(listOf(AngelInstrument(exchange, token)), SNAP_QUOTE, correlationId)
+
+    /** The message that subscribes [instruments] in [mode], their tokens grouped by exchange in first-seen order. */
+    fun subscribe(instruments: List<AngelInstrument>, mode: Int, correlationId: String): String =
+        message(1, instruments, mode, correlationId)
+
+    /** The message that ends [instruments]' subscription in [mode]. */
+    fun unsubscribe(instruments: List<AngelInstrument>, mode: Int, correlationId: String): String =
+        message(0, instruments, mode, correlationId)
+
+    private fun message(action: Int, instruments: List<AngelInstrument>, mode: Int, correlationId: String): String {
+        val lists = JSONArray()
+        instruments.groupBy { it.exchange }.forEach { (exchange, shares) ->
+            lists.put(JSONObject().put("exchangeType", exchange).put("tokens", JSONArray(shares.map { it.token })))
+        }
+        return JSONObject()
+            .put("correlationID", correlationId)
+            .put("action", action)
+            .put("params", JSONObject().put("mode", mode).put("tokenList", lists))
+            .toString()
+    }
 }
