@@ -11,13 +11,18 @@ python3 -m pip install --quiet pillow > /dev/null 2>&1
 adb root > /dev/null 2>&1; sleep 3
 adb shell svc power stayon true
 adb shell settings put global hide_error_dialogs 1
+# As on a phone: animations on, so the lines' loops (shimmer, particles, pulse) redraw every frame.
+for k in animator_duration_scale window_animation_scale transition_animation_scale; do adb shell settings put global $k 1; done
 dump() {
   adb shell rm -f /sdcard/ui.xml; : > /tmp/ui.xml
   for attempt in 1 2 3; do
     if adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1; then adb exec-out cat /sdcard/ui.xml > /tmp/ui.xml; return 0; fi
     sleep 2
   done
+  echo "  (ui dump failed)" >> "$LOG"
 }
+# The app's windows on screen: the screen alone is 1, with a sheet over it 2 (a dialog takes its activity's title).
+windows() { adb shell dumpsys window windows | grep -c "Window{[0-9a-f]* u0 $PKG/"; }
 # The centre (or, with "bounds", the bounds) of the first node by id, exact text, text containing, or description prefix.
 find_node() {
   dump
@@ -154,17 +159,22 @@ from PIL import Image; import sys
 i = Image.open(sys.argv[1]).convert('RGB'); i.thumbnail((1200, 1200)); i.save(sys.argv[2], quality=80)" "$1" "$2"; rm -f "$1"; }
 # Waits for the chart sheet; prints the seconds it took and what it shows, or "none".
 opened() {
-  local t0=$(date +%s.%N) sym
-  for k in 1 2 3 4 5 6 7 8; do
-    sym=$(textof symbol)
-    if [ -n "$sym" ]; then echo "$(python3 -c "import time,sys; print(round(time.time() - float(sys.argv[1]), 1))" "$t0")s $sym $(textof price)"; return 0; fi
-    sleep 0.5
+  local t0=$(date +%s.%N) took
+  for k in $(seq 1 25); do
+    if [ "$(windows)" -ge 2 ]; then
+      took=$(python3 -c "import time,sys; print(round(time.time() - float(sys.argv[1]), 1))" "$t0")
+      sleep 1
+      echo "${took}s $(textof symbol) $(textof price)"; return 0
+    fi
+    sleep 0.3
   done
   echo none
 }
+echo "  app windows with no sheet: $(windows)" >> "$LOG"
 adb shell dumpsys gfxinfo "$PKG" reset > /dev/null
 n=0
-while read -r name; do
+# fd 3: adb shell would otherwise swallow the rest of the list from stdin.
+while read -r name <&3; do
   [ -n "$name" ] || continue
   n=$((n + 1))
   echo "--- $n $name" >> "$LOG"
@@ -188,15 +198,32 @@ i = Image.open('/tmp/lit.png').convert('RGB'); i.thumbnail((1200, 1200)); i.save
     [ "$got" = none ] || { adb shell input keyevent 4; sleep 2; }
     [ "$t" -eq 1 ] && break
   done
-  # A line of the lit sector, well left of the tags: the middle of the lines panel at the first tag's height.
-  read -r tx ty th <<< "$(sed -n 1p /tmp/tags.txt)"
+  # A lit line, well left of the tags: the first bright green or red pixel down the column at 2/5 of the panel.
   read -r lx1 ly1 lx2 ly2 <<< "$LB"
-  adb shell input tap $(( lx1 + (lx2 - lx1) * 2 / 5 )) "$ty"
-  got=$(opened)
-  echo "  line tap opened: $got" >> "$LOG"
-  [ "$got" = none ] || { adb shell input keyevent 4; sleep 2; }
+  cx=$(( lx1 + (lx2 - lx1) * 2 / 5 ))
+  adb exec-out screencap -p > /tmp/lit2.png
+  ly=$(python3 - /tmp/lit2.png "$cx" "$ly1" "$ly2" <<'PY2'
+import sys
+from PIL import Image
+img = Image.open(sys.argv[1]).convert('RGB'); px = img.load()
+x, y1, y2 = map(int, sys.argv[2:5])
+for y in range(y1 + 20, y2 - 30):
+    c = px[x, y]
+    if any(sum(abs(a - b) for a, b in zip(c, ref)) < 70 for ref in ((43, 214, 123), (255, 77, 94))):
+        print(y); break
+PY2
+)
+  if [ -n "$ly" ]; then
+    adb shell input tap "$cx" "$ly"
+    got=$(opened)
+    echo "  lit line ($cx,$ly) opened: $got" >> "$LOG"
+    [ "$got" = none ] && echo "FINDING: $name lit line opened nothing" | tee -a "$LOG"
+    [ "$got" = none ] || { adb shell input keyevent 4; sleep 2; }
+  else
+    echo "  no bright line found at x=$cx" >> "$LOG"
+  fi
   echo "  sector done in $(( $(date +%s) - t0 ))s" >> "$LOG"
-done < /tmp/names.txt
+done 3< /tmp/names.txt
 shot back-to-market
 echo "--- frames" >> "$LOG"
 adb shell dumpsys gfxinfo "$PKG" | grep -E "Total frames rendered|Janky frames|50th|90th|95th|99th|Slow UI thread|Frame deadline missed" | sed 's/^/  /' >> "$LOG"
