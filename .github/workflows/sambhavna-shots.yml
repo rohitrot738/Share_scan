@@ -1,12 +1,14 @@
 # Temporary: 🎯 संभावना on an emulator, from a real evening file. Removed before merging.
 name: Sambhavna shots
 on:
-  push:
-    branches: ['claude/no-learned-setups-*']
-    paths: ['.github/sambhavna-shots.json']  # the evening's file starts a run
   workflow_dispatch:
+    inputs:
+      run:
+        description: 'The Sambhavna run whose file to show'
+        required: true
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: sambhavna-shots-${{ github.ref }}
   cancel-in-progress: true
@@ -26,6 +28,14 @@ jobs:
           unzip -q gradle.zip -d "$RUNNER_TEMP"
           "$RUNNER_TEMP/gradle-8.10.2/bin/gradle" -q :app:assembleDebug
           cp app/build/outputs/apk/debug/app-debug.apk app.apk
+      - name: The evening's file
+        uses: actions/download-artifact@v4
+        with:
+          name: sambhavna
+          run-id: ${{ inputs.run }}
+          github-token: ${{ github.token }}
+          path: evening
+      - run: cp evening/sambhavna.json .github/sambhavna-shots.json
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules

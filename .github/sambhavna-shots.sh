@@ -7,6 +7,7 @@ OUT=sambhavna-shots
 FILE=.github/sambhavna-shots.json
 rm -rf "$OUT"; mkdir -p "$OUT"
 LOG="$OUT/log.txt"; : > "$LOG"
+cp "$FILE" "$OUT/sambhavna.json"
 adb root > /dev/null 2>&1; sleep 3
 adb shell svc power stayon true
 adb shell settings put global hide_error_dialogs 1
