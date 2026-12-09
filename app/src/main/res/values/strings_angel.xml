@@ -2,10 +2,10 @@
 <!-- Menu → Angel One (AngelOneSheet) and the Order Flow tab's live mode (StockDetailSheet). -->
 <resources>
     <string name="menu_angel">Angel One live data</string>
-    <string name="menu_angel_body">अपनी SmartAPI keys जोड़ें • Order Flow tab में live footprint</string>
-    <string name="menu_angel_body_saved">जुड़ा है · Client ••%1$s • Order Flow tab में live footprint</string>
+    <string name="menu_angel_body">अपनी SmartAPI keys जोड़ें • live भाव, Bid/Ask और footprint</string>
+    <string name="menu_angel_body_saved">जुड़ा है · Client ••%1$s • live भाव, Bid/Ask और footprint</string>
     <string name="angel_title">Angel One live data</string>
-    <string name="angel_subtitle">अपनी Angel One SmartAPI keys एक बार डालें। बाज़ार के समय जो शेयर खोलें, उसका live Bid/Ask और Order Flow tab का live footprint इन्हीं से आएगा। सिर्फ़ भाव पढ़े जाते हैं, कोई order नहीं।</string>
+    <string name="angel_subtitle">अपनी Angel One SmartAPI keys एक बार डालें। बाज़ार के समय बाज़ार और Order Block screen के भाव हर 5 सेकंड, और जो शेयर खोलें उसका live भाव, Bid/Ask और Order Flow tab का live footprint इन्हीं से आएगा। सिर्फ़ भाव पढ़े जाते हैं, कोई order नहीं।</string>
     <string name="angel_api_key">API Key</string>
     <string name="angel_client_code">Client ID</string>
     <string name="angel_pin">PIN (4 अंक)</string>
