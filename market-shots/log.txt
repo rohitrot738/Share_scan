@@ -1,0 +1,20 @@
+Success
+--- a scan
+  scan done after ~119s
+--- बाज़ार
+  screenshot market-all at 12:26:28 IST
+--- BANK lit
+  tapped BANK card
+  screenshot bank-lit at 12:26:35 IST
+  density 420, lines 786 430 2389 1001
+  tag rows (x y height): 1851 481 18;1835 516 18;1848 627 18;1832 663 18;1849 727 18;1854 762 18;1848 798 18;1843 833 18;1838 869 18;1824 904 18;1834 939 18;
+  tags found: 11
+  screenshot tag-1-flash at 12:26:38 IST
+  tag 1 at 1851,481 opened: INDUSINDBK 973.60
+  screenshot tag-1-open at 12:26:45 IST
+  screenshot tag-2-flash at 12:26:50 IST
+  tag 2 at 1834,939 opened: HDFCBANK 864.55
+  screenshot tag-2-open at 12:26:57 IST
+  lowest bar opened: DIXON 12993.00
+  screenshot bar-open at 12:27:08 IST
+  screenshot back-to-market at 12:27:11 IST
