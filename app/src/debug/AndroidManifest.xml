@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Temporary, debug builds only: the Bid/Ask strip's preview for the guide's picture. Removed before merging. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity
+            android:name=".BidAskPreviewActivity"
+            android:exported="true"
+            android:theme="@style/Theme.ShareScan" />
+    </application>
+</manifest>
