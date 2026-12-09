@@ -93,16 +93,18 @@ trade_window() {
   for k in 1 2 3; do center id detailChart > /dev/null && break; up; done
   tap id detailChart || return 1
   sleep 8; unstall
-  for k in $(seq 1 12); do
+  # Small steps, so the plan's first line stops in the upper half rather than scrolling past.
+  for k in $(seq 1 40); do
     if b=$(find_node id detailPlanRule bounds); then
       read -r x1 y1 x2 y2 <<< "$b"
-      [ "$y1" -lt 700 ] && break
+      [ "$y1" -lt 1000 ] && { echo "  plan rule at y=$y1 after $k checks" >> "$LOG"; break; }
     fi
-    up
+    adb shell input swipe 540 1600 540 1200 400; sleep 1.5
   done
   shot "$1-trade"
   { echo "  $1 trade window, learner's words:"; learned_texts | sed 's/^/    /'; } >> "$LOG"
-  up; shot "$1-trade-2"
+  adb shell input swipe 540 1600 540 1000 500; sleep 2
+  shot "$1-trade-2"
   { echo "  $1 trade window lower, learner's words:"; learned_texts | sed 's/^/    /'; } >> "$LOG"
   adb shell input keyevent 4; sleep 2; adb shell input keyevent 4; sleep 3
 }
