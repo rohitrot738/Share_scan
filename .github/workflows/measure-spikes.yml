@@ -1,0 +1,84 @@
+# Temporary (removed before anything is merged): can learning pick the shares that go up next? Five years of daily
+# candles of every share the app scans (learner/Measure.kt, with the app's own scoring code), then learner/measure.py
+# learns from them and judges itself on the latest months it never saw. The report is committed to the branch; the
+# rows are kept as an artifact for a week, and a run given rows_run gets them from that run instead of Yahoo.
+name: Measure spikes
+on:
+  push:
+    branches: ['claude/measure-spikes-*']
+    paths: ['learner/Measure.kt', 'learner/measure.py', '.github/workflows/measure-spikes.yml']
+  workflow_dispatch:
+    inputs:
+      rows_run:
+        description: 'A run id whose rows to reuse (empty: read Yahoo)'
+        required: false
+        default: ''
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: measure-spikes-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Rows from an earlier run
+        if: github.event.inputs.rows_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: rows
+          run-id: ${{ github.event.inputs.rows_run }}
+          github-token: ${{ github.token }}
+      - name: Kotlin compiler and org.json
+        if: github.event.inputs.rows_run == ''
+        run: |
+          curl -sSL -o kotlinc.zip https://github.com/JetBrains/kotlin/releases/download/v2.0.21/kotlin-compiler-2.0.21.zip
+          unzip -q kotlinc.zip -d "$RUNNER_TEMP"
+          curl -sSL -o "$RUNNER_TEMP/json.jar" https://repo1.maven.org/maven2/org/json/json/20240303/json-20240303.jar
+      - name: Rows from Yahoo
+        if: github.event.inputs.rows_run == ''
+        run: |
+          S=app/src/main/java/com/rohit/share_scan
+          files=""
+          for f in BreakoutSignals NseScanner SupportFloor Indicators TradePlan TargetTimes StockFormat MarketClock RateGate \
+                   SectorBook ScanFilters BreakoutSetup SetupConditions PlanOutcome PlanTuner SetupMiner SetupBook \
+                   Cr360Book Moat BigMoneyBook Products; do
+            files="$files $S/$f.kt"
+          done
+          "$RUNNER_TEMP/kotlinc/bin/kotlinc" -jvm-target 17 -nowarn -cp "$RUNNER_TEMP/json.jar" -d out $files learner/Measure.kt
+          java -Xmx6g -cp "out:$RUNNER_TEMP/json.jar:$RUNNER_TEMP/kotlinc/lib/kotlin-stdlib.jar" \
+            com.rohit.share_scan.measure.MeasureKt rows.csv.gz 150
+          ls -la rows.csv.gz
+      - name: Keep the rows
+        if: github.event.inputs.rows_run == ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: rows
+          path: rows.csv.gz
+          retention-days: 7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Learn and judge
+        run: |
+          pip install --quiet pandas scikit-learn numpy
+          mkdir -p measure
+          python -I learner/measure.py rows.csv.gz > measure/report.txt
+          cat measure/report.txt
+      - name: Commit the report
+        if: always()
+        run: |
+          [ -s measure/report.txt ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add measure/report.txt
+          git commit -m "Measure spikes report" || exit 0
+          git pull --rebase -X theirs origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
