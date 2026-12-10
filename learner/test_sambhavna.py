@@ -183,6 +183,23 @@ class CheckDue(unittest.TestCase):
         self.assertTrue(s.check_due(kept, "2026-12-09", forced=False))
 
 
+class NamedBuckets(unittest.TestCase):
+    def test_a_card_counts_only_closes_the_rule_would_have_named(self):
+        # Two evenings, three shares each; the rule names the surest one an evening, and both of those reached.
+        every = pd.DataFrame({
+            "day": [1, 1, 1, 2, 2, 2],
+            "p": [0.65, 0.62, 0.61, 0.66, 0.63, 0.60],
+            "best": [0.02, 0.0, 0.0, 0.02, 0.0, 0.0],
+            "end": [0.01, -0.01, -0.01, 0.01, -0.01, -0.01],
+            "locked": [False] * 6,
+        })
+        b = s.named_buckets(every, s.Rule(top=1), 0.01)
+        self.assertEqual(len(b), 1)
+        self.assertEqual(b[0]["lo"], 0.6)
+        self.assertEqual(b[0]["named"], 2)
+        self.assertEqual(b[0]["hit"], 1.0)
+
+
 class Close(unittest.TestCase):
     def test_close_from_the_log_price(self):
         self.assertAlmostEqual(s.close_of({"log_price": math.log(123.45)}), 123.45, places=2)

@@ -218,6 +218,17 @@ def fit(train, feats, target):
     return chance
 
 
+def named_buckets(every, rule, target):
+    """How the closes [rule] would have named did, by their chance in tenths: what a card's "चांस" counts."""
+    named = name(every, rule)
+    out = []
+    for lo in np.arange(0.0, 1.0, BUCKET):
+        o = outcome(named[(named.p >= lo) & (named.p < lo + BUCKET)], target)
+        if o is not None:
+            out.append({"lo": round(float(lo), 2), "named": o["named"], "hit": o["hit"]})
+    return out
+
+
 def check(d, tid, feats, log=print):
     """The target's rule judged on [WINDOWS] three-month windows, each learned only from what came before it."""
     _, _, target, ahead, rule = TARGETS[tid]
@@ -243,11 +254,7 @@ def check(d, tid, feats, log=print):
     whole = outcome(name(every, rule), target)
     if whole is None:
         return None
-    buckets = []
-    for lo in np.arange(0.0, 1.0, BUCKET):
-        o = outcome(every[(every.p >= lo) & (every.p < lo + BUCKET)], target)
-        if o is not None:
-            buckets.append({"lo": round(float(lo), 2), "named": o["named"], "hit": o["hit"]})
+    buckets = named_buckets(every, rule, target)
     random_hit = outcome(every, target)["hit"]
     return {**whole, "evenings": int(every.day.nunique()), "random": random_hit, "windows": windows,
             "buckets": buckets, "passes": meets(whole)}

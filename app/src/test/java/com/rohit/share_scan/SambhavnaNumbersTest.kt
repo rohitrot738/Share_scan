@@ -13,6 +13,13 @@ class SambhavnaNumbersTest {
     }
 
     @Test
+    fun anAverageThatRoundsToNothingHasNoSign() {
+        assertEquals("0.0%", SambhavnaNumbers.signed(-0.00004))
+        assertEquals("0.0%", SambhavnaNumbers.signed(0.0))
+        assertEquals("−0.1%", SambhavnaNumbers.signed(-0.0006))
+    }
+
+    @Test
     fun aShareIsAWholePercent() {
         assertEquals("68%", SambhavnaNumbers.pct(0.683))
         assertEquals("—", SambhavnaNumbers.pct(null))

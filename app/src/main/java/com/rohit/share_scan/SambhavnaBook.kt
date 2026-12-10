@@ -186,9 +186,14 @@ object SambhavnaNumbers {
     /** "68%"; "—" when unknown. */
     fun pct(value: Double?): String = value?.let { String.format(Locale.US, "%.0f%%", it * 100) } ?: "—"
 
-    /** "+7.2%" / "−3.1%"; "—" when unknown. */
+    /** "+7.2%" / "−3.1%"; "0.0%" when it rounds to nothing; "—" when unknown. */
     fun signed(value: Double?): String = value?.let {
-        String.format(Locale.US, "%s%.1f%%", if (it >= 0) "+" else "−", kotlin.math.abs(it) * 100)
+        val shown = String.format(Locale.US, "%.1f", kotlin.math.abs(it) * 100)
+        when {
+            shown == "0.0" -> "0.0%"
+            it > 0 -> "+$shown%"
+            else -> "−$shown%"
+        }
     } ?: "—"
 }
 

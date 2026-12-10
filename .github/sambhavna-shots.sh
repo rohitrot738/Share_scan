@@ -106,13 +106,11 @@ while [ $(( $(date +%s) - start )) -lt 3600 ]; do
 done
 sleep 20; unstall
 shot main
-# The chip row scrolls sideways: bring the 🎯 chip into view.
+# The chip row scrolls sideways (off-screen chips are not in the dump): swipe it by the Order Block chip.
 for k in 1 2 3; do
-  if b=$(find_node id modeSambhavna bounds); then
-    read -r x1 y1 x2 y2 <<< "$b"; [ "$x2" -le 1080 ] && break
-  fi
-  if b=$(find_node id modeMarket bounds); then
-    read -r x1 y1 x2 y2 <<< "$b"; adb shell input swipe 900 $(( (y1 + y2) / 2 )) 200 $(( (y1 + y2) / 2 )) 400; sleep 2
+  center id modeSambhavna > /dev/null && break
+  if b=$(find_node text "Order Block" bounds); then
+    read -r x1 y1 x2 y2 <<< "$b"; adb shell input swipe 1000 $(( (y1 + y2) / 2 )) 150 $(( (y1 + y2) / 2 )) 600; sleep 2
   fi
 done
 shot chips
@@ -125,33 +123,38 @@ if [ "$SYM" != "-" ]; then
   center id searchClose > /dev/null && tap id searchClose; sleep 2
 fi
 
+# Back until the main screen's menu button shows (a swipe down would close a sheet, so never scroll back up).
+home() {
+  for k in 1 2 3 4; do center id menuButton > /dev/null && return 0; adb shell input keyevent 4; sleep 2; done
+  adb shell am start -n "$PKG/.MainActivity" > /dev/null; sleep 4
+}
+opensheet() { adb shell am start -n "$PKG/.MainActivity" --ez sambhavna true > /dev/null; sleep 6; unstall; }
+
 # The sheet, through the chip.
-tap id modeSambhavna || adb shell am start -n "$PKG/.MainActivity" --ez sambhavna true > /dev/null
-sleep 8; unstall
+tap id modeSambhavna || opensheet
+sleep 6; unstall
 shot sheet-1
 up; shot sheet-2
 up; shot sheet-3
 up; shot sheet-4
-for k in 1 2 3 4; do down; done
 i=0
 for t in "${TABS[@]}"; do
-  i=$((i + 1))
+  i=$((i + 1)); [ "$i" -eq 1 ] && continue
+  home; opensheet
   tap text "$t" || continue
   sleep 3; shot "tab-$i"
   up; shot "tab-$i-2"
-  for k in 1 2; do down; done
 done
 
 # A card opens the share's detail with its 🎯 line.
 if [ "$SYM" != "-" ]; then
-  tap text "${TABS[0]}"; sleep 2
-  tap has "$SYM" && sleep 15 && unstall
+  home; opensheet
+  tap has "$SYM ·" && sleep 15 && unstall
   shot detail
-  for k in 1 2 3; do center id detailSambhavna > /dev/null && break; up; done
+  for k in 1 2 3 4; do center id detailSambhavna > /dev/null && break; up; done
   shot detail-line
-  adb shell input keyevent 4; sleep 2
 fi
-adb shell input keyevent 4; sleep 2
+home
 
 # Menu → स्कैन: the switch.
 tap id menuButton && sleep 3
