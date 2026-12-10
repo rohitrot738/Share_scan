@@ -2,6 +2,7 @@
 import math
 import os
 import sys
+import tempfile
 import unittest
 
 import numpy as np
@@ -306,6 +307,23 @@ class Jump(unittest.TestCase):
         self.assertGreater(c["pool"]["named"], c["named"])  # the added sign narrowed the names
         self.assertGreater(c["hit"], c["pool"]["hit"])
         self.assertLessEqual(c["top10"]["named"], c["pool"]["named"])
+
+
+class Load(unittest.TestCase):
+    def test_changes_and_the_atr_are_read_as_fractions(self):
+        # The rows give the app's changes in percent (12.0 for 12%) and the ATR as a percent of the price; a card's
+        # reason and a sign read every change as a fraction.
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "rows.csv")
+            frame([{"symbol": "A", "market": "NSE", "day": 1, "chg1": 2.5, "chg5": 12.0, "chg20": -4.0, "atr_pct": 3.1,
+                    "range": 0.06, "mask": 0, "n_open1": 0.0, "n_high1": 0.01, "n_low1": -0.01}]).to_csv(path, index=False)
+            d = s.load(path)
+        self.assertAlmostEqual(float(d.chg1[0]), 0.025, places=6)
+        self.assertAlmostEqual(float(d.chg5[0]), 0.12, places=6)
+        self.assertAlmostEqual(float(d.chg20[0]), -0.04, places=6)
+        self.assertAlmostEqual(float(d.atr_pct[0]), 0.031, places=6)
+        self.assertAlmostEqual(float(d.range[0]), 0.06, places=6)
+        self.assertAlmostEqual(float(d.mkt_chg1[0]), 0.025, places=6)
 
 
 class Close(unittest.TestCase):

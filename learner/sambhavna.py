@@ -183,8 +183,16 @@ def close_of(row):
 
 # ---- Loading and learning ----
 
+# The app's own numbers in the rows give a change in percent (12.0 for 12%) and the ATR as a percent of the price;
+# the learner reads them as fractions, as the candles' own numbers are, so a card's reason and a sign read alike.
+PERCENT = ("chg1", "chg5", "chg20", "atr_pct")
+
+
 def load(path):
     d = pd.read_csv(path, dtype={"symbol": str, "market": str})
+    for c in PERCENT:
+        if c in d.columns:
+            d[c] = d[c] / 100
     for c in d.columns:
         if c not in ("symbol", "market", "mask") and d[c].dtype == np.float64:
             d[c] = d[c].astype(np.float32)
