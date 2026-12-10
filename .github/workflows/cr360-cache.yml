@@ -2,8 +2,8 @@ name: 360CR cache
 # Builds the app's 360CR file every evening (cr360/build_app_cache.py). The store of every stock's results,
 # shareholding and deals lives in the cr360-data pre-release next to the app's file and its 32 history files; each run
 # tops it up, drops what aged out of 360CR's ranges and replaces every file, so the release always holds one copy of each.
-# It has no schedule of its own: the evening clock (evening-clock.yml) starts it at 20:07 IST, as GitHub starts
-# scheduled runs on this repository hours late.
+# It has no schedule of its own: the evening bot (evening-clock.yml) starts it at 20:07 IST, as GitHub starts
+# scheduled runs on this repository hours late, and runs it again once if it fails.
 on:
   workflow_dispatch:
     inputs:
