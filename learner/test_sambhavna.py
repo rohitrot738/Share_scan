@@ -184,6 +184,21 @@ class CheckDue(unittest.TestCase):
         kept["rules"]["swing"] = [3, 0.0, 0.05, 20]
         self.assertTrue(s.check_due(kept, "2026-12-09", forced=False))
 
+    def test_new_news_numbers_rerun_the_check(self):
+        kept = {**self.kept(), "events": ["deliv"]}
+        self.assertFalse(s.check_due(kept, "2026-12-09", forced=False, events=["deliv"]))
+        self.assertTrue(s.check_due(kept, "2026-12-09", forced=False, events=["deliv", "fil_any1"]))
+        self.assertTrue(s.check_due(self.kept(), "2026-12-09", forced=False, events=["deliv"]))
+        self.assertFalse(s.check_due(self.kept(), "2026-12-09", forced=False))
+
+
+class Searchable(unittest.TestCase):
+    def test_a_news_number_is_searched_tonight_only_when_two_windows_could(self):
+        checked = {"windows": [{"events": ["deliv", "fil_any1"]}, {"events": ["deliv"]}, {"events": []}, {}]}
+        self.assertEqual(s.searchable(checked), ["deliv"])
+        self.assertEqual(s.searchable(None), [])
+        self.assertEqual(s.searchable({"windows": [{"events": ["deal_net5"]}]}), [])
+
 
 class NamedBuckets(unittest.TestCase):
     def test_a_card_counts_only_closes_the_rule_would_have_named(self):
@@ -324,6 +339,38 @@ class Load(unittest.TestCase):
         self.assertAlmostEqual(float(d.atr_pct[0]), 0.031, places=6)
         self.assertAlmostEqual(float(d.range[0]), 0.06, places=6)
         self.assertAlmostEqual(float(d.mkt_chg1[0]), 0.025, places=6)
+
+    def rows_file(self, tmp):
+        path = os.path.join(tmp, "rows.csv")
+        frame([{"symbol": sym, "market": "NSE", "day": s.iso_day(x), "chg1": 1.0, "chg5": 2.0, "chg20": 3.0,
+                "atr_pct": 3.0, "range": 0.06, "mask": 0, "n_open1": 0.0, "n_high1": 0.01, "n_low1": -0.01}
+               for x in ("2026-12-07", "2026-12-08", "2026-12-09") for sym in ("A", "B")]).to_csv(path, index=False)
+        return path
+
+    def test_the_news_numbers_join_the_rows(self):
+        filings = {"v": 1, "spans": [["2026-12-01 00:00", "2026-12-09 18:40"]],
+                   "filings": {"A": [["2026-12-09 10:00", "order", "x1"]]}}
+        with tempfile.TemporaryDirectory() as tmp:
+            d = s.load(self.rows_file(tmp), filings=filings)
+        last = d[d.day == s.iso_day("2026-12-09")].set_index("symbol")
+        self.assertEqual(float(last.fil_any1["A"]), 1)
+        self.assertEqual(float(last.fil_any1["B"]), 0)
+        self.assertNotIn("fil_any5", d.columns)  # no evening of it is covered: left out
+        self.assertEqual(s.events_in(d), ["fil_any1", "fil_results1"])
+        self.assertIn("fil_any1", s.features(d))
+
+    def test_a_number_blank_on_the_latest_session_is_left_out(self):
+        market = {"days": {"2026-12-05": {"A": 40.0}, "2026-12-07": {"A": 50.0}}, "none": [], "deals": {},
+                  "deals_from": None, "deals_to": None}
+        with tempfile.TemporaryDirectory() as tmp:
+            d = s.load(self.rows_file(tmp), market=market)
+        self.assertNotIn("deliv", d.columns)  # the 8th's file is missing, so the 9th has none
+        self.assertEqual(s.events_in(d), [])
+
+    def test_without_stores_the_rows_are_as_before(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = s.load(self.rows_file(tmp))
+        self.assertEqual(s.events_in(d), [])
 
 
 class Close(unittest.TestCase):

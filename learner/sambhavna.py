@@ -18,8 +18,14 @@
 # "कल 5% उछाल" (jump5) is named by signs, not by the surest few: every share carrying the user's four signs of a coming
 # jump (learner/signs.py BASE) and any the weekly sign search added, ordered by the learning, which for it learns only
 # from shares that carried the four. Its check names each window by the signs searched for before that window.
+#
+# The rows also carry the news (learner/events.py): filings, delivery and bulk/block deals, from the stores given with
+# --filings and --market, each counting only what was public by the evening. The learning learns from them; the sign
+# search may use one tonight only where it covered the sessions of two of the check's windows.
 import argparse
+import collections
 import datetime
+import gzip
 import json
 import math
 import os
@@ -30,6 +36,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import events as ev  # noqa: E402
 import signs as sg  # noqa: E402
 
 WINDOW = 63  # about three months of sessions
@@ -118,14 +125,16 @@ def rules():
             for tid, t in TARGETS.items()}
 
 
-def check_due(kept, session, forced):
-    """Whether to run the check tonight: asked to, none kept, over [CHECK_DAYS] old, or kept for other rules."""
+def check_due(kept, session, forced, events=()):
+    """Whether to run the check tonight: asked to, none kept, over [CHECK_DAYS] old, or kept for other rules or other
+    news numbers ([events])."""
     made = kept.get("made")
     if forced or made is None:
         return True
     if (datetime.date.fromisoformat(session) - datetime.date.fromisoformat(made)).days > CHECK_DAYS:
         return True
-    return set(kept.get("targets", {})) != set(ORDER) or kept.get("rules") != rules()
+    return (set(kept.get("targets", {})) != set(ORDER) or kept.get("rules") != rules()
+            or sorted(kept.get("events") or []) != sorted(events))
 
 
 def live_ok(record):
@@ -188,7 +197,9 @@ def close_of(row):
 PERCENT = ("chg1", "chg5", "chg20", "atr_pct")
 
 
-def load(path):
+def load(path, filings=None, market=None):
+    """The rows, with the news numbers of the stores given (learner/events.py); a number with no value on the
+    latest session is left out, so tonight's names never meet a blank the learning seldom saw."""
     d = pd.read_csv(path, dtype={"symbol": str, "market": str})
     for c in PERCENT:
         if c in d.columns:
@@ -205,7 +216,26 @@ def load(path):
         col = (mask >> bit) & 1
         if col.any():
             d[f"c{bit}"] = col.astype(np.int8)
+    if filings is not None or market is not None:
+        cols = ev.columns(d, filings, market)
+        latest = (d.day == d.day.max()).to_numpy()
+        for c in cols.columns:
+            if cols[c][latest].notna().any():
+                d[c] = cols[c].astype(np.float32)
+            else:
+                print(f"{c}: no value on the latest session, left out", flush=True)
     return prepare_outcomes(d)
+
+
+def events_in(d):
+    """The news numbers the rows carry."""
+    return [c for c in sg.EVENT_CODES if c in d.columns]
+
+
+def searchable(checked):
+    """The news numbers the jump check could search in two windows or more: the ones tonight's search may use."""
+    counts = collections.Counter(c for w in (checked or {}).get("windows", []) for c in w.get("events", []))
+    return [c for c in sg.EVENT_CODES if counts[c] >= 2]
 
 
 def prepare_outcomes(d):
@@ -258,7 +288,8 @@ def buckets_of(named, target):
 def check(d, tid, feats, log=print, fit_with=None):
     """The target's rule judged on [WINDOWS] three-month windows, each learned only from what came before it. A signs
     rule learns from the base signs' shares only, names each window by the signs searched for before it, and also
-    judges the base signs alone ("pool") and the learning's first 10 an evening ("top10")."""
+    judges the base signs alone ("pool") and the learning's first 10 an evening ("top10"); each window keeps the
+    news numbers its search could use ("events")."""
     fit_with = fit_with or fit
     _, _, target, ahead, rule = TARGETS[tid]
     k = with_outcome(d, tid)
@@ -275,7 +306,7 @@ def check(d, tid, feats, log=print, fit_with=None):
         added = []
         if rule.signs:
             train = train[sg.holds(train, sg.BASE)]
-            added = sg.search(train, target)["added"]
+            added = sg.search(train, target, sg.CODES + events_in(d))["added"]
         chance = fit_with(train, feats, target)
         test = test.assign(p=chance(test))
         tested.append(test)
@@ -285,6 +316,7 @@ def check(d, tid, feats, log=print, fit_with=None):
         windows.append({"from": iso(days[start]), "to": iso(days[end - 1]), **(o or {"named": 0})})
         if rule.signs:
             windows[-1]["signs"] = added
+            windows[-1]["events"] = [c for c in events_in(d) if sg.covers(train, c)]
             pools.append(name(test, rule))
             tops.append(names.groupby("day").head(10))
         log(f"  {tid} window {w + 1}: {windows[-1]}")
@@ -305,15 +337,16 @@ def check(d, tid, feats, log=print, fit_with=None):
     return out
 
 
-def live_signs(d, kept, session):
-    """The signs tonight's jump5 names are by: searched over every close whose outcome is known, each kept from
-    the last search with its date; with the common lists and the best sign that did not hold."""
+def live_signs(d, kept, session, codes=None):
+    """The signs tonight's jump5 names are by: searched over every close whose outcome is known, among [codes],
+    each kept from the last search with its date; with the common lists (news numbers among them) and the best sign
+    that did not hold."""
     tid = "jump5"
     k = with_outcome(d, tid)
-    found = sg.search(k[sg.holds(k, sg.BASE)], TARGETS[tid][2])
+    found = sg.search(k[sg.holds(k, sg.BASE)], TARGETS[tid][2], codes or sg.CODES)
     known = k[~k.locked.astype(bool)]
     return {"made": session, "added": sg.keep_since(found["added"], (kept or {}).get("added"), session),
-            "tried": found["tried"], "common": sg.common(known, known.best)}
+            "tried": found["tried"], "common": sg.common(known, known.best, codes=sg.CODES + events_in(d))}
 
 
 def picks(d, tid, feats, checked, added=()):
@@ -403,6 +436,16 @@ def read_json(path, default):
         return default
 
 
+def read_gz(path):
+    """A gzipped JSON store; None when it is missing or broken (the rows then go without its numbers)."""
+    try:
+        with gzip.open(path, "rt", encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        print(f"{path}: not read, its numbers are left out", flush=True)
+        return None
+
+
 def write_json(path, value):
     with open(path + ".tmp", "w") as f:
         json.dump(value, f, ensure_ascii=False, separators=(",", ":"))
@@ -441,16 +484,22 @@ def main():
     a.add_argument("--out", default="sambhavna.json")
     a.add_argument("--check-file", default="sambhavna-check.json")
     a.add_argument("--record-file", default="sambhavna-record.json")
+    a.add_argument("--filings", help="sambhavna-filings.json.gz (learner/events_fetch.py)")
+    a.add_argument("--market", help="sambhavna-market.json.gz (learner/events_fetch.py)")
     args = a.parse_args()
 
-    d = load(args.rows)
+    filings = read_gz(args.filings) if args.filings else None
+    market = read_gz(args.market) if args.market else None
+    d = load(args.rows, filings, ev.unpack_market(market) if market else None)
+    events = events_in(d)
+    print(f"news numbers: {events}", flush=True)
     feats = features(d)
     latest = int(d.day.max())
     session = iso(latest)
     print(f"{len(d):,} closes of {d.symbol.nunique():,} shares, latest session {session}", flush=True)
 
     kept = read_json(args.check_file, {})
-    if check_due(kept, session, args.check):
+    if check_due(kept, session, args.check, events):
         targets = {}
         for tid in ORDER:
             try:
@@ -459,11 +508,11 @@ def main():
                 print(f"check of {tid} failed: {e!r}", flush=True)
                 targets[tid] = None
         try:
-            found = live_signs(d, kept.get("signs"), session)
+            found = live_signs(d, kept.get("signs"), session, sg.CODES + searchable(targets.get("jump5")))
         except Exception as e:  # the jump target is then named by its base signs alone
             print(f"sign search failed: {e!r}", flush=True)
             found = None
-        kept = {"made": session, "rules": rules(), "targets": targets, "signs": found}
+        kept = {"made": session, "rules": rules(), "events": events, "targets": targets, "signs": found}
         write_json(args.check_file, kept)
     checks = kept["targets"]
     found = kept.get("signs") or {"added": [], "tried": None, "common": {}}
