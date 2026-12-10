@@ -13,16 +13,19 @@
 
     <!-- The targets: a tab's name, the card's "in" and what the tab means -->
     <string name="sambhavna_tab_spike1" formatted="false">8% jump tomorrow</string>
+    <string name="sambhavna_tab_jump5" formatted="false">5% jump tomorrow</string>
     <string name="sambhavna_tab_spike5" formatted="false">8% in 5 days</string>
     <string name="sambhavna_tab_day" formatted="false">1% intraday</string>
     <string name="sambhavna_tab_swing" formatted="false">5% in 4 weeks</string>
     <string name="sambhavna_tab_month" formatted="false">20% in 6 months</string>
     <string name="sambhavna_in_spike1">the same day</string>
+    <string name="sambhavna_in_jump5">the same day</string>
     <string name="sambhavna_in_spike5">within 5 trading days</string>
     <string name="sambhavna_in_day">the same day</string>
     <string name="sambhavna_in_swing">within 4 weeks (20 trading days)</string>
     <string name="sambhavna_in_month">within 6 months (125 trading days)</string>
     <string name="sambhavna_body_spike1" formatted="false">Buy at the next day\'s open and sell 8% above the open the same day; if it does not get there, sell by 3:15.</string>
+    <string name="sambhavna_body_jump5" formatted="false">These are all the shares carrying every sign listed below. Buy at the next day\'s open and sell 5% above the open the same day; if it does not get there, sell by 3:15. Note: of such shares only about 1 in 4 or 5 touches 5%, and more than half close at a loss. This list is for sifting: the names at the top are the surer ones by the learning, and every week the learning tests new signs to make the list shorter.</string>
     <string name="sambhavna_body_spike5" formatted="false">Buy at the next day\'s open; sell 8% above the open within 5 trading days, or on the 5th day if it does not get there.</string>
     <string name="sambhavna_body_day" formatted="false">Intraday: buy at the next day\'s open and at once place a sell order 1% above the open; if 1% does not come that day, sell by 3:15. Note: the ones that miss 1% often lose much more than 1%; see the average trade in the check below.</string>
     <string name="sambhavna_body_swing" formatted="false">Buy at the next day\'s open; sell 5% above the open within 20 trading days, or on the 20th day if it does not get there.</string>
@@ -33,6 +36,53 @@
     <string name="sambhavna_held_check">⚠ This target did not pass its check: of %1$d names only %2$s reached it and %3$s closed at a loss (passing takes at least 60%% reaching it and at most 20%% at a loss). Its names are on this tab alone, not on the list, the detail or the notice.</string>
     <string name="sambhavna_held_live">⚠ This target\'s recent live names fell below the bar: in the last %1$d days, of %2$d names %3$s reached it and %4$s closed at a loss. Its names are on this tab alone, not on the list, the detail or the notice.</string>
 
+    <!-- कल 5% उछाल: the signs every name carries, the pool against the top 10, what the risers had in common -->
+    <string name="sambhavna_jump_pool">Every share with the four base signs: %1$s names in the check (about %2$s a day), %3$s touched 5%%, %4$s closed at a loss.</string>
+    <string name="sambhavna_jump_top10">The learning\'s top 10 each day: %1$s touched 5%%, %2$s closed at a loss.</string>
+    <string name="sambhavna_jump_none">No share carried every sign this evening, so there are no names.</string>
+    <string name="sambhavna_signs_title">Every name today carries all these signs:</string>
+    <string name="sambhavna_sign_line">• %1$s: %2$s</string>
+    <string name="sambhavna_sign_added">• %1$s: %2$s (added by the learning on %3$s)</string>
+    <string name="sambhavna_signs_unknown">+ %1$d more signs this version of the app cannot write; update the app.</string>
+    <string name="sambhavna_signs_none_added">The learning has added no new sign yet: nothing it tested held on the sessions it had not seen.</string>
+    <string name="sambhavna_signs_tried">The closest, which did not hold:</string>
+    <string name="sambhavna_op_at_least">at least %1$s</string>
+    <string name="sambhavna_op_at_most">at most %1$s</string>
+    <string name="sambhavna_unit_times">%1$s times</string>
+    <string name="sambhavna_unit_days">%1$s days</string>
+    <string name="sambhavna_unit_fold">%1$s×</string>
+    <string name="sambhavna_unit_crore">₹%1$s crore</string>
+    <string name="sambhavna_sign_no_spike">none</string>
+    <string name="sambhavna_common_title">What the shares that rose from the next open had in common the day before (the last 5 years, every share):</string>
+    <string name="sambhavna_common_rise">Rose at least %1$d%%:</string>
+    <string name="sambhavna_common_line">• %1$s: these %2$s, the rest %3$s</string>
+    <string name="sambhavna_card_numbered">%1$d. %2$s</string>
+    <string name="sambhavna_sign_chg1">change that day</string>
+    <string name="sambhavna_sign_chg5">5-day change</string>
+    <string name="sambhavna_sign_chg20">20-day change</string>
+    <string name="sambhavna_sign_chg60">60-day change</string>
+    <string name="sambhavna_sign_gap">gap at that day\'s open</string>
+    <string name="sambhavna_sign_body">open to close that day</string>
+    <string name="sambhavna_sign_upper_wick">fall back from the high (upper wick)</string>
+    <string name="sambhavna_sign_day_pos" formatted="false">close within the day\'s range (0% low, 100% high)</string>
+    <string name="sambhavna_sign_range">high-to-low range that day</string>
+    <string name="sambhavna_sign_vol1_50">that day\'s volume against its 50-day average</string>
+    <string name="sambhavna_sign_vol5_50">5-day volume against its 50-day average</string>
+    <string name="sambhavna_sign_spikes60" formatted="false">jumps of over 8% in 60 days</string>
+    <string name="sambhavna_sign_since_spike" formatted="false">days since the last 8% jump</string>
+    <string name="sambhavna_sign_max_up20">biggest one-day gain in 20 days</string>
+    <string name="sambhavna_sign_up_streak">days closed up in a row</string>
+    <string name="sambhavna_sign_vs_low10">above its 10-day low</string>
+    <string name="sambhavna_sign_high_close_20">from its 20-day high</string>
+    <string name="sambhavna_sign_vs_sma20">against its 20-day average</string>
+    <string name="sambhavna_sign_vs_sma50">against its 50-day average</string>
+    <string name="sambhavna_sign_rsi">RSI (14 days)</string>
+    <string name="sambhavna_sign_atr_pct">average daily swing (ATR)</string>
+    <string name="sambhavna_sign_turnover_cr">average daily turnover</string>
+    <string name="sambhavna_sign_score">the app\'s score</string>
+    <string name="sambhavna_sign_mkt_chg1">the market\'s middle change that day</string>
+    <string name="sambhavna_sign_mkt_up">share of the market that rose that day</string>
+
     <!-- A named share's card -->
     <string name="sambhavna_card_title">%1$s · ₹%2$s · chance %3$s</string>
     <string name="sambhavna_card_target">Target ≈ ₹%1$s (+%2$s on the open) · %3$s</string>
@@ -41,6 +91,7 @@
     <string name="sambhavna_card_past">Of %1$s like it before, %2$s got there</string>
     <string name="sambhavna_why_spikes60">%1$d jumps of over 8%% in 60 days</string>
     <string name="sambhavna_why_since_spike">last 8%% jump %1$d days ago</string>
+    <string name="sambhavna_why_spike_today" formatted="false">last 8% jump that very day</string>
     <string name="sambhavna_why_range">daily range %1$s</string>
     <string name="sambhavna_why_vol5_50">5-day volume %1$s× its 50-day average</string>
     <string name="sambhavna_why_chg5">%1$s in 5 days</string>

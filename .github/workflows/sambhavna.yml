@@ -1,7 +1,8 @@
 name: Sambhavna
 # 🎯 संभावना every market evening: learner/SambhavnaRows.kt reads five years of daily candles of every share the app
 # scans and scores each close with the app's own code; learner/sambhavna.py learns from them what came before a rise,
-# names the shares likely to rise next for each target that passes its check, and keeps the track record.
+# names the shares likely to rise next for each target (the jump target by its signs, learner/signs.py), and keeps
+# the track record.
 # sambhavna.json (what the app reads), sambhavna-check.json and sambhavna-record.json live in the cr360-data
 # pre-release next to setups.json and are replaced on each run, so there is always one copy.
 # The check (each target's rule judged on four three-month windows the learning never saw) runs on Saturday mornings,
@@ -45,7 +46,9 @@ jobs:
       - name: Python packages
         run: pip install --quiet pandas numpy scikit-learn
       - name: The learner's tests
-        run: python -I learner/test_sambhavna.py
+        run: |
+          python -I learner/test_sambhavna.py
+          python -I learner/test_signs.py
       - name: Kotlin compiler and org.json
         run: |
           curl -sSL -o kotlinc.zip https://github.com/JetBrains/kotlin/releases/download/v2.0.21/kotlin-compiler-2.0.21.zip

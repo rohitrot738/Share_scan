@@ -22,8 +22,9 @@ import kotlinx.coroutines.withContext
  * ([SambhavnaBook.tabs]), each with what the target means, how its check went, a card per named share (the chance,
  * the target, how the rest did, why, how many like it got there) and the target's track record at the bottom. A
  * target that failed its check or record ([SambhavnaBook.Target.held]) has its tab marked ⚠ and a warning on top, and
- * the sheet opens on one that passed. A tab with no names says "आज कोई पक्का share नहीं". A fresh file is fetched as
- * the sheet opens when one is due.
+ * the sheet opens on one that passed. A tab with no names says "आज कोई पक्का share नहीं". The कल 5% उछाल tab also
+ * shows its signs, how all shares with its base signs did against the learning's top 10, and what the risers had in
+ * common, above its numbered names. A fresh file is fetched as the sheet opens when one is due.
  */
 class SambhavnaSheet(
     private val activity: AppCompatActivity,
@@ -83,11 +84,17 @@ class SambhavnaSheet(
                     top = 6,
                 )
             }
+            target.signs?.let {
+                addSigns(target, it)
+                addCommon(it)
+            }
             if (target.picks.isEmpty()) {
                 text(activity.getString(R.string.sambhavna_none), R.color.text_primary, 15f, top = 16)
-                text(activity.getString(R.string.sambhavna_none_body), R.color.text_secondary, 12.5f, top = 4)
+                val why = if (target.signs != null) R.string.sambhavna_jump_none else R.string.sambhavna_none_body
+                text(activity.getString(why), R.color.text_secondary, 12.5f, top = 4)
             }
-            target.picks.forEach { addCard(target, it) }
+            val numbered = target.signs != null
+            target.picks.forEachIndexed { i, pick -> addCard(target, pick, if (numbered) i + 1 else null) }
             addRecord(target)
         }
         val unchecked = book.unchecked
@@ -130,9 +137,51 @@ class SambhavnaSheet(
         text(warning, R.color.bear, 13f, top = 12)
     }
 
-    private fun addCard(target: SambhavnaBook.Target, pick: SambhavnaBook.Pick) {
+    /**
+     * The jump tab's signs: how every share with the four base signs did in the check against the learning's top 10 a
+     * day, the signs tonight's names all carry, and what the weekly learning added (or the best it tried that did not
+     * hold on unseen sessions).
+     */
+    private fun addSigns(target: SambhavnaBook.Target, signs: SambhavnaBook.Signs) {
+        val evenings = target.check?.evenings
+        target.pool?.let { p ->
+            val perDay = evenings?.takeIf { it > 0 }?.let { Math.round(p.named.toDouble() / it).toString() } ?: "—"
+            text(
+                activity.getString(R.string.sambhavna_jump_pool, StockFormat.count(p.named), perDay, SambhavnaText.pct(p.hit), SambhavnaText.pct(p.lost)),
+                R.color.text_secondary,
+                12.5f,
+                top = 6,
+            )
+        }
+        target.top10?.let { t ->
+            text(activity.getString(R.string.sambhavna_jump_top10, SambhavnaText.pct(t.hit), SambhavnaText.pct(t.lost)), R.color.text_secondary, 12.5f, top = 4)
+        }
+        text(activity.getString(R.string.sambhavna_signs_title), R.color.text_primary, 14f, top = 14)
+        val lines = signs.base.mapNotNull { SambhavnaText.sign(activity, it, withDay = false) } + signs.added.mapNotNull { SambhavnaText.sign(activity, it) }
+        text(lines.joinToString("\n"), R.color.text_primary, 13f, top = 4)
+        if (signs.unknown > 0) text(activity.getString(R.string.sambhavna_signs_unknown, signs.unknown), R.color.text_secondary, 12f, top = 2)
+        if (signs.added.isEmpty()) {
+            val tried = signs.tried?.let { SambhavnaText.sign(activity, it, withDay = false) }
+            val none = activity.getString(R.string.sambhavna_signs_none_added)
+            text(if (tried != null) none + "\n" + activity.getString(R.string.sambhavna_signs_tried) + "\n" + tried else none, R.color.text_secondary, 12f, top = 4)
+        }
+    }
+
+    /** What the shares that rose 2, 3 and 5% the next day had in common before it, against the rest. */
+    private fun addCommon(signs: SambhavnaBook.Signs) {
+        val parts = signs.common.mapNotNull { (rise, rows) ->
+            val lines = rows.take(COMMON_LINES).mapNotNull { SambhavnaText.common(activity, it) }
+            if (lines.isEmpty()) null else (listOf(activity.getString(R.string.sambhavna_common_rise, rise)) + lines).joinToString("\n")
+        }
+        if (parts.isEmpty()) return
+        text(activity.getString(R.string.sambhavna_common_title), R.color.text_primary, 14f, top = 18)
+        text(parts.joinToString("\n\n"), R.color.text_secondary, 12.5f, top = 4)
+    }
+
+    private fun addCard(target: SambhavnaBook.Target, pick: SambhavnaBook.Pick, number: Int? = null) {
         val card = ItemHelpBinding.inflate(activity.layoutInflater, ui.listItems, true)
-        card.helpTitle.text = activity.getString(R.string.sambhavna_card_title, pick.symbol, StockFormat.price(pick.close), SambhavnaText.pct(pick.pastHit))
+        val title = activity.getString(R.string.sambhavna_card_title, pick.symbol, StockFormat.price(pick.close), SambhavnaText.pct(pick.pastHit))
+        card.helpTitle.text = number?.let { activity.getString(R.string.sambhavna_card_numbered, it, title) } ?: title
         card.helpTitle.setTextColor(ContextCompat.getColor(activity, if (target.held) R.color.warn else R.color.bull))
         val gain = SambhavnaText.pct(target.gain)
         val lines = listOfNotNull(
@@ -170,6 +219,11 @@ class SambhavnaSheet(
         r.pending?.takeIf { it > 0 }?.let {
             text(activity.getString(R.string.sambhavna_record_pending, it), R.color.text_secondary, 12f, top = 2)
         }
+    }
+
+    private companion object {
+        /** Of each rise's list, the codes shown, most telling first. */
+        const val COMMON_LINES = 3
     }
 
     private fun text(value: String, colour: Int, size: Float, top: Int = 10): TextView {

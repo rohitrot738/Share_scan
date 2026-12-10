@@ -29,6 +29,7 @@ class SambhavnaBook(
     /** The targets, in the order the screen shows them (jumps first, as the approved screen has them). */
     enum class Kind(val id: String) {
         SPIKE1("spike1"),
+        JUMP5("jump5"),
         SPIKE5("spike5"),
         DAY("day"),
         SWING("swing"),
@@ -74,6 +75,25 @@ class SambhavnaBook(
         val why: List<Reason>,
     )
 
+    /** A sign the jump target's names carry: [code] at least, or at most, [value]; [since] the learning added it. */
+    data class Sign(val code: String, val atLeast: Boolean, val value: Double, val since: LocalDate?)
+
+    /** Of the closes followed by a rise: [code]'s middle value among them, and among the rest. */
+    data class Common(val code: String, val risers: Double, val rest: Double)
+
+    data class Signs(
+        /** The four signs every name carries. */
+        val base: List<Sign>,
+        /** The signs the weekly learning added, each judged on sessions it had not seen. */
+        val added: List<Sign>,
+        /** The learning's best sign that did not hold on those sessions; null when none was tried. */
+        val tried: Sign?,
+        /** By the rise ("2" for 2%+), what the risers had in common, most telling first. */
+        val common: Map<Int, List<Common>>,
+        /** Signs this app cannot say: they still narrow the names. */
+        val unknown: Int,
+    )
+
     data class Target(
         val kind: Kind,
         /** The gain over the next open, e.g. 0.05. */
@@ -85,6 +105,10 @@ class SambhavnaBook(
         val check: Figures?,
         val record: Figures?,
         val picks: List<Pick>,
+        /** The jump target's: how every share with the base signs did in the check, and the learning's top 10 a day. */
+        val pool: Figures? = null,
+        val top10: Figures? = null,
+        val signs: Signs? = null,
     ) {
         val shown: Boolean get() = hidden == null && check != null
 
@@ -148,7 +172,48 @@ class SambhavnaBook(
                 check = o.optJSONObject("check")?.let(::figures),
                 record = o.optJSONObject("record")?.let(::figures),
                 picks = o.optJSONArray("picks")?.objects()?.map(::pick).orEmpty(),
+                pool = o.optJSONObject("pool")?.let(::figures),
+                top10 = o.optJSONObject("top10")?.let(::figures),
+                signs = o.optJSONObject("signs")?.let { runCatching { signs(it) }.getOrNull() },
             )
+        }
+
+        private fun signs(o: JSONObject): Signs {
+            val base = o.optJSONArray("base")?.arrays().orEmpty()
+            val added = o.optJSONArray("added")?.arrays().orEmpty()
+            val known = (base + added).map(::sign)
+            val common = o.optJSONObject("common")?.let { c ->
+                c.keys().asSequence().mapNotNull { key -> key.toIntOrNull()?.let { it to c.getJSONArray(key) } }.sortedBy { it.first }
+                    .associate { (rise, rows) ->
+                        rise to rows.arrays().mapNotNull { r ->
+                            val code = r.optString(0)
+                            val risers = r.optDouble(1)
+                            val rest = r.optDouble(2)
+                            if (code in SambhavnaSigns.KNOWN && risers.isFinite() && rest.isFinite()) Common(code, risers, rest) else null
+                        }
+                    }
+            }.orEmpty()
+            return Signs(
+                base = base.mapNotNull(::sign),
+                added = added.mapNotNull(::sign),
+                tried = o.optJSONArray("tried")?.let(::sign),
+                common = common,
+                unknown = known.count { it == null },
+            )
+        }
+
+        /** [code, ">=" or "<=", value, the day it came in]; null for a code or comparison the app does not know. */
+        private fun sign(a: JSONArray): Sign? {
+            val code = a.optString(0)
+            val atLeast = when (a.optString(1)) {
+                ">=" -> true
+                "<=" -> false
+                else -> return null
+            }
+            val value = a.optDouble(2)
+            if (code !in SambhavnaSigns.KNOWN || !value.isFinite()) return null
+            val since = if (a.length() > 3) runCatching { LocalDate.parse(a.getString(3)) }.getOrNull() else null
+            return Sign(code, atLeast, value, since)
         }
 
         private fun figures(o: JSONObject) = Figures(
@@ -186,6 +251,8 @@ class SambhavnaBook(
         }
 
         private fun JSONArray.objects(): List<JSONObject> = (0 until length()).mapNotNull { optJSONObject(it) }
+
+        private fun JSONArray.arrays(): List<JSONArray> = (0 until length()).mapNotNull { optJSONArray(it) }
 
         private fun JSONObject.text(key: String): String? = if (isNull(key)) null else optString(key).takeIf { it.isNotEmpty() }
 

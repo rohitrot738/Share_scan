@@ -2,6 +2,7 @@
 import math
 import os
 import sys
+import tempfile
 import unittest
 
 import numpy as np
@@ -9,6 +10,7 @@ import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sambhavna as s  # noqa: E402
+import signs as sg  # noqa: E402
 
 
 def frame(rows):
@@ -224,6 +226,104 @@ class Evening(unittest.TestCase):
         # Each name goes into the track record, so a held target's live figures keep counting.
         self.assertEqual(sorted(e["target"] for e in record), ["day", "spike1"])
         self.assertNotIn("buckets", by["day"]["check"])
+
+
+BASE_ROW = {"spikes60": 3, "since_spike": 2, "vol1_50": 1.5, "range": 0.06, "chg5": 0.1}
+
+
+class Jump(unittest.TestCase):
+    def test_a_signs_rule_names_every_share_carrying_the_signs_surest_first(self):
+        d = frame([
+            {"day": 1, "symbol": "A", "p": 0.2, **BASE_ROW},
+            {"day": 1, "symbol": "B", "p": 0.4, **BASE_ROW},
+            {"day": 1, "symbol": "C", "p": 0.9, **{**BASE_ROW, "spikes60": 2}},  # lacks a base sign
+            {"day": 1, "symbol": "D", "p": 0.3, **{**BASE_ROW, "chg5": -0.1}},  # lacks the added sign
+            {"day": 1, "symbol": "F", "p": 0.1, **BASE_ROW},
+        ])
+        rule = s.TARGETS["jump5"][4]
+        self.assertEqual(list(s.name(d, rule, [["chg5", ">=", 0.0, "2026-12-05"]]).symbol), ["B", "A", "F"])
+        self.assertEqual(list(s.name(d, rule).symbol), ["B", "D", "A", "F"])
+
+    def test_the_jump_target(self):
+        best_of, end_of, target, sessions, rule = s.TARGETS["jump5"]
+        d = frame([{"n_o2h1": 0.06, "n_o2c1": 0.01}])
+        self.assertEqual((float(best_of(d)[0]), float(end_of(d)[0]), target, sessions), (0.06, 0.01, 0.05, 1))
+        self.assertTrue(rule.signs)
+        self.assertIn("jump5", s.ORDER)
+
+    def test_the_base_signs_are_part_of_the_rules(self):
+        before = s.rules()
+        old = [list(b) for b in sg.BASE]
+        sg.BASE[0] = ["spikes60", ">=", 4]
+        try:
+            self.assertNotEqual(s.rules(), before)
+        finally:
+            sg.BASE[:] = old
+
+    def test_the_jump_entry_carries_its_signs_pool_and_top10(self):
+        checks = {"jump5": {"named": 900, "hit": 0.2, "lost": 0.58, "passes": False, "windows": [], "buckets": [],
+                            "pool": {"named": 1200, "hit": 0.19, "lost": 0.58},
+                            "top10": {"named": 600, "hit": 0.24, "lost": 0.55}},
+                  "day": {"named": 400, "hit": 0.9, "lost": 0.1, "buckets": []}}
+        live = {"added": [["chg5", ">=", 0.02, "2026-12-12"]], "tried": ["rsi", "<=", 60],
+                "common": {"2": [["since_spike", 6.0, 30.0, -0.7]], "3": [], "5": []}}
+        out, _ = s.evening(["day", "jump5"], checks, [], "2026-12-12", [], lambda tid, c: [], signs=live)
+        day, jump = out
+        self.assertEqual(jump["hidden"], "check")
+        self.assertEqual(jump["top"], 0)
+        self.assertEqual(jump["pool"]["hit"], 0.19)
+        self.assertEqual(jump["top10"]["named"], 600)
+        self.assertNotIn("pool", jump["check"])
+        self.assertNotIn("top10", jump["check"])
+        self.assertEqual(jump["signs"], {"base": sg.BASE, **{k: live[k] for k in ("added", "tried", "common")}})
+        self.assertNotIn("signs", day)
+
+    def test_the_check_names_each_window_by_the_signs_found_before_it(self):
+        rng = np.random.default_rng(5)
+        days, per = 760, 12
+        n = days * per
+        d = pd.DataFrame({"day": np.repeat(np.arange(days), per), "symbol": np.tile([f"S{i}" for i in range(per)], days),
+                          **{k: np.full(n, v) for k, v in BASE_ROW.items()}})
+        d["chg5"] = rng.normal(0, 1, n)
+        d.loc[d.index % per == 0, "spikes60"] = 1  # one share a session never in the pool
+        hit = rng.random(n) < np.where(d.chg5 > 0.4, 0.45, 0.1)
+        d["n_o2h1"] = np.where(hit, 0.06, 0.01)
+        d["n_o2c1"] = np.where(hit, 0.03, -0.01)
+        d["n_open1"], d["n_high1"], d["n_low1"] = 0.0, 0.06, -0.02
+        d["locked"] = False
+        seen = []
+
+        def fit_with(train, feats, target):
+            seen.append(int(train.day.max()))
+            self.assertTrue(bool(s.sg.holds(train, sg.BASE).all()))  # learned on the pool only
+            return lambda rows: 1 / (1 + np.exp(-rows["chg5"].to_numpy()))
+
+        c = s.check(d, "jump5", ["chg5"], log=lambda *a: None, fit_with=fit_with)
+        self.assertEqual(len(c["windows"]), 4)
+        for w, last in zip(c["windows"], seen):
+            self.assertIn("signs", w)
+            self.assertLess(last, s.iso_day(w["from"]))  # learned only from before the window
+        self.assertEqual(c["windows"][0]["signs"][0][:2], ["chg5", ">="])
+        self.assertGreater(c["pool"]["named"], c["named"])  # the added sign narrowed the names
+        self.assertGreater(c["hit"], c["pool"]["hit"])
+        self.assertLessEqual(c["top10"]["named"], c["pool"]["named"])
+
+
+class Load(unittest.TestCase):
+    def test_changes_and_the_atr_are_read_as_fractions(self):
+        # The rows give the app's changes in percent (12.0 for 12%) and the ATR as a percent of the price; a card's
+        # reason and a sign read every change as a fraction.
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "rows.csv")
+            frame([{"symbol": "A", "market": "NSE", "day": 1, "chg1": 2.5, "chg5": 12.0, "chg20": -4.0, "atr_pct": 3.1,
+                    "range": 0.06, "mask": 0, "n_open1": 0.0, "n_high1": 0.01, "n_low1": -0.01}]).to_csv(path, index=False)
+            d = s.load(path)
+        self.assertAlmostEqual(float(d.chg1[0]), 0.025, places=6)
+        self.assertAlmostEqual(float(d.chg5[0]), 0.12, places=6)
+        self.assertAlmostEqual(float(d.chg20[0]), -0.04, places=6)
+        self.assertAlmostEqual(float(d.atr_pct[0]), 0.031, places=6)
+        self.assertAlmostEqual(float(d.range[0]), 0.06, places=6)
+        self.assertAlmostEqual(float(d.mkt_chg1[0]), 0.025, places=6)
 
 
 class Close(unittest.TestCase):
