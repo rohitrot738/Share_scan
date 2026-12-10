@@ -11,8 +11,10 @@ import java.util.Locale
 /**
  * 🎯 संभावना: the evening's file (learner/sambhavna.py, published by .github/workflows/sambhavna.yml): for each
  * target, its check (the rule judged on four three-month windows the learning never saw), its live track record, and
- * the shares named for the next session. Only targets whose check met the bar, and whose record has not fallen below
- * it, are [shown]. Free of Android types so it can be unit tested.
+ * the shares named for the next session. Every target whose check ran has a tab ([tabs]); those whose check met the
+ * bar, and whose record has not fallen below it, are [shown], and only their names reach the list, the detail and the
+ * evening's notice. The others are [Target.held]: a tab marked ⚠ and nothing more. Free of Android types so it can be
+ * unit tested.
  */
 class SambhavnaBook(
     /** The close the names were learned from; the names are for the session after it. */
@@ -85,12 +87,22 @@ class SambhavnaBook(
         val picks: List<Pick>,
     ) {
         val shown: Boolean get() = hidden == null && check != null
+
+        /** Has a tab but failed its check or its record: its names stay on that tab, marked ⚠. */
+        val held: Boolean get() = check != null && !shown
     }
 
-    val shown: List<Target> = targets.filter { it.shown }.sortedBy { it.kind.ordinal }
+    /** The targets with a tab, in the screen's order: every one whose check ran. */
+    val tabs: List<Target> = targets.filter { it.check != null }.sortedBy { it.kind.ordinal }
 
-    /** Targets the app knows that failed their check or record: the screen names them, without tabs. */
-    val held: List<Target> = targets.filter { !it.shown }.sortedBy { it.kind.ordinal }
+    /** The tabs whose names count: they reach the list, the detail and the evening's notice. */
+    val shown: List<Target> = tabs.filter { it.shown }
+
+    /** Targets the app knows whose check did not run: no tab; the screen names them. */
+    val unchecked: List<Target> = targets.filter { it.check == null }.sortedBy { it.kind.ordinal }
+
+    /** The tab the sheet opens on: the first that passed, else the first. */
+    val opening: Kind? get() = (shown.firstOrNull() ?: tabs.firstOrNull())?.kind
 
     /** Names across the shown targets. */
     val count: Int get() = shown.sumOf { it.picks.size }

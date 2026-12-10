@@ -7,9 +7,9 @@
     <string name="sambhavna_subtitle">%1$s के close से, अगले कारोबारी दिन के लिए · %2$s बने</string>
     <string name="sambhavna_loading">शाम के नाम देखे जा रहे हैं…</string>
     <string name="sambhavna_no_file">अभी नाम नहीं मिले। हर कारोबारी शाम लगभग 7:30 बजे के बाद नए नाम आते हैं; internet जुड़ा हो तो थोड़ी देर बाद फिर खोलें।</string>
-    <string name="sambhavna_no_tabs">आज कोई लक्ष्य अपनी जाँच में खरा नहीं उतरा, इसलिए कोई नाम नहीं।</string>
+    <string name="sambhavna_no_tabs">आज किसी लक्ष्य की जाँच नहीं हो पाई, इसलिए कोई नाम नहीं।</string>
     <string name="sambhavna_none">आज कोई पक्का share नहीं</string>
-    <string name="sambhavna_none_body">आज शाम किसी share की संभावना इतनी नहीं निकली जितनी जाँच में खरी उतरी थी। जगह भरने के लिए कमज़ोर नाम नहीं दिए जाते।</string>
+    <string name="sambhavna_none_body">आज शाम किसी share की संभावना इस tab के नियम की हद तक नहीं पहुँची। जगह भरने के लिए कमज़ोर नाम नहीं दिए जाते।</string>
 
     <!-- The targets: a tab's name, the card's "in" and what the tab means -->
     <string name="sambhavna_tab_spike1" formatted="false">कल 8% उछाल</string>
@@ -28,8 +28,10 @@
     <string name="sambhavna_body_swing" formatted="false">अगले दिन खुलते ही खरीदें; 20 कारोबारी दिनों में खुलने के भाव से 5% ऊपर बेचें, न पहुँचे तो 20वें दिन बेच दें।</string>
     <string name="sambhavna_body_month" formatted="false">अगले दिन खुलते ही खरीदें; 125 कारोबारी दिनों में खुलने के भाव से 20% ऊपर बेचें, न पहुँचे तो उस दिन बेच दें।</string>
     <string name="sambhavna_check">जाँच: पिछले 2 साल के 4 दौर, जो सीखने ने पहले कभी नहीं देखे थे। %1$d नाम में से %2$s लक्ष्य तक पहुँचे, %3$s नुकसान में बंद हुए। कोई भी share चुनते तो %4$s पहुँचते। एक सौदे का औसत नतीजा: %5$s।</string>
-    <string name="sambhavna_held">इनका tab नहीं, क्योंकि ये अपनी जाँच में खरे नहीं उतरे: %1$s</string>
-    <string name="sambhavna_held_record">इनके हाल के नाम पैमाने से नीचे गए, इसलिए अभी रोके गए हैं: %1$s</string>
+    <string name="sambhavna_held">इनकी जाँच इस बार नहीं हो पाई, इसलिए इनका tab नहीं: %1$s</string>
+    <string name="sambhavna_tab_held">⚠ %1$s</string>
+    <string name="sambhavna_held_check">⚠ यह लक्ष्य अपनी जाँच में खरा नहीं उतरा: %1$d नाम में से सिर्फ़ %2$s लक्ष्य तक पहुँचे और %3$s नुकसान में बंद हुए (पास होने के लिए कम से कम 60%% का पहुँचना और 20%% या कम का नुकसान चाहिए)। इसके नाम सिर्फ़ इसी tab में हैं; list, detail और सूचना में नहीं आते।</string>
+    <string name="sambhavna_held_live">⚠ इस लक्ष्य के हाल के असली नाम पैमाने से नीचे गए: पिछले %1$d दिन में %2$d नाम में से %3$s पहुँचे और %4$s नुकसान में बंद हुए। इसके नाम सिर्फ़ इसी tab में हैं; list, detail और सूचना में नहीं आते।</string>
 
     <!-- A named share's card -->
     <string name="sambhavna_card_title">%1$s · ₹%2$s · चांस %3$s</string>
@@ -51,7 +53,7 @@
     <string name="sambhavna_record_locked">%1$s नाम upper circuit में बंद रहने से खरीदे ही नहीं जा सके</string>
     <string name="sambhavna_record_pending">%1$d नाम के दिन अभी पूरे नहीं हुए</string>
     <string name="sambhavna_record_empty">पिछले %1$d दिन का हिसाब अभी बन रहा है: पहले नामों के दिन पूरे होते ही यहाँ दिखेगा।</string>
-    <string name="sambhavna_caution">ये नाम पिछले 5 साल के भाव से सीखी संभावना हैं, गारंटी नहीं। जाँच में भी हर 5 में से लगभग 1 नाम नुकसान में बंद हुआ। उतना ही पैसा लगाएँ जितना खो सकें और stop-loss अपने हिसाब से रखें। Upper circuit में अटका share सुबह खरीदा नहीं जा सकता। यह सलाह नहीं, सिर्फ़ data है।</string>
+    <string name="sambhavna_caution">ये नाम पिछले 5 साल के भाव से सीखी संभावना हैं, गारंटी नहीं। जाँच में पास tab के भी लगभग हर 5 में से 1 नाम नुकसान में बंद हुआ, और ⚠ वाले tab में इससे कहीं ज़्यादा। उतना ही पैसा लगाएँ जितना खो सकें और stop-loss अपने हिसाब से रखें। Upper circuit में अटका share सुबह खरीदा नहीं जा सकता। यह सलाह नहीं, सिर्फ़ data है।</string>
 
     <!-- The list card's and the detail's mark -->
     <string name="sambhavna_mark">🎯 %1$s · %2$s</string>

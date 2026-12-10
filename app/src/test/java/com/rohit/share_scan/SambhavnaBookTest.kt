@@ -60,7 +60,48 @@ class SambhavnaBookTest {
         // The screen's order: the jumps first, then आज, 4 हफ़्ते, 6 महीने; 6 महीने failed its check.
         assertEquals(listOf(Kind.DAY, Kind.SWING), book.shown.map { it.kind })
         assertFalse(book.targets.first { it.kind == Kind.MONTH }.shown)
-        assertEquals(listOf(Kind.MONTH), book.held.map { it.kind })
+        assertTrue(book.targets.first { it.kind == Kind.MONTH }.held)
+    }
+
+    /** 4 हफ़्ते 5% passed; कल 8% उछाल failed its check but named a share; 6 महीने 20%'s check did not run. */
+    private val heldSample = """
+        {"version":1,"session":"2026-12-09","targets":[
+         {"id":"swing","target":0.05,"sessions":20,"top":3,"floor":0.8,"hidden":null,
+          "check":{"named":523,"hit":0.79,"lost":0.195},"record":null,
+          "picks":[{"symbol":"PASS","market":"NSE","close":10.0,"chance":0.82,"past":{"named":523,"hit":0.79},"why":[]}]},
+         {"id":"spike1","target":0.08,"sessions":1,"top":1,"floor":0.0,"hidden":"check",
+          "check":{"named":252,"hit":0.262,"lost":0.544},"record":null,
+          "picks":[{"symbol":"JUMP","market":"NSE","close":20.0,"chance":0.31,"past":{"named":252,"hit":0.262},"why":[]}]},
+         {"id":"month","target":0.2,"sessions":125,"top":1,"floor":0.0,"hidden":"check","check":null,"record":null,"picks":[]}
+        ]}
+    """.trimIndent()
+
+    @Test
+    fun everyCheckedTargetHasATabInTheScreensOrder() {
+        val book = SambhavnaBook.parse(heldSample)
+        // The jumps first: कल 8% उछाल's tab comes before 4 हफ़्ते 5% though it failed; 6 महीने 20% had no check.
+        assertEquals(listOf(Kind.SPIKE1, Kind.SWING), book.tabs.map { it.kind })
+        assertTrue(book.tabs[0].held)
+        assertFalse(book.tabs[1].held)
+        assertEquals(listOf(Kind.MONTH), book.unchecked.map { it.kind })
+        assertFalse(book.unchecked[0].held)
+    }
+
+    @Test
+    fun theSheetOpensOnATargetThatPassed() {
+        assertEquals(Kind.SWING, SambhavnaBook.parse(heldSample).opening)
+        // None passed: the first tab.
+        assertEquals(Kind.DAY, SambhavnaBook.parse(sample.replace("\"hidden\":null", "\"hidden\":\"check\"")).opening)
+        assertNull(SambhavnaBook.EMPTY.opening)
+    }
+
+    @Test
+    fun aHeldTargetsNamesStayOffTheListTheDetailAndTheNotice() {
+        val book = SambhavnaBook.parse(heldSample)
+        assertTrue(book.of("JUMP").isEmpty())
+        assertNull(book.best("JUMP"))
+        assertEquals(listOf("PASS"), book.symbols)
+        assertEquals(1, book.count)
     }
 
     @Test
