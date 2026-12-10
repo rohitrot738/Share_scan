@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The main screen's chip and the sheet (SambhavnaSheet) -->
+    <string name="mode_sambhavna">🎯 Likely risers</string>
+    <string name="sambhavna_title">🎯 Likely risers</string>
+    <string name="sambhavna_subtitle_tomorrow">For tomorrow · made at %1$s this evening</string>
+    <string name="sambhavna_subtitle">From the %1$s close, for the next trading day · made at %2$s</string>
+    <string name="sambhavna_loading">Looking for this evening\'s names…</string>
+    <string name="sambhavna_no_file">No names yet. New ones come after about 7:30 pm on each trading evening; with the internet on, open this again in a while.</string>
+    <string name="sambhavna_no_tabs">No target passed its check today, so there are no names.</string>
+    <string name="sambhavna_none">No sure share today</string>
+    <string name="sambhavna_none_body">This evening no share\'s chance came up to what passed the check. Weak names are never given to fill the space.</string>
+
+    <!-- The targets: a tab's name, the card's "in" and what the tab means -->
+    <string name="sambhavna_tab_spike1" formatted="false">8% jump tomorrow</string>
+    <string name="sambhavna_tab_spike5" formatted="false">8% in 5 days</string>
+    <string name="sambhavna_tab_day" formatted="false">1% intraday</string>
+    <string name="sambhavna_tab_swing" formatted="false">5% in 4 weeks</string>
+    <string name="sambhavna_tab_month" formatted="false">20% in 6 months</string>
+    <string name="sambhavna_in_spike1">the same day</string>
+    <string name="sambhavna_in_spike5">within 5 trading days</string>
+    <string name="sambhavna_in_day">the same day</string>
+    <string name="sambhavna_in_swing">within 4 weeks (20 trading days)</string>
+    <string name="sambhavna_in_month">within 6 months (125 trading days)</string>
+    <string name="sambhavna_body_spike1" formatted="false">Buy at the next day\'s open and sell 8% above the open the same day; if it does not get there, sell by 3:15.</string>
+    <string name="sambhavna_body_spike5" formatted="false">Buy at the next day\'s open; sell 8% above the open within 5 trading days, or on the 5th day if it does not get there.</string>
+    <string name="sambhavna_body_day" formatted="false">Intraday: buy at the next day\'s open and at once place a sell order 1% above the open; if 1% does not come that day, sell by 3:15. Note: the ones that miss 1% often lose much more than 1%; see the average trade in the check below.</string>
+    <string name="sambhavna_body_swing" formatted="false">Buy at the next day\'s open; sell 5% above the open within 20 trading days, or on the 20th day if it does not get there.</string>
+    <string name="sambhavna_body_month" formatted="false">Buy at the next day\'s open; sell 20% above the open within 125 trading days, or on that day if it does not get there.</string>
+    <string name="sambhavna_check">Check: 4 periods of the past 2 years that the learning had never seen. Of %1$d names, %2$s reached the target and %3$s closed at a loss. Any share picked at random: %4$s reached it. The average trade: %5$s.</string>
+    <string name="sambhavna_held">No tab for these, as they did not pass their check: %1$s</string>
+    <string name="sambhavna_held_record">Held back, as their recent names fell below the bar: %1$s</string>
+
+    <!-- A named share's card -->
+    <string name="sambhavna_card_title">%1$s · ₹%2$s · chance %3$s</string>
+    <string name="sambhavna_card_target">Target ≈ ₹%1$s (+%2$s on the open) · %3$s</string>
+    <string name="sambhavna_card_rest">Closed up anyway when it fell short: %1$s</string>
+    <string name="sambhavna_card_why">Why: %1$s</string>
+    <string name="sambhavna_card_past">Of %1$s like it before, %2$s got there</string>
+    <string name="sambhavna_why_spikes60">%1$d jumps of over 8%% in 60 days</string>
+    <string name="sambhavna_why_since_spike">last 8%% jump %1$d days ago</string>
+    <string name="sambhavna_why_range">daily range %1$s</string>
+    <string name="sambhavna_why_vol5_50">5-day volume %1$s× its 50-day average</string>
+    <string name="sambhavna_why_chg5">%1$s in 5 days</string>
+    <string name="sambhavna_why_chg20">%1$s in 20 days</string>
+    <string name="sambhavna_why_trend">above its 20- and 50-day averages</string>
+    <string name="sambhavna_why_none">many small things together; none stands out</string>
+
+    <!-- The track record at the bottom -->
+    <string name="sambhavna_record">Last %1$d days: %2$d names · %3$d got there (%4$s) · %5$s at a loss</string>
+    <string name="sambhavna_record_locked">%1$s of names could not be bought, locked at the upper circuit</string>
+    <string name="sambhavna_record_pending">%1$d names still within their days</string>
+    <string name="sambhavna_record_empty">The record of the last %1$d days is being made: it shows here once the first names\' days are over.</string>
+    <string name="sambhavna_caution">These names are a chance learned from five years of prices, not a promise. Even in the check about 1 in 5 names closed at a loss. Put in only what you can lose, and keep a stop-loss of your own. A share stuck at its upper circuit cannot be bought in the morning. This is data, not advice.</string>
+
+    <!-- The list card's and the detail's mark -->
+    <string name="sambhavna_mark">🎯 %1$s · %2$s</string>
+    <string name="sambhavna_detail">🎯 Likely riser: %1$s · chance %2$s · target ≈ ₹%3$s %4$s</string>
+
+    <!-- The evening's notice -->
+    <string name="notify_channel_sambhavna">🎯 Likely risers</string>
+    <string name="sambhavna_notify_title_tomorrow">🎯 %1$d shares for tomorrow</string>
+    <string name="sambhavna_notify_title">🎯 %2$d shares for the day after %1$s</string>
+    <string name="settings_sambhavna_alerts">🎯 Likely risers alert</string>
+    <string name="settings_sambhavna_alerts_body">Every trading evening at about 8 pm: the shares named for the next day (no alert on an evening with none)</string>
+</resources>

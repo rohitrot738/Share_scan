@@ -78,7 +78,9 @@ class StockDetailSheet internal constructor(
     private val cr360: Cr360Book.Entry? = null,
     /** The evening's बड़े पैसे की चाल file ([BigMoneyBook]); its card says when the file or the stock is missing. */
     private val bigMoney: BigMoneyBook = BigMoneyBook.EMPTY,
-    /** The learned setups; once there are some, they take the place of the app's own setups and figures. */
+    /** The evening's 🎯 संभावना names ([SambhavnaBook]); a named share says so under its score. */
+    private val sambhavna: SambhavnaBook = SambhavnaBook.EMPTY,
+    /** The learned setups: they place the plan's stop and targets and give its record, without words of their own. */
     private val setups: SetupBook = SetupBook.EMPTY,
     /** Opens on the खबरें tab (from a 📰 mark or a news notification) rather than on जानकारी. */
     private val openOnNews: Boolean = false,
@@ -282,6 +284,9 @@ class StockDetailSheet internal constructor(
         ui.detailName.text = name
         bindPrice(null)
 
+        val named = SambhavnaText.detail(activity, sambhavna, stock.symbol)
+        ui.detailSambhavna.isVisible = named != null
+        named?.let { ui.detailSambhavna.text = it }
         ui.detailTier.setText(tierLabel)
         ui.detailTier.setTextColor(color(tierColor))
         ui.detailTier.backgroundTintList = ColorStateList.valueOf(color(tierContainer))
@@ -537,12 +542,11 @@ class StockDetailSheet internal constructor(
         val breakout = plan.entryKind == TradePlan.EntryKind.BREAKOUT
         trade.detailPlanRule.setText(if (breakout) R.string.detail_plan_rule_breakout else R.string.detail_plan_rule_market)
         val setup = BreakoutSetup.of(stock, plan)
-        bindLearnedPlan(plan)
-        if (setups.rules.isNotEmpty()) bindLearnedSetup() else bindSetup(setup)
-        bindRally(plan)
-        bindMistake()
-        // The quick target's record: today's learned figures for breakouts like this one, else the app's own.
+        // The quick target's record: today's learned figures for breakouts like this one, else the app's own. It is the
+        // app's own plan's record; under a learned stop or target it would mislead, so neither line gives it then.
         val (quickHits, quickHitsWide) = setups.quickHits(setup) ?: (setup.quickHits to setup.quickHitsWide)
+        val ownShape = plan.stopKind != TradePlan.StopKind.LEARNED && learnedPlan?.shape?.own != false
+        if (ownShape) bindSetup(setup, quickHits, quickHitsWide) else trade.detailPlanSetup.isVisible = false
 
         addLevel(
             plan,
@@ -587,8 +591,7 @@ class StockDetailSheet internal constructor(
             accent = R.color.bull,
             container = R.color.bull_container,
             onContainer = R.color.bull,
-            // The quick target's record is the app's own plan's; under a learned stop it would mislead.
-            time = if (plan.stopKind == TradePlan.StopKind.LEARNED || learnedPlan?.shape?.own == false) {
+            time = if (!ownShape) {
                 activity.getString(R.string.detail_plan_quick_time_learned, plan.quickSessions.first, plan.quickSessions.last)
             } else {
                 activity.getString(
@@ -627,16 +630,16 @@ class StockDetailSheet internal constructor(
         bindAlert()
     }
 
-    /** How breakouts like this one did: on volume, STRONG the day before, or still to come. */
-    private fun bindSetup(setup: BreakoutSetup.Kind) {
+    /** How breakouts like this one did ([quickHits] and [quickHitsWide]): on volume, STRONG the day before, or still to come. */
+    private fun bindSetup(setup: BreakoutSetup.Kind, quickHits: Int, quickHitsWide: Int) {
         val rvol = StockFormat.rvol(stock.rvol)
         val (text, tone) = when (setup) {
             BreakoutSetup.Kind.HIGH_PROBABILITY ->
-                activity.getString(R.string.detail_setup_high, rvol, setup.quickHits, setup.quickHitsWide) to R.color.bull
+                activity.getString(R.string.detail_setup_high, rvol, quickHits, quickHitsWide) to R.color.bull
             BreakoutSetup.Kind.VOLUME ->
-                activity.getString(R.string.detail_setup_volume, rvol, setup.quickHits, setup.quickHitsWide) to R.color.bull
+                activity.getString(R.string.detail_setup_volume, rvol, quickHits, quickHitsWide) to R.color.bull
             BreakoutSetup.Kind.LOW_VOLUME ->
-                activity.getString(R.string.detail_setup_low, rvol, setup.quickHits, setup.quickHitsWide) to R.color.warn
+                activity.getString(R.string.detail_setup_low, rvol, quickHits, quickHitsWide) to R.color.warn
             BreakoutSetup.Kind.WAITING -> activity.getString(
                 R.string.detail_setup_waiting,
                 BreakoutSetup.Kind.VOLUME.quickHits,
@@ -649,113 +652,8 @@ class StockDetailSheet internal constructor(
         trade.detailPlanSetup.setTextColor(color(tone))
     }
 
-    /**
-     * The best learned setup that holds for this stock today, with how often its plans reached Target 1 in time against
-     * every plan's rate; or, when none holds, that rate alone and the setups that do best.
-     */
-    private fun bindLearnedSetup() {
-        val learned = setups.best(stock.setupMask)
-        val market = SetupBook.percent(setups.holdout.takeIf { it.n > 0 } ?: setups.train)
-        val text = if (learned != null) {
-            val shown = setups.shown(learned)
-            activity.getString(
-                R.string.detail_setup_learned,
-                SetupLabels.describe(activity, learned.conditions),
-                shown.n,
-                SetupBook.percent(shown),
-                market,
-            )
-        } else {
-            activity.getString(
-                R.string.detail_setup_learned_none,
-                market,
-                setups.rules.take(2).joinToString(" • ") {
-                    activity.getString(R.string.detail_setup_learned_top, SetupLabels.describe(activity, it.conditions), SetupBook.percent(setups.shown(it)))
-                },
-            )
-        }
-        trade.detailPlanSetup.isVisible = true
-        trade.detailPlanSetup.text = text
-        trade.detailPlanSetup.setTextColor(color(if (learned != null) R.color.bull else R.color.text_secondary))
-    }
-
-    /**
-     * The stop, Target 1 and time the learner found did best for plans like this one ([plan] is drawn with them), with
-     * their record against the app's own plan; or, when the app's own did best, that it did.
-     */
-    private fun bindLearnedPlan(plan: TradePlan) {
-        val learned = learnedPlan
-        val own = setups.ownPlan
-        trade.detailPlanLearned.isVisible = learned != null
-        if (learned == null) return
-        val record = learned.all
-        trade.detailPlanLearned.text = if (learned.shape.own || own == null) {
-            activity.getString(R.string.detail_plan_learned_own, SetupBook.percent(record.stats), rs(record.averageR))
-        } else {
-            val stop = if (learned.shape.stopAtr > 0.0) {
-                activity.getString(R.string.detail_plan_learned_stop_atr, atrs(learned.shape.stopAtr))
-            } else {
-                activity.getString(R.string.detail_plan_learned_stop_own)
-            }
-            activity.getString(
-                R.string.detail_plan_learned,
-                stop,
-                multiple(learned.shape.targetR),
-                plan.targetSessions.first().last,
-                SetupBook.percent(record.stats),
-                rs(record.averageR),
-                SetupBook.percent(own.all.stats),
-                rs(own.all.averageR),
-            )
-        }
-    }
-
-    /** The learned rally setup that holds for this stock today; or, when none does, what came before rallies most. */
-    private fun bindRally(plan: TradePlan) {
-        val rally = setups.rallySetup(stock.setupMask)
-        val text = when {
-            rally != null -> activity.getString(
-                R.string.detail_rally_setup,
-                SetupLabels.describe(activity, rally.conditions),
-                SetupBook.percent(rally.all),
-                PlanOutcome.RALLY_SESSIONS,
-                atrs(PlanOutcome.RALLY_ATR),
-                percent(PlanOutcome.RALLY_ATR * plan.atr / stock.price * 100.0),
-                SetupBook.percent(setups.rallyBase),
-            )
-            setups.whyUp.isNotEmpty() -> activity.getString(
-                R.string.detail_rally_why,
-                setups.whyUp.filter { it.lift > 1.0 }.take(3).joinToString(", ") { activity.getString(SetupLabels.label(it.condition)) },
-            ).takeIf { setups.whyUp.any { it.lift > 1.0 } }
-            else -> null
-        }
-        trade.detailPlanRally.isVisible = text != null
-        trade.detailPlanRally.text = text.orEmpty()
-        trade.detailPlanRally.setTextColor(color(if (rally != null) R.color.bull else R.color.text_secondary))
-    }
-
     /** "1.5", "2": ATRs to two places where they have them. */
     private fun atrs(value: Double): String = (Math.round(value * 100) / 100.0).toBigDecimal().stripTrailingZeros().toPlainString()
-
-    /** "+0.32R", "−0.10R": an average result a trade, in R. */
-    private fun rs(value: Double): String = String.format(Locale.US, "%+.2fR", value).replace("-", "−")
-
-    /** A mistake learned from trades that went the wrong way, when one holds today: how often such trades failed, and how. */
-    private fun bindMistake() {
-        val mistake = setups.mistake(stock.setupMask)
-        trade.detailPlanMistake.isVisible = mistake != null
-        if (mistake == null) return
-        val all = mistake.all
-        trade.detailPlanMistake.text = activity.getString(
-            R.string.detail_setup_mistake,
-            SetupLabels.describe(activity, mistake.conditions),
-            all.n,
-            SetupBook.percent(all),
-            SetupBook.percent(setups.holdout.takeIf { it.n > 0 } ?: setups.train),
-            SetupBook.percentOf(all.stops, all.n),
-            SetupBook.percentOf(all.n - all.wins - all.stops, all.n),
-        )
-    }
 
     /** "0.75R", "1.5R": a multiple of the risk to two places where it has them, unlike [TradePlan.formatR]. */
     private fun multiple(r: Double): String = r.toBigDecimal().stripTrailingZeros().toPlainString() + "R"

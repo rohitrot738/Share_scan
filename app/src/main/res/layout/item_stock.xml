@@ -162,16 +162,16 @@
                     android:textStyle="bold"
                     android:visibility="gone" />
 
-                <!-- A learned mistake (SetupBook.mistake): a setup whose trades failed far more often than the market's. -->
+                <!-- 🎯 संभावना: the share is among the evening's names (SambhavnaBook), its best target and chance. -->
                 <TextView
-                    android:id="@+id/mistakeLine"
+                    android:id="@+id/sambhavnaLine"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:ellipsize="end"
                     android:fontFeatureSettings="tnum"
                     android:maxLines="1"
-                    android:textColor="@color/bear"
+                    android:textColor="@color/bull"
                     android:textSize="12sp"
                     android:textStyle="bold"
                     android:visibility="gone" />

@@ -27,6 +27,7 @@ object Notifier {
     private const val CHANNEL_UPDATE = "update_ready"
     private const val CHANNEL_NEWS = "stock_news"
     private const val CHANNEL_BIG_MONEY = "big_money"
+    private const val CHANNEL_SAMBHAVNA = "sambhavna"
     private const val ID_LIVE = 1
 
     /** The running scan's notification, which [ScanService] runs in the foreground under. */
@@ -37,6 +38,7 @@ object Notifier {
     private const val ID_SQUARE_OFF = 6
     private const val ID_PAPER = 7
     private const val ID_BIG_MONEY = 8
+    private const val ID_SAMBHAVNA = 9
     private const val ID_BIG_MONEY_BASE = 80_000
     /** Each stock's news alert replaces its previous one; its "पूरी ख़बर" button counts on from [NEWS_READ_BASE]. */
     private const val ID_NEWS_BASE = 70_000
@@ -62,6 +64,9 @@ object Notifier {
 
     /** Opens बड़े पैसे की चाल (the evening's round-up). */
     const val EXTRA_BIG_MONEY = "big_money"
+
+    /** Opens 🎯 संभावना (the evening's likely risers). */
+    const val EXTRA_SAMBHAVNA = "sambhavna"
 
     fun canPost(context: Context): Boolean =
         Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
@@ -100,6 +105,10 @@ object Notifier {
         manager.createNotificationChannel(
             NotificationChannel(CHANNEL_BIG_MONEY, context.getString(R.string.notify_channel_big_money), NotificationManager.IMPORTANCE_DEFAULT)
                 .apply { description = context.getString(R.string.settings_big_money_alerts_body) },
+        )
+        manager.createNotificationChannel(
+            NotificationChannel(CHANNEL_SAMBHAVNA, context.getString(R.string.notify_channel_sambhavna), NotificationManager.IMPORTANCE_DEFAULT)
+                .apply { description = context.getString(R.string.settings_sambhavna_alerts_body) },
         )
     }
 
@@ -456,6 +465,27 @@ object Notifier {
                 .setContentIntent(tap)
                 .setAutoCancel(true),
             NotificationLog.Entry(System.currentTimeMillis(), NotificationLog.Kind.BIG_MONEY, title, body, null, NotificationLog.Opens.BIG_MONEY),
+        )
+    }
+
+    /** 🎯 संभावना's evening notice ([SambhavnaNotices]): the shares named for the next session; a tap opens the sheet. */
+    fun sambhavna(base: Context, title: String, body: String) {
+        val context = Languages.localized(base)
+        val intent = Intent(context, MainActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            .putExtra(EXTRA_SAMBHAVNA, true)
+        val tap = PendingIntent.getActivity(context, ID_SAMBHAVNA, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+        post(
+            context,
+            ID_SAMBHAVNA,
+            NotificationCompat.Builder(context, CHANNEL_SAMBHAVNA)
+                .setSmallIcon(R.drawable.ic_notifications_small)
+                .setContentTitle(title)
+                .setContentText(body)
+                .setStyle(NotificationCompat.BigTextStyle().bigText(body))
+                .setContentIntent(tap)
+                .setAutoCancel(true),
+            NotificationLog.Entry(System.currentTimeMillis(), NotificationLog.Kind.SAMBHAVNA, title, body, null, NotificationLog.Opens.SAMBHAVNA),
         )
     }
 

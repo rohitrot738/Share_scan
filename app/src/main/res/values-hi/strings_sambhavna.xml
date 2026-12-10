@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The main screen's chip and the sheet (SambhavnaSheet) -->
+    <string name="mode_sambhavna">🎯 संभावना</string>
+    <string name="sambhavna_title">🎯 संभावना</string>
+    <string name="sambhavna_subtitle_tomorrow">कल के लिए · शाम %1$s बने</string>
+    <string name="sambhavna_subtitle">%1$s के बंद भाव से, अगले कारोबारी दिन के लिए · %2$s बने</string>
+    <string name="sambhavna_loading">शाम के नाम देखे जा रहे हैं…</string>
+    <string name="sambhavna_no_file">अभी नाम नहीं मिले। हर कारोबारी शाम लगभग 7:30 बजे के बाद नए नाम आते हैं; इंटरनेट जुड़ा हो तो थोड़ी देर बाद फिर खोलें।</string>
+    <string name="sambhavna_no_tabs">आज कोई लक्ष्य अपनी जाँच में खरा नहीं उतरा, इसलिए कोई नाम नहीं।</string>
+    <string name="sambhavna_none">आज कोई पक्का शेयर नहीं</string>
+    <string name="sambhavna_none_body">आज शाम किसी शेयर की संभावना इतनी नहीं निकली जितनी जाँच में खरी उतरी थी। जगह भरने के लिए कमज़ोर नाम नहीं दिए जाते।</string>
+
+    <!-- The targets: a tab's name, the card's "in" and what the tab means -->
+    <string name="sambhavna_tab_spike1" formatted="false">कल 8% उछाल</string>
+    <string name="sambhavna_tab_spike5" formatted="false">5 दिन में 8%</string>
+    <string name="sambhavna_tab_day" formatted="false">आज 1%</string>
+    <string name="sambhavna_tab_swing" formatted="false">4 हफ़्ते 5%</string>
+    <string name="sambhavna_tab_month" formatted="false">6 महीने 20%</string>
+    <string name="sambhavna_in_spike1">उसी दिन</string>
+    <string name="sambhavna_in_spike5">5 कारोबारी दिनों में</string>
+    <string name="sambhavna_in_day">उसी दिन</string>
+    <string name="sambhavna_in_swing">4 हफ़्ते (20 कारोबारी दिन) में</string>
+    <string name="sambhavna_in_month">6 महीने (125 कारोबारी दिन) में</string>
+    <string name="sambhavna_body_spike1" formatted="false">अगले दिन खुलते ही खरीदें और उसी दिन खुलने के भाव से 8% ऊपर बेचें; न पहुँचे तो 3:15 तक बेच दें।</string>
+    <string name="sambhavna_body_spike5" formatted="false">अगले दिन खुलते ही खरीदें; 5 कारोबारी दिनों में खुलने के भाव से 8% ऊपर बेचें, न पहुँचे तो 5वें दिन बेच दें।</string>
+    <string name="sambhavna_body_day" formatted="false">इंट्राडे: अगले दिन खुलते ही खरीदें और तुरंत खुलने के भाव से 1% ऊपर बेचने का ऑर्डर लगा दें; उस दिन 1% न मिले तो 3:15 तक बेच दें। ध्यान: जो 1% तक नहीं पहुँचते, उनमें नुकसान अक्सर 1% से कहीं बड़ा होता है; नीचे जाँच का औसत नतीजा देखें।</string>
+    <string name="sambhavna_body_swing" formatted="false">अगले दिन खुलते ही खरीदें; 20 कारोबारी दिनों में खुलने के भाव से 5% ऊपर बेचें, न पहुँचे तो 20वें दिन बेच दें।</string>
+    <string name="sambhavna_body_month" formatted="false">अगले दिन खुलते ही खरीदें; 125 कारोबारी दिनों में खुलने के भाव से 20% ऊपर बेचें, न पहुँचे तो उस दिन बेच दें।</string>
+    <string name="sambhavna_check">जाँच: पिछले 2 साल के 4 दौर, जो सीखने ने पहले कभी नहीं देखे थे। %1$d नाम में से %2$s लक्ष्य तक पहुँचे, %3$s नुकसान में बंद हुए। कोई भी शेयर चुनते तो %4$s पहुँचते। एक सौदे का औसत नतीजा: %5$s।</string>
+    <string name="sambhavna_held">इनका टैब नहीं, क्योंकि ये अपनी जाँच में खरे नहीं उतरे: %1$s</string>
+    <string name="sambhavna_held_record">इनके हाल के नाम पैमाने से नीचे गए, इसलिए अभी रोके गए हैं: %1$s</string>
+
+    <!-- A named share's card -->
+    <string name="sambhavna_card_title">%1$s · ₹%2$s · चांस %3$s</string>
+    <string name="sambhavna_card_target">लक्ष्य ≈ ₹%1$s (खुलने के भाव से +%2$s) · %3$s</string>
+    <string name="sambhavna_card_rest">न पहुँचे तो भी ऊपर बंद: %1$s</string>
+    <string name="sambhavna_card_why">क्यों: %1$s</string>
+    <string name="sambhavna_card_past">पहले ऐसे %1$s में से %2$s पहुँचे</string>
+    <string name="sambhavna_why_spikes60">60 दिन में %1$d बार 8%% से ज़्यादा उछाल</string>
+    <string name="sambhavna_why_since_spike">पिछला 8%% उछाल %1$d दिन पहले</string>
+    <string name="sambhavna_why_range">रोज़ का उतार-चढ़ाव %1$s</string>
+    <string name="sambhavna_why_vol5_50">5 दिन का वॉल्यूम 50 दिन के औसत का %1$s गुना</string>
+    <string name="sambhavna_why_chg5">5 दिन में %1$s</string>
+    <string name="sambhavna_why_chg20">20 दिन में %1$s</string>
+    <string name="sambhavna_why_trend">20 और 50 दिन के औसत से ऊपर</string>
+    <string name="sambhavna_why_none">कई छोटी बातें मिलकर; कोई एक बात सबसे अलग नहीं</string>
+
+    <!-- The track record at the bottom -->
+    <string name="sambhavna_record">पिछले %1$d दिन: %2$d नाम · %3$d पहुँचे (%4$s) · %5$s नुकसान में</string>
+    <string name="sambhavna_record_locked">%1$s नाम अपर सर्किट में बंद रहने से खरीदे ही नहीं जा सके</string>
+    <string name="sambhavna_record_pending">%1$d नाम के दिन अभी पूरे नहीं हुए</string>
+    <string name="sambhavna_record_empty">पिछले %1$d दिन का हिसाब अभी बन रहा है: पहले नामों के दिन पूरे होते ही यहाँ दिखेगा।</string>
+    <string name="sambhavna_caution">ये नाम पिछले 5 साल के भाव से सीखी संभावना हैं, गारंटी नहीं। जाँच में भी हर 5 में से लगभग 1 नाम नुकसान में बंद हुआ। उतना ही पैसा लगाएँ जितना खो सकें और स्टॉप-लॉस अपने हिसाब से रखें। अपर सर्किट में अटका शेयर सुबह खरीदा नहीं जा सकता। यह सलाह नहीं, सिर्फ़ आँकड़े हैं।</string>
+
+    <!-- The list card's and the detail's mark -->
+    <string name="sambhavna_mark">🎯 %1$s · %2$s</string>
+    <string name="sambhavna_detail">🎯 संभावना: %1$s · चांस %2$s · लक्ष्य ≈ ₹%3$s %4$s</string>
+
+    <!-- The evening's notice -->
+    <string name="notify_channel_sambhavna">🎯 संभावना</string>
+    <string name="sambhavna_notify_title_tomorrow">🎯 कल के लिए %1$d शेयर</string>
+    <string name="sambhavna_notify_title">🎯 %1$s के बाद वाले दिन के लिए %2$d शेयर</string>
+    <string name="settings_sambhavna_alerts">🎯 संभावना की सूचना</string>
+    <string name="settings_sambhavna_alerts_body">हर कारोबारी शाम लगभग 8 बजे: अगले दिन के लिए चुने गए शेयर (जिस शाम कोई न हो, उस शाम सूचना नहीं)</string>
+</resources>

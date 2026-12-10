@@ -85,6 +85,10 @@ object Prefs {
 
     /** बड़े पैसे की चाल alerts ([BigMoneyNotices]); on by default. */
     const val BIG_MONEY_ALERTS = "big_money_alerts"
+    const val SAMBHAVNA_ALERTS = "sambhavna_alerts"
+
+    /** The session whose 🎯 संभावना names were last told ([SambhavnaNotices]). */
+    const val SAMBHAVNA_TOLD = "sambhavna_told"
 
     /** The latest session (ISO date) the बड़े पैसे की चाल alerts told. */
     const val BIG_MONEY_SEEN = "big_money_seen"

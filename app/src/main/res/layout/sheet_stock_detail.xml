@@ -133,6 +133,18 @@
             android:textStyle="bold" />
     </LinearLayout>
 
+    <!-- 🎯 संभावना: the share is among the evening's names; a line per target naming it (SambhavnaText.detail). -->
+    <TextView
+        android:id="@+id/detailSambhavna"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:paddingHorizontal="20dp"
+        android:textColor="@color/bull"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
     <!-- The stock's facts or its news, one at a time (StockDetailSheet.showTab). -->
     <com.google.android.material.tabs.TabLayout
         android:id="@+id/detailTabs"

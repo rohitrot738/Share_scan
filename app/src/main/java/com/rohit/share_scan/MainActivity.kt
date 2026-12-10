@@ -235,10 +235,13 @@ class MainActivity : AppCompatActivity() {
             if (intent.getBooleanExtra(Notifier.EXTRA_INSTALL, false)) updates.installWhenReady()
             if (intent.getBooleanExtra(Notifier.EXTRA_PAPER, false)) openPaper(fromMenu = false)
             if (intent.getBooleanExtra(Notifier.EXTRA_BIG_MONEY, false)) openBigMoney(fromMenu = false)
+            if (intent.getBooleanExtra(Notifier.EXTRA_SAMBHAVNA, false)) openSambhavna()
         }
         // The paper account's background checks go on while it has orders waiting or shares open.
         if (PaperEngine.watched(PaperStore.load(this)).isNotEmpty()) PaperWorker.schedule(this)
-        if ((settings.liveScan && settings.liveAlerts) || settings.watchAlerts || settings.newsAlerts || settings.bigMoneyAlerts) {
+        if ((settings.liveScan && settings.liveAlerts) || settings.watchAlerts || settings.newsAlerts || settings.bigMoneyAlerts ||
+            settings.sambhavnaAlerts
+        ) {
             askToNotify(again = false)
         }
 
@@ -340,6 +343,7 @@ class MainActivity : AppCompatActivity() {
         if (intent.getBooleanExtra(Notifier.EXTRA_INSTALL, false)) updates.installWhenReady()
         if (intent.getBooleanExtra(Notifier.EXTRA_PAPER, false)) openPaper(fromMenu = false)
         if (intent.getBooleanExtra(Notifier.EXTRA_BIG_MONEY, false)) openBigMoney(fromMenu = false)
+        if (intent.getBooleanExtra(Notifier.EXTRA_SAMBHAVNA, false)) openSambhavna()
     }
 
     /**
@@ -388,6 +392,8 @@ class MainActivity : AppCompatActivity() {
         CloudWatchlist.start(this) { scan.showWatchlist(it) }
         // Once a day, this phone counts towards how many use the app (seen by its maker alone).
         UsageCounter.checkIn(this, updates.installedName)
+        // 🎯 संभावना's evening names, when they came out while the app was away.
+        scan.refreshSambhavna()
     }
 
     override fun onStop() {
@@ -884,12 +890,14 @@ class MainActivity : AppCompatActivity() {
         // A fresh 360CR file redraws the cards' scores, and reorders a list sorted by them.
         val freshCr360 = state.cr360 !== shownCr360
         val freshMoney = state.bigMoney !== adapter.bigMoney
-        if (freshCr360 || freshMoney || state.setups !== adapter.setups || state.news !== adapter.news || state.products !== adapter.products) {
+        if (freshCr360 || freshMoney || state.news !== adapter.news || state.products !== adapter.products ||
+            state.sambhavna !== adapter.sambhavna
+        ) {
             shownCr360 = state.cr360
             adapter.cr360 = state.cr360
             adapter.bigMoney = state.bigMoney
+            adapter.sambhavna = state.sambhavna
             adapter.products = state.products
-            adapter.setups = state.setups
             adapter.news = state.news
             adapter.notifyItemRangeChanged(0, adapter.itemCount)
         }
@@ -1075,6 +1083,7 @@ class MainActivity : AppCompatActivity() {
         ui.modeSupport.setOnClickListener { scan.setScanMode(ScanMode.SUPPORT) }
         ui.modeOrderBlock.setOnClickListener { startActivity(Intent(this, OrderBlockActivity::class.java)) }
         ui.modeMarket.setOnClickListener { startActivity(Intent(this, MarketActivity::class.java)) }
+        ui.modeSambhavna.setOnClickListener { openSambhavna() }
         // The Support scan's reach: any distance above the floor, or within a few percent of it.
         for (reach in SUPPORT_REACHES) {
             val chip = layoutInflater.inflate(R.layout.chip_choice, ui.supportReachChips, false) as Chip
@@ -1313,6 +1322,7 @@ class MainActivity : AppCompatActivity() {
             alert = alert,
             cr360 = state.cr360.of(stock.symbol),
             bigMoney = state.bigMoney,
+            sambhavna = state.sambhavna,
             products = state.products.of(stock.symbol, state.cr360),
             photos = state.photos.of(stock.symbol),
             setups = state.setups,
@@ -1441,6 +1451,7 @@ class MainActivity : AppCompatActivity() {
             NotificationLog.Opens.NEWS -> entry.symbol?.let { openFromNotification(it, news = true) }
             NotificationLog.Opens.PAPER -> openPaper(fromMenu = false)
             NotificationLog.Opens.BIG_MONEY -> openBigMoney(fromMenu = false)
+            NotificationLog.Opens.SAMBHAVNA -> openSambhavna()
             NotificationLog.Opens.CRASH -> showCrashReport(entry.text)
             NotificationLog.Opens.NOTHING -> Unit
         }
@@ -1463,6 +1474,11 @@ class MainActivity : AppCompatActivity() {
         showMenuSheet {
             BigMoneySheet(this, scan.uiState.value.bigMoney, ::openBigMoneyShare, if (fromMenu) ::openMenu else null).show()
         }
+    }
+
+    /** 🎯 संभावना, from the main screen's chip or the evening's notice; a tap on a name opens its share. */
+    private fun openSambhavna() {
+        showMenuSheet { SambhavnaSheet(this, scan.uiState.value.sambhavna, ::openBigMoneyShare, scan::setSambhavna).show() }
     }
 
     private fun openOrderFlow(fromMenu: Boolean) {

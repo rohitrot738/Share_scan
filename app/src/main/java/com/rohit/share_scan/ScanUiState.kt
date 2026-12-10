@@ -88,6 +88,8 @@ data class ScanUiState(
     val cr360: Cr360Book = Cr360Book.EMPTY,
     /** The evening's बड़े पैसे की चाल signals ([BigMoneyRepository]); empty until read. */
     val bigMoney: BigMoneyBook = BigMoneyBook.EMPTY,
+    /** The evening's 🎯 संभावना names ([SambhavnaRepository]); empty until read. */
+    val sambhavna: SambhavnaBook = SambhavnaBook.EMPTY,
     /** What every company makes, from the file the app carries ([ProductRepository]); empty until it is read. */
     val products: ProductBook = ProductBook.EMPTY,
     /** Pictures for the products section, carried in the app ([ProductRepository.photos]); empty until read. */

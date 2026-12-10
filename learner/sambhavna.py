@@ -1,0 +1,402 @@
+# 🎯 संभावना: each market evening (.github/workflows/sambhavna.yml), learns from the rows learner/SambhavnaRows.kt
+# wrote (every close of five years of the shares that trade enough) what came before a rise, and names the shares
+# likely to rise next for each target the app shows. Writes three files the app and the next evening read:
+#
+#   sambhavna.json         the evening's names per target, the check and the track record (the app reads this one)
+#   sambhavna-check.json   the check: each target's rule judged on four three-month windows the learning never saw
+#   sambhavna-record.json  every name ever published and what came of it
+#
+#     python3 -I learner/sambhavna.py rows.csv.gz [--check]
+#
+# A share named in the evening is bought at the next session's open; one locked at its upper limit all that session
+# (high = low, opened above the close) could not be bought and is counted apart; one locked at its lower limit is bought
+# like any other. A name reaches its target when the best price within the target's sessions is the target above the
+# open; else its result is the close at the end. A target is shown only when its check meets the bar (60%+ reach the
+# target, at most 20% end at a loss, at least 30 named) and, once its live record has 30 names, that meets it too.
+import argparse
+import datetime
+import json
+import math
+import os
+import sys
+from dataclasses import dataclass
+
+import numpy as np
+import pandas as pd
+
+WINDOW = 63  # about three months of sessions
+WINDOWS = 4  # the check's windows, newest first
+STEP = 126  # sessions between the windows' starts, about six months
+BAR_HIT = 0.60
+BAR_LOST = 0.20
+BAR_NAMED = 30
+RECORD_SESSIONS = 30  # the track record the app shows
+RECORD_KEEP_DAYS = 400
+CHECK_DAYS = 6  # the check is run again when older than this
+BUCKET = 0.1  # the past count of a like chance: checked closes within this band of chance
+WHY_TOP = 0.2  # a reason is given where the share is in the top fifth of all shares that evening
+
+
+@dataclass(frozen=True)
+class Rule:
+    """Which shares an evening names: the surest [top] whose chance is at least [floor]."""
+    top: int
+    floor: float = 0.0
+
+
+def from_open(gain, d):
+    """A gain over the close, as a gain over the next session's open."""
+    return (1 + gain) / (1 + d.n_open1) - 1
+
+
+# id: (gain to the best price, gain at the end, target, sessions, the rule)
+TARGETS = {
+    "day": (lambda d: d.n_o2h1, lambda d: d.n_o2c1, 0.01, 1, Rule(top=3)),
+    "swing": (lambda d: from_open(d.n_high20, d), lambda d: from_open(d.n_close20, d), 0.05, 20, Rule(top=3, floor=0.8)),
+    "spike5": (lambda d: from_open(d.n_high5, d), lambda d: from_open(d.n_close5, d), 0.08, 5, Rule(top=5, floor=0.7)),
+    "spike1": (lambda d: d.n_o2h1, lambda d: d.n_o2c1, 0.08, 1, Rule(top=1)),
+    "month": (lambda d: from_open(d.n_high125, d), lambda d: from_open(d.n_close125, d), 0.20, 125, Rule(top=1)),
+}
+ORDER = ["day", "swing", "spike5", "spike1", "month"]
+OUTCOMES = {"n_open1", "n_high1", "n_low1", "n_close1", "n_o2h1", "n_o2c1", "n_high5", "n_spike5", "n_close5",
+            "n_high20", "n_close20", "n_high125", "n_close125"}
+NOT_FEATURES = OUTCOMES | {"symbol", "market", "day", "mask", "locked", "best", "end", "p", "p_raw"}
+# The reasons a card can give, each with how it stands out: "high" values, "low" ones, or the trend's two together.
+WHY = [("spikes60", "high"), ("since_spike", "low"), ("range", "high"), ("vol5_50", "high"), ("chg5", "high"),
+       ("chg20", "high"), ("trend", "trend")]
+
+
+def locked(d):
+    """Locked all the next session at its upper limit: nobody could buy it at the open."""
+    return ((d.n_high1 - d.n_low1).abs() < 1e-6) & (d.n_open1 > 0)
+
+
+def name(d, rule):
+    """The rows an evening names under [rule], from rows with a chance [p]."""
+    s = d[d.p >= rule.floor] if rule.floor > 0 else d
+    return s.sort_values("p", ascending=False).groupby("day").head(rule.top)
+
+
+def outcome(s, target):
+    """Of the named rows ([best], [end], [locked]): reached, the rest up, lost, couldn't buy, the mean result."""
+    if len(s) == 0:
+        return None
+    b = s[~s.locked.astype(bool)]
+    if len(b) == 0:
+        return None
+    hit = b.best >= target
+    up = (~hit) & (b.end > 0)
+    lost = (~hit) & (b.end <= 0)
+    rest = int((~hit).sum())
+    result = np.where(hit, target, b.end)
+    return {
+        "named": int(len(b)), "hit": float(hit.mean()), "rest_up": float(up.sum() / rest) if rest else None,
+        "lost": float(lost.mean()), "locked": float(s.locked.astype(bool).mean()), "mean": float(np.mean(result)),
+    }
+
+
+def meets(o):
+    return o is not None and o["named"] >= BAR_NAMED and o["hit"] >= BAR_HIT and o["lost"] <= BAR_LOST
+
+
+def rules():
+    """Each target's rule as the kept check stores it: [top, floor, target, sessions]."""
+    return {tid: [t[4].top, t[4].floor, t[2], t[3]] for tid, t in TARGETS.items()}
+
+
+def check_due(kept, session, forced):
+    """Whether to run the check tonight: asked to, none kept, over [CHECK_DAYS] old, or kept for other rules."""
+    made = kept.get("made")
+    if forced or made is None:
+        return True
+    if (datetime.date.fromisoformat(session) - datetime.date.fromisoformat(made)).days > CHECK_DAYS:
+        return True
+    return set(kept.get("targets", {})) != set(ORDER) or kept.get("rules") != rules()
+
+
+def live_ok(record):
+    """A live record too short to judge stands; one with enough names must meet the bar."""
+    return record is None or record["named"] < BAR_NAMED or meets(record)
+
+
+def hidden(check, record):
+    """Why a target is not shown: "check", "record", or None when it is."""
+    if not meets(check):
+        return "check"
+    if not live_ok(record):
+        return "record"
+    return None
+
+
+def past(buckets, p, whole):
+    """How checked closes of a like chance did; the whole check's figure when too few were like it."""
+    for b in buckets:
+        if b["lo"] <= p < b["lo"] + BUCKET + 1e-9 and b["named"] >= BAR_NAMED:
+            return {"named": b["named"], "hit": b["hit"]}
+    return {"named": whole["named"], "hit": whole["hit"]}
+
+
+def why(today, row, most=3):
+    """Up to [most] plain reasons, codes with values, where [row] stands out among [today]'s rows."""
+    out = []
+    n = len(today)
+    for code, way in WHY:
+        if len(out) >= most:
+            break
+        if way == "trend":
+            if row["vs_sma20"] > 0 and row["vs_sma50"] > 0 and (
+                    ((today.vs_sma20 > 0) & (today.vs_sma50 > 0)).mean() <= 0.5):
+                out.append(("trend", 1))
+            continue
+        value = row[code]
+        if value is None or (isinstance(value, float) and math.isnan(value)):
+            continue
+        column = today[code]
+        if way == "high":
+            share = (column >= value).sum() / n
+            stands = share <= WHY_TOP and value > column.median()
+        else:
+            share = (column <= value).sum() / n
+            stands = share <= WHY_TOP and value < column.median()
+        if stands:
+            out.append((code, int(value) if code in ("spikes60", "since_spike") else round(float(value), 4)))
+    return out
+
+
+def close_of(row):
+    return math.exp(row["log_price"])
+
+
+# ---- Loading and learning ----
+
+def load(path):
+    d = pd.read_csv(path, dtype={"symbol": str, "market": str})
+    for c in d.columns:
+        if c not in ("symbol", "market", "mask") and d[c].dtype == np.float64:
+            d[c] = d[c].astype(np.float32)
+    by_day = d.groupby("day")
+    d["mkt_up"] = by_day["chg1"].transform(lambda x: (x > 0).mean()).astype(np.float32)
+    d["mkt_chg1"] = by_day["chg1"].transform("median").astype(np.float32)
+    d["mkt_chg5"] = by_day["chg5"].transform("median").astype(np.float32)
+    mask = d["mask"].fillna(0).astype(np.int64).to_numpy()
+    for bit in range(40):
+        col = (mask >> bit) & 1
+        if col.any():
+            d[f"c{bit}"] = col.astype(np.int8)
+    return prepare_outcomes(d)
+
+
+def prepare_outcomes(d):
+    return d.assign(locked=locked(d))
+
+
+def features(d):
+    return [c for c in d.columns if c not in NOT_FEATURES]
+
+
+def model():
+    from sklearn.ensemble import HistGradientBoostingClassifier
+    return HistGradientBoostingClassifier(max_iter=400, learning_rate=0.05, max_leaf_nodes=31, min_samples_leaf=200,
+                                          l2_regularization=1.0, early_stopping=True, validation_fraction=0.1,
+                                          random_state=7)
+
+
+def with_outcome(d, tid):
+    best_of, end_of, _, _, _ = TARGETS[tid]
+    known = d[best_of(d).notna() & d.n_open1.notna()]
+    return known.assign(best=best_of(known).astype(np.float32), end=end_of(known).astype(np.float32))
+
+
+def fit(train, feats, target):
+    """The chance a close can be bought and reaches [target]: the chance it reaches it times the chance it is not
+    locked at its upper limit next session."""
+    hit = model().fit(train.loc[~train.locked, feats], (train.loc[~train.locked, "best"] >= target).to_numpy())
+    lock = model().fit(train[feats], train.locked.to_numpy())
+
+    def chance(rows):
+        return hit.predict_proba(rows[feats])[:, 1] * (1 - lock.predict_proba(rows[feats])[:, 1])
+    return chance
+
+
+def named_buckets(every, rule, target):
+    """How the closes [rule] would have named did, by their chance in tenths: what a card's "चांस" counts."""
+    named = name(every, rule)
+    out = []
+    for lo in np.arange(0.0, 1.0, BUCKET):
+        o = outcome(named[(named.p >= lo) & (named.p < lo + BUCKET)], target)
+        if o is not None:
+            out.append({"lo": round(float(lo), 2), "named": o["named"], "hit": o["hit"]})
+    return out
+
+
+def check(d, tid, feats, log=print):
+    """The target's rule judged on [WINDOWS] three-month windows, each learned only from what came before it."""
+    _, _, target, ahead, rule = TARGETS[tid]
+    k = with_outcome(d, tid)
+    days = np.sort(k["day"].unique())
+    tested, windows = [], []
+    for w in range(WINDOWS):
+        end = len(days) - w * STEP
+        start = end - WINDOW
+        train_end = start - ahead  # no training outcome reaches into the window
+        if train_end < 250:
+            break
+        test = k[(k.day >= days[start]) & (k.day <= days[end - 1])]
+        chance = fit(k[k.day < days[train_end]], feats, target)
+        test = test.assign(p=chance(test))
+        tested.append(test)
+        o = outcome(name(test, rule), target)
+        windows.append({"from": iso(days[start]), "to": iso(days[end - 1]), **(o or {"named": 0})})
+        log(f"  {tid} window {w + 1}: {windows[-1]}")
+    if not tested:
+        return None
+    every = pd.concat(tested)
+    whole = outcome(name(every, rule), target)
+    if whole is None:
+        return None
+    buckets = named_buckets(every, rule, target)
+    random_hit = outcome(every, target)["hit"]
+    return {**whole, "evenings": int(every.day.nunique()), "random": random_hit, "windows": windows,
+            "buckets": buckets, "passes": meets(whole)}
+
+
+def picks(d, tid, feats, checked):
+    """The evening's names for [tid]: learned from every close whose outcome is known, applied to the latest."""
+    _, _, target, ahead, rule = TARGETS[tid]
+    k = with_outcome(d, tid)
+    latest = d.day.max()
+    today = d[d.day == latest]
+    chance = fit(k, feats, target)
+    today = today.assign(p=chance(today))
+    out = []
+    for _, row in name(today, rule).iterrows():
+        out.append({
+            "symbol": row["symbol"], "market": row["market"], "close": round(close_of(row), 2),
+            "chance": round(float(row["p"]), 3), "past": past(checked["buckets"], row["p"], checked),
+            "why": [[code, value] for code, value in why(today, row)],
+        })
+    return out
+
+
+# ---- The track record ----
+
+def update_record(record, d):
+    """Fills in what came of each name whose sessions have passed; [d] holds the rows with [locked]."""
+    rows = d.set_index(["symbol", "market", "day"])
+    out = []
+    for e in record:
+        if "result" in e or e["target"] not in TARGETS:
+            out.append(e)
+            continue
+        best_of, end_of, target, _, _ = TARGETS[e["target"]]
+        day = (datetime.date.fromisoformat(e["session"]) - datetime.date(1970, 1, 1)).days
+        key = (e["symbol"], e.get("market", "NSE"), day)
+        if key not in rows.index:
+            out.append(e)
+            continue
+        r = rows.loc[[key]]
+        best, end = best_of(r).iloc[0], end_of(r).iloc[0]
+        if pd.isna(best) or pd.isna(end) or pd.isna(r.n_open1.iloc[0]):
+            out.append(e)
+            continue
+        if bool(r.locked.iloc[0]):
+            out.append({**e, "result": "locked"})
+        elif best >= target:
+            out.append({**e, "result": "hit", "gain": target})
+        else:
+            out.append({**e, "result": "up" if end > 0 else "lost", "gain": round(float(end), 4)})
+    return out
+
+
+def record_summary(record, tid, sessions):
+    """How the names of [tid] on [sessions] (ISO dates) did."""
+    mine = [e for e in record if e["target"] == tid and e["session"] in set(sessions)]
+    done = [e for e in mine if "result" in e]
+    bought = [e for e in done if e["result"] != "locked"]
+    hit = sum(e["result"] == "hit" for e in bought)
+    up = sum(e["result"] == "up" for e in bought)
+    lost = sum(e["result"] == "lost" for e in bought)
+    n = len(bought)
+    return {
+        "named": n, "hit": hit / n if n else None, "rest_up": up / (n - hit) if n - hit else None,
+        "lost": lost / n if n else None, "locked": (len(done) - n) / len(done) if done else None,
+        "mean": float(np.mean([e["gain"] for e in bought])) if n else None,
+        "pending": len(mine) - len(done), "sessions": len(set(sessions)),
+    }
+
+
+# ---- The evening ----
+
+def iso(day):
+    return (datetime.date(1970, 1, 1) + datetime.timedelta(days=int(day))).isoformat()
+
+
+def read_json(path, default):
+    try:
+        with open(path) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return default
+
+
+def write_json(path, value):
+    with open(path + ".tmp", "w") as f:
+        json.dump(value, f, ensure_ascii=False, separators=(",", ":"))
+    os.replace(path + ".tmp", path)
+
+
+def main():
+    a = argparse.ArgumentParser()
+    a.add_argument("rows")
+    a.add_argument("--check", action="store_true", help="run the check even when the kept one is recent")
+    a.add_argument("--out", default="sambhavna.json")
+    a.add_argument("--check-file", default="sambhavna-check.json")
+    a.add_argument("--record-file", default="sambhavna-record.json")
+    args = a.parse_args()
+
+    d = load(args.rows)
+    feats = features(d)
+    latest = int(d.day.max())
+    session = iso(latest)
+    print(f"{len(d):,} closes of {d.symbol.nunique():,} shares, latest session {session}", flush=True)
+
+    kept = read_json(args.check_file, {})
+    if check_due(kept, session, args.check):
+        targets = {}
+        for tid in ORDER:
+            try:
+                targets[tid] = check(d, tid, feats)
+            except Exception as e:  # one target's failure leaves the others
+                print(f"check of {tid} failed: {e!r}", flush=True)
+                targets[tid] = None
+        kept = {"made": session, "rules": rules(), "targets": targets}
+        write_json(args.check_file, kept)
+    checks = kept["targets"]
+
+    record = update_record(read_json(args.record_file, []), d)
+    keep_from = (datetime.date.fromisoformat(session) - datetime.timedelta(days=RECORD_KEEP_DAYS)).isoformat()
+    record = [e for e in record if e["session"] >= keep_from and e["session"] != session]
+    sessions = [iso(x) for x in np.sort(d.day.unique())[-RECORD_SESSIONS - 1:-1]]
+
+    out = []
+    for tid in ORDER:
+        _, _, target, ahead, rule = TARGETS[tid]
+        summary = record_summary(record, tid, sessions)
+        why_hidden = hidden(checks.get(tid), summary)
+        named = []
+        if checks.get(tid) and why_hidden is None:
+            named = picks(d, tid, feats, checks[tid])
+            record += [{"session": session, "target": tid, "symbol": p["symbol"], "market": p["market"]} for p in named]
+        check_out = {k: v for k, v in (checks.get(tid) or {}).items() if k not in ("buckets",)}
+        out.append({"id": tid, "target": target, "sessions": ahead, "top": rule.top, "floor": rule.floor,
+                    "hidden": why_hidden, "check": check_out or None, "record": summary, "picks": named})
+        print(f"{tid}: hidden={why_hidden}, {len(named)} named", flush=True)
+
+    write_json(args.record_file, record)
+    write_json(args.out, {"version": 1, "session": session, "checked": kept["made"],
+                          "made": datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30)))
+                          .isoformat(timespec="minutes"), "targets": out})
+
+
+if __name__ == "__main__":
+    sys.exit(main())

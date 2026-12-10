@@ -61,7 +61,7 @@ class ScanSheet(
 
     /** Whether Android lets the app run in the background unhindered; live mode's scans and alerts need it. */
     private fun refreshBackground() {
-        ui.settingBackgroundRow.isVisible = settings.liveScan || settings.watchAlerts || settings.newsAlerts || settings.bigMoneyAlerts
+        ui.settingBackgroundRow.isVisible = settings.liveScan || settings.watchAlerts || settings.newsAlerts || settings.bigMoneyAlerts || settings.sambhavnaAlerts
         val power = activity.getSystemService(PowerManager::class.java)
         val allowed = power?.isIgnoringBatteryOptimizations(activity.packageName) == true
         ui.settingBackgroundBody.setText(if (allowed) R.string.settings_background_on else R.string.settings_background_off)
@@ -78,13 +78,13 @@ class ScanSheet(
             ui.settingLiveAlerts.isEnabled = live
             ui.settingLiveAlertsRow.isEnabled = live
             ui.settingLiveAlertsRow.alpha = if (live) 1f else DISABLED_ALPHA
-            val notifying = (live && settings.liveAlerts) || settings.watchAlerts || settings.newsAlerts || settings.bigMoneyAlerts
+            val notifying = (live && settings.liveAlerts) || settings.watchAlerts || settings.newsAlerts || settings.bigMoneyAlerts || settings.sambhavnaAlerts
             ui.settingNotifyBlocked.isVisible = notifying && !Notifier.canPost(activity)
             refreshBackground()
         }
         fun changed() {
             refresh()
-            actions.liveChanged((settings.liveScan && settings.liveAlerts) || settings.watchAlerts || settings.newsAlerts || settings.bigMoneyAlerts)
+            actions.liveChanged((settings.liveScan && settings.liveAlerts) || settings.watchAlerts || settings.newsAlerts || settings.bigMoneyAlerts || settings.sambhavnaAlerts)
         }
         ui.settingLive.isChecked = settings.liveScan
         ui.settingLive.setOnCheckedChangeListener { _, on ->
@@ -130,6 +130,12 @@ class ScanSheet(
             changed()
         }
         ui.settingBigMoneyAlertsRow.setOnClickListener { ui.settingBigMoneyAlerts.toggle() }
+        ui.settingSambhavnaAlerts.isChecked = settings.sambhavnaAlerts
+        ui.settingSambhavnaAlerts.setOnCheckedChangeListener { _, on ->
+            settings.sambhavnaAlerts = on
+            changed()
+        }
+        ui.settingSambhavnaAlertsRow.setOnClickListener { ui.settingSambhavnaAlerts.toggle() }
         ui.settingNotifyBlocked.setOnClickListener { actions.openNotificationSettings() }
         refresh()
     }
