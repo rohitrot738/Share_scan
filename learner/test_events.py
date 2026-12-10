@@ -261,6 +261,21 @@ class DeliveryTopUp(unittest.TestCase):
         self.assertNotIn("2026-12-08", store["none"])
         self.assertIn("2026-12-03", store["none"])
 
+    def test_a_failed_request_marks_no_day_and_a_silent_host_ends_the_run(self):
+        import events_fetch as ef
+        for status in (-1, 403, 429, 500):
+            asked = []
+
+            def get(url, *a, **k):
+                asked.append(url)
+                return status, "", {}
+
+            store = ev.empty_market()
+            self.assertEqual(ef.top_up_delivery(store, datetime.date(2026, 12, 10), time.time() + 60, get=get,
+                                                pause=0, years=1), 0)
+            self.assertEqual(store["none"], [], status)  # asked again on the next run
+            self.assertEqual(len(asked), ef.SILENT, status)  # not a year of failed requests
+
 
 if __name__ == "__main__":
     unittest.main()

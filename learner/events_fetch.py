@@ -26,6 +26,7 @@ FEED = "https://nsearchives.nseindia.com/content/RSS/Online_announcements.xml"
 YEARS = 5
 PAUSE = 0.3  # seconds between two of NSE's files
 LATE_DAYS = 3  # a weekday this old with no file was no session; a newer one may only be late
+SILENT = 5  # files in a row NSE did not answer for (network trouble, 403, 5xx), after which a run stops
 
 
 def log(*a):
@@ -79,6 +80,8 @@ def read_filings(path, get=http_get):
     write_gz(path, store)
     kept = sum(len(v) for v in store["filings"].values())
     kinds = collections.Counter(ev.kind(i["subject"]) for i in items)
+    missed = [i["name"] for i in items if ev.match(i, names, symbols) is None and "NAV" not in i["subject"]]
+    log(f"unmatched, not a fund's NAV: {len(missed)} {missed[:15]}")
     log(f"kinds: {dict(kinds)}; subjects: {collections.Counter(i['subject'] for i in items).most_common(25)}")
     log(f"feed: {len(items)} items {min(i['time'] for i in items)}..{max(i['time'] for i in items)}; "
         f"{got['added']} new, {got['unmatched']} unmatched, gap {got['gap']}; {kept} kept, spans {store['spans'][-3:]}")
@@ -87,23 +90,36 @@ def read_filings(path, get=http_get):
 
 def top_up_delivery(store, today, until, get=http_get, pause=PAUSE, years=YEARS):
     """Reads the delivery files of the weekdays back [years] that the store has neither read nor marked as no
-    session, newest first, until [until]; how many sessions it added."""
+    session, newest first, until [until]; how many sessions it added. A weekday is marked as no session only when
+    NSE answered that it has no file; one it did not answer for is asked again on the next run, and [SILENT] of
+    those in a row end this one."""
     have = set(store["days"]) | set(store["none"])
     first = today - datetime.timedelta(days=round(365 * years))
-    added = 0
+    added = silent = 0
     x = today
     while x >= first:
         iso = x.isoformat()
         if x.weekday() < 5 and iso not in have:
             if time.time() > until:
                 break
-            text = fetch_delivery(x, get)
+            answers = []
+            text = fetch_delivery(x, lambda *a, **k: answers.append(get(*a, **k)) or answers[-1])
             day, rows = parse_delivery(text) if text else (None, {})
             if day == iso and rows:
                 ev.add_delivery(store, iso, {s: r.deliv_pct for s, r in rows.items()})
                 added += 1
-            elif (today - x).days >= LATE_DAYS:
-                store["none"].append(iso)
+                silent = 0
+            elif answers and answers[-1][0] in (200, 404):  # NSE answered: it has no file for the day
+                silent = 0
+                if (today - x).days >= LATE_DAYS:
+                    store["none"].append(iso)
+            else:
+                silent += 1
+                if silent >= SILENT:
+                    last = answers[-1][0] if answers else None
+                    log(f"delivery: NSE did not answer for {silent} files in a row (last {last}); "
+                        "the rest wait for the next run")
+                    break
             if pause:
                 time.sleep(pause)
         x -= datetime.timedelta(days=1)
