@@ -22,8 +22,9 @@ import kotlinx.coroutines.withContext
  * ([SambhavnaBook.tabs]), each with what the target means, how its check went, a card per named share (the chance,
  * the target, how the rest did, why, how many like it got there) and the target's track record at the bottom. A
  * target that failed its check or record ([SambhavnaBook.Target.held]) has its tab marked ⚠ and a warning on top, and
- * the sheet opens on one that passed. A tab with no names says "आज कोई पक्का share नहीं". A fresh file is fetched as
- * the sheet opens when one is due.
+ * the sheet opens on one that passed. A tab with no names says "आज कोई पक्का share नहीं". The कल 5% उछाल tab also
+ * shows its signs, how all shares with its base signs did against the learning's top 10, and what the risers had in
+ * common, above its numbered names. A fresh file is fetched as the sheet opens when one is due.
  */
 class SambhavnaSheet(
     private val activity: AppCompatActivity,
@@ -83,7 +84,10 @@ class SambhavnaSheet(
                     top = 6,
                 )
             }
-            target.signs?.let { addSigns(target, it) }
+            target.signs?.let {
+                addSigns(target, it)
+                addCommon(it)
+            }
             if (target.picks.isEmpty()) {
                 text(activity.getString(R.string.sambhavna_none), R.color.text_primary, 15f, top = 16)
                 val why = if (target.signs != null) R.string.sambhavna_jump_none else R.string.sambhavna_none_body
@@ -91,7 +95,6 @@ class SambhavnaSheet(
             }
             val numbered = target.signs != null
             target.picks.forEachIndexed { i, pick -> addCard(target, pick, if (numbered) i + 1 else null) }
-            target.signs?.let { addCommon(it) }
             addRecord(target)
         }
         val unchecked = book.unchecked
