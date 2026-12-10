@@ -133,6 +133,73 @@ class SambhavnaBookTest {
         assertTrue(SambhavnaBook.parse(text).shown.isEmpty())
     }
 
+    /** कल 8% उछाल, कल 5% उछाल and 5 दिन में 8%, the jump target with its signs, pool and the learning's top 10. */
+    private val jumpSample = """
+        {"version":1,"session":"2026-12-10","targets":[
+         {"id":"spike5","target":0.08,"sessions":5,"top":3,"floor":0.0,"hidden":"check","check":{"named":300,"hit":0.4,"lost":0.4},"record":null,"picks":[]},
+         {"id":"jump5","target":0.05,"sessions":1,"top":0,"floor":0.0,"hidden":"check",
+          "check":{"named":1800,"hit":0.24,"lost":0.55,"locked":0.02,"evenings":252,"random":0.08},"record":null,
+          "picks":[{"symbol":"JMPA","market":"NSE","close":50.0,"chance":0.3,"past":{"named":1800,"hit":0.24},"why":[]},
+                   {"symbol":"JMPB","market":"BSE","close":80.0,"chance":0.2,"past":{"named":1800,"hit":0.24},"why":[]}],
+          "pool":{"named":15000,"hit":0.199,"lost":0.581,"locked":0.03},
+          "top10":{"named":2500,"hit":0.31,"lost":0.5},
+          "signs":{"base":[["spikes60",">=",3],["since_spike","<=",10],["vol1_50",">=",1.0],["range",">=",0.05]],
+                   "added":[["chg5",">=",0.04,"2026-12-05"],["mystery","<=",2,"2026-12-10"],["rsi","==",50,"2026-12-10"]],
+                   "tried":["gap","<=",0.0],
+                   "common":{"2":[["spikes60",2,0,1.2],["since_spike",6,999,-0.9]],"3":[["vol1_50",1.8,0.9,0.8]],"5":[],"x":[["range",0.06,0.03,1.0]]}}},
+         {"id":"spike1","target":0.08,"sessions":1,"top":1,"floor":0.0,"hidden":"check","check":{"named":252,"hit":0.26,"lost":0.54},"record":null,"picks":[]}
+        ]}
+    """.trimIndent()
+
+    @Test
+    fun theFivePercentJumpTabSitsBetweenTheEightPercentJumps() {
+        assertEquals(listOf(Kind.SPIKE1, Kind.JUMP5, Kind.SPIKE5), SambhavnaBook.parse(jumpSample).tabs.map { it.kind })
+    }
+
+    @Test
+    fun theJumpTargetCarriesItsSignsItsPoolAndTheLearningsTopTen() {
+        val jump = SambhavnaBook.parse(jumpSample).targets.first { it.kind == Kind.JUMP5 }
+        assertEquals(2, jump.picks.size)
+        assertEquals(15000, jump.pool!!.named)
+        assertEquals(0.199, jump.pool!!.hit!!, 1e-9)
+        assertEquals(0.581, jump.pool!!.lost!!, 1e-9)
+        assertEquals(2500, jump.top10!!.named)
+        val signs = jump.signs!!
+        assertEquals(
+            listOf(
+                SambhavnaBook.Sign("spikes60", true, 3.0, null),
+                SambhavnaBook.Sign("since_spike", false, 10.0, null),
+                SambhavnaBook.Sign("vol1_50", true, 1.0, null),
+                SambhavnaBook.Sign("range", true, 0.05, null),
+            ),
+            signs.base,
+        )
+        // A code the app cannot say, or a comparison it does not know, is counted, not shown.
+        assertEquals(listOf(SambhavnaBook.Sign("chg5", true, 0.04, LocalDate.of(2026, 12, 5))), signs.added)
+        assertEquals(2, signs.unknown)
+        assertEquals(SambhavnaBook.Sign("gap", false, 0.0, null), signs.tried)
+        // What the risers had in common, by how far they rose; a key that is not a rise is left out.
+        assertEquals(listOf(2, 3, 5), signs.common.keys.toList())
+        assertEquals(
+            listOf(SambhavnaBook.Common("spikes60", 2.0, 0.0), SambhavnaBook.Common("since_spike", 6.0, 999.0)),
+            signs.common[2],
+        )
+        assertEquals(listOf(SambhavnaBook.Common("vol1_50", 1.8, 0.9)), signs.common[3])
+        assertTrue(signs.common[5]!!.isEmpty())
+    }
+
+    @Test
+    fun otherTargetsCarryNoSigns() {
+        val day = SambhavnaBook.parse(sample).targets.first { it.kind == Kind.DAY }
+        assertNull(day.signs)
+        assertNull(day.pool)
+        assertNull(day.top10)
+        // A jump entry without its signs block (or with a broken one) still parses, without them.
+        val bare = SambhavnaBook.parse(jumpSample.replace("\"signs\":{", "\"signs_old\":{"))
+        assertNull(bare.targets.first { it.kind == Kind.JUMP5 }.signs)
+        assertEquals(3, bare.tabs.size)
+    }
+
     private val ist = ZoneId.of("Asia/Kolkata")
 
     private fun at(y: Int, m: Int, d: Int, h: Int, min: Int) = ZonedDateTime.of(y, m, d, h, min, 0, 0, ist)

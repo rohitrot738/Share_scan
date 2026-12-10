@@ -10,6 +10,7 @@ object SambhavnaText {
     fun tab(context: Context, kind: Kind): String = context.getString(
         when (kind) {
             Kind.SPIKE1 -> R.string.sambhavna_tab_spike1
+            Kind.JUMP5 -> R.string.sambhavna_tab_jump5
             Kind.SPIKE5 -> R.string.sambhavna_tab_spike5
             Kind.DAY -> R.string.sambhavna_tab_day
             Kind.SWING -> R.string.sambhavna_tab_swing
@@ -20,6 +21,7 @@ object SambhavnaText {
     fun within(context: Context, kind: Kind): String = context.getString(
         when (kind) {
             Kind.SPIKE1 -> R.string.sambhavna_in_spike1
+            Kind.JUMP5 -> R.string.sambhavna_in_jump5
             Kind.SPIKE5 -> R.string.sambhavna_in_spike5
             Kind.DAY -> R.string.sambhavna_in_day
             Kind.SWING -> R.string.sambhavna_in_swing
@@ -30,6 +32,7 @@ object SambhavnaText {
     fun body(context: Context, kind: Kind): String = context.getString(
         when (kind) {
             Kind.SPIKE1 -> R.string.sambhavna_body_spike1
+            Kind.JUMP5 -> R.string.sambhavna_body_jump5
             Kind.SPIKE5 -> R.string.sambhavna_body_spike5
             Kind.DAY -> R.string.sambhavna_body_day
             Kind.SWING -> R.string.sambhavna_body_swing
@@ -53,6 +56,69 @@ object SambhavnaText {
         "chg20" -> context.getString(R.string.sambhavna_why_chg20, signed(reason.value))
         "trend" -> context.getString(R.string.sambhavna_why_trend)
         else -> null
+    }
+
+    /** Each sign code's name on the कल 5% उछाल tab. */
+    private val LABELS = mapOf(
+        "chg1" to R.string.sambhavna_sign_chg1,
+        "chg5" to R.string.sambhavna_sign_chg5,
+        "chg20" to R.string.sambhavna_sign_chg20,
+        "chg60" to R.string.sambhavna_sign_chg60,
+        "gap" to R.string.sambhavna_sign_gap,
+        "body" to R.string.sambhavna_sign_body,
+        "upper_wick" to R.string.sambhavna_sign_upper_wick,
+        "day_pos" to R.string.sambhavna_sign_day_pos,
+        "range" to R.string.sambhavna_sign_range,
+        "vol1_50" to R.string.sambhavna_sign_vol1_50,
+        "vol5_50" to R.string.sambhavna_sign_vol5_50,
+        "spikes60" to R.string.sambhavna_sign_spikes60,
+        "since_spike" to R.string.sambhavna_sign_since_spike,
+        "max_up20" to R.string.sambhavna_sign_max_up20,
+        "up_streak" to R.string.sambhavna_sign_up_streak,
+        "vs_low10" to R.string.sambhavna_sign_vs_low10,
+        "high_close_20" to R.string.sambhavna_sign_high_close_20,
+        "vs_sma20" to R.string.sambhavna_sign_vs_sma20,
+        "vs_sma50" to R.string.sambhavna_sign_vs_sma50,
+        "rsi" to R.string.sambhavna_sign_rsi,
+        "atr_pct" to R.string.sambhavna_sign_atr_pct,
+        "turnover_cr" to R.string.sambhavna_sign_turnover_cr,
+        "score" to R.string.sambhavna_sign_score,
+        "mkt_chg1" to R.string.sambhavna_sign_mkt_chg1,
+        "mkt_up" to R.string.sambhavna_sign_mkt_up,
+    )
+
+    /** [value] of [code] with its unit: "3 बार", "1.5 गुना", "+4.1%"; "कोई नहीं" when no 8% jump fell in 60 days. */
+    private fun amount(context: Context, code: String, value: Double): String? {
+        val n = SambhavnaSigns.number(code, value)
+            ?: return if (code == "since_spike" && value.isFinite()) context.getString(R.string.sambhavna_sign_no_spike) else null
+        return when (SambhavnaSigns.unit(code)) {
+            SambhavnaSigns.Unit.TIMES -> context.getString(R.string.sambhavna_unit_times, n)
+            SambhavnaSigns.Unit.DAYS -> context.getString(R.string.sambhavna_unit_days, n)
+            SambhavnaSigns.Unit.FOLD -> context.getString(R.string.sambhavna_unit_fold, n)
+            SambhavnaSigns.Unit.CRORE -> context.getString(R.string.sambhavna_unit_crore, n)
+            SambhavnaSigns.Unit.NONE -> n
+        }
+    }
+
+    /** "60 दिन में 8% से ज़्यादा उछाल: कम से कम 3 बार"; an added sign also says the day it came in. */
+    fun sign(context: Context, sign: SambhavnaBook.Sign, withDay: Boolean = true): String? {
+        val label = LABELS[sign.code]?.let(context::getString) ?: return null
+        val value = amount(context, sign.code, sign.value) ?: return null
+        val bound = context.getString(if (sign.atLeast) R.string.sambhavna_op_at_least else R.string.sambhavna_op_at_most, value)
+        val since = sign.since
+        return if (withDay && since != null) {
+            context.getString(R.string.sambhavna_sign_added, label, bound, BigMoneyText.day(since))
+        } else {
+            context.getString(R.string.sambhavna_sign_line, label, bound)
+        }
+    }
+
+    /** "5 दिन का बदलाव: इनमें +4.1%, बाक़ी में +0.3%". */
+    fun common(context: Context, common: SambhavnaBook.Common): String? {
+        val label = LABELS[common.code]?.let(context::getString) ?: return null
+        val risers = amount(context, common.code, common.risers) ?: return null
+        val rest = amount(context, common.code, common.rest) ?: return null
+        return context.getString(R.string.sambhavna_common_line, label, risers, rest)
     }
 
     fun why(context: Context, pick: SambhavnaBook.Pick): String =
