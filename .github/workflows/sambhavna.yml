@@ -12,9 +12,11 @@ name: Sambhavna
 # and on an evening whose kept check is more than six days old; other evenings only learn and name.
 # A push that changes the app's code or the learner compiles the rows builder and runs the learner's tests; a run on
 # any branch but main keeps its files as an artifact instead of publishing them.
+# The evening run has no schedule of its own: the evening bot (evening-clock.yml) starts it at 18:41 IST on weekdays,
+# as GitHub starts scheduled runs on this repository hours late, and runs it again once if it fails. Saturday's check
+# keeps its schedule; it can wait.
 on:
   schedule:
-    - cron: '11 13 * * 1-5'  # 18:41 IST, after the close and after the old learner's start
     - cron: '41 3 * * 6'  # Saturday 09:11 IST: the week's check
   workflow_dispatch:
     inputs:
