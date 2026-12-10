@@ -52,10 +52,13 @@
     <string name="sambhavna_unit_days">%1$s दिन</string>
     <string name="sambhavna_unit_fold">%1$s गुना</string>
     <string name="sambhavna_unit_crore">₹%1$s करोड़</string>
+    <string name="sambhavna_unit_net_buy">₹%1$s करोड़ की शुद्ध ख़रीद</string>
+    <string name="sambhavna_unit_net_sell">₹%1$s करोड़ की शुद्ध बिक्री</string>
     <string name="sambhavna_sign_no_spike">कोई नहीं</string>
     <string name="sambhavna_common_title">जो share अगले दिन खुलने के भाव से चढ़े, उनमें एक दिन पहले क्या आम था (पिछले 5 साल, सारे share):</string>
     <string name="sambhavna_common_rise">कम से कम %1$d%% चढ़े:</string>
     <string name="sambhavna_common_line">• %1$s: इनमें %2$s, बाक़ी में %3$s</string>
+    <string name="sambhavna_common_share_line">• %1$s: इनमें से %2$s में कम से कम एक, बाक़ी में %3$s में</string>
     <string name="sambhavna_card_numbered">%1$d. %2$s</string>
     <string name="sambhavna_sign_chg1">उस दिन का बदलाव</string>
     <string name="sambhavna_sign_chg5">5 दिन का बदलाव</string>
@@ -82,6 +85,13 @@
     <string name="sambhavna_sign_score">app का score</string>
     <string name="sambhavna_sign_mkt_chg1">उस दिन बाज़ार का बीच का बदलाव</string>
     <string name="sambhavna_sign_mkt_up">उस दिन चढ़े share का हिस्सा</string>
+    <string name="sambhavna_sign_fil_any1">पिछली शाम से आई company की filings</string>
+    <string name="sambhavna_sign_fil_results1">पिछली शाम से आए results</string>
+    <string name="sambhavna_sign_fil_any5">पिछली 5 शाम में आई company की filings</string>
+    <string name="sambhavna_sign_fil_order5">पिछली 5 शाम में नए order या contract की filings</string>
+    <string name="sambhavna_sign_deliv">पिछले दिन की delivery (कितने share घर ले जाए गए)</string>
+    <string name="sambhavna_sign_deliv_20">पिछले दिन की delivery, उसके 20 दिन के औसत का</string>
+    <string name="sambhavna_sign_deal_net5">5 दिन में bulk/block deals</string>
 
     <!-- A named share's card -->
     <string name="sambhavna_card_title">%1$s · ₹%2$s · चांस %3$s</string>

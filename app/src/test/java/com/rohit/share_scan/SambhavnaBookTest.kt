@@ -146,7 +146,7 @@ class SambhavnaBookTest {
           "signs":{"base":[["spikes60",">=",3],["since_spike","<=",10],["vol1_50",">=",1.0],["range",">=",0.05]],
                    "added":[["chg5",">=",0.04,"2026-12-05"],["mystery","<=",2,"2026-12-10"],["rsi","==",50,"2026-12-10"]],
                    "tried":["gap","<=",0.0],
-                   "common":{"2":[["spikes60",2,0,1.2],["since_spike",6,999,-0.9]],"3":[["vol1_50",1.8,0.9,0.8]],"5":[],"x":[["range",0.06,0.03,1.0]]}}},
+                   "common":{"2":[["spikes60",2,0,1.2],["since_spike",6,999,-0.9]],"3":[["vol1_50",1.8,0.9,0.8]],"5":[["fil_any1",0.4,0.05,0.9,"share"]],"x":[["range",0.06,0.03,1.0]]}}},
          {"id":"spike1","target":0.08,"sessions":1,"top":1,"floor":0.0,"hidden":"check","check":{"named":252,"hit":0.26,"lost":0.54},"record":null,"picks":[]}
         ]}
     """.trimIndent()
@@ -185,7 +185,8 @@ class SambhavnaBookTest {
             signs.common[2],
         )
         assertEquals(listOf(SambhavnaBook.Common("vol1_50", 1.8, 0.9)), signs.common[3])
-        assertTrue(signs.common[5]!!.isEmpty())
+        // A filing count is compared as the share of risers with one or more.
+        assertEquals(listOf(SambhavnaBook.Common("fil_any1", 0.4, 0.05, share = true)), signs.common[5])
     }
 
     @Test

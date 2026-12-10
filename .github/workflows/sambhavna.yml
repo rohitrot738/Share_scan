@@ -5,6 +5,9 @@ name: Sambhavna
 # the track record.
 # sambhavna.json (what the app reads), sambhavna-check.json and sambhavna-record.json live in the cr360-data
 # pre-release next to setups.json and are replaced on each run, so there is always one copy.
+# The rows carry the news too (learner/events.py): the filings that filings.yml reads every hour from NSE's RSS feed
+# (read once more here, for tonight), and NSE's delivery files and the big-money store's deals, kept in
+# sambhavna-market.json.gz, which this job reads back five years, 15 minutes a run, and publishes.
 # The check (each target's rule judged on four three-month windows the learning never saw) runs on Saturday mornings,
 # and on an evening whose kept check is more than six days old; other evenings only learn and name.
 # A push that changes the app's code or the learner compiles the rows builder and runs the learner's tests; a run on
@@ -44,11 +47,12 @@ jobs:
         with:
           python-version: '3.12'
       - name: Python packages
-        run: pip install --quiet pandas numpy scikit-learn
+        run: pip install --quiet pandas numpy scikit-learn requests
       - name: The learner's tests
         run: |
           python -I learner/test_sambhavna.py
           python -I learner/test_signs.py
+          python -I learner/test_events.py
       - name: Kotlin compiler and org.json
         run: |
           curl -sSL -o kotlinc.zip https://github.com/JetBrains/kotlin/releases/download/v2.0.21/kotlin-compiler-2.0.21.zip
@@ -69,6 +73,24 @@ jobs:
         run: |
           gh release download "$TAG" -p sambhavna-check.json -p sambhavna-record.json --skip-existing \
             || echo "No check or record yet, so this run starts them."
+      - name: Fetch the news stores
+        if: github.event_name != 'push'
+        run: |
+          for f in sambhavna-filings.json.gz sambhavna-market.json.gz big-money-store.json.gz; do
+            if gh release download "$TAG" -p "$f"; then
+              echo "$f fetched."
+            elif gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq '.assets[].name' | grep -qx "$f"; then
+              echo "$f is there but did not come; not starting a new one over it."
+              exit 1
+            else
+              echo "No $f yet."
+            fi
+          done
+      - name: Tonight's filings, delivery and deals
+        if: github.event_name != 'push'
+        run: |
+          python -I learner/events_fetch.py filings sambhavna-filings.json.gz
+          python -I learner/events_fetch.py market sambhavna-market.json.gz --big-money big-money-store.json.gz --minutes 15
       - name: Rows
         if: github.event_name != 'push'
         run: |
@@ -80,15 +102,17 @@ jobs:
         run: |
           check=""
           if [ "${{ github.event.schedule }}" = '41 3 * * 6' ] || [ "${{ github.event.inputs.check }}" = 'true' ]; then check=--check; fi
-          python -I learner/sambhavna.py rows.csv.gz $check
+          python -I learner/sambhavna.py rows.csv.gz $check --filings sambhavna-filings.json.gz --market sambhavna-market.json.gz
           ls -la sambhavna*.json
       - name: Publish
         if: github.event_name != 'push' && env.PUBLISH == 'true'
-        run: gh release upload "$TAG" sambhavna.json sambhavna-check.json sambhavna-record.json --clobber
+        run: gh release upload "$TAG" sambhavna.json sambhavna-check.json sambhavna-record.json sambhavna-market.json.gz --clobber
       - name: Keep the files of a branch's run
         if: github.event_name != 'push' && env.PUBLISH != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: sambhavna
-          path: sambhavna*.json
+          path: |
+            sambhavna*.json
+            sambhavna-*.json.gz
           retention-days: 7

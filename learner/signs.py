@@ -4,14 +4,16 @@
 # and a value. The tab names every share carrying the user's four BASE signs and any the search added.
 #
 # What is common (common): of the shares that rose 2%, 3% and 5% above the next open, each code's median against the
-# rest's, the largest gaps first. Shown, never used to name.
+# rest's (for a filing count, the share with one or more against the rest's), the largest gaps first. Shown, never
+# used to name.
 #
 # The search (search), once a week and for each of the check's windows on what came before it: on the pool's rows,
 # the last TEST sessions are kept apart; on the rest it picks the code, direction and value that most raise the share
 # reaching the target, and adds it only when, on the kept-apart sessions, that share rises by HIT_GAIN or more, the
 # share lost rises by LOST_SLACK or less, and a session still names MIN_NAMES or more. At most MAX_SIGNS; it stops at
 # the first that does not hold. So a sign is in only when it held on sessions it was not found in, and next week's
-# search starts again from nothing: a sign that stops holding goes.
+# search starts again from nothing: a sign that stops holding goes. A code is searched only where it covers the
+# sessions (COVER): the news numbers (EVENT_CODES, learner/events.py) are blank before their source's first day.
 import math
 import operator
 
@@ -23,7 +25,12 @@ BASE = [["spikes60", ">=", 3], ["since_spike", "<=", 10], ["vol1_50", ">=", 1.0]
 CODES = ["chg1", "chg5", "chg20", "chg60", "gap", "body", "upper_wick", "day_pos", "range", "vol1_50", "vol5_50",
          "spikes60", "since_spike", "max_up20", "up_streak", "vs_low10", "high_close_20", "vs_sma20", "vs_sma50",
          "rsi", "atr_pct", "turnover_cr", "score", "mkt_chg1", "mkt_up"]
-WHOLE = {"spikes60", "since_spike", "up_streak"}  # counts: a sign's value is a whole number
+# The news numbers of learner/events.py, by their source; searched and listed like the others where they cover.
+EVENT_CODES = {"fil_any1": "filings", "fil_results1": "filings", "fil_any5": "filings", "fil_order5": "filings",
+               "deliv": "delivery", "deliv_20": "delivery", "deal_net5": "deals"}
+FLAGS = {"fil_any1", "fil_results1", "fil_any5", "fil_order5"}  # counts mostly 0: compared as the share with one
+WHOLE = {"spikes60", "since_spike", "up_streak"} | FLAGS  # counts: a sign's value is a whole number
+COVER = 0.95  # of the rows' sessions where a code has a value, for it to be searched
 THRESHOLDS = (0.02, 0.03, 0.05)  # the rises the common lists are of, above the next open
 TEST = 126  # sessions kept apart to judge a sign, about six months
 MIN_LEARN = 250  # sessions before them to find it in, about a year
@@ -45,6 +52,13 @@ def holds(d, signs):
             return pd.Series(False, index=d.index)
         m &= OPS[op](d[code], value).fillna(False).astype(bool)
     return m
+
+
+def covers(rows, code):
+    """Whether [code] has a value on at least COVER of [rows]' sessions."""
+    if code not in rows.columns or len(rows) == 0:
+        return False
+    return float(rows[code].notna().groupby(rows.day).any().mean()) >= COVER
 
 
 def rounded(code, value):
@@ -73,6 +87,12 @@ def common(d, best, most=5, codes=CODES):
             ok = np.isfinite(x)
             a, b = x[ok & up], x[ok & ~up]
             if len(a) < MIN_ROWS or len(b) < MIN_ROWS:
+                continue
+            if code in FLAGS:
+                pa, pb, p = float((a >= 1).mean()), float((b >= 1).mean()), float((x[ok] >= 1).mean())
+                if 0 < p < 1 and pa != pb:
+                    rows.append([code, round(pa, 4), round(pb, 4), round((pa - pb) / math.sqrt(p * (1 - p)), 3),
+                                 "share"])
                 continue
             q1, q3 = np.percentile(x[ok], [25, 75])
             spread = (q3 - q1) or float(np.std(x[ok]))
@@ -130,6 +150,7 @@ def search(rows, target, codes=CODES):
     """The signs to add to the pool's: [rows] are the pool's rows with a known outcome ("best", "end"), all before
     whatever they will name. {"added": [[code, op, value]...], "tried": the first that did not hold, or None}."""
     rows = rows[~rows.locked.astype(bool)]
+    codes = [c for c in codes if covers(rows, c)]
     sessions = np.sort(rows.day.unique())
     if len(sessions) < MIN_LEARN + TEST:
         return {"added": [], "tried": None}

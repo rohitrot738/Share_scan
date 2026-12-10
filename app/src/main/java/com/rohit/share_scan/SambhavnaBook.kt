@@ -78,8 +78,11 @@ class SambhavnaBook(
     /** A sign the jump target's names carry: [code] at least, or at most, [value]; [since] the learning added it. */
     data class Sign(val code: String, val atLeast: Boolean, val value: Double, val since: LocalDate?)
 
-    /** Of the closes followed by a rise: [code]'s middle value among them, and among the rest. */
-    data class Common(val code: String, val risers: Double, val rest: Double)
+    /**
+     * Of the closes followed by a rise: [code]'s middle value among them, and among the rest; with [share], the share of
+     * each that had one or more (a filing count, mostly nothing either way).
+     */
+    data class Common(val code: String, val risers: Double, val rest: Double, val share: Boolean = false)
 
     data class Signs(
         /** The four signs every name carries. */
@@ -189,7 +192,9 @@ class SambhavnaBook(
                             val code = r.optString(0)
                             val risers = r.optDouble(1)
                             val rest = r.optDouble(2)
-                            if (code in SambhavnaSigns.KNOWN && risers.isFinite() && rest.isFinite()) Common(code, risers, rest) else null
+                            // A filing count comes as the share with one or more ("share" fifth).
+                            val share = r.optString(4) == "share"
+                            if (code in SambhavnaSigns.KNOWN && risers.isFinite() && rest.isFinite()) Common(code, risers, rest, share) else null
                         }
                     }
             }.orEmpty()

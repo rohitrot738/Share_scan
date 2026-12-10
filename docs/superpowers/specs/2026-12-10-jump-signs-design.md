@@ -127,22 +127,38 @@ already skips unknown ids); a code the app has no label for is left out.
 
 ## Part 2, as decided
 
-- **A store of events** (`sambhavna-events.json.gz` in the cr360-data release), kept by the evening job:
-  - **Filings**: NSE's market-wide corporate announcements (equities and SME), a week at a time, through
-    `cr360/nse_public_adapter.py` as `cr360/build_app_cache.py` reads them; each filing kept as symbol, time and kind
-    (results, board meeting, outcome, order or contract, acquisition, rating, corporate action, other) from its
-    subject. Read back as far as NSE gives, within a time budget a run, continuing where the last run stopped; the
-    store says from when it is complete.
-  - **Delivery and bulk/block deals**: from the big-money store (`big-money-store.json.gz`, about a year), and older
-    sessions from NSE's archive files where the big-money code can read them.
-  - **Promoter and insider trades**: from the R/S store (`cr360-store.json.gz`), five years.
-- **The rows gain event numbers** for each close, counting only what was public by the evening job: e.g. a results
-  filing since the last evening, an order filing in 5 sessions, any filing since the last evening, the last
-  session's delivery against its 20-session average, net bulk/block buying in 5 sessions, promoter buying in 20
-  sessions. Blank before the source's first day.
-- **They are learned from and searched like any sign.** A sign from an event code is judged only on windows its
-  source covers, and needs at least two of them.
+The first plan (below, struck) read filings through NSE's API. On 10 Dec it turned out that NSE's API answers the
+GitHub runners 403 every night (the R/S job's insider trades, pledges and auditor checks have all failed since about
+May 2026), and BSE's API answers them 403 as well. Asked, the user chose to have the evening job read official
+filings and NSE's older archive files from GitHub ("1 wala hi karo"). Neither refusal is worked around; what NSE's
+archive host serves is used:
+
+- **Filings, from today on**: NSE's own RSS feed of corporate announcements
+  (`nsearchives.nseindia.com/content/RSS/Online_announcements.xml`, about the latest 7 hours, ~440 filings) read
+  every hour by a small job (`.github/workflows/filings.yml`) into `sambhavna-filings.json.gz` in the cr360-data
+  release: each filing as symbol (the company's name matched to NSE's lists), time and kind from its subject
+  (results, order, board meeting, outcome, rating, corporate action, other). The store keeps the spans it holds
+  without a gap; a run that finds the feed has moved past its last filing starts a new span. There is no history
+  before 10 Dec 2026, so these numbers enter the model as they accumulate, and a sign from them can enter the names'
+  rule only once they cover two of the check's windows (about two years).
+- **Delivery, five years**: NSE's daily `sec_bhavdata_full` files (the big-money job's), read back five years by the
+  evening job within 15 minutes a run, continuing where it stopped, into `sambhavna-market.json.gz`.
+- **Bulk and block deals**: from the big-money store (since 19 Oct 2026), kept for good in the same store.
+- **Promoter and insider trades**: not used. NSE has served none to GitHub since April 2026; stale numbers would
+  read as "no promoter buying".
+- **The rows gain event numbers**, each only what was public by the evening:
+  - `fil_any1`, `fil_results1`: filings, and results filings, since the last evening (18:30 IST to 18:30 IST);
+  - `fil_any5`, `fil_order5`: filings, and order or contract filings, in the last five evenings;
+  - `deliv`, `deliv_20`: the previous session's delivery share, and that against its 20-session average (the
+    evening's own file is often out after the job starts, so the previous session's is used, always);
+  - `deal_net5`: net bulk/block buying, ₹ crore, in the five sessions before.
+  Blank where the source does not cover the evening (before its first day, in a gap, for BSE-only shares).
+- **Searched like any sign**, but a code is searched only on rows whose sessions it covers (95%+), and the evening's
+  search may use an event code only when it was searchable in at least two of the check's windows.
+- **What is common** includes them; for the filing counts, the share of risers with at least one against the rest's.
 - **The app** labels the new codes in Hindi; the guide says what news the learning reads and what it cannot.
+
+~~First plan: filings through `cr360/nse_public_adapter.py`; deals and insider trades from the stores.~~
 
 ## Left to the builder
 

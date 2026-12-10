@@ -2,7 +2,9 @@ package com.rohit.share_scan
 
 import com.rohit.share_scan.SambhavnaSigns.Unit
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 
@@ -15,6 +17,12 @@ class SambhavnaSignsTest {
         return Regex("\"([a-z0-9_]+)\"").findAll(list).map { it.groupValues[1] }.toSet()
     }
 
+    /** The news numbers (learner/events.py), the keys of signs.py's EVENT_CODES. */
+    private fun events(): Set<String> {
+        val dict = Regex("""(?m)^EVENT_CODES\s*=\s*\{(.*?)\}""", RegexOption.DOT_MATCHES_ALL).find(learner)!!.groupValues[1]
+        return Regex("\"([a-z0-9_]+)\":").findAll(dict).map { it.groupValues[1] }.toSet()
+    }
+
     @Test
     fun everyCodeTheLearnerSearchesCanBeSaid() {
         val searched = codes("CODES")
@@ -22,6 +30,27 @@ class SambhavnaSignsTest {
         assertEquals(25, searched.size)
         assertEquals(setOf("spikes60", "since_spike", "vol1_50", "range"), base)
         assertEquals(emptySet<String>(), (searched + base) - SambhavnaSigns.KNOWN)
+        val news = events()
+        assertEquals(setOf("fil_any1", "fil_results1", "fil_any5", "fil_order5", "deliv", "deliv_20", "deal_net5"), news)
+        assertEquals(emptySet<String>(), news - SambhavnaSigns.KNOWN)
+    }
+
+    @Test
+    fun theNewsNumbersAreWrittenAsTheScreenSaysThem() {
+        // Filings are counted; in what the risers had in common, as the share with one or more.
+        assertEquals("1", SambhavnaSigns.number("fil_any1", 1.0))
+        assertEquals("2", SambhavnaSigns.number("fil_order5", 2.0))
+        assertEquals("40%", SambhavnaSigns.share(0.4))
+        assertEquals("5%", SambhavnaSigns.share(0.049))
+        // The previous session's delivery, and that against its 20-session average.
+        assertEquals("62%", SambhavnaSigns.number("deliv", 0.62))
+        assertEquals("1.8", SambhavnaSigns.number("deliv_20", 1.8))
+        // Net bulk/block buying in crore; a net sale is written without its minus, its words say it.
+        assertEquals("3.2", SambhavnaSigns.number("deal_net5", 3.24))
+        assertEquals("1.5", SambhavnaSigns.number("deal_net5", -1.5))
+        assertTrue(SambhavnaSigns.netSell("deal_net5", -1.5))
+        assertFalse(SambhavnaSigns.netSell("deal_net5", 0.5))
+        assertFalse(SambhavnaSigns.netSell("chg5", -0.5))
     }
 
     @Test
@@ -60,5 +89,9 @@ class SambhavnaSignsTest {
         assertEquals(Unit.CRORE, SambhavnaSigns.unit("turnover_cr"))
         assertEquals(Unit.NONE, SambhavnaSigns.unit("chg5"))
         assertEquals(Unit.NONE, SambhavnaSigns.unit("rsi"))
+        assertEquals(Unit.NONE, SambhavnaSigns.unit("fil_any1"))
+        assertEquals(Unit.NONE, SambhavnaSigns.unit("deliv"))
+        assertEquals(Unit.FOLD, SambhavnaSigns.unit("deliv_20"))
+        assertEquals(Unit.NET_CRORE, SambhavnaSigns.unit("deal_net5"))
     }
 }

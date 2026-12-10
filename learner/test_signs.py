@@ -101,5 +101,41 @@ class Since(unittest.TestCase):
         self.assertEqual(sg.keep_since([["chg5", ">=", 0.5]], None, "2026-12-12"), [["chg5", ">=", 0.5, "2026-12-12"]])
 
 
+class Events(unittest.TestCase):
+    def test_the_event_codes_are_the_rows_event_numbers(self):
+        import events as ev
+        self.assertEqual(list(sg.EVENT_CODES), list(ev.CODES))
+        self.assertEqual(sg.FLAGS, set(ev.FILING_CODES))
+        self.assertTrue(sg.FLAGS <= sg.WHOLE)
+
+    def test_a_code_blank_on_most_sessions_is_not_searched(self):
+        d = pool(500, 40, planted=0.25)
+        d["fil_any5"] = np.where(d.chg5 > np.quantile(d.chg5, 2 / 3), 2.0, 0.0)
+        d.loc[d.day < 300, "fil_any5"] = np.nan  # the source began late
+        self.assertFalse(sg.covers(d, "fil_any5"))
+        self.assertTrue(sg.covers(d, "chg5"))
+        self.assertFalse(sg.covers(d, "deliv"))  # not in the rows
+        out = sg.search(d, 0.05, codes=["fil_any5"])
+        self.assertEqual(out, {"added": [], "tried": None})
+        d["fil_any5"] = np.where(d.chg5 > np.quantile(d.chg5, 2 / 3), 2.0, 0.0)
+        self.assertTrue(sg.covers(d, "fil_any5"))
+        self.assertEqual(sg.search(d, 0.05, codes=["fil_any5"])["added"][0][:2], ["fil_any5", ">="])
+
+    def test_a_filing_count_is_compared_as_the_share_with_one(self):
+        rng = np.random.default_rng(4)
+        n = 4000
+        d = pd.DataFrame({"fil_any1": (rng.random(n) < 0.05).astype(float), "rsi": rng.normal(50, 10, n)})
+        best = pd.Series(rng.uniform(0, 0.015, n))
+        risers = rng.random(n) < 0.2
+        d.loc[risers, "fil_any1"] = (rng.random(risers.sum()) < 0.4).astype(float)
+        best[risers] = rng.uniform(0.02, 0.08, risers.sum())
+        out = sg.common(d, best, codes=["fil_any1", "rsi"])
+        row = out["2"][0]
+        self.assertEqual(row[0], "fil_any1")
+        self.assertEqual(row[4], "share")
+        self.assertAlmostEqual(row[1], 0.4, delta=0.05)
+        self.assertAlmostEqual(row[2], 0.05, delta=0.02)
+
+
 if __name__ == "__main__":
     unittest.main()

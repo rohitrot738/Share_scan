@@ -1,0 +1,60 @@
+name: Filings
+# Companies' filings for 🎯 संभावना's learning (learner/events.py): NSE's RSS feed of announcements read every hour
+# into sambhavna-filings.json.gz in the cr360-data pre-release. The feed holds about its latest 7 hours, so a missed
+# hour loses nothing; a longer gap is kept in the store as one. NSE's API refuses GitHub's runners; the feed is on its
+# archive host. The evening job (sambhavna.yml) reads the feed once more for itself and never writes this store.
+# A push that changes the reader runs its tests and one read into a fresh store, kept as an artifact.
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    paths: ['learner/events.py', 'learner/events_fetch.py', '.github/workflows/filings.yml']
+permissions:
+  contents: write
+concurrency:
+  group: filings-${{ github.event_name == 'push' && github.ref || 'store' }}
+  cancel-in-progress: false
+jobs:
+  filings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: cr360-data
+      STORE: sambhavna-filings.json.gz
+      PUBLISH: ${{ github.event_name != 'push' && github.ref == 'refs/heads/main' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Python packages
+        run: pip install --quiet pandas numpy requests
+      - name: Tests
+        if: github.event_name == 'push'
+        run: python -I learner/test_events.py
+      - name: Fetch the store
+        if: env.PUBLISH == 'true'
+        run: |
+          if gh release download "$TAG" -p "$STORE"; then
+            echo "Store fetched."
+          elif gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq '.assets[].name' | grep -qx "$STORE"; then
+            echo "The store is there but did not come; not starting a new one over it."
+            exit 1
+          else
+            echo "No store yet, so this read starts it."
+          fi
+      - name: Read the feed
+        run: python -I learner/events_fetch.py filings "$STORE"
+      - name: Publish
+        if: env.PUBLISH == 'true'
+        run: if [ -f "$STORE" ]; then gh release upload "$TAG" "$STORE" --clobber; fi
+      - name: Keep a branch's read
+        if: env.PUBLISH != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: filings
+          path: sambhavna-filings.json.gz
+          retention-days: 3
+          if-no-files-found: ignore

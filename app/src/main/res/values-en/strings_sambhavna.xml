@@ -52,10 +52,13 @@
     <string name="sambhavna_unit_days">%1$s days</string>
     <string name="sambhavna_unit_fold">%1$s×</string>
     <string name="sambhavna_unit_crore">₹%1$s crore</string>
+    <string name="sambhavna_unit_net_buy">₹%1$s crore net bought</string>
+    <string name="sambhavna_unit_net_sell">₹%1$s crore net sold</string>
     <string name="sambhavna_sign_no_spike">none</string>
     <string name="sambhavna_common_title">What the shares that rose from the next open had in common the day before (the last 5 years, every share):</string>
     <string name="sambhavna_common_rise">Rose at least %1$d%%:</string>
     <string name="sambhavna_common_line">• %1$s: these %2$s, the rest %3$s</string>
+    <string name="sambhavna_common_share_line">• %1$s: %2$s of these had one or more, %3$s of the rest</string>
     <string name="sambhavna_card_numbered">%1$d. %2$s</string>
     <string name="sambhavna_sign_chg1">change that day</string>
     <string name="sambhavna_sign_chg5">5-day change</string>
@@ -82,6 +85,13 @@
     <string name="sambhavna_sign_score">the app\'s score</string>
     <string name="sambhavna_sign_mkt_chg1">the market\'s middle change that day</string>
     <string name="sambhavna_sign_mkt_up">share of the market that rose that day</string>
+    <string name="sambhavna_sign_fil_any1">company filings since the last evening</string>
+    <string name="sambhavna_sign_fil_results1">results filed since the last evening</string>
+    <string name="sambhavna_sign_fil_any5">company filings in the last 5 evenings</string>
+    <string name="sambhavna_sign_fil_order5">order or contract filings in the last 5 evenings</string>
+    <string name="sambhavna_sign_deliv">the previous day\'s delivery (shares taken home)</string>
+    <string name="sambhavna_sign_deliv_20">the previous day\'s delivery against its 20-day average</string>
+    <string name="sambhavna_sign_deal_net5">bulk/block deals in 5 days</string>
 
     <!-- A named share's card -->
     <string name="sambhavna_card_title">%1$s · ₹%2$s · chance %3$s</string>
