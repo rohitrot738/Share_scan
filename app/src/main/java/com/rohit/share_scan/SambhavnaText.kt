@@ -89,9 +89,19 @@ object SambhavnaText {
         "score" to R.string.sambhavna_sign_score,
         "mkt_chg1" to R.string.sambhavna_sign_mkt_chg1,
         "mkt_up" to R.string.sambhavna_sign_mkt_up,
+        "fil_any1" to R.string.sambhavna_sign_fil_any1,
+        "fil_results1" to R.string.sambhavna_sign_fil_results1,
+        "fil_any5" to R.string.sambhavna_sign_fil_any5,
+        "fil_order5" to R.string.sambhavna_sign_fil_order5,
+        "deliv" to R.string.sambhavna_sign_deliv,
+        "deliv_20" to R.string.sambhavna_sign_deliv_20,
+        "deal_net5" to R.string.sambhavna_sign_deal_net5,
     )
 
-    /** [value] of [code] with its unit: "3 बार", "1.5 गुना", "+4.1%"; "कोई नहीं" when no 8% jump fell in 60 days. */
+    /**
+     * [value] of [code] with its unit: "3 बार", "1.5 गुना", "+4.1%", "₹2.5 करोड़ की शुद्ध ख़रीद"; "कोई नहीं" when no 8% jump
+     * fell in 60 days.
+     */
     private fun amount(context: Context, code: String, value: Double): String? {
         val n = SambhavnaSigns.number(code, value)
             ?: return if (code == "since_spike" && value.isFinite()) context.getString(R.string.sambhavna_sign_no_spike) else null
@@ -100,6 +110,9 @@ object SambhavnaText {
             SambhavnaSigns.Unit.DAYS -> context.getString(R.string.sambhavna_unit_days, n)
             SambhavnaSigns.Unit.FOLD -> context.getString(R.string.sambhavna_unit_fold, n)
             SambhavnaSigns.Unit.CRORE -> context.getString(R.string.sambhavna_unit_crore, n)
+            SambhavnaSigns.Unit.NET_CRORE -> context.getString(
+                if (SambhavnaSigns.netSell(code, value)) R.string.sambhavna_unit_net_sell else R.string.sambhavna_unit_net_buy, n,
+            )
             SambhavnaSigns.Unit.NONE -> n
         }
     }
@@ -108,7 +121,9 @@ object SambhavnaText {
     fun sign(context: Context, sign: SambhavnaBook.Sign, withDay: Boolean = true): String? {
         val label = LABELS[sign.code]?.let(context::getString) ?: return null
         val value = amount(context, sign.code, sign.value) ?: return null
-        val bound = context.getString(if (sign.atLeast) R.string.sambhavna_op_at_least else R.string.sambhavna_op_at_most, value)
+        // "At most a net buying of −₹1 crore" is said "at least a net sale of ₹1 crore".
+        val atLeast = sign.atLeast != SambhavnaSigns.netSell(sign.code, sign.value)
+        val bound = context.getString(if (atLeast) R.string.sambhavna_op_at_least else R.string.sambhavna_op_at_most, value)
         val since = sign.since
         return if (withDay && since != null) {
             context.getString(R.string.sambhavna_sign_added, label, bound, BigMoneyText.day(since))
@@ -117,9 +132,14 @@ object SambhavnaText {
         }
     }
 
-    /** "5 दिन का बदलाव: इनमें +4.1%, बाक़ी में +0.3%". */
+    /** "5 दिन का बदलाव: इनमें +4.1%, बाक़ी में +0.3%"; a filing count as the share with one or more. */
     fun common(context: Context, common: SambhavnaBook.Common): String? {
         val label = LABELS[common.code]?.let(context::getString) ?: return null
+        if (common.share) {
+            return context.getString(
+                R.string.sambhavna_common_share_line, label, SambhavnaSigns.share(common.risers), SambhavnaSigns.share(common.rest),
+            )
+        }
         val risers = amount(context, common.code, common.risers) ?: return null
         val rest = amount(context, common.code, common.rest) ?: return null
         return context.getString(R.string.sambhavna_common_line, label, risers, rest)

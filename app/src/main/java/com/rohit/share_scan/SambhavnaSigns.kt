@@ -4,14 +4,15 @@ import java.util.Locale
 
 /**
  * 🎯 संभावना's कल 5% उछाल tab names every share carrying its signs (learner/signs.py): the four base signs and those
- * the weekly learning added. This says which codes the app can show, the unit each is counted in and how its number
- * is written; the words are in SambhavnaText. Free of Android types so it can be unit tested.
+ * the weekly learning added, and lists what the risers had in common, the news numbers (learner/events.py) among them.
+ * This says which codes the app can show, the unit each is counted in and how its number is written; the words are in
+ * SambhavnaText. Free of Android types so it can be unit tested.
  */
 object SambhavnaSigns {
-    enum class Unit { NONE, TIMES, DAYS, FOLD, CRORE }
+    enum class Unit { NONE, TIMES, DAYS, FOLD, CRORE, NET_CRORE }
 
-    /** Counted in sessions or jumps; [NO_SPIKE] when there was none. */
-    private val COUNTS = setOf("spikes60", "since_spike", "up_streak")
+    /** Counted in sessions or jumps; [NO_SPIKE] when there was none. Filings are counted too. */
+    private val COUNTS = setOf("spikes60", "since_spike", "up_streak", "fil_any1", "fil_results1", "fil_any5", "fil_order5")
 
     /** Changes, written with their sign. */
     private val SIGNED = setOf("chg1", "chg5", "chg20", "chg60", "gap", "body", "high_close_20", "vs_sma20", "vs_sma50", "mkt_chg1")
@@ -20,9 +21,12 @@ object SambhavnaSigns {
     private val SPREADS = setOf("upper_wick", "range", "atr_pct", "max_up20", "vs_low10")
 
     /** Shares of a whole: where the close sat in the day, the share of the market that rose. */
-    private val SHARES = setOf("day_pos", "mkt_up")
+    private val SHARES = setOf("day_pos", "mkt_up", "deliv")
 
-    private val ONE_DECIMAL = setOf("vol1_50", "vol5_50", "rsi", "turnover_cr")
+    private val ONE_DECIMAL = setOf("vol1_50", "vol5_50", "rsi", "turnover_cr", "deliv_20")
+
+    /** Net bulk/block buying, crore: written without its sign, the words say buying or selling ([netSell]). */
+    private val NET = setOf("deal_net5")
 
     private val WHOLE = setOf("score")
 
@@ -30,13 +34,14 @@ object SambhavnaSigns {
     private const val NO_SPIKE = 999.0
 
     /** Every code the screen can say; a sign of any other is counted, not shown. */
-    val KNOWN: Set<String> = COUNTS + SIGNED + SPREADS + SHARES + ONE_DECIMAL + WHOLE
+    val KNOWN: Set<String> = COUNTS + SIGNED + SPREADS + SHARES + ONE_DECIMAL + WHOLE + NET
 
     fun unit(code: String): Unit = when (code) {
         "spikes60" -> Unit.TIMES
         "since_spike", "up_streak" -> Unit.DAYS
-        "vol1_50", "vol5_50" -> Unit.FOLD
+        "vol1_50", "vol5_50", "deliv_20" -> Unit.FOLD
         "turnover_cr" -> Unit.CRORE
+        in NET -> Unit.NET_CRORE
         else -> Unit.NONE
     }
 
@@ -54,7 +59,14 @@ object SambhavnaSigns {
             in SHARES -> String.format(Locale.US, "%.0f%%", value * 100)
             in ONE_DECIMAL -> String.format(Locale.US, "%.1f", value)
             in WHOLE -> String.format(Locale.US, "%.0f", value)
+            in NET -> String.format(Locale.US, "%.1f", Math.abs(value))
             else -> null
         }
     }
+
+    /** Whether [value] of [code] is a net sale, which the screen says in words. */
+    fun netSell(code: String, value: Double): Boolean = code in NET && value < 0
+
+    /** A share of the risers (or the rest) with a filing: "40%". */
+    fun share(value: Double): String = String.format(Locale.US, "%.0f%%", value * 100)
 }
