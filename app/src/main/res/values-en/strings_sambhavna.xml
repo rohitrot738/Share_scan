@@ -25,7 +25,7 @@
     <string name="sambhavna_in_swing">within 4 weeks (20 trading days)</string>
     <string name="sambhavna_in_month">within 6 months (125 trading days)</string>
     <string name="sambhavna_body_spike1" formatted="false">Buy at the next day\'s open and sell 8% above the open the same day; if it does not get there, sell by 3:15.</string>
-    <string name="sambhavna_body_jump5" formatted="false">These are all the shares carrying every sign listed below. Buy at the next day\'s open and sell 5% above the open the same day; if it does not get there, sell by 3:15. Note: of such shares only about 1 in 5 touches 5%, and more than half close at a loss. This list is for sifting: the names at the top are the surer ones by the learning, and every week the learning tests new signs to make the list shorter.</string>
+    <string name="sambhavna_body_jump5" formatted="false">These are all the shares carrying every sign listed below. Buy at the next day\'s open and sell 5% above the open the same day; if it does not get there, sell by 3:15. Note: of such shares only about 1 in 4 or 5 touches 5%, and more than half close at a loss. This list is for sifting: the names at the top are the surer ones by the learning, and every week the learning tests new signs to make the list shorter.</string>
     <string name="sambhavna_body_spike5" formatted="false">Buy at the next day\'s open; sell 8% above the open within 5 trading days, or on the 5th day if it does not get there.</string>
     <string name="sambhavna_body_day" formatted="false">Intraday: buy at the next day\'s open and at once place a sell order 1% above the open; if 1% does not come that day, sell by 3:15. Note: the ones that miss 1% often lose much more than 1%; see the average trade in the check below.</string>
     <string name="sambhavna_body_swing" formatted="false">Buy at the next day\'s open; sell 5% above the open within 20 trading days, or on the 20th day if it does not get there.</string>
@@ -91,6 +91,7 @@
     <string name="sambhavna_card_past">Of %1$s like it before, %2$s got there</string>
     <string name="sambhavna_why_spikes60">%1$d jumps of over 8%% in 60 days</string>
     <string name="sambhavna_why_since_spike">last 8%% jump %1$d days ago</string>
+    <string name="sambhavna_why_spike_today" formatted="false">last 8% jump that very day</string>
     <string name="sambhavna_why_range">daily range %1$s</string>
     <string name="sambhavna_why_vol5_50">5-day volume %1$s× its 50-day average</string>
     <string name="sambhavna_why_chg5">%1$s in 5 days</string>

@@ -49,7 +49,11 @@ object SambhavnaText {
 
     fun reason(context: Context, reason: SambhavnaBook.Reason): String? = when (reason.code) {
         "spikes60" -> context.getString(R.string.sambhavna_why_spikes60, reason.value.toInt())
-        "since_spike" -> context.getString(R.string.sambhavna_why_since_spike, reason.value.toInt())
+        "since_spike" -> if (reason.value.toInt() == 0) {
+            context.getString(R.string.sambhavna_why_spike_today)
+        } else {
+            context.getString(R.string.sambhavna_why_since_spike, reason.value.toInt())
+        }
         "range" -> context.getString(R.string.sambhavna_why_range, String.format(Locale.US, "%.1f%%", reason.value * 100))
         "vol5_50" -> context.getString(R.string.sambhavna_why_vol5_50, String.format(Locale.US, "%.1f", reason.value))
         "chg5" -> context.getString(R.string.sambhavna_why_chg5, signed(reason.value))
