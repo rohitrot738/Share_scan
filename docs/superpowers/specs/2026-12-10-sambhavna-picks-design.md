@@ -58,6 +58,13 @@ fewer than all of p ≥ 0.7 and lost more often:
 | कल 8% उछाल (top 1) | 252 | 23.8% | 55.6% | +0.8% | no |
 | 6 महीने 20% (top 1) | 251 | 58.2% | 40.2% | +3.4% | no |
 
+A second run an hour later, on the same close with three more shares from Yahoo (1,612,830 closes of 2,838), and
+with a card's chance counted over named closes only (a fix: it had counted every close of a like chance, so the
+1% tab's cards said 58-66% beside 82% in the check line): आज 1% 752 named, 82.6% / 17.4% / +0.0%, shown; 4 हफ़्ते
+5% 487, 78.0% / 21.1% / +0.6%, not shown; 5 दिन में 8% 38, 57.9% / 39.5%; कल 8% उछाल 252, 26.6% / 51.6%;
+6 महीने 20% 251, 48.2% / 48.6%. 4 हफ़्ते 5% sits on the bar and will come and go from week to week; its rule is not
+tuned further, since tuning it on the check's own windows would make the check judge its own choice.
+
 ## Goals
 
 - **Evening job** (GitHub Actions, every market evening): daily candles of every share the app scans, the app's own
