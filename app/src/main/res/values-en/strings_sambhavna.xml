@@ -7,9 +7,9 @@
     <string name="sambhavna_subtitle">From the %1$s close, for the next trading day · made at %2$s</string>
     <string name="sambhavna_loading">Looking for this evening\'s names…</string>
     <string name="sambhavna_no_file">No names yet. New ones come after about 7:30 pm on each trading evening; with the internet on, open this again in a while.</string>
-    <string name="sambhavna_no_tabs">No target passed its check today, so there are no names.</string>
+    <string name="sambhavna_no_tabs">No target\'s check could be run today, so there are no names.</string>
     <string name="sambhavna_none">No sure share today</string>
-    <string name="sambhavna_none_body">This evening no share\'s chance came up to what passed the check. Weak names are never given to fill the space.</string>
+    <string name="sambhavna_none_body">This evening no share\'s chance came up to this tab\'s rule. Weak names are never given to fill the space.</string>
 
     <!-- The targets: a tab's name, the card's "in" and what the tab means -->
     <string name="sambhavna_tab_spike1" formatted="false">8% jump tomorrow</string>
@@ -28,8 +28,10 @@
     <string name="sambhavna_body_swing" formatted="false">Buy at the next day\'s open; sell 5% above the open within 20 trading days, or on the 20th day if it does not get there.</string>
     <string name="sambhavna_body_month" formatted="false">Buy at the next day\'s open; sell 20% above the open within 125 trading days, or on that day if it does not get there.</string>
     <string name="sambhavna_check">Check: 4 periods of the past 2 years that the learning had never seen. Of %1$d names, %2$s reached the target and %3$s closed at a loss. Any share picked at random: %4$s reached it. The average trade: %5$s.</string>
-    <string name="sambhavna_held">No tab for these, as they did not pass their check: %1$s</string>
-    <string name="sambhavna_held_record">Held back, as their recent names fell below the bar: %1$s</string>
+    <string name="sambhavna_held">No tab for these, as their check could not be run this time: %1$s</string>
+    <string name="sambhavna_tab_held">⚠ %1$s</string>
+    <string name="sambhavna_held_check">⚠ This target did not pass its check: of %1$d names only %2$s reached it and %3$s closed at a loss (passing takes at least 60%% reaching it and at most 20%% at a loss). Its names are on this tab alone, not on the list, the detail or the notice.</string>
+    <string name="sambhavna_held_live">⚠ This target\'s recent live names fell below the bar: in the last %1$d days, of %2$d names %3$s reached it and %4$s closed at a loss. Its names are on this tab alone, not on the list, the detail or the notice.</string>
 
     <!-- A named share's card -->
     <string name="sambhavna_card_title">%1$s · ₹%2$s · chance %3$s</string>
@@ -51,7 +53,7 @@
     <string name="sambhavna_record_locked">%1$s of names could not be bought, locked at the upper circuit</string>
     <string name="sambhavna_record_pending">%1$d names still within their days</string>
     <string name="sambhavna_record_empty">The record of the last %1$d days is being made: it shows here once the first names\' days are over.</string>
-    <string name="sambhavna_caution">These names are a chance learned from five years of prices, not a promise. Even in the check about 1 in 5 names closed at a loss. Put in only what you can lose, and keep a stop-loss of your own. A share stuck at its upper circuit cannot be bought in the morning. This is data, not advice.</string>
+    <string name="sambhavna_caution">These names are a chance learned from five years of prices, not a promise. Even on a tab that passed its check about 1 in 5 names closed at a loss, and on a ⚠ tab far more. Put in only what you can lose, and keep a stop-loss of your own. A share stuck at its upper circuit cannot be bought in the morning. This is data, not advice.</string>
 
     <!-- The list card's and the detail's mark -->
     <string name="sambhavna_mark">🎯 %1$s · %2$s</string>

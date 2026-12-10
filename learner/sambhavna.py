@@ -1,6 +1,6 @@
 # 🎯 संभावना: each market evening (.github/workflows/sambhavna.yml), learns from the rows learner/SambhavnaRows.kt
 # wrote (every close of five years of the shares that trade enough) what came before a rise, and names the shares
-# likely to rise next for each target the app shows. Writes three files the app and the next evening read:
+# likely to rise next for each of the five targets. Writes three files the app and the next evening read:
 #
 #   sambhavna.json         the evening's names per target, the check and the track record (the app reads this one)
 #   sambhavna-check.json   the check: each target's rule judged on four three-month windows the learning never saw
@@ -13,6 +13,7 @@
 # like any other. A name reaches its target when the best price within the target's sessions is the target above the
 # open; else its result is the close at the end. A target is shown only when its check meets the bar (60%+ reach the
 # target, at most 20% end at a loss, at least 30 named) and, once its live record has 30 names, that meets it too.
+# A target that is not shown still names its shares: the app puts them on a tab marked ⚠, off the list and the notice.
 import argparse
 import datetime
 import json
@@ -345,6 +346,24 @@ def write_json(path, value):
     os.replace(path + ".tmp", path)
 
 
+def evening(tids, checks, record, session, sessions, namer):
+    """Each target's entry in the file, and [record] with tonight's names added. Every target whose check ran names
+    its shares by its rule, shown or not: the app gives a held target a tab marked ⚠ and keeps its names off the list
+    and the notice, and its live record keeps counting. [namer] (target id, its check) gives the names."""
+    out = []
+    for tid in tids:
+        _, _, target, ahead, rule = TARGETS[tid]
+        summary = record_summary(record, tid, sessions)
+        why_hidden = hidden(checks.get(tid), summary)
+        named = namer(tid, checks[tid]) if checks.get(tid) else []
+        record = record + [{"session": session, "target": tid, "symbol": p["symbol"], "market": p["market"]} for p in named]
+        check_out = {k: v for k, v in (checks.get(tid) or {}).items() if k not in ("buckets",)}
+        out.append({"id": tid, "target": target, "sessions": ahead, "top": rule.top, "floor": rule.floor,
+                    "hidden": why_hidden, "check": check_out or None, "record": summary, "picks": named})
+        print(f"{tid}: hidden={why_hidden}, {len(named)} named", flush=True)
+    return out, record
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("rows")
@@ -378,19 +397,7 @@ def main():
     record = [e for e in record if e["session"] >= keep_from and e["session"] != session]
     sessions = [iso(x) for x in np.sort(d.day.unique())[-RECORD_SESSIONS - 1:-1]]
 
-    out = []
-    for tid in ORDER:
-        _, _, target, ahead, rule = TARGETS[tid]
-        summary = record_summary(record, tid, sessions)
-        why_hidden = hidden(checks.get(tid), summary)
-        named = []
-        if checks.get(tid) and why_hidden is None:
-            named = picks(d, tid, feats, checks[tid])
-            record += [{"session": session, "target": tid, "symbol": p["symbol"], "market": p["market"]} for p in named]
-        check_out = {k: v for k, v in (checks.get(tid) or {}).items() if k not in ("buckets",)}
-        out.append({"id": tid, "target": target, "sessions": ahead, "top": rule.top, "floor": rule.floor,
-                    "hidden": why_hidden, "check": check_out or None, "record": summary, "picks": named})
-        print(f"{tid}: hidden={why_hidden}, {len(named)} named", flush=True)
+    out, record = evening(ORDER, checks, record, session, sessions, lambda tid, c: picks(d, tid, feats, c))
 
     write_json(args.record_file, record)
     write_json(args.out, {"version": 1, "session": session, "checked": kept["made"],

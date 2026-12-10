@@ -18,10 +18,12 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * 🎯 संभावना, from the main screen's chip or the evening's notice: one tab per target that passed its check
- * ([SambhavnaBook.shown]), each with what the target means, how its check went, a card per named share (the chance,
- * the target, how the rest did, why, how many like it got there) and the target's track record at the bottom. A tab
- * with no names says "आज कोई पक्का share नहीं". A fresh file is fetched as the sheet opens when one is due.
+ * 🎯 संभावना, from the main screen's chip or the evening's notice: one tab per target whose check ran
+ * ([SambhavnaBook.tabs]), each with what the target means, how its check went, a card per named share (the chance,
+ * the target, how the rest did, why, how many like it got there) and the target's track record at the bottom. A
+ * target that failed its check or record ([SambhavnaBook.Target.held]) has its tab marked ⚠ and a warning on top, and
+ * the sheet opens on one that passed. A tab with no names says "आज कोई पक्का share नहीं". A fresh file is fetched as
+ * the sheet opens when one is due.
  */
 class SambhavnaSheet(
     private val activity: AppCompatActivity,
@@ -61,13 +63,14 @@ class SambhavnaSheet(
             return
         }
         ui.listSubtitle.text = SambhavnaText.subtitle(activity, book, MarketClock.now().toLocalDate())
-        val shown = book.shown
-        val target = shown.firstOrNull { it.kind == tab } ?: shown.firstOrNull()
+        val tabs = book.tabs
+        val target = tabs.firstOrNull { it.kind == tab } ?: tabs.firstOrNull { it.kind == book.opening }
         tab = target?.kind
         if (target == null) {
             text(activity.getString(R.string.sambhavna_no_tabs), R.color.text_secondary, 13.5f, top = 8)
         } else {
-            if (shown.size > 1) addTabs(shown)
+            if (tabs.size > 1) addTabs(tabs)
+            if (target.held) addWarning(target)
             text(SambhavnaText.body(activity, target.kind), R.color.text_secondary, 13f, top = 12)
             target.check?.let { c ->
                 text(
@@ -87,26 +90,23 @@ class SambhavnaSheet(
             target.picks.forEach { addCard(target, it) }
             addRecord(target)
         }
-        val held = book.held.filter { it.hidden != "record" }
-        if (held.isNotEmpty()) {
-            text(activity.getString(R.string.sambhavna_held, held.joinToString(", ") { SambhavnaText.tab(activity, it.kind) }), R.color.text_secondary, 12f, top = 16)
-        }
-        val paused = book.held.filter { it.hidden == "record" }
-        if (paused.isNotEmpty()) {
-            text(activity.getString(R.string.sambhavna_held_record, paused.joinToString(", ") { SambhavnaText.tab(activity, it.kind) }), R.color.warn, 12f, top = 8)
+        val unchecked = book.unchecked
+        if (unchecked.isNotEmpty()) {
+            text(activity.getString(R.string.sambhavna_held, unchecked.joinToString(", ") { SambhavnaText.tab(activity, it.kind) }), R.color.text_secondary, 12f, top = 16)
         }
         text(activity.getString(R.string.sambhavna_caution), R.color.text_secondary, 11f, top = 16)
     }
 
-    private fun addTabs(shown: List<SambhavnaBook.Target>) {
+    private fun addTabs(tabs: List<SambhavnaBook.Target>) {
         val group = ChipGroup(activity).apply {
             isSingleSelection = true
             isSelectionRequired = true
         }
-        for (each in shown) {
+        for (each in tabs) {
             val chip = ChipChoiceBinding.inflate(activity.layoutInflater, group, true).root
             chip.id = View.generateViewId()
-            chip.text = SambhavnaText.tab(activity, each.kind)
+            val name = SambhavnaText.tab(activity, each.kind)
+            chip.text = if (each.held) activity.getString(R.string.sambhavna_tab_held, name) else name
             chip.isChecked = each.kind == tab
             chip.setOnClickListener {
                 if (tab != each.kind) {
@@ -118,10 +118,22 @@ class SambhavnaSheet(
         ui.listItems.addView(group, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
     }
 
+    /** A held tab's warning: why its names do not count, from its check, or from its live record when that held it. */
+    private fun addWarning(target: SambhavnaBook.Target) {
+        val r = target.record
+        val warning = if (target.hidden == "record" && r != null && r.named > 0) {
+            activity.getString(R.string.sambhavna_held_live, r.sessions ?: 30, r.named, SambhavnaText.pct(r.hit), SambhavnaText.pct(r.lost))
+        } else {
+            val c = target.check ?: return
+            activity.getString(R.string.sambhavna_held_check, c.named, SambhavnaText.pct(c.hit), SambhavnaText.pct(c.lost))
+        }
+        text(warning, R.color.bear, 13f, top = 12)
+    }
+
     private fun addCard(target: SambhavnaBook.Target, pick: SambhavnaBook.Pick) {
         val card = ItemHelpBinding.inflate(activity.layoutInflater, ui.listItems, true)
         card.helpTitle.text = activity.getString(R.string.sambhavna_card_title, pick.symbol, StockFormat.price(pick.close), SambhavnaText.pct(pick.pastHit))
-        card.helpTitle.setTextColor(ContextCompat.getColor(activity, R.color.bull))
+        card.helpTitle.setTextColor(ContextCompat.getColor(activity, if (target.held) R.color.warn else R.color.bull))
         val gain = SambhavnaText.pct(target.gain)
         val lines = listOfNotNull(
             activity.getString(R.string.sambhavna_card_target, SambhavnaText.targetPrice(pick, target), gain, SambhavnaText.within(activity, target.kind)),
