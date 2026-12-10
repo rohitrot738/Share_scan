@@ -1,0 +1,45 @@
+# Temporary (removed before anything is merged): counts how many shares jump in a session, and how many carried the
+# signs of a jump the evening before, from the rows the spikes measurement kept (run 48408554820, kept to 16 Dec).
+name: Jump count
+on:
+  push:
+    branches: ['claude/jump-count-*']
+    paths: ['learner/jump_count.py', '.github/workflows/jump-count.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: jump-count-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: The kept rows
+        uses: actions/download-artifact@v4
+        with:
+          name: rows
+          run-id: 48408554820
+          github-token: ${{ github.token }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Count
+        run: |
+          ls -la rows.csv.gz
+          pip install --quiet pandas numpy
+          mkdir -p measure
+          python -I learner/jump_count.py rows.csv.gz > measure/jumps.txt
+          cat measure/jumps.txt
+      - name: Commit the report
+        if: always()
+        run: |
+          [ -s measure/jumps.txt ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add measure/jumps.txt
+          git commit -m "Jump count report" || exit 0
+          git pull --rebase -X theirs origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
