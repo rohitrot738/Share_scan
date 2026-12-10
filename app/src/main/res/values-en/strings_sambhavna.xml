@@ -89,8 +89,8 @@
     <string name="sambhavna_sign_fil_results1">results filed since the last evening</string>
     <string name="sambhavna_sign_fil_any5">company filings in the last 5 evenings</string>
     <string name="sambhavna_sign_fil_order5">order or contract filings in the last 5 evenings</string>
-    <string name="sambhavna_sign_deliv">the previous day's delivery (shares taken home)</string>
-    <string name="sambhavna_sign_deliv_20">the previous day's delivery against its 20-day average</string>
+    <string name="sambhavna_sign_deliv">the previous day\'s delivery (shares taken home)</string>
+    <string name="sambhavna_sign_deliv_20">the previous day\'s delivery against its 20-day average</string>
     <string name="sambhavna_sign_deal_net5">bulk/block deals in 5 days</string>
 
     <!-- A named share's card -->
