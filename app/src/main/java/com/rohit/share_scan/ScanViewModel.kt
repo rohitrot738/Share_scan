@@ -282,10 +282,12 @@ class ScanViewModel(application: Application) : AndroidViewModel(application) {
     /** Clears the kept scan and its ranks ([ScanEngine.clear]); false while a scan runs. */
     fun clearScans(): Boolean = ScanEngine.clear(getApplication())
 
-    /** 🎯 संभावना's evening file again when one is due (the screen came back, say, after the evening's names came out). */
+    /** 🎯 संभावना's evening file again when one is due, or as the background check fetched it while the screen was away. */
     fun refreshSambhavna() {
         viewModelScope.launch(Dispatchers.IO) {
-            if (runCatching { SambhavnaRepository.refreshIfStale(getApplication()) }.getOrDefault(false)) setSambhavna(SambhavnaRepository.current())
+            runCatching { SambhavnaRepository.refreshIfStale(getApplication()) }
+            // The evening's notice check may have fetched it in the background while the screen was away.
+            setSambhavna(SambhavnaRepository.current())
         }
     }
 
