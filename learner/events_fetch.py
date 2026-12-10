@@ -60,16 +60,18 @@ def listing_names(get=http_get):
 
 
 def read_filings(path, get=http_get):
+    """One read of the feed into the store at [path]. A read that brings nothing leaves the store as it was and is
+    not an error: the next hour's read covers it, and a longer gap is kept as one."""
     store = read_gz(path, None) or ev.empty_filings()
     status, text, _ = get(FEED, "application/rss+xml", BROWSER_UA, 60, "https://www.nseindia.com/")
     items = ev.parse_feed(text) if status == 200 else []
     if not items:
         log(f"feed: {status}, nothing read")
-        return 1
+        return 0
     names, symbols = listing_names(get)
     if not symbols:
         log("NSE's lists did not come, so the filings cannot be matched")
-        return 1
+        return 0
     for i in items:
         i["key"] = company_key(i["name"])
     now = datetime.datetime.now(IST).strftime("%Y-%m-%d %H:%M")
