@@ -1,0 +1,42 @@
+# How many shares jump in a session (4,152,678 closes, 19152 to 20795; 185 rows over 60% in a session left out as data errors)
+a 'session' below is the session after an evening's close; counts are shares a session
+
+## traded enough (median ≥ 0.5 crore a session): 2,836 shares, 1,168 sessions; shares a session: median 1,516   (10%-90%: 1,112-1,659, lowest 0, highest 1,703)
+  high 5%+ above the open (buyable at the open)           median 94   (10%-90%: 43-177, lowest 0, highest 876);  last 250: median 114
+    ... and closed 5%+ above the open                     median 38   (10%-90%: 11-80, lowest 0, highest 628);  last 250: median 44
+  high 8%+ above the open                                 median 30   (10%-90%: 13-56, lowest 0, highest 503);  last 250: median 35
+    ... and closed 8%+ above the open                     median 12   (10%-90%: 3-24, lowest 0, highest 343);  last 250: median 12
+  high 5%+ above the previous close (gap-up counted)      median 105   (10%-90%: 43-207, lowest 0, highest 1,141);  last 250: median 118
+    ... of them opened 3%+ above the close already        median 9   (10%-90%: 3-24, lowest 0, highest 810);  last 250: median 10
+  high 8%+ above the previous close                       median 37   (10%-90%: 15-71, lowest 0, highest 639);  last 250: median 41
+  locked at the upper limit all session (couldn't buy)    median 3   (10%-90%: 0-10, lowest 0, highest 21);  last 250: median 3
+
+## every share (also the thinly traded ones): 4,364 shares, 1,168 sessions; shares a session: median 3,687   (10%-90%: 3,257-4,244, lowest 9, highest 4,364)
+  high 5%+ above the open (buyable at the open)           median 343   (10%-90%: 237-506, lowest 0, highest 1,541);  last 250: median 430
+    ... and closed 5%+ above the open                     median 142   (10%-90%: 82-217, lowest 0, highest 1,000);  last 250: median 178
+  high 8%+ above the open                                 median 135   (10%-90%: 89-199, lowest 0, highest 868);  last 250: median 169
+    ... and closed 8%+ above the open                     median 54   (10%-90%: 29-82, lowest 0, highest 514);  last 250: median 67
+  high 5%+ above the previous close (gap-up counted)      median 346   (10%-90%: 213-543, lowest 0, highest 2,404);  last 250: median 446
+    ... of them opened 3%+ above the close already        median 117   (10%-90%: 72-182, lowest 0, highest 1,523);  last 250: median 148
+  high 8%+ above the previous close                       median 140   (10%-90%: 84-221, lowest 0, highest 1,593);  last 250: median 177
+  locked at the upper limit all session (couldn't buy)    median 98   (10%-90%: 59-151, lowest 0, highest 209);  last 250: median 90
+
+## the signs the evening before (traded enough); the next session bought at the open
+  sign                                                      shares a session (median)   5%+ from open: rate, mean a session | 8%+: rate, mean a session | missed 5% and closed at/below the open | of all 5%+ jumpers
+  everyone                                                     1,512 (mean 1,375.5, 90%: 1,652)     7.8%, 107.6   |   2.5%, 34.6   |  58.2%   | 100.0%
+  A: 3+ jumps of 8% (high over the close) in 60 sessions         416 (mean 424.4, 90%: 668)    12.3%, 52.3   |   4.4%, 18.6   |  59.3%   |  48.6%
+  B: A, and the last one within 10 sessions                      212 (mean 225.3, 90%: 379)    14.7%, 33.1   |   5.5%, 12.3   |  59.2%   |  30.8%
+  C: B, and today's volume above its 50-session average           79 (mean 87.4, 90%: 154)    18.1%, 15.8   |   7.3%, 6.4   |  58.9%   |  14.7%
+  D: C, and today's high-low range 5%+                            61 (mean 66.5, 90%: 117)    19.9%, 13.2   |   8.1%, 5.4   |  58.1%   |  12.3%
+  E: any 8% jump in the last 5 sessions                          169 (mean 182.9, 90%: 292)    14.9%, 27.2   |   5.6%, 10.2   |  58.8%   |  25.3%
+  F: today's volume 2x+ its 50-session average                   132 (mean 133.3, 90%: 197)    13.5%, 18.0   |   5.1%, 6.9   |  58.3%   |  16.8%
+
+## the signs the evening before (every share); the next session bought at the open
+  sign                                                      shares a session (median)   5%+ from open: rate, mean a session | 8%+: rate, mean a session | missed 5% and closed at/below the open | of all 5%+ jumpers
+  everyone                                                     3,550 (mean 3,455.7, 90%: 4,155)    10.4%, 360.5   |   4.1%, 141.5   |  64.2%   | 100.0%
+  A: 3+ jumps of 8% (high over the close) in 60 sessions       1,248 (mean 1,293.4, 90%: 1,691)    15.2%, 196.7   |   6.4%, 83.2   |  62.0%   |  54.6%
+  B: A, and the last one within 10 sessions                      670 (mean 702.5, 90%: 1,027)    18.5%, 130.0   |   8.4%, 59.1   |  61.3%   |  36.1%
+  C: B, and today's volume above its 50-session average          243 (mean 254.6, 90%: 391)    21.3%, 54.3   |  10.0%, 25.3   |  60.3%   |  15.1%
+  D: C, and today's high-low range 5%+                           193 (mean 202.1, 90%: 307)    23.1%, 46.7   |  10.9%, 22.0   |  59.7%   |  13.0%
+  E: any 8% jump in the last 5 sessions                          527 (mean 546.4, 90%: 768)    19.3%, 105.3   |   9.0%, 48.9   |  61.2%   |  29.2%
+  F: today's volume 2x+ its 50-session average                   382 (mean 379.9, 90%: 549)    15.8%, 60.0   |   7.0%, 26.6   |  61.6%   |  16.7%
