@@ -4,11 +4,9 @@ name: Big money
 # file has no fixed hour, so the job tries three times; a session already in the store makes a run end at once.
 # It runs on Saturdays and Sundays too: NSE sometimes trades then (a Budget day, Diwali's Muhurat session), and a
 # weekend without a session ends in a few seconds with nothing new.
+# It has no schedule of its own: the evening clock (evening-clock.yml) starts it at 19:15, 21:15 and 00:15 IST, as
+# GitHub starts scheduled runs on this repository hours late.
 on:
-  schedule:
-    - cron: '45 13 * * *'  # 19:15 IST
-    - cron: '45 15 * * *'  # 21:15 IST
-    - cron: '45 18 * * *'  # 00:15 IST, for a file NSE put out late
   workflow_dispatch:
     inputs:
       rebuild:

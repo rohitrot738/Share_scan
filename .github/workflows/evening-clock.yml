@@ -1,0 +1,44 @@
+name: Evening clock
+# Starts the evening's jobs at their times (IST): Learned setups 18:11, 🎯 संभावना 18:41, Big money 19:15, 21:15 and
+# 00:15, 360CR cache 20:07 (clock/evening_clock.py). GitHub starts scheduled workflows on this repository hours late,
+# and on some days not at all, while a run asked for by hand starts at once; so those jobs have no evening schedule of
+# their own, and a Claude scheduled task starts this clock by hand at 18:37 IST. Its own schedule below is only the
+# fallback for an evening the task missed: it comes late, and then starts at once only what has not run.
+# A push that changes the clock runs its tests; a run by hand on a branch (or with "dry") only says what it would do.
+on:
+  schedule:
+    - cron: '7 13 * * *'  # 18:37 IST, the fallback
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: 'Only say what the clock would start, and when'
+        type: boolean
+        default: false
+  push:
+    paths: ['clock/**', 'tests/test_evening_clock.py', '.github/workflows/evening-clock.yml']
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  # One clock at a time: a second one waits, and then finds everything already started.
+  group: evening-clock-${{ github.event_name == 'push' && github.ref || 'evening' }}
+  cancel-in-progress: false
+jobs:
+  clock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: The clock's tests
+        run: python -I tests/test_evening_clock.py
+      - name: Start the evening's jobs at their times
+        if: github.event_name != 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          dry=""
+          if [ "${{ github.ref }}" != 'refs/heads/main' ] || [ "${{ github.event.inputs.dry }}" = 'true' ]; then dry=--dry; fi
+          python -I clock/evening_clock.py $dry
