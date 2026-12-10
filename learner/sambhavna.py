@@ -14,6 +14,10 @@
 # open; else its result is the close at the end. A target is shown only when its check meets the bar (60%+ reach the
 # target, at most 20% end at a loss, at least 30 named) and, once its live record has 30 names, that meets it too.
 # A target that is not shown still names its shares: the app puts them on a tab marked ⚠, off the list and the notice.
+#
+# "कल 5% उछाल" (jump5) is named by signs, not by the surest few: every share carrying the user's four signs of a coming
+# jump (learner/signs.py BASE) and any the weekly sign search added, ordered by the learning, which for it learns only
+# from shares that carried the four. Its check names each window by the signs searched for before that window.
 import argparse
 import datetime
 import json
@@ -24,6 +28,9 @@ from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import signs as sg  # noqa: E402
 
 WINDOW = 63  # about three months of sessions
 WINDOWS = 4  # the check's windows, newest first
@@ -40,9 +47,11 @@ WHY_TOP = 0.2  # a reason is given where the share is in the top fifth of all sh
 
 @dataclass(frozen=True)
 class Rule:
-    """Which shares an evening names: the surest [top] whose chance is at least [floor]."""
+    """Which shares an evening names: the surest [top] whose chance is at least [floor]; or, with [signs], every
+    share carrying the base signs and the added ones, surest first."""
     top: int
     floor: float = 0.0
+    signs: bool = False
 
 
 def from_open(gain, d):
@@ -57,8 +66,9 @@ TARGETS = {
     "spike5": (lambda d: from_open(d.n_high5, d), lambda d: from_open(d.n_close5, d), 0.08, 5, Rule(top=5, floor=0.7)),
     "spike1": (lambda d: d.n_o2h1, lambda d: d.n_o2c1, 0.08, 1, Rule(top=1)),
     "month": (lambda d: from_open(d.n_high125, d), lambda d: from_open(d.n_close125, d), 0.20, 125, Rule(top=1)),
+    "jump5": (lambda d: d.n_o2h1, lambda d: d.n_o2c1, 0.05, 1, Rule(top=0, signs=True)),
 }
-ORDER = ["day", "swing", "spike5", "spike1", "month"]
+ORDER = ["day", "swing", "spike5", "spike1", "month", "jump5"]
 OUTCOMES = {"n_open1", "n_high1", "n_low1", "n_close1", "n_o2h1", "n_o2c1", "n_high5", "n_spike5", "n_close5",
             "n_high20", "n_close20", "n_high125", "n_close125"}
 NOT_FEATURES = OUTCOMES | {"symbol", "market", "day", "mask", "locked", "best", "end", "p", "p_raw"}
@@ -72,8 +82,10 @@ def locked(d):
     return ((d.n_high1 - d.n_low1).abs() < 1e-6) & (d.n_open1 > 0)
 
 
-def name(d, rule):
-    """The rows an evening names under [rule], from rows with a chance [p]."""
+def name(d, rule, added=()):
+    """The rows an evening names under [rule], from rows with a chance [p]; a signs rule's with the [added] signs."""
+    if rule.signs:
+        return d[sg.holds(d, sg.BASE + [list(a[:3]) for a in added])].sort_values("p", ascending=False)
     s = d[d.p >= rule.floor] if rule.floor > 0 else d
     return s.sort_values("p", ascending=False).groupby("day").head(rule.top)
 
@@ -101,8 +113,9 @@ def meets(o):
 
 
 def rules():
-    """Each target's rule as the kept check stores it: [top, floor, target, sessions]."""
-    return {tid: [t[4].top, t[4].floor, t[2], t[3]] for tid, t in TARGETS.items()}
+    """Each target's rule as the kept check stores it: [top, floor, target, sessions], and a signs rule's base signs."""
+    return {tid: [t[4].top, t[4].floor, t[2], t[3]] + ([[list(b) for b in sg.BASE]] if t[4].signs else [])
+            for tid, t in TARGETS.items()}
 
 
 def check_due(kept, session, forced):
@@ -221,7 +234,11 @@ def fit(train, feats, target):
 
 def named_buckets(every, rule, target):
     """How the closes [rule] would have named did, by their chance in tenths: what a card's "चांस" counts."""
-    named = name(every, rule)
+    return buckets_of(name(every, rule), target)
+
+
+def buckets_of(named, target):
+    """How the [named] closes did, by their chance in tenths."""
     out = []
     for lo in np.arange(0.0, 1.0, BUCKET):
         o = outcome(named[(named.p >= lo) & (named.p < lo + BUCKET)], target)
@@ -230,12 +247,15 @@ def named_buckets(every, rule, target):
     return out
 
 
-def check(d, tid, feats, log=print):
-    """The target's rule judged on [WINDOWS] three-month windows, each learned only from what came before it."""
+def check(d, tid, feats, log=print, fit_with=None):
+    """The target's rule judged on [WINDOWS] three-month windows, each learned only from what came before it. A signs
+    rule learns from the base signs' shares only, names each window by the signs searched for before it, and also
+    judges the base signs alone ("pool") and the learning's first 10 an evening ("top10")."""
+    fit_with = fit_with or fit
     _, _, target, ahead, rule = TARGETS[tid]
     k = with_outcome(d, tid)
     days = np.sort(k["day"].unique())
-    tested, windows = [], []
+    tested, named, windows, pools, tops = [], [], [], [], []
     for w in range(WINDOWS):
         end = len(days) - w * STEP
         start = end - WINDOW
@@ -243,34 +263,64 @@ def check(d, tid, feats, log=print):
         if train_end < 250:
             break
         test = k[(k.day >= days[start]) & (k.day <= days[end - 1])]
-        chance = fit(k[k.day < days[train_end]], feats, target)
+        train = k[k.day < days[train_end]]
+        added = []
+        if rule.signs:
+            train = train[sg.holds(train, sg.BASE)]
+            added = sg.search(train, target)["added"]
+        chance = fit_with(train, feats, target)
         test = test.assign(p=chance(test))
         tested.append(test)
-        o = outcome(name(test, rule), target)
+        names = name(test, rule, added)
+        named.append(names)
+        o = outcome(names, target)
         windows.append({"from": iso(days[start]), "to": iso(days[end - 1]), **(o or {"named": 0})})
+        if rule.signs:
+            windows[-1]["signs"] = added
+            pools.append(name(test, rule))
+            tops.append(names.groupby("day").head(10))
         log(f"  {tid} window {w + 1}: {windows[-1]}")
     if not tested:
         return None
     every = pd.concat(tested)
-    whole = outcome(name(every, rule), target)
+    names = pd.concat(named)
+    whole = outcome(names, target)
     if whole is None:
         return None
-    buckets = named_buckets(every, rule, target)
+    buckets = buckets_of(names, target)
     random_hit = outcome(every, target)["hit"]
-    return {**whole, "evenings": int(every.day.nunique()), "random": random_hit, "windows": windows,
-            "buckets": buckets, "passes": meets(whole)}
+    out = {**whole, "evenings": int(every.day.nunique()), "random": random_hit, "windows": windows,
+           "buckets": buckets, "passes": meets(whole)}
+    if rule.signs:
+        out["pool"] = outcome(pd.concat(pools), target)
+        out["top10"] = outcome(pd.concat(tops), target)
+    return out
 
 
-def picks(d, tid, feats, checked):
-    """The evening's names for [tid]: learned from every close whose outcome is known, applied to the latest."""
+def live_signs(d, kept, session):
+    """The signs tonight's jump5 names are by: searched over every close whose outcome is known, each kept from
+    the last search with its date; with the common lists and the best sign that did not hold."""
+    tid = "jump5"
+    k = with_outcome(d, tid)
+    found = sg.search(k[sg.holds(k, sg.BASE)], TARGETS[tid][2])
+    known = k[~k.locked.astype(bool)]
+    return {"made": session, "added": sg.keep_since(found["added"], (kept or {}).get("added"), session),
+            "tried": found["tried"], "common": sg.common(known, known.best)}
+
+
+def picks(d, tid, feats, checked, added=()):
+    """The evening's names for [tid]: learned from every close whose outcome is known, applied to the latest; a signs
+    rule's learned from the base signs' closes, and named with the [added] signs."""
     _, _, target, ahead, rule = TARGETS[tid]
     k = with_outcome(d, tid)
+    if rule.signs:
+        k = k[sg.holds(k, sg.BASE)]
     latest = d.day.max()
     today = d[d.day == latest]
     chance = fit(k, feats, target)
     today = today.assign(p=chance(today))
     out = []
-    for _, row in name(today, rule).iterrows():
+    for _, row in name(today, rule, added).iterrows():
         out.append({
             "symbol": row["symbol"], "market": row["market"], "close": round(close_of(row), 2),
             "chance": round(float(row["p"]), 3), "past": past(checked["buckets"], row["p"], checked),
@@ -290,7 +340,7 @@ def update_record(record, d):
             out.append(e)
             continue
         best_of, end_of, target, _, _ = TARGETS[e["target"]]
-        day = (datetime.date.fromisoformat(e["session"]) - datetime.date(1970, 1, 1)).days
+        day = iso_day(e["session"])
         key = (e["symbol"], e.get("market", "NSE"), day)
         if key not in rows.index:
             out.append(e)
@@ -332,6 +382,11 @@ def iso(day):
     return (datetime.date(1970, 1, 1) + datetime.timedelta(days=int(day))).isoformat()
 
 
+def iso_day(text):
+    """An ISO date as the rows' day: days since 1970-01-01."""
+    return (datetime.date.fromisoformat(text) - datetime.date(1970, 1, 1)).days
+
+
 def read_json(path, default):
     try:
         with open(path) as f:
@@ -346,10 +401,11 @@ def write_json(path, value):
     os.replace(path + ".tmp", path)
 
 
-def evening(tids, checks, record, session, sessions, namer):
+def evening(tids, checks, record, session, sessions, namer, signs=None):
     """Each target's entry in the file, and [record] with tonight's names added. Every target whose check ran names
     its shares by its rule, shown or not: the app gives a held target a tab marked ⚠ and keeps its names off the list
-    and the notice, and its live record keeps counting. [namer] (target id, its check) gives the names."""
+    and the notice, and its live record keeps counting. [namer] (target id, its check) gives the names. A signs rule's
+    entry also carries its check's "pool" and "top10" and the [signs] tonight's names are by."""
     out = []
     for tid in tids:
         _, _, target, ahead, rule = TARGETS[tid]
@@ -357,9 +413,15 @@ def evening(tids, checks, record, session, sessions, namer):
         why_hidden = hidden(checks.get(tid), summary)
         named = namer(tid, checks[tid]) if checks.get(tid) else []
         record = record + [{"session": session, "target": tid, "symbol": p["symbol"], "market": p["market"]} for p in named]
-        check_out = {k: v for k, v in (checks.get(tid) or {}).items() if k not in ("buckets",)}
-        out.append({"id": tid, "target": target, "sessions": ahead, "top": rule.top, "floor": rule.floor,
-                    "hidden": why_hidden, "check": check_out or None, "record": summary, "picks": named})
+        check_out = {k: v for k, v in (checks.get(tid) or {}).items() if k not in ("buckets", "pool", "top10")}
+        entry = {"id": tid, "target": target, "sessions": ahead, "top": rule.top, "floor": rule.floor,
+                 "hidden": why_hidden, "check": check_out or None, "record": summary, "picks": named}
+        if rule.signs:
+            entry["pool"] = (checks.get(tid) or {}).get("pool")
+            entry["top10"] = (checks.get(tid) or {}).get("top10")
+            entry["signs"] = {"base": sg.BASE, "added": (signs or {}).get("added", []),
+                              "tried": (signs or {}).get("tried"), "common": (signs or {}).get("common", {})}
+        out.append(entry)
         print(f"{tid}: hidden={why_hidden}, {len(named)} named", flush=True)
     return out, record
 
@@ -388,16 +450,24 @@ def main():
             except Exception as e:  # one target's failure leaves the others
                 print(f"check of {tid} failed: {e!r}", flush=True)
                 targets[tid] = None
-        kept = {"made": session, "rules": rules(), "targets": targets}
+        try:
+            found = live_signs(d, kept.get("signs"), session)
+        except Exception as e:  # the jump target is then named by its base signs alone
+            print(f"sign search failed: {e!r}", flush=True)
+            found = None
+        kept = {"made": session, "rules": rules(), "targets": targets, "signs": found}
         write_json(args.check_file, kept)
     checks = kept["targets"]
+    found = kept.get("signs") or {"added": [], "tried": None, "common": {}}
+    print(f"signs: added {found['added']}, tried {found['tried']}", flush=True)
 
     record = update_record(read_json(args.record_file, []), d)
     keep_from = (datetime.date.fromisoformat(session) - datetime.timedelta(days=RECORD_KEEP_DAYS)).isoformat()
     record = [e for e in record if e["session"] >= keep_from and e["session"] != session]
     sessions = [iso(x) for x in np.sort(d.day.unique())[-RECORD_SESSIONS - 1:-1]]
 
-    out, record = evening(ORDER, checks, record, session, sessions, lambda tid, c: picks(d, tid, feats, c))
+    out, record = evening(ORDER, checks, record, session, sessions,
+                          lambda tid, c: picks(d, tid, feats, c, found["added"]), signs=found)
 
     write_json(args.record_file, record)
     write_json(args.out, {"version": 1, "session": session, "checked": kept["made"],
