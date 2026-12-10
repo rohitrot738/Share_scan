@@ -200,6 +200,32 @@ class NamedBuckets(unittest.TestCase):
         self.assertEqual(b[0]["hit"], 1.0)
 
 
+class Evening(unittest.TestCase):
+    def test_every_checked_target_names_its_shares_shown_or_not(self):
+        good = {"named": 400, "hit": 0.9, "lost": 0.1, "buckets": []}
+        weak = {"named": 250, "hit": 0.26, "lost": 0.54, "buckets": []}
+        checks = {"day": good, "spike1": weak, "month": None}
+        asked = []
+
+        def namer(tid, check):
+            asked.append(tid)
+            return [{"symbol": tid.upper(), "market": "NSE"}]
+
+        out, record = s.evening(["day", "spike1", "month"], checks, [], "2026-12-09", [], namer)
+        by = {o["id"]: o for o in out}
+        # A target whose check failed still names its shares; it stays hidden, so the app keeps it off the list.
+        self.assertEqual(by["spike1"]["hidden"], "check")
+        self.assertEqual([p["symbol"] for p in by["spike1"]["picks"]], ["SPIKE1"])
+        self.assertIsNone(by["day"]["hidden"])
+        # With no check there is nothing to judge the names by: none.
+        self.assertEqual(by["month"]["picks"], [])
+        self.assertIsNone(by["month"]["check"])
+        self.assertEqual(asked, ["day", "spike1"])
+        # Each name goes into the track record, so a held target's live figures keep counting.
+        self.assertEqual(sorted(e["target"] for e in record), ["day", "spike1"])
+        self.assertNotIn("buckets", by["day"]["check"])
+
+
 class Close(unittest.TestCase):
     def test_close_from_the_log_price(self):
         self.assertAlmostEqual(s.close_of({"log_price": math.log(123.45)}), 123.45, places=2)
