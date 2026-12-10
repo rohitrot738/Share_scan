@@ -4,7 +4,8 @@ name: Evening clock
 # and on some days not at all, while a run asked for by hand starts at once; so those jobs have no evening schedule of
 # their own, and a Claude scheduled task starts this clock by hand at 18:37 IST. Its own schedule below is only the
 # fallback for an evening the task missed: it comes late, and then starts at once only what has not run.
-# A push that changes the clock runs its tests; a run by hand on a branch (or with "dry") only says what it would do.
+# A push that changes the clock runs its tests and a dry pass (it reads the runs, starts nothing); so does a run by
+# hand with "dry", or on a branch.
 on:
   schedule:
     - cron: '7 13 * * *'  # 18:37 IST, the fallback
@@ -35,10 +36,10 @@ jobs:
       - name: The clock's tests
         run: python -I tests/test_evening_clock.py
       - name: Start the evening's jobs at their times
-        if: github.event_name != 'push'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           dry=""
-          if [ "${{ github.ref }}" != 'refs/heads/main' ] || [ "${{ github.event.inputs.dry }}" = 'true' ]; then dry=--dry; fi
+          if [ "${{ github.event_name }}" = 'push' ] || [ "${{ github.ref }}" != 'refs/heads/main' ] \
+            || [ "${{ github.event.inputs.dry }}" = 'true' ]; then dry=--dry; fi
           python -I clock/evening_clock.py $dry
