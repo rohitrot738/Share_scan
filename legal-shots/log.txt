@@ -1,324 +1,388 @@
-Success
+Install command complete in 221 ms
+  screenshot warning
+  warning:
+  warning-settled:
+  could not find बंद करें
   screenshot main
   main:
-  could not find menuButton
-  could not find compactMenu
-  could not find App के बारे में
-  could not find App के बारे में
-  screenshot about
-  about:
-  could not find गोपनीयता नीति
-  screenshot privacy-1
-  privacy-1:
+    Share Scan
+    v1.1.0
+    NSE • BSE pre-breakout scanner
+    New version available
+    1.2.167 • now 1.1.0
+    Download it in one tap and install it over the old app — the watchlist and filters stay as they are.
+    Later
+    Update
+    Breakout scan
+    Support scan
+    Order Block
+    ● LIVE · price at 13:21 · AUTO every 30 min
+    Live scan done
+    2631 top candidates • scan of Today 13:21
+    Scan again
+    Clear scan
     2,648
-    स्कैन हुए
-    93.9
+    Scanned
+    93.7
     Top score
-    241
+    234
     Volume spikes
     Top candidates
     2,648
-    टैप करें → details
+    Tap → details
     Filters
     ★ Watchlist
-    सेक्टर
+    Sectors
     Score ↓
-    1
     CRAFTSMAN
     NSE
     🪙🏭 Craftsman Automation · Automobile and Auto Components
-    ▲ 7.80% आज · ▲ 9.42% 5D
-    MCap ₹35,395 Cr · Vol 1.5 L · R/S 68
-    Support ₹8,955.50 · 6+ महीने · 4 बार
-    🎯 High-probability breakout • volume 6.84×
-    ₹13,533.00
-    RVOL ≈6.84×
-    STRONG
-    93.9
-    2
-    SYMBIOTEC
-    NSE
-    💊⚗️ Symbiotec Pharmalab · Healthcare
-    ▲ 6.41% आज · ▲ 7.24% 5D
-    MCap ₹10,683 Cr · Vol 13 L · R/S 66
-    Support ₹985.50 · 3+ महीने · 2 बार
-    ₹1,662.60
-    RVOL ≈7.23×
-    STRONG
-    92.1
-    3
-    STYLEBAAZA
-    NSE
-    👕🛒 Baazar Style Retail · Consumer Services
-    ▲ 3.34% आज · ▲ 11.68% 5D
-    MCap ₹4,687 Cr · Vol 20.6 L · R/S 53
-    Support ₹262.65 · 5 महीने · 2 बार
-    ₹615.80
-    RVOL ≈1.30×
-    STRONG
-    90.7
-    4
-    SHADOWFAX
-    NSE
-    🚛🚚 Shadowfax Technologies · Services
-    ▲ 4.32% आज · ▲ 1.05% 5D
-    MCap ₹18,977 Cr · Vol 46.7 L · R/S 74
-    Support ₹202.72 · 5 महीने · 2 बार
-    ₹323.35
-    RVOL ≈2.03×
-    STRONG
-    89.4
+  tapped menuButton
+  could not find menu entry App के बारे में
+  screenshot about-top
+  about-top:
+    Share Scan
+    Version 1.1.0
+    Sector strength
+    Which sector is strongest today • tap one to see its stocks
+    Settings
+    Glass mode, sky, update check, chart site and data
+    Language and font
+    Now: Hinglish · The phone's font
+    Theme
+    Now: Galaxy
+    Background
+    Now: Galaxy
+    Layout
+    Now: The background's own
+    Check for updates
+    Now v1.1.0 • look for a new version on GitHub
+    How the score is made
+    Understand breakout, trend, volume, badges and the trade plan
+    Share the app
+    Send friends the download link
+    About the app
+    Version, data sources, disclaimer, privacy policy and terms
+  screenshot about
+  about:
+    Share Scan
+    Version 1.1.0
+    Sector strength
+    Which sector is strongest today • tap one to see its stocks
+    Settings
+    Glass mode, sky, update check, chart site and data
+    Language and font
+    Now: Hinglish · The phone's font
+    Theme
+    Now: Galaxy
+    Background
+    Now: Galaxy
+    Layout
+    Now: The background's own
+    Check for updates
+    Now v1.1.0 • look for a new version on GitHub
+    How the score is made
+    Understand breakout, trend, volume, badges and the trade plan
+    Share the app
+    Send friends the download link
+    About the app
+    Version, data sources, disclaimer, privacy policy and terms
+  could not find गोपनीयता नीति
+  screenshot privacy-1
+  privacy-1:
+    Share Scan
+    Version 1.1.0
+    Sector strength
+    Which sector is strongest today • tap one to see its stocks
+    Settings
+    Glass mode, sky, update check, chart site and data
+    Language and font
+    Now: Hinglish · The phone's font
+    Theme
+    Now: Galaxy
+    Background
+    Now: Galaxy
+    Layout
+    Now: The background's own
+    Check for updates
+    Now v1.1.0 • look for a new version on GitHub
+    How the score is made
+    Understand breakout, trend, volume, badges and the trade plan
+    Share the app
+    Send friends the download link
+    About the app
+    Version, data sources, disclaimer, privacy policy and terms
   screenshot privacy-2
   privacy-2:
-    2,648
-    स्कैन हुए
-    93.9
-    Top score
-    241
-    Volume spikes
-    Top candidates
-    2,648
-    टैप करें → details
-    Filters
-    ★ Watchlist
-    सेक्टर
-    Score ↓
-    2
-    SYMBIOTEC
-    NSE
-    💊⚗️ Symbiotec Pharmalab · Healthcare
-    ▲ 6.41% आज · ▲ 7.24% 5D
-    MCap ₹10,683 Cr · Vol 13 L · R/S 66
-    Support ₹985.50 · 3+ महीने · 2 बार
-    ₹1,662.60
-    RVOL ≈7.23×
-    STRONG
-    92.1
-    3
-    STYLEBAAZA
-    NSE
-    👕🛒 Baazar Style Retail · Consumer Services
-    ▲ 3.34% आज · ▲ 11.68% 5D
-    MCap ₹4,687 Cr · Vol 20.6 L · R/S 53
-    Support ₹262.65 · 5 महीने · 2 बार
-    ₹615.80
-    RVOL ≈1.30×
-    STRONG
-    90.7
-    4
-    SHADOWFAX
-    NSE
-    🚛🚚 Shadowfax Technologies · Services
-    ▲ 4.32% आज · ▲ 1.05% 5D
-    MCap ₹18,977 Cr · Vol 46.7 L · R/S 74
-    Support ₹202.72 · 5 महीने · 2 बार
-    ₹323.35
-    RVOL ≈2.03×
-    STRONG
-    89.4
-    5
-    APOLLOTYRE
-    NSE
-    🛞 Apollo Tyres · Automobile and Auto Components
-    ▲ 3.61% आज · ▲ 9.75% 5D
-    MCap ₹28,672 Cr · Vol 31.1 L · R/S 77
-    Support ₹375.00 · 6+ महीने · 2 बार
-    🎯 High-probability breakout • volume 5.64×
-    ₹451.45
-    RVOL ≈5.64×
-    STRONG
-    88.9
-    GHCLTEXTIL
-    NSE
+    Share Scan
+    Version 1.1.0
+    Sector strength
+    Which sector is strongest today • tap one to see its stocks
+    Settings
+    Glass mode, sky, update check, chart site and data
+    Language and font
+    Now: Hinglish · The phone's font
+    Theme
+    Now: Galaxy
+    Background
+    Now: Galaxy
+    Layout
+    Now: The background's own
+    Check for updates
+    Now v1.1.0 • look for a new version on GitHub
+    How the score is made
+    Understand breakout, trend, volume, badges and the trade plan
+    Share the app
+    Send friends the download link
+    About the app
+    Version, data sources, disclaimer, privacy policy and terms
   screenshot privacy-3
   privacy-3:
-    2,648
-    स्कैन हुए
-    93.9
-    Top score
-    241
-    Volume spikes
-    Top candidates
-    2,648
-    टैप करें → details
-    Filters
-    ★ Watchlist
-    सेक्टर
-    Score ↓
-    🎯 High-probability breakout • volume 5.64×
-    STRONG
-    88.9
-    6
-    GHCLTEXTIL
-    NSE
-    🧵 GHCL Textiles · Textiles
-    ▲ 4.98% आज · ▲ 4.96% 5D
-    MCap ₹1,534 Cr · Vol 12.9 L · R/S 74
-    Support ₹107.80 · 5 महीने · 4 बार
-    ₹160.48
-    RVOL ≈2.21×
-    STRONG
-    88.7
-    7
-    SAILIFE
-    NSE
-    💊 Sai Life Sciences · Healthcare
-    ▲ 0.81% आज · ▲ 8.88% 5D
-    MCap ₹42,912 Cr · Vol 10.6 L · R/S 67
-    Support ₹1,177.70 · 6+ महीने · 3 बार
-    ₹2,020.40
-    RVOL ≈1.93×
-    STRONG
-    88.3
-    8
-    CEATLTD
-    NSE
-    📰 ख़बर
-    🛞 CEAT · Automobile and Auto Components
-    ▲ 4.85% आज · ▲ 3.51% 5D
-    MCap ₹14,918 Cr · Vol 2.3 L · R/S 75
-    Support ₹3,020.20 · 6+ महीने · 3 बार
-    ₹3,688.00
-    RVOL ≈5.28×
-    STRONG
-    88.1
-    9
-    VIJAYA
-    NSE
-    🔬💊 Vijaya Diagnostic Centre · Healthcare
-    ▲ 2.13% आज · ▲ 2.14% 5D
-    MCap ₹16,815 Cr · Vol 2.6 L · R/S 73
-    Support ₹1,261.50 · 6+ महीने · 4 बार
-    ₹1,632.60
-    RVOL ≈1.88×
-    STRONG
-    87.2
+    Share Scan
+    Version 1.1.0
+    Sector strength
+    Which sector is strongest today • tap one to see its stocks
+    Settings
+    Glass mode, sky, update check, chart site and data
+    Language and font
+    Now: Hinglish · The phone's font
+    Theme
+    Now: Galaxy
+    Background
+    Now: Galaxy
+    Layout
+    Now: The background's own
+    Check for updates
+    Now v1.1.0 • look for a new version on GitHub
+    How the score is made
+    Understand breakout, trend, volume, badges and the trade plan
+    Share the app
+    Send friends the download link
+    About the app
+    Version, data sources, disclaimer, privacy policy and terms
   could not find sheetBack
   could not find नियम और शर्तें
   screenshot terms-1
   terms-1:
-    2,648
-    स्कैन हुए
-    93.9
-    Top score
-    241
-    Volume spikes
-    Top candidates
-    2,648
-    टैप करें → details
-    Filters
-    ★ Watchlist
-    सेक्टर
-    Score ↓
-    12
-    ▲ 2.09% आज · ▲ 2.10% 5D
-    MCap ₹15,209 Cr · Vol 4 L · R/S 66
-    Support ₹550.05 · 6+ महीने · 4 बार
-    RVOL ≈0.79×
-    STRONG
-    86.4
-    13
-    BANCOINDIA
-    NSE
-    ⚙️🌀🛢️ Banco Products (I) · Automobile and Auto Components
-    ▲ 12.74% आज · ▲ 14.01% 5D
-    MCap ₹11,300 Cr · Vol 1.3 Cr · R/S 73
-    ₹790.00
-    RVOL ≈78.05×
-    STRONG
-    86.2
-    14
-    EICHERMOT
-    NSE
-    🏍️🚚🚌 Eicher Motors · Automobile and Auto Components
-    ▲ 1.07% आज · ▲ 2.97% 5D
-    MCap ₹2.3 लाख Cr · Vol 2.4 L · R/S 73
-    ₹8,340.50
-    RVOL ≈0.62×
-    STRONG
-    85.2
-    15
-    AFIL
-    NSE
-    💰 Akme Fintrade (India) · Financial Services
-    ▲ 15.26% आज · ▲ 6.50% 5D
-    MCap ₹425 Cr · Vol 1.4 Cr · R/S 70
-    ₹9.67
-    RVOL ≈11.28×
-    STRONG
-    84.7
-    16
-    INDIGO
-    NSE
-    ✈️ InterGlobe Aviation · Services
-    ▲ 1.18% आज · ▲ 3.01% 5D
-    MCap ₹2.2 लाख Cr · Vol 4.8 L · R/S 56
-    Support ₹4,464.40 · 6+ महीने · 2 बार
-    ₹5,731.00
-    RVOL ≈1.10×
-    STRONG
-    84.7
+    Share Scan
+    Version 1.1.0
+    Sector strength
+    Which sector is strongest today • tap one to see its stocks
+    Settings
+    Glass mode, sky, update check, chart site and data
+    Language and font
+    Now: Hinglish · The phone's font
+    Theme
+    Now: Galaxy
+    Background
+    Now: Galaxy
+    Layout
+    Now: The background's own
+    Check for updates
+    Now v1.1.0 • look for a new version on GitHub
+    How the score is made
+    Understand breakout, trend, volume, badges and the trade plan
+    Share the app
+    Send friends the download link
+    About the app
+    Version, data sources, disclaimer, privacy policy and terms
   screenshot terms-2
   terms-2:
-    2,648
-    स्कैन हुए
-    93.9
-    Top score
-    241
-    Volume spikes
-    Top candidates
-    2,648
-    टैप करें → details
-    Filters
-    ★ Watchlist
-    सेक्टर
-    Score ↓
-    14
-    🏍️🚚🚌 Eicher Motors · Automobile and Auto Components
-    ▲ 1.07% आज · ▲ 2.97% 5D
-    MCap ₹2.3 लाख Cr · Vol 2.4 L · R/S 73
-    ₹8,340.50
-    RVOL ≈0.62×
-    STRONG
-    85.2
-    15
-    AFIL
-    NSE
-    💰 Akme Fintrade (India) · Financial Services
-    ▲ 15.26% आज · ▲ 6.50% 5D
-    MCap ₹425 Cr · Vol 1.4 Cr · R/S 70
-    ₹9.67
-    RVOL ≈11.28×
-    STRONG
-    84.7
-    16
-    INDIGO
-    NSE
-    ✈️ InterGlobe Aviation · Services
-    ▲ 1.18% आज · ▲ 3.01% 5D
-    MCap ₹2.2 लाख Cr · Vol 4.8 L · R/S 56
-    Support ₹4,464.40 · 6+ महीने · 2 बार
-    ₹5,731.00
-    RVOL ≈1.10×
-    STRONG
-    84.7
-    17
-    ZETWERK
-    NSE
-    🌐🚆 Zetwerk Manufacturing Businesses · Capital Goods
-    ▲ 8.82% आज · ▲ 9.61% 5D
-    MCap ₹37,429 Cr · Vol 1.4 Cr · R/S 40
-    🎯 High-probability breakout • volume 4.03×
-    ₹220.92
-    RVOL ≈4.03×
-    STRONG
-    84.6
-    18
-    MOBIKWIK
-    NSE
-    🏦💳☂️ One Mobikwik Systems · Financial Services
-    ▲ 5.17% आज · ▲ 5.34% 5D
-    MCap ₹1,801 Cr · Vol 1.2 Cr · R/S 58
-    Support ₹184.06 · 6+ महीने · 3 बार
-    ₹228.65
-    RVOL ≈15.77×
+    Share Scan
+    Version 1.1.0
+    Sector strength
+    Which sector is strongest today • tap one to see its stocks
+    Settings
+    Glass mode, sky, update check, chart site and data
+    Language and font
+    Now: Hinglish · The phone's font
+    Theme
+    Now: Galaxy
+    Background
+    Now: Galaxy
+    Layout
+    Now: The background's own
+    Check for updates
+    Now v1.1.0 • look for a new version on GitHub
+    How the score is made
+    Understand breakout, trend, volume, badges and the trade plan
+    Share the app
+    Send friends the download link
+    About the app
+    Version, data sources, disclaimer, privacy policy and terms
+  screenshot terms-end
+  terms-end:
+    Share Scan
+    Version 1.1.0
+    Sector strength
+    Which sector is strongest today • tap one to see its stocks
+    Settings
+    Glass mode, sky, update check, chart site and data
+    Language and font
+    Now: Hinglish · The phone's font
+    Theme
+    Now: Galaxy
+    Background
+    Now: Galaxy
+    Layout
+    Now: The background's own
+    Check for updates
+    Now v1.1.0 • look for a new version on GitHub
+    How the score is made
+    Understand breakout, trend, volume, badges and the trade plan
+    Share the app
+    Send friends the download link
+    About the app
+    Version, data sources, disclaimer, privacy policy and terms
+  tapped menuButton
+  could not find menu entry शुरुआती गाइड
+  tapped menuButton
+  could not find menu entry सूचनाएँ
+  tapped menuButton
+  tapped Paper Trading
+  screenshot menu-3
+  menu-3:
+    📝 Paper Trading
+    Pretend money, real prices: practise intraday and delivery. No real order is sent.
+    The account is worth
+    ₹10,00,000.00
+    ₹0 (+0.00%) · started with ₹10,00,000.00
+    Free cash: ₹10,00,000.00
+    Getting prices…
+    + New order
+    ↻ Refresh
+    Intraday
+    Delivery
+    Orders
+    Reckoning
+    Open intraday trades
+    Nothing open yet
+  tapped menuButton
+  could not find menu entry आज के Intraday
+  tapped menuButton
+  could not find menu entry Footprint और Order Flow
+  tapped menuButton
+  tapped Angel One live data
+  screenshot menu-6
+  menu-6:
+    Angel One live data
+    Enter your Angel One SmartAPI keys once. In market hours the Market and Order Block screens take their prices from them every 5 seconds, and the share you open its live price, Bid/Ask and the Order Flow tab’s live footprint. Prices are only read; no order is ever placed.
+    No keys added yet.
+    API Key
+    Client ID
+    PIN (4 digits)
+    TOTP key (the letters under the QR code)
+    Add
+    The keys stay only on this phone, locked (Android Keystore); they go to no backup and no server. The app only reads prices and never places an order. Show the TOTP key to no one; if anyone sees it, make a new one on Angel One.
+  tapped menuButton
+  could not find menu entry बड़े पैसे की चाल
+  tapped menuButton
+  tapped Trade log
+  screenshot menu-8
+  menu-8:
+    Trade log
+    The trades you took, their profit or loss, and today's risk guard
+    Today
+    Capital not set • risk per trade 1% • at most 3 trades a day • at most 2% loss a day / Today's trades: 0 / 3 • Today's result: ₹0
+    Change capital and rules
+    No trades yet
+  tapped menuButton
+  tapped Track record
+  screenshot menu-9
+  menu-9:
+    Track record
+    The top 10 STRONG picks at each day's close, and how they did after
+    After 1 days
+    −0.06%
+    Win 48% • Nifty +0.17% • 115 picks
+    After 5 days
+    +1.53%
+    Win 64% • Nifty +0.21% • 75 picks
+    After 10 days
+    +0.24%
+    Win 50% • Nifty +0.96% • 26 picks
+    Thu, 10 Dec
+    Stock · score
+    1D
+    5D
+    10D
+    ARIS · 90.7
+    —
+    —
+    —
+    CMLL · 90.3
+    —
+    —
+    —
+    AARTIPHARM · 88.5
+    —
+    —
+    —
+    SHAILY · 87.5
+    —
+    —
+    —
+    JUBLPHARMA · 86.5
+    —
+    —
+    —
+    CENTRALBK · 85.9
+    —
+    —
+    —
+    POLICYBZR · 85.5
+    —
+    —
+    —
+    MEDPLUS · 85.5
+    —
+    —
+    —
+    ITCHOTELS · 85.5
+    —
+    —
+    —
+    THELEELA · 84.3
+    —
+    —
+    —
+    Wed, 9 Dec
+    Stock · score
+    1D
+    5D
+    10D
+    PWL · 93.6
+    —
+    —
+    —
+    MOTILALOFS · 93.2
+    +0.27%
+    —
+    —
+    ETERNAL · 92.2
+    +1.07%
+    —
+    —
+    GOKEX · 90.7
+    −0.27%
+    —
+    —
+    63MOONS · 90.4
+    —
+    —
+    —
+    SANSERA · 90.3
+    —
+    —
+    —
+  tapped menuButton
+  could not find menu entry सेक्टर की ताकत
+  tapped menuButton
+  could not find menu entry सेटिंग्स
+  tapped menuButton
+  could not find menu entry थीम
+  tapped menuButton
+  could not find menu entry Score कैसे बनता है
+  running job 1
+Running job [FORCED]
+FINDING: see r8.txt
