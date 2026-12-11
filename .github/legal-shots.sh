@@ -91,9 +91,11 @@ sleep 30
 adb install -r app.apk | tail -1 >> "$LOG"
 adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS
 adb shell cmd locale set-app-locales "$PKG" --locales hi-Latn
+echo "app locales: $(adb shell cmd locale get-app-locales "$PKG")" >> "$LOG"
 adb logcat -c
 adb shell am start -W -n "$PKG/.MainActivity" > /dev/null; sleep 12
 shot warning
+echo "app locales after start: $(adb shell cmd locale get-app-locales "$PKG")" >> "$LOG"
 settle
 texts warning-settled
 tap text "बंद करें"

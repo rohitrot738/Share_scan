@@ -39,6 +39,12 @@ jobs:
             "$TOOLS/apksigner" verify --print-certs app.apk | grep SHA-256
           } | tee legal-build/info.txt
           grep -iE "warning|R8" legal-build/build.log | grep -v "^w: " | tail -40 > legal-build/warnings.txt || true
+          # Which language folders reach the APK, before and after R8's resource shrinking.
+          "$TOOLS/aapt2" dump configurations app.apk > legal-build/configs-apk.txt
+          "$TOOLS/aapt2" dump resources app.apk | grep -A8 "string/menu_about " > legal-build/menu-about-apk.txt || true
+          find app/build/intermediates -path "*release*" -type d -name "*Latn*" > legal-build/latn-dirs.txt || true
+          find app/build/intermediates -path "*release*" -name "*.flat" | grep -i latn | head -20 >> legal-build/latn-dirs.txt || true
+          ls app/build/intermediates > legal-build/intermediates.txt
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
