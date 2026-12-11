@@ -1,0 +1,324 @@
+Success
+  screenshot main
+  main:
+  could not find menuButton
+  could not find compactMenu
+  could not find App के बारे में
+  could not find App के बारे में
+  screenshot about
+  about:
+  could not find गोपनीयता नीति
+  screenshot privacy-1
+  privacy-1:
+    2,648
+    स्कैन हुए
+    93.9
+    Top score
+    241
+    Volume spikes
+    Top candidates
+    2,648
+    टैप करें → details
+    Filters
+    ★ Watchlist
+    सेक्टर
+    Score ↓
+    1
+    CRAFTSMAN
+    NSE
+    🪙🏭 Craftsman Automation · Automobile and Auto Components
+    ▲ 7.80% आज · ▲ 9.42% 5D
+    MCap ₹35,395 Cr · Vol 1.5 L · R/S 68
+    Support ₹8,955.50 · 6+ महीने · 4 बार
+    🎯 High-probability breakout • volume 6.84×
+    ₹13,533.00
+    RVOL ≈6.84×
+    STRONG
+    93.9
+    2
+    SYMBIOTEC
+    NSE
+    💊⚗️ Symbiotec Pharmalab · Healthcare
+    ▲ 6.41% आज · ▲ 7.24% 5D
+    MCap ₹10,683 Cr · Vol 13 L · R/S 66
+    Support ₹985.50 · 3+ महीने · 2 बार
+    ₹1,662.60
+    RVOL ≈7.23×
+    STRONG
+    92.1
+    3
+    STYLEBAAZA
+    NSE
+    👕🛒 Baazar Style Retail · Consumer Services
+    ▲ 3.34% आज · ▲ 11.68% 5D
+    MCap ₹4,687 Cr · Vol 20.6 L · R/S 53
+    Support ₹262.65 · 5 महीने · 2 बार
+    ₹615.80
+    RVOL ≈1.30×
+    STRONG
+    90.7
+    4
+    SHADOWFAX
+    NSE
+    🚛🚚 Shadowfax Technologies · Services
+    ▲ 4.32% आज · ▲ 1.05% 5D
+    MCap ₹18,977 Cr · Vol 46.7 L · R/S 74
+    Support ₹202.72 · 5 महीने · 2 बार
+    ₹323.35
+    RVOL ≈2.03×
+    STRONG
+    89.4
+  screenshot privacy-2
+  privacy-2:
+    2,648
+    स्कैन हुए
+    93.9
+    Top score
+    241
+    Volume spikes
+    Top candidates
+    2,648
+    टैप करें → details
+    Filters
+    ★ Watchlist
+    सेक्टर
+    Score ↓
+    2
+    SYMBIOTEC
+    NSE
+    💊⚗️ Symbiotec Pharmalab · Healthcare
+    ▲ 6.41% आज · ▲ 7.24% 5D
+    MCap ₹10,683 Cr · Vol 13 L · R/S 66
+    Support ₹985.50 · 3+ महीने · 2 बार
+    ₹1,662.60
+    RVOL ≈7.23×
+    STRONG
+    92.1
+    3
+    STYLEBAAZA
+    NSE
+    👕🛒 Baazar Style Retail · Consumer Services
+    ▲ 3.34% आज · ▲ 11.68% 5D
+    MCap ₹4,687 Cr · Vol 20.6 L · R/S 53
+    Support ₹262.65 · 5 महीने · 2 बार
+    ₹615.80
+    RVOL ≈1.30×
+    STRONG
+    90.7
+    4
+    SHADOWFAX
+    NSE
+    🚛🚚 Shadowfax Technologies · Services
+    ▲ 4.32% आज · ▲ 1.05% 5D
+    MCap ₹18,977 Cr · Vol 46.7 L · R/S 74
+    Support ₹202.72 · 5 महीने · 2 बार
+    ₹323.35
+    RVOL ≈2.03×
+    STRONG
+    89.4
+    5
+    APOLLOTYRE
+    NSE
+    🛞 Apollo Tyres · Automobile and Auto Components
+    ▲ 3.61% आज · ▲ 9.75% 5D
+    MCap ₹28,672 Cr · Vol 31.1 L · R/S 77
+    Support ₹375.00 · 6+ महीने · 2 बार
+    🎯 High-probability breakout • volume 5.64×
+    ₹451.45
+    RVOL ≈5.64×
+    STRONG
+    88.9
+    GHCLTEXTIL
+    NSE
+  screenshot privacy-3
+  privacy-3:
+    2,648
+    स्कैन हुए
+    93.9
+    Top score
+    241
+    Volume spikes
+    Top candidates
+    2,648
+    टैप करें → details
+    Filters
+    ★ Watchlist
+    सेक्टर
+    Score ↓
+    🎯 High-probability breakout • volume 5.64×
+    STRONG
+    88.9
+    6
+    GHCLTEXTIL
+    NSE
+    🧵 GHCL Textiles · Textiles
+    ▲ 4.98% आज · ▲ 4.96% 5D
+    MCap ₹1,534 Cr · Vol 12.9 L · R/S 74
+    Support ₹107.80 · 5 महीने · 4 बार
+    ₹160.48
+    RVOL ≈2.21×
+    STRONG
+    88.7
+    7
+    SAILIFE
+    NSE
+    💊 Sai Life Sciences · Healthcare
+    ▲ 0.81% आज · ▲ 8.88% 5D
+    MCap ₹42,912 Cr · Vol 10.6 L · R/S 67
+    Support ₹1,177.70 · 6+ महीने · 3 बार
+    ₹2,020.40
+    RVOL ≈1.93×
+    STRONG
+    88.3
+    8
+    CEATLTD
+    NSE
+    📰 ख़बर
+    🛞 CEAT · Automobile and Auto Components
+    ▲ 4.85% आज · ▲ 3.51% 5D
+    MCap ₹14,918 Cr · Vol 2.3 L · R/S 75
+    Support ₹3,020.20 · 6+ महीने · 3 बार
+    ₹3,688.00
+    RVOL ≈5.28×
+    STRONG
+    88.1
+    9
+    VIJAYA
+    NSE
+    🔬💊 Vijaya Diagnostic Centre · Healthcare
+    ▲ 2.13% आज · ▲ 2.14% 5D
+    MCap ₹16,815 Cr · Vol 2.6 L · R/S 73
+    Support ₹1,261.50 · 6+ महीने · 4 बार
+    ₹1,632.60
+    RVOL ≈1.88×
+    STRONG
+    87.2
+  could not find sheetBack
+  could not find नियम और शर्तें
+  screenshot terms-1
+  terms-1:
+    2,648
+    स्कैन हुए
+    93.9
+    Top score
+    241
+    Volume spikes
+    Top candidates
+    2,648
+    टैप करें → details
+    Filters
+    ★ Watchlist
+    सेक्टर
+    Score ↓
+    12
+    ▲ 2.09% आज · ▲ 2.10% 5D
+    MCap ₹15,209 Cr · Vol 4 L · R/S 66
+    Support ₹550.05 · 6+ महीने · 4 बार
+    RVOL ≈0.79×
+    STRONG
+    86.4
+    13
+    BANCOINDIA
+    NSE
+    ⚙️🌀🛢️ Banco Products (I) · Automobile and Auto Components
+    ▲ 12.74% आज · ▲ 14.01% 5D
+    MCap ₹11,300 Cr · Vol 1.3 Cr · R/S 73
+    ₹790.00
+    RVOL ≈78.05×
+    STRONG
+    86.2
+    14
+    EICHERMOT
+    NSE
+    🏍️🚚🚌 Eicher Motors · Automobile and Auto Components
+    ▲ 1.07% आज · ▲ 2.97% 5D
+    MCap ₹2.3 लाख Cr · Vol 2.4 L · R/S 73
+    ₹8,340.50
+    RVOL ≈0.62×
+    STRONG
+    85.2
+    15
+    AFIL
+    NSE
+    💰 Akme Fintrade (India) · Financial Services
+    ▲ 15.26% आज · ▲ 6.50% 5D
+    MCap ₹425 Cr · Vol 1.4 Cr · R/S 70
+    ₹9.67
+    RVOL ≈11.28×
+    STRONG
+    84.7
+    16
+    INDIGO
+    NSE
+    ✈️ InterGlobe Aviation · Services
+    ▲ 1.18% आज · ▲ 3.01% 5D
+    MCap ₹2.2 लाख Cr · Vol 4.8 L · R/S 56
+    Support ₹4,464.40 · 6+ महीने · 2 बार
+    ₹5,731.00
+    RVOL ≈1.10×
+    STRONG
+    84.7
+  screenshot terms-2
+  terms-2:
+    2,648
+    स्कैन हुए
+    93.9
+    Top score
+    241
+    Volume spikes
+    Top candidates
+    2,648
+    टैप करें → details
+    Filters
+    ★ Watchlist
+    सेक्टर
+    Score ↓
+    14
+    🏍️🚚🚌 Eicher Motors · Automobile and Auto Components
+    ▲ 1.07% आज · ▲ 2.97% 5D
+    MCap ₹2.3 लाख Cr · Vol 2.4 L · R/S 73
+    ₹8,340.50
+    RVOL ≈0.62×
+    STRONG
+    85.2
+    15
+    AFIL
+    NSE
+    💰 Akme Fintrade (India) · Financial Services
+    ▲ 15.26% आज · ▲ 6.50% 5D
+    MCap ₹425 Cr · Vol 1.4 Cr · R/S 70
+    ₹9.67
+    RVOL ≈11.28×
+    STRONG
+    84.7
+    16
+    INDIGO
+    NSE
+    ✈️ InterGlobe Aviation · Services
+    ▲ 1.18% आज · ▲ 3.01% 5D
+    MCap ₹2.2 लाख Cr · Vol 4.8 L · R/S 56
+    Support ₹4,464.40 · 6+ महीने · 2 बार
+    ₹5,731.00
+    RVOL ≈1.10×
+    STRONG
+    84.7
+    17
+    ZETWERK
+    NSE
+    🌐🚆 Zetwerk Manufacturing Businesses · Capital Goods
+    ▲ 8.82% आज · ▲ 9.61% 5D
+    MCap ₹37,429 Cr · Vol 1.4 Cr · R/S 40
+    🎯 High-probability breakout • volume 4.03×
+    ₹220.92
+    RVOL ≈4.03×
+    STRONG
+    84.6
+    18
+    MOBIKWIK
+    NSE
+    🏦💳☂️ One Mobikwik Systems · Financial Services
+    ▲ 5.17% आज · ▲ 5.34% 5D
+    MCap ₹1,801 Cr · Vol 1.2 Cr · R/S 58
+    Support ₹184.06 · 6+ महीने · 3 बार
+    ₹228.65
+    RVOL ≈15.77×
