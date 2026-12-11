@@ -87,7 +87,20 @@ entry() {
   echo "  could not find menu entry $1" | tee -a "$LOG"; return 1
 }
 
+# The locale lists Android gives the app's screens.
+locales() { echo "  $1: $(adb shell dumpsys activity activities | grep -oE '\[[a-zA-Z_,-]+\]' | sort | uniq -c | tr -s ' ' | tr '\n' ';')" >> "$LOG"; }
+
 sleep 30
+echo "phone: $(adb shell getprop persist.sys.locale) $(adb shell settings get system system_locales)" >> "$LOG"
+# For comparison: the release now on GitHub, set to Hinglish the same way.
+curl -sSL -o /tmp/old.apk https://github.com/rohitrot738/Share_scan/releases/latest/download/ShareScan.apk
+adb install /tmp/old.apk | tail -1 >> "$LOG"
+adb shell cmd locale set-app-locales "$PKG" --locales hi-Latn
+adb shell am start -W -n "$PKG/.MainActivity" > /dev/null; sleep 15
+adb exec-out screencap -p > "$OUT/old-main.png"
+locales "released app"
+adb shell am force-stop "$PKG"
+adb uninstall "$PKG" >> "$LOG"
 adb install -r app.apk | tail -1 >> "$LOG"
 adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS
 adb shell cmd locale set-app-locales "$PKG" --locales hi-Latn
@@ -96,6 +109,7 @@ adb logcat -c
 adb shell am start -W -n "$PKG/.MainActivity" > /dev/null; sleep 12
 shot warning
 echo "app locales after start: $(adb shell cmd locale get-app-locales "$PKG")" >> "$LOG"
+locales "R8 build"
 settle
 texts warning-settled
 tap text "बंद करें"
