@@ -73,9 +73,10 @@ small() {
   echo "  screenshot $1" >> "$LOG"; texts "$1"
 }
 up() { adb shell input swipe 540 1900 540 900 500; sleep 2; }
-# Back to the main screen: the menu button shows only there.
+# Back to the main screen: the menu button shows only there. A screen that cannot be read yet (a scan running) is
+# waited for, not backed out of.
 home() {
-  for k in 1 2 3 4 5; do center id menuButton > /dev/null && return 0; adb shell input keyevent 4; sleep 2; done
+  for k in 1 2 3 4 5; do settle; center id menuButton > /dev/null && return 0; adb shell input keyevent 4; sleep 2; done
   echo "  could not get back to the main screen" | tee -a "$LOG"
 }
 # Menu, then the entry with this title, scrolling the menu down to it.
@@ -92,27 +93,26 @@ locales() { echo "  $1: $(adb shell dumpsys activity activities | grep -oE '\[[a
 
 sleep 30
 echo "phone: $(adb shell getprop persist.sys.locale) $(adb shell settings get system system_locales)" >> "$LOG"
-# For comparison: the release now on GitHub, set to Hinglish the same way.
+# As a new user finds it: no language set, so the app picks Hinglish itself on its first start (Languages.settle),
+# which re-creates the screen. First the release now on GitHub, then this build.
 curl -sSL -o /tmp/old.apk https://github.com/rohitrot738/Share_scan/releases/latest/download/ShareScan.apk
 adb install /tmp/old.apk | tail -1 >> "$LOG"
-adb shell cmd locale set-app-locales "$PKG" --locales hi-Latn
-adb shell am start -W -n "$PKG/.MainActivity" > /dev/null; sleep 15
-adb exec-out screencap -p > "$OUT/old-main.png"
-locales "released app"
+adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS
+adb shell am start -W -n "$PKG/.MainActivity" > /dev/null; sleep 25
+adb exec-out screencap -p > "$OUT/old-fresh.png"
+echo "released app, fresh: $(adb shell cmd locale get-app-locales "$PKG")" >> "$LOG"
 adb shell am force-stop "$PKG"
 adb uninstall "$PKG" >> "$LOG"
 adb install -r app.apk | tail -1 >> "$LOG"
 adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS
-adb shell cmd locale set-app-locales "$PKG" --locales hi-Latn
-echo "app locales: $(adb shell cmd locale get-app-locales "$PKG")" >> "$LOG"
 adb logcat -c
-adb shell am start -W -n "$PKG/.MainActivity" > /dev/null; sleep 12
+adb shell am start -W -n "$PKG/.MainActivity" > /dev/null; sleep 25
 shot warning
 echo "app locales after start: $(adb shell cmd locale get-app-locales "$PKG")" >> "$LOG"
 locales "R8 build"
 settle
 texts warning-settled
-tap text "बंद करें"
+tap text "बंद करें" || tap text "Close"
 sleep 2
 unstall
 shot main

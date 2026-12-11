@@ -25,7 +25,7 @@ jobs:
           curl -sSL https://services.gradle.org/distributions/gradle-8.10.2-bin.zip -o gradle.zip
           unzip -q gradle.zip -d "$RUNNER_TEMP"
           if ! "$RUNNER_TEMP/gradle-8.10.2/bin/gradle" :app:assembleRelease > legal-build/build.log 2>&1; then
-            cp app/build/outputs/mapping/release/missing_rules.txt legal-build/ 2>/dev/null
+            cp app/build/outputs/mapping/release/missing_rules.txt legal-build/ 2>/dev/null || true
             tail -120 legal-build/build.log; exit 1
           fi
           TOOLS="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
