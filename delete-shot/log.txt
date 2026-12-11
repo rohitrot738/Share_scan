@@ -1,0 +1,51 @@
+Success
+  screenshot main
+  main:
+    Share Scan
+    v1.1.0
+    NSE • BSE pre-breakout scanner
+    Breakout स्कैन
+    Support स्कैन
+    Order Block
+    बाज़ार बंद · AUTO हर 30 मिनट
+    Live scan पूरा
+    2631 top candidates • आज 15:36 का scan
+    दोबारा स्कैन करें
+    Clear scan
+    2,648
+    स्कैन हुए
+    95.7
+    Top score
+    191
+    Volume spikes
+    Top candidates
+    2,648
+    टैप करें → details
+    Filters
+    ★ Watchlist
+    सेक्टर
+    Score ↓
+    1
+    CRAFTSMAN
+    NSE
+    🪙🏭 Craftsman Automation · Automobile and Auto Components
+    ▲ 6.75% आज · ▲ 11.80% 5D
+    MCap ₹35,567 Cr · Vol 2.1 L · R/S 68
+    Support ₹8,955.50 · 6+ महीने · 4 बार
+    🎯 High-probability breakout • volume 5.48×
+    ₹13,599.00
+    RVOL 5.48×
+    STRONG
+    95.7
+    CEATLTD
+    NSE
+    📰 ख़बर
+  tapped menuButton
+  tapped अकाउंट
+  screenshot delete-warning
+  delete-warning:
+    ⚠ अकाउंट हमेशा के लिए डिलीट करें?
+    डिलीट करते ही cloud में रखा आपका सारा data हमेशा के लिए ख़त्म हो जाएगा: आपका Share Scan अकाउंट (नाम, email, login) और cloud वाली watchlist। इसे कोई वापस नहीं ला सकता। /  / इसी Google, GitHub या email से दोबारा login करने पर भी पुराना कुछ नहीं मिलेगा; बिल्कुल नया, खाली अकाउंट बनेगा। /  / इस फ़ोन की watchlist, settings, पेपर ट्रेड और trade log इसी फ़ोन पर बने रहेंगे। /  / सिर्फ़ बाहर निकलना है तो डिलीट नहीं, लॉग आउट करें: तब cloud की watchlist बची रहती है।
+    हाँ, हमेशा के लिए डिलीट करें
+    रहने दें
+    सिर्फ़ लॉग आउट
