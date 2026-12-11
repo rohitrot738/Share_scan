@@ -123,6 +123,12 @@
     <string name="about_releases">GitHub पर सभी versions</string>
     <string name="about_privacy">🔒 गोपनीयता नीति</string>
     <string name="about_terms">📜 नियम और शर्तें</string>
+    <string name="about_genuine">🔐 असली copy: Share Scan की release key से sign</string>
+    <string name="about_copy">⚠ असली copy नहीं: किसी दूसरी key से sign। इसमें login या Angel One की keys मत डालिए।</string>
+    <string name="copy_warning_title">⚠ यह Share Scan की असली copy नहीं है</string>
+    <string name="copy_warning_message">यह app उस key से sign नहीं है जिससे Share Scan की हर release बनती है। किसी ने इसे बदला या ख़ुद बनाकर बाँटा है, और इसमें आपकी जानकारी चुराने वाला code भी हो सकता है।\n\nइसमें login मत कीजिए और Angel One की keys मत डालिए। इसे uninstall करके असली app सिर्फ़ GitHub releases से install कीजिए; uninstall किए बिना असली app इसके ऊपर install नहीं होगा।</string>
+    <string name="copy_warning_get">असली app लें</string>
+    <string name="copy_warning_close">बंद करें</string>
     <string name="about_updates_title">क्या नया है</string>
     <!-- One update's heading: "v1.2.120 · 20 Oct 2026". -->
     <string name="about_update_head">v%1$s · %2$s</string>

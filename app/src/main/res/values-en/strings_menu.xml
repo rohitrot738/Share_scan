@@ -107,6 +107,12 @@
     <string name="about_releases">All versions on GitHub</string>
     <string name="about_privacy">🔒 Privacy policy</string>
     <string name="about_terms">📜 Terms of use</string>
+    <string name="about_genuine">🔐 Genuine copy: signed with Share Scan\'s release key</string>
+    <string name="about_copy">⚠ Not a genuine copy: signed with another key. Don\'t log in or enter Angel One keys in it.</string>
+    <string name="copy_warning_title">⚠ This is not the genuine Share Scan</string>
+    <string name="copy_warning_message">This app is not signed with the key every Share Scan release is signed with. Someone changed it, or built it themselves, and passed it on, and it may carry code that steals your data.\n\nDon\'t log in or enter Angel One keys in it. Uninstall it and install the genuine app only from GitHub releases; it will not install over this one until you do.</string>
+    <string name="copy_warning_get">Get the genuine app</string>
+    <string name="copy_warning_close">Close</string>
     <string name="about_updates_title">What\'s new</string>
     <string name="about_update_head">v%1$s · %2$s</string>
     <string name="about_update_head_installed">v%1$s · %2$s • your version</string>

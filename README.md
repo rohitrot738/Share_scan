@@ -120,3 +120,8 @@ This remains the foundation rather than the final calibrated strategy. Threshold
 - sector-relative strength and regime filter
 - alerts/dashboard
 - screenshot-derived feature calibration
+
+## License
+
+All rights reserved: the code is public to read, not to copy, change or pass on. See [LICENSE](LICENSE). The app is
+released only at https://github.com/rohitrot738/Share_scan/releases.

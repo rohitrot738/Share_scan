@@ -67,6 +67,11 @@ android {
     buildTypes {
         release {
             if (signingPassword != null) signingConfig = signingConfigs.getByName("release")
+            // R8 drops unused code and resources and renames the rest, so the APK is smaller and harder to read and
+            // change. The release attaches mapping.txt, which turns a crash's names back.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
     buildFeatures {

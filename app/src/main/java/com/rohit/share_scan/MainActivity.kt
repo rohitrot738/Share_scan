@@ -179,6 +179,7 @@ class MainActivity : AppCompatActivity() {
         ui = ActivityMainBinding.inflate(layoutInflater)
         setContentView(ui.root)
         offerCrashReport()
+        if (savedInstanceState == null && CopyCheck.result(this) == CopyCheck.Result.COPY) warnOfCopy()
         // Menu → Background picks the background and the layout with it: the Milky Way behind the cards, or Space
         // Glass's grid and price line behind the compact table. Either wears the theme's colours; the hidden view never
         // bakes or animates.
@@ -1667,6 +1668,16 @@ class MainActivity : AppCompatActivity() {
 
         /** How long a notification's stock, found on its own, waits for the R/S and learned-setup files. */
         const val BOOKS_WAIT_MS = 3_000L
+    }
+
+    /** A copy signed with another key ([CopyCheck]): said each time the app opens, with the way to the real one. */
+    private fun warnOfCopy() {
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.copy_warning_title)
+            .setMessage(R.string.copy_warning_message)
+            .setPositiveButton(R.string.copy_warning_get) { _, _ -> openReleases() }
+            .setNegativeButton(R.string.copy_warning_close, null)
+            .show()
     }
 
     private fun openReleases() {

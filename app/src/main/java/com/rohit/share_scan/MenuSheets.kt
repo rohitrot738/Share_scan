@@ -712,6 +712,15 @@ class AboutSheet(
     fun show(): BottomSheetDialog {
         val ui = SheetAboutBinding.inflate(activity.layoutInflater)
         ui.aboutVersion.text = activity.getString(R.string.about_version, version, build.toInt())
+        // Whether this install carries the release key (CopyCheck); a debug build says nothing.
+        when (CopyCheck.result(activity)) {
+            CopyCheck.Result.OFFICIAL -> ui.aboutGenuine.setText(R.string.about_genuine)
+            CopyCheck.Result.COPY -> {
+                ui.aboutGenuine.setText(R.string.about_copy)
+                ui.aboutGenuine.setTextColor(ContextCompat.getColor(activity, R.color.bear))
+            }
+            CopyCheck.Result.DEBUG -> ui.aboutGenuine.isVisible = false
+        }
         ui.aboutShare.setOnClickListener { onShare() }
         ui.aboutReleases.setOnClickListener { onReleases() }
         ui.aboutPrivacy.setOnClickListener { onPage(GuideSheet.PRIVACY) }
