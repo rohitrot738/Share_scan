@@ -1,0 +1,21 @@
+Share Scan
+Copyright (c) 2026 rohitrot738. All rights reserved.
+
+The source code in this repository, and the Android app built from it (package com.rohit.share_scan, released as
+ShareScan.apk), with its name, icon and design, belong to rohitrot738.
+
+The code is public so that anyone can see what the app does. Seeing it gives no permission to use it. No part of it
+may be copied, changed, published, sold or passed on, as an app or in any other form, in whole or in part, without
+written permission from rohitrot738, apart from what GitHub's Terms of Service allow on GitHub itself (viewing the
+repository and forking it there).
+
+You may install the app as released at https://github.com/rohitrot738/Share_scan/releases and use it for yourself,
+under its terms of use (in the app: Menu → App के बारे में → नियम और शर्तें). Changing the app, removing its checks,
+or passing on a changed or rebuilt copy is not allowed.
+
+Parts made by others keep their own licences: the fonts in app/src/main/res/font under the SIL Open Font License 1.1,
+and the libraries the app is built with under theirs. Market data belongs to the exchanges and sites it comes from.
+
+THE CODE AND THE APP ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. THE AUTHOR IS NOT LIABLE
+FOR ANY CLAIM, DAMAGE OR LOSS, INCLUDING TRADING LOSSES, ARISING FROM THEM OR FROM THEIR USE. NOTHING IN THEM IS
+INVESTMENT ADVICE.

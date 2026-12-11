@@ -12,6 +12,7 @@ import android.view.WindowManager
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
 import android.widget.Toast
+import androidx.activity.addCallback
 import androidx.annotation.ColorRes
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
@@ -40,10 +41,14 @@ import java.net.URL
  * The menu's Account sheet. Without a Firebase config it only explains that login is not set up; signed out it
  * offers Google, GitHub and email + password; signed in it shows the profile and the account's actions.
  * Requests run one at a time through [AccountManager], with the progress bar up and the buttons off meanwhile.
+ * Signed out, a link under the login opens the privacy policy ([onPrivacy]). When the app waits for a login
+ * ([required], MainActivity.requireLogin) nothing closes the sheet but signing in, and Back leaves the app.
  */
 class AccountSheet(
     private val activity: AppCompatActivity,
+    private val onPrivacy: () -> Unit,
     private val onBack: () -> Unit,
+    private val required: Boolean = false,
 ) {
     private val ui = SheetAccountBinding.inflate(activity.layoutInflater)
     private var childDialog: AlertDialog? = null
@@ -64,7 +69,13 @@ class AccountSheet(
         bindSignedOut()
         bindSignedIn()
         render()
-        val sheet = activity.showSheet(ui.root, ui.sheetTopBar, onBack)
+        val sheet = activity.showSheet(ui.root, ui.sheetTopBar, onBack.takeUnless { required })
+        if (required) {
+            ui.sheetTopBar.sheetClose.isVisible = false
+            sheet.setCancelable(false)
+            sheet.behavior.isDraggable = false
+            sheet.onBackPressedDispatcher.addCallback(sheet) { activity.finish() }
+        }
         // Closing the sheet (or the screen being re-created) takes an open dialog with it.
         sheet.setOnDismissListener { childDialog?.dismiss() }
         keepFieldsAboveKeyboard(sheet)
@@ -95,6 +106,7 @@ class AccountSheet(
             }
             request(text(R.string.account_created)) { AccountManager.createAccount(activity, email, password) }
         }
+        ui.accountPrivacy.setOnClickListener { onPrivacy() }
         ui.accountForgot.setOnClickListener {
             val (email, _) = emailForm(needPassword = false) ?: return@setOnClickListener
             request(text(R.string.account_reset_sent, email)) { AccountManager.sendPasswordReset(activity, email) }
@@ -155,6 +167,7 @@ class AccountSheet(
         ui.accountSubtitle.setText(
             when {
                 !configured -> R.string.account_subtitle_unconfigured
+                profile == null && required -> R.string.account_subtitle_required
                 profile == null -> R.string.account_subtitle_signed_out
                 else -> R.string.account_subtitle_signed_in
             },
@@ -297,16 +310,24 @@ class AccountSheet(
         )
     }
 
+    /**
+     * Says plainly, before anything happens, that the cloud data goes for good and does not come back with a later
+     * login of the same account, and offers signing out for someone who only wants to leave.
+     */
     private fun confirmDelete() {
         showDialog(
             MaterialAlertDialogBuilder(activity)
                 .setTitle(R.string.account_delete_title)
                 .setMessage(R.string.account_delete_message)
                 .setNegativeButton(R.string.account_cancel, null)
+                .setNeutralButton(R.string.account_delete_sign_out) { _, _ ->
+                    request(text(R.string.account_signed_out_toast)) { AccountManager.signOut(activity) }
+                }
                 .setPositiveButton(R.string.account_delete_yes) { _, _ ->
                     request(text(R.string.account_deleted)) { AccountManager.deleteAccount(activity) }
                 },
         )
+        childDialog?.getButton(AlertDialog.BUTTON_POSITIVE)?.setTextColor(ContextCompat.getColor(activity, R.color.bear))
     }
 
     /** Firebase wants a fresh login before deleting the account; signing out lets the user log straight back in. */

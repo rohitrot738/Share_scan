@@ -323,9 +323,6 @@ class SettingsSheet(
     private var confirmDialog: AlertDialog? = null
 
     fun show(): BottomSheetDialog {
-        ui.settingUpdates.isChecked = settings.checkUpdates
-        ui.settingUpdates.setOnCheckedChangeListener { _, on -> settings.checkUpdates = on }
-        ui.settingUpdatesRow.setOnClickListener { ui.settingUpdates.toggle() }
         ui.settingScreen.isChecked = settings.keepScreenOn
         ui.settingScreen.setOnCheckedChangeListener { _, on ->
             settings.keepScreenOn = on
@@ -699,20 +696,32 @@ class HelpSheet(private val activity: AppCompatActivity, private val onBack: () 
     }
 }
 
-/** Version, data sources, disclaimer and links. */
+/** Version, data sources, disclaimer and links, the privacy policy and the terms among them ([onPage] opens one). */
 class AboutSheet(
     private val activity: AppCompatActivity,
     private val version: String,
     private val build: Long,
     private val onShare: () -> Unit,
     private val onReleases: () -> Unit,
+    private val onPage: (String) -> Unit,
     private val onBack: () -> Unit,
 ) {
     fun show(): BottomSheetDialog {
         val ui = SheetAboutBinding.inflate(activity.layoutInflater)
         ui.aboutVersion.text = activity.getString(R.string.about_version, version, build.toInt())
+        // Whether this install carries the release key (CopyCheck); a debug build says nothing.
+        when (CopyCheck.result(activity)) {
+            CopyCheck.Result.OFFICIAL -> ui.aboutGenuine.setText(R.string.about_genuine)
+            CopyCheck.Result.COPY -> {
+                ui.aboutGenuine.setText(R.string.about_copy)
+                ui.aboutGenuine.setTextColor(ContextCompat.getColor(activity, R.color.bear))
+            }
+            CopyCheck.Result.DEBUG -> ui.aboutGenuine.isVisible = false
+        }
         ui.aboutShare.setOnClickListener { onShare() }
         ui.aboutReleases.setOnClickListener { onReleases() }
+        ui.aboutPrivacy.setOnClickListener { onPage(GuideSheet.PRIVACY) }
+        ui.aboutTerms.setOnClickListener { onPage(GuideSheet.TERMS) }
         bindUpdates(ui)
         return activity.showSheet(ui.root, ui.sheetTopBar, onBack)
     }

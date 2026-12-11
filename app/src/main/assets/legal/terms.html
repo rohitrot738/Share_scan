@@ -1,0 +1,103 @@
+<!doctype html>
+<!-- The terms of use shown in the app (Menu → App के बारे में → नियम और शर्तें, GuideSheet). The app is always dark. -->
+<html lang="hi" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Share Scan के नियम और शर्तें</title>
+<style>
+/* The app's own Devanagari fonts (res/font), so the page reads the same without internet. */
+@font-face { font-family: "LegalDisplay"; src: url("file:///android_res/font/mukta_bold.ttf"); font-weight: 600 800; }
+@font-face { font-family: "LegalBody"; src: url("file:///android_res/font/hind_regular.ttf"); font-weight: 400 500; }
+@font-face { font-family: "LegalBody"; src: url("file:///android_res/font/hind_bold.ttf"); font-weight: 600 800; }
+:root {
+  --bg: #0e0b21; --surface: #17132e; --ink: #ece9fb; --muted: #a7a2c8; --line: #2c2752;
+  --accent: #a98bff; --warn: #f7c35a; --warn-soft: #2a2211; color-scheme: dark;
+  --display: "LegalDisplay", "Noto Sans Devanagari", sans-serif;
+  --body: "LegalBody", "Noto Sans Devanagari", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16.5px; line-height: 1.75; }
+main { max-width: 720px; margin: 0 auto; padding: 8px 16px 48px; }
+a { color: var(--accent); text-underline-offset: 3px; }
+h1, h2 { font-family: var(--display); line-height: 1.25; margin: 0; }
+h1 { font-size: 1.9rem; font-weight: 700; }
+h2 { font-size: 1.25rem; font-weight: 700; margin-top: 1.8em; }
+p { margin: .7em 0; }
+ul { padding-left: 1.3em; margin: .6em 0; }
+li { margin: .35em 0; }
+.date { color: var(--muted); font-size: .95rem; margin-top: 4px; }
+.warn { background: var(--warn-soft); border: 1px solid var(--warn); border-radius: 14px; padding: 4px 16px; margin-top: 18px; }
+.muted { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>नियम और शर्तें</h1>
+  <p class="date">लागू: 11 दिसंबर 2026</p>
+
+  <p>Share Scan एक अकेले developer का बनाया मुफ़्त app है (GitHub पर <b>rohitrot738</b>)। App इस्तेमाल करने का मतलब है कि आप नीचे की शर्तें मानते हैं। अगर ये शर्तें मंज़ूर नहीं हैं, तो app इस्तेमाल मत कीजिए और इसे फ़ोन से हटा दीजिए। इस पेज में "हम" का मतलब app बनाने वाला है।</p>
+
+  <div class="warn">
+    <p><b>सबसे ज़रूरी बात:</b> Share Scan सिर्फ़ जानकारी और सीखने के लिए है। यह निवेश की सलाह नहीं है। हम SEBI में registered निवेश सलाहकार (Investment Adviser) या research analyst नहीं हैं। शेयर बाज़ार में पैसा डूब सकता है। हर सौदे का फ़ैसला और उसका नफ़ा-नुकसान आपका है।</p>
+  </div>
+
+  <h2>1. App क्या देता है</h2>
+  <p>App के score, संकेत, 🎯 संभावना, 💰 बड़े पैसे की चाल, Order Flow, setups और बाक़ी हर गिनती computer का अनुमान है। ये अनुमान पिछले भाव, volume और सूचनाओं से बनते हैं। पिछले दिनों में कोई तरीक़ा कितना सही रहा, इससे यह तय नहीं होता कि आगे भी उतना ही सही रहेगा। कोई भी संकेत ग़लत निकल सकता है।</p>
+
+  <h2>2. आपकी ज़िम्मेदारी</h2>
+  <ul>
+    <li>कोई भी सौदा करने से पहले ख़ुद जाँच कीजिए। ज़रूरत हो तो SEBI में registered सलाहकार से पूछिए।</li>
+    <li>उतना ही पैसा लगाइए जितना डूबने पर आप सह सकें, और हर सौदे में stop-loss लगाइए।</li>
+    <li>App के किसी संकेत पर किए सौदे से हुए नुकसान की ज़िम्मेदारी हमारी नहीं है।</li>
+  </ul>
+
+  <h2>3. Data देर से या ग़लत भी आ सकता है</h2>
+  <p>भाव, candles, सूचनाएँ और सौदे दूसरी जगहों से आते हैं, जैसे Yahoo Finance, NSE, BSE, Google और Angel One। ये देर से आ सकते हैं, अधूरे हो सकते हैं या ग़लत हो सकते हैं। "Live" भाव भी कुछ पल पीछे हो सकता है। हम इनके सही होने या समय पर आने का वादा नहीं करते। असली सौदे से पहले भाव अपने broker के app में देख लीजिए।</p>
+
+  <h2>4. पेपर ट्रेडिंग</h2>
+  <p>पेपर ट्रेडिंग में पैसा नकली है और कोई असली order कहीं नहीं जाता। उसके भरे भाव और शुल्क असली बाज़ार से अलग हो सकते हैं, इसलिए वहाँ का नफ़ा असली नफ़े का वादा नहीं है।</p>
+
+  <h2>5. Broker (Angel One) से जुड़ना</h2>
+  <p>Angel One से जुड़ने के लिए app आपकी अपनी keys इस्तेमाल करता है, और उस पर आपके और Angel One के बीच का समझौता लागू होता है। App Angel One से सिर्फ़ भाव लेता है, कोई असली order नहीं लगाता। अपनी keys किसी को मत दीजिए।</p>
+
+  <h2>6. App जैसा है वैसा</h2>
+  <p>App मुफ़्त है और "जैसा है वैसा" दिया जाता है। हम वादा नहीं करते कि यह हर समय चलेगा, इसमें कोई गड़बड़ी नहीं होगी, या हर feature आगे भी रहेगा। Feature बदल सकते हैं या हट सकते हैं, और नए version GitHub से आते हैं। App चलाने के लिए login ज़रूरी है, और नया version आने पर उसे install करना ज़रूरी है: तब तक पुराना version आगे नहीं चलता।</p>
+
+  <h2>7. ज़िम्मेदारी की सीमा</h2>
+  <p>क़ानून जितनी इजाज़त देता है, उस हद तक हम किसी भी नुकसान के ज़िम्मेदार नहीं हैं। इसमें सौदे का नुकसान, छूटा हुआ मौक़ा, data का खोना या फ़ोन से जुड़ी कोई दिक्कत शामिल है।</p>
+
+  <h2>8. सही इस्तेमाल</h2>
+  <ul>
+    <li>App या उसके data का ग़लत इस्तेमाल मत कीजिए, उसे बेचिए मत, और किसी site पर ज़रूरत से ज़्यादा बोझ मत डालिए।</li>
+    <li>NSE, BSE, Yahoo, Google, Groww, TradingView, Screener, Chartink और Angel One की अपनी शर्तें भी लागू होती हैं।</li>
+  </ul>
+
+  <h2>9. हक़ और copy</h2>
+  <p>App का नाम, icon, design और code बनाने वाले (GitHub पर rohitrot738) के हैं, और सारे हक़ उन्हीं के पास हैं। Code GitHub पर इसलिए खुला है कि कोई भी देख सके कि app क्या करता है। देखने से उसे इस्तेमाल करने की इजाज़त नहीं मिलती।</p>
+  <ul>
+    <li>App या उसका code, पूरा या थोड़ा, बिना लिखित इजाज़त copy करना, बदलना, अपने नाम से बनाना, बेचना या आगे बाँटना मना है। पूरी बात repo की LICENSE फ़ाइल में है।</li>
+    <li>App को खोलकर बदलना, उसकी जाँचें (जैसे असली copy वाली जाँच) हटाना, या बदला हुआ app बाँटना मना है।</li>
+    <li>असली app सिर्फ़ github.com/rohitrot738/Share_scan/releases पर मिलता है। WhatsApp, Telegram या किसी दूसरी site से मिला APK असली नहीं माना जाएगा। असली app में Menu → App के बारे में, version के नीचे "🔐 असली copy" लिखा आता है।</li>
+    <li>App के fonts अपने-अपने licence (SIL Open Font License) पर हैं, जिनकी copy app के साथ आती है, और app में लगी libraries अपने-अपने licence पर।</li>
+  </ul>
+
+  <h2>10. उम्र</h2>
+  <p>App 18 साल से ज़्यादा उम्र वालों के लिए है।</p>
+
+  <h2>11. आपकी जानकारी</h2>
+  <p>App आपकी कौन-सी जानकारी कहाँ रखता है, यह <a href="privacy.html">गोपनीयता नीति</a> में लिखा है।</p>
+
+  <h2>12. क़ानून</h2>
+  <p>इन शर्तों पर भारत का क़ानून लागू होता है।</p>
+
+  <h2>13. बदलाव</h2>
+  <p>इन शर्तों में बदलाव होने पर ऊपर की तारीख़ बदलेगी, और App के बारे में → "क्या नया है" में लिखा आएगा। बदलाव के बाद भी app इस्तेमाल करने का मतलब है कि आप नई शर्तें मानते हैं।</p>
+
+  <h2>14. संपर्क</h2>
+  <p>सवाल के लिए app के GitHub पेज पर issue खोलें: <a href="https://github.com/rohitrot738/Share_scan/issues">github.com/rohitrot738/Share_scan/issues</a>। वहाँ लिखी बात सबको दिखती है, इसलिए उसमें अपना email, फ़ोन नंबर या कोई key मत लिखिए।</p>
+
+  <p class="muted">आपकी जानकारी के बारे में: <a href="privacy.html">गोपनीयता नीति</a></p>
+</main>
+</body>
+</html>

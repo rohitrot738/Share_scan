@@ -5,6 +5,7 @@
     <string name="account_signed_in_generic">लॉगिन है</string>
     <string name="account_title">खाता</string>
     <string name="account_subtitle_signed_out">Google, GitHub या ईमेल से लॉगिन करें</string>
+    <string name="account_subtitle_required">Share Scan चलाने के लिए लॉगिन ज़रूरी है। Google, GitHub या ईमेल से लॉगिन करें; इस फ़ोन की वॉचलिस्ट आपके खाते में चली जाएगी।</string>
     <string name="account_subtitle_signed_in">आपकी प्रोफ़ाइल और लॉगिन</string>
     <string name="account_subtitle_unconfigured">लॉगिन जल्द आ रहा है</string>
     <string name="account_unconfigured_title">लॉगिन अभी तैयार नहीं है</string>
@@ -18,6 +19,7 @@
     <string name="account_sign_in">लॉगिन</string>
     <string name="account_create">नया खाता बनाएँ</string>
     <string name="account_forgot">पासवर्ड भूल गए?</string>
+    <string name="account_privacy">🔒 लॉगिन पर कौन-सी जानकारी कहाँ रहती है: गोपनीयता नीति</string>
     <string name="account_email_needed">ईमेल डालें</string>
     <string name="account_password_needed">पासवर्ड डालें</string>
     <string name="account_reset_sent">पासवर्ड बदलने का लिंक %1$s पर भेज दिया — इनबॉक्स (और स्पैम) देखें</string>
@@ -56,9 +58,10 @@
     <string name="account_linked">%1$s जुड़ गया — अब इससे भी लॉगिन कर सकते हैं</string>
     <string name="account_sign_out">लॉग आउट</string>
     <string name="account_delete">खाता हटाएँ</string>
-    <string name="account_delete_title">खाता हटाएँ?</string>
-    <string name="account_delete_message">आपका Share Scan खाता हमेशा के लिए हट जाएगा। इस फ़ोन की वॉचलिस्ट और सेटिंग्स बनी रहेंगी।</string>
-    <string name="account_delete_yes">हाँ, हटाएँ</string>
+    <string name="account_delete_title">⚠ खाता हमेशा के लिए हटाएँ?</string>
+    <string name="account_delete_message">हटाते ही क्लाउड में रखा आपका सारा डेटा हमेशा के लिए ख़त्म हो जाएगा: आपका Share Scan खाता (नाम, ईमेल, लॉगिन) और क्लाउड वाली वॉचलिस्ट। इसे कोई वापस नहीं ला सकता।\n\nइसी Google, GitHub या ईमेल से दोबारा लॉगिन करने पर भी पुराना कुछ नहीं मिलेगा; बिल्कुल नया, खाली खाता बनेगा।\n\nइस फ़ोन की वॉचलिस्ट, सेटिंग्स, पेपर ट्रेड और ट्रेड लॉग इसी फ़ोन पर बने रहेंगे।\n\nसिर्फ़ बाहर निकलना है तो खाता न हटाएँ, लॉग आउट करें: तब क्लाउड की वॉचलिस्ट बची रहती है।</string>
+    <string name="account_delete_yes">हाँ, हमेशा के लिए हटाएँ</string>
+    <string name="account_delete_sign_out">सिर्फ़ लॉग आउट</string>
     <string name="account_deleted">खाता हट गया</string>
     <string name="account_save">सहेजें</string>
     <string name="account_cancel">रहने दें</string>

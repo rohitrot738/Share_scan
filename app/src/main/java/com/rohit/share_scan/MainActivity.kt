@@ -57,6 +57,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDragHandleView
 import com.google.android.material.chip.Chip
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.firebase.auth.FirebaseAuth
 import com.rohit.share_scan.databinding.ActivityMainBinding
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -99,6 +100,20 @@ class MainActivity : AppCompatActivity() {
     private val closeSearchOnBack = object : OnBackPressedCallback(false) {
         override fun handleOnBackPressed() = closeSearch()
     }
+
+    /** On the update screen Back leaves the app: nothing under it can be used until the new version is in. */
+    private val leaveOnBack = object : OnBackPressedCallback(false) {
+        override fun handleOnBackPressed() = finish()
+    }
+
+    /** The login the app waits for, while it is up ([requireLogin]). */
+    private var loginGate: BottomSheetDialog? = null
+
+    /** A copy's warning while it is up ([warnOfCopy]); the login waits until it is closed. */
+    private var copyWarning: AlertDialog? = null
+
+    /** Shows or puts away [loginGate] as the account signs in or out. */
+    private val loginWatch = FirebaseAuth.AuthStateListener { requireLogin() }
     /** In the watchlist, Back goes to the full list rather than out of the app. */
     private val leaveWatchlistOnBack = object : OnBackPressedCallback(false) {
         override fun handleOnBackPressed() = scan.setWatchlistOnly(false)
@@ -179,6 +194,7 @@ class MainActivity : AppCompatActivity() {
         ui = ActivityMainBinding.inflate(layoutInflater)
         setContentView(ui.root)
         offerCrashReport()
+        if (CopyCheck.result(this) == CopyCheck.Result.COPY) warnOfCopy()
         // Menu → Background picks the background and the layout with it: the Milky Way behind the cards, or Space
         // Glass's grid and price line behind the compact table. Either wears the theme's colours; the hidden view never
         // bakes or animates.
@@ -226,7 +242,8 @@ class MainActivity : AppCompatActivity() {
             styleScanPanel()
         }
         ui.updateAction.setOnClickListener { updates.proceed() }
-        ui.updateLater.setOnClickListener { updates.dismiss() }
+        // After the list's own Back handlers (setUpListTools), so it comes first while the update screen is up.
+        onBackPressedDispatcher.addCallback(this, leaveOnBack)
         ui.menuButton.setOnClickListener { openMenu() }
         ui.paperButton.setOnClickListener { openPaper(fromMenu = false) }
         ui.sectorChip.setOnClickListener { openSectors(fromMenu = false) }
@@ -390,6 +407,11 @@ class MainActivity : AppCompatActivity() {
         Notifier.cancelScanDone(this)
         // Signed in, the watchlist follows the account; a change from another phone shows here at once.
         CloudWatchlist.start(this) { scan.showWatchlist(it) }
+        // The app is for signed-in users: signed out (or after signing out or deleting the account), it asks first.
+        AccountManager.auth(this)?.addAuthStateListener(loginWatch)
+        requireLogin()
+        // Back after a while: a release that came out meanwhile is required too.
+        updates.checkIfDue()
         // Once a day, this phone counts towards how many use the app (seen by its maker alone).
         UsageCounter.checkIn(this, updates.installedName)
         // 🎯 संभावना's evening names, when they came out while the app was away.
@@ -399,19 +421,28 @@ class MainActivity : AppCompatActivity() {
     override fun onStop() {
         AppScreen.open = false
         CloudWatchlist.stop(this)
+        AccountManager.auth(this)?.removeAuthStateListener(loginWatch)
         super.onStop()
     }
 
     override fun onDestroy() {
         radarSpin?.cancel()
+        closeSheets()
+        super.onDestroy()
+    }
+
+    /** Every sheet and dialog the screen has open, the login included. */
+    private fun closeSheets() {
         filterSheet?.dismiss()
         detailSheet?.dismiss()
         menuSheet?.dismiss()
+        menuSheet = null
+        loginGate?.dismiss()
+        loginGate = null
         sectorSheet?.dismiss()
         watchlistSheet?.dismiss()
         clearDialog?.dismiss()
         scanPanel?.dismiss()
-        super.onDestroy()
     }
 
     private fun render(state: ScanUiState) {
@@ -1255,9 +1286,18 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    /**
+     * A newer release is required: its screen covers the app (and any sheet or login over it goes) until the new version
+     * is installed, which restarts the app.
+     */
     private fun renderUpdate(offer: UpdateOffer?) {
-        ui.updateBanner.isVisible = offer != null
-        if (offer == null) return
+        ui.updateGate.isVisible = offer != null
+        leaveOnBack.isEnabled = offer != null
+        if (offer == null) {
+            requireLogin()
+            return
+        }
+        closeSheets()
         val ready = offer.step == UpdateStep.READY
         ui.updateTitle.setText(if (ready) R.string.update_title_ready else R.string.update_title)
         ui.updateVersions.text = getString(R.string.update_versions, offer.release.versionName, offer.installedName)
@@ -1403,7 +1443,7 @@ class MainActivity : AppCompatActivity() {
     private fun onMenuPick(entry: MenuSheet.Entry) {
         when (entry) {
             MenuSheet.Entry.GUIDE -> showMenuSheet { GuideSheet(this, ::openMenu).show() }
-            MenuSheet.Entry.ACCOUNT -> showMenuSheet { AccountSheet(this, ::openMenu).show() }
+            MenuSheet.Entry.ACCOUNT -> openAccount()
             MenuSheet.Entry.USAGE -> showMenuSheet { UsageSheet(this, ::openMenu).show() }
             MenuSheet.Entry.NOTIFICATIONS -> showMenuSheet { NotificationSheet(this, ::openInboxEntry, ::openMenu).show() }
             MenuSheet.Entry.SCAN -> showMenuSheet {
@@ -1438,9 +1478,48 @@ class MainActivity : AppCompatActivity() {
             }
             MenuSheet.Entry.HELP -> showMenuSheet { HelpSheet(this, ::openMenu).show() }
             MenuSheet.Entry.SHARE -> shareApp()
-            MenuSheet.Entry.ABOUT -> showMenuSheet {
-                AboutSheet(this, updates.installedName, updates.installedCode, ::shareApp, ::openReleases, ::openMenu).show()
+            MenuSheet.Entry.ABOUT -> openAbout()
+        }
+    }
+
+    /**
+     * Before the app can be used, the account has to be signed in ([AppGate]): the account sheet comes up and cannot be
+     * closed, and Back leaves the app. It goes once the account signs in. A required update comes first, and a build
+     * without a Firebase config (debug, CI) has no login to ask for.
+     */
+    private fun requireLogin() {
+        val gate = AppGate.of(
+            updateWaiting = updates.offer.value != null,
+            loginConfigured = AccountManager.isConfigured,
+            signedIn = AccountManager.profile(this) != null,
+        )
+        if (gate != AppGate.Gate.LOGIN) {
+            if (gate == AppGate.Gate.NONE) {
+                loginGate?.dismiss()
+                loginGate = null
             }
+            return
+        }
+        if (loginGate?.isShowing == true || copyWarning?.isShowing == true || isFinishing) return
+        menuSheet?.dismiss()
+        menuSheet = null
+        // The privacy policy opens over the login, which stays under it.
+        loginGate = AccountSheet(this, { GuideSheet(this, {}, GuideSheet.PRIVACY).show() }, {}, required = true).show()
+    }
+
+    private fun openAccount() {
+        showMenuSheet {
+            AccountSheet(this, { showMenuSheet { GuideSheet(this, ::openAccount, GuideSheet.PRIVACY).show() } }, ::openMenu).show()
+        }
+    }
+
+    private fun openAbout() {
+        showMenuSheet {
+            AboutSheet(
+                this, updates.installedName, updates.installedCode, ::shareApp, ::openReleases,
+                { page -> showMenuSheet { GuideSheet(this, ::openAbout, page).show() } },
+                ::openMenu,
+            ).show()
         }
     }
 
@@ -1594,10 +1673,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun showUpdateCheck(result: UpdateCheck) {
         val message = when (result) {
-            UpdateCheck.Found -> {
-                ui.appBar.setExpanded(true, true)
-                getString(R.string.update_found)
-            }
+            UpdateCheck.Found -> getString(R.string.update_found)
             is UpdateCheck.UpToDate -> getString(R.string.update_latest, result.version)
             UpdateCheck.Failed -> getString(R.string.update_check_failed)
             UpdateCheck.Disabled -> getString(R.string.update_check_debug)
@@ -1618,6 +1694,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     private companion object {
+        /** The copy warning was closed in this run of the app ([warnOfCopy]). */
+        var copyWarningClosed = false
+
         /** The crash report's lines shown in its window; all of it is sent or copied. */
         const val CRASH_PREVIEW_LINES = 8
 
@@ -1653,6 +1732,27 @@ class MainActivity : AppCompatActivity() {
 
         /** How long a notification's stock, found on its own, waits for the R/S and learned-setup files. */
         const val BOOKS_WAIT_MS = 3_000L
+    }
+
+    /**
+     * A copy signed with another key ([CopyCheck]): said each time the app starts, with the way to the real one. The
+     * screen can be re-created under the warning (the first start settles the language), which takes the dialog with
+     * it, so it comes back until it is closed.
+     */
+    private fun warnOfCopy() {
+        if (copyWarningClosed) return
+        copyWarning = MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.copy_warning_title)
+            .setMessage(R.string.copy_warning_message)
+            .setPositiveButton(R.string.copy_warning_get) { _, _ ->
+                copyWarningClosed = true
+                openReleases()
+            }
+            .setNegativeButton(R.string.copy_warning_close) { _, _ -> copyWarningClosed = true }
+            .setOnCancelListener { copyWarningClosed = true }
+            // The login waits for it: a copy's warning says not to log in there.
+            .setOnDismissListener { if (copyWarningClosed) requireLogin() }
+            .show()
     }
 
     private fun openReleases() {

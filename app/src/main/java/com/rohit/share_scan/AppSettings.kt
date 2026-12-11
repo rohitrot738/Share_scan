@@ -181,11 +181,6 @@ class AppSettings(context: Context) {
         get() = prefs.getBoolean(Prefs.PRODUCT_ICONS, true)
         set(value) = prefs.edit { putBoolean(Prefs.PRODUCT_ICONS, value) }
 
-    /** Look for a newer release every time the app opens. */
-    var checkUpdates: Boolean
-        get() = prefs.getBoolean(Prefs.CHECK_UPDATES, true)
-        set(value) = prefs.edit { putBoolean(Prefs.CHECK_UPDATES, value) }
-
     /** Scan NSE's main board; on by default. Settings keeps at least one of the three markets on. */
     var includeNse: Boolean
         get() = prefs.getBoolean(Prefs.INCLUDE_NSE, true)

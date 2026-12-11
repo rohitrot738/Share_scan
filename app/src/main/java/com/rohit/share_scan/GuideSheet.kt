@@ -12,11 +12,13 @@ import com.rohit.share_scan.databinding.SheetGuideBinding
 /**
  * The beginner's guide (Menu → शुरुआती गाइड): every part of the app explained step by step in Hindi, with
  * screenshots. The page and its pictures ship in the app's assets (assets/guide), so it opens without internet; a
- * link out of it (the download link) opens in the browser.
+ * link out of it (the download link) opens in the browser. The same sheet shows the privacy policy and the terms
+ * ([PRIVACY], [TERMS], assets/legal), which link to each other.
  */
 class GuideSheet(
     private val activity: AppCompatActivity,
     private val onBack: () -> Unit,
+    private val page: String = GUIDE,
 ) {
     private val ui = SheetGuideBinding.inflate(activity.layoutInflater)
 
@@ -30,7 +32,7 @@ class GuideSheet(
                 return true
             }
         }
-        ui.guideWeb.loadUrl(PAGE)
+        ui.guideWeb.loadUrl(page)
         val dialog = activity.showSheet(ui.root, ui.sheetTopBar, onBack, fullHeight = true)
         // The page scrolls on its own; a sheet that also dragged would fight it, so ✕ and Back close it.
         dialog.behavior.isDraggable = false
@@ -38,7 +40,9 @@ class GuideSheet(
         return dialog
     }
 
-    private companion object {
-        const val PAGE = "file:///android_asset/guide/index.html"
+    companion object {
+        const val GUIDE = "file:///android_asset/guide/index.html"
+        const val PRIVACY = "file:///android_asset/legal/privacy.html"
+        const val TERMS = "file:///android_asset/legal/terms.html"
     }
 }

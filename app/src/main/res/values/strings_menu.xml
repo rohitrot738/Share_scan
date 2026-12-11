@@ -6,7 +6,7 @@
     <!-- Beside the app's name at the top of the main screen. -->
     <string name="header_version">v%1$s</string>
     <string name="menu_settings">सेटिंग्स</string>
-    <string name="menu_settings_body">ग्लास मोड, आसमान, update check, चार्ट site और डेटा</string>
+    <string name="menu_settings_body">ग्लास मोड, आसमान, चार्ट site और डेटा</string>
     <string name="menu_theme">थीम</string>
     <string name="menu_theme_body">अभी: %1$s</string>
     <string name="menu_update">Update देखें</string>
@@ -16,11 +16,11 @@
     <string name="menu_share">App शेयर करें</string>
     <string name="menu_share_body">दोस्तों को download link भेजें</string>
     <string name="menu_about">App के बारे में</string>
-    <string name="menu_about_body">Version, data source और disclaimer</string>
+    <string name="menu_about_body">Version, data source, disclaimer, गोपनीयता नीति और शर्तें</string>
 
     <!-- Manual update check -->
     <string name="update_checking">Update check हो रहा है…</string>
-    <string name="update_found">नया version मिला — ऊपर banner से update करें</string>
+    <string name="update_found">नया version मिला — app चलाने के लिए इसे install करें</string>
     <string name="update_latest">आप latest version (%1$s) पर हैं</string>
     <string name="update_check_failed">Update check नहीं हो पाया — इंटरनेट कनेक्शन जाँचें</string>
     <string name="update_check_debug">यह debug build है — update सिर्फ़ release APK में आते हैं</string>
@@ -31,8 +31,6 @@
     <string name="settings_title">सेटिंग्स</string>
     <string name="settings_subtitle">बदलाव तुरंत लागू होते हैं</string>
     <string name="settings_section_app">App</string>
-    <string name="settings_updates">App खुलने पर update check करें</string>
-    <string name="settings_updates_body">नया version आते ही ऊपर banner दिखेगा</string>
     <string name="settings_screen">स्कैन के दौरान स्क्रीन ऑन रखें</string>
     <string name="settings_screen_body">बंद करें तो स्क्रीन बंद हो जाने पर भी स्कैन background में notification के साथ चलता रहेगा</string>
     <string name="settings_section_scan">स्कैन में क्या शामिल हो</string>
@@ -121,6 +119,14 @@
     <string name="about_data_body">Stock lists: NSE (main board और SME) और BSE bhavcopy • Shares: NSE • Daily prices: Yahoo Finance। Data कुछ देर पुराना हो सकता है।</string>
     <string name="about_disclaimer_title">Disclaimer</string>
     <string name="about_releases">GitHub पर सभी versions</string>
+    <string name="about_privacy">🔒 गोपनीयता नीति</string>
+    <string name="about_terms">📜 नियम और शर्तें</string>
+    <string name="about_genuine">🔐 असली copy: Share Scan की release key से sign</string>
+    <string name="about_copy">⚠ असली copy नहीं: किसी दूसरी key से sign। इसमें login या Angel One की keys मत डालिए।</string>
+    <string name="copy_warning_title">⚠ यह Share Scan की असली copy नहीं है</string>
+    <string name="copy_warning_message">यह app उस key से sign नहीं है जिससे Share Scan की हर release बनती है। किसी ने इसे बदला या ख़ुद बनाकर बाँटा है, और इसमें आपकी जानकारी चुराने वाला code भी हो सकता है।\n\nइसमें login मत कीजिए और Angel One की keys मत डालिए। इसे uninstall करके असली app सिर्फ़ GitHub releases से install कीजिए; uninstall किए बिना असली app इसके ऊपर install नहीं होगा।</string>
+    <string name="copy_warning_get">असली app लें</string>
+    <string name="copy_warning_close">बंद करें</string>
     <string name="about_updates_title">क्या नया है</string>
     <!-- One update's heading: "v1.2.120 · 20 Oct 2026". -->
     <string name="about_update_head">v%1$s · %2$s</string>

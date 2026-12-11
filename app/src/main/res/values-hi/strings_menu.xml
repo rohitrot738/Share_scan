@@ -4,7 +4,7 @@
     <string name="menu_version">संस्करण %1$s</string>
     <string name="header_version">v%1$s</string>
     <string name="menu_settings">सेटिंग्स</string>
-    <string name="menu_settings_body">काँच मोड, आसमान, अपडेट जाँच, चार्ट साइट और डेटा</string>
+    <string name="menu_settings_body">काँच मोड, आसमान, चार्ट साइट और डेटा</string>
     <string name="menu_theme">थीम</string>
     <string name="menu_theme_body">अभी: %1$s</string>
     <string name="menu_update">अपडेट देखें</string>
@@ -14,9 +14,9 @@
     <string name="menu_share">ऐप साझा करें</string>
     <string name="menu_share_body">दोस्तों को डाउनलोड लिंक भेजें</string>
     <string name="menu_about">ऐप के बारे में</string>
-    <string name="menu_about_body">संस्करण, डेटा स्रोत और अस्वीकरण</string>
+    <string name="menu_about_body">संस्करण, डेटा स्रोत, अस्वीकरण, गोपनीयता नीति और शर्तें</string>
     <string name="update_checking">अपडेट जाँचा जा रहा है…</string>
-    <string name="update_found">नया संस्करण मिला — ऊपर की पट्टी से अपडेट करें</string>
+    <string name="update_found">नया संस्करण मिला — ऐप चलाने के लिए इसे इंस्टॉल करें</string>
     <string name="update_latest">आप नवीनतम संस्करण (%1$s) पर हैं</string>
     <string name="update_check_failed">अपडेट नहीं जाँच पाए — इंटरनेट कनेक्शन जाँचें</string>
     <string name="update_check_debug">यह डीबग बिल्ड है — अपडेट सिर्फ़ रिलीज़ APK में आते हैं</string>
@@ -25,8 +25,6 @@
     <string name="settings_title">सेटिंग्स</string>
     <string name="settings_subtitle">बदलाव तुरंत लागू होते हैं</string>
     <string name="settings_section_app">ऐप</string>
-    <string name="settings_updates">ऐप खुलने पर अपडेट जाँचें</string>
-    <string name="settings_updates_body">नया संस्करण आते ही ऊपर पट्टी दिखेगी</string>
     <string name="settings_screen">स्कैन के दौरान स्क्रीन चालू रखें</string>
     <string name="settings_screen_body">बंद करें तो स्क्रीन बंद हो जाने पर भी स्कैन पृष्ठभूमि में सूचना के साथ चलता रहेगा</string>
     <string name="settings_section_scan">स्कैन में क्या शामिल हो</string>
@@ -105,6 +103,14 @@
     <string name="about_data_body">शेयर सूचियाँ: NSE (मेन बोर्ड और SME) और BSE भावपत्र • शेयर संख्या: NSE • रोज़ाना भाव: Yahoo Finance। डेटा कुछ देर पुराना हो सकता है।</string>
     <string name="about_disclaimer_title">अस्वीकरण</string>
     <string name="about_releases">GitHub पर सभी संस्करण</string>
+    <string name="about_privacy">🔒 गोपनीयता नीति</string>
+    <string name="about_terms">📜 नियम और शर्तें</string>
+    <string name="about_genuine">🔐 असली प्रति: Share Scan की रिलीज़ कुंजी से हस्ताक्षरित</string>
+    <string name="about_copy">⚠ असली प्रति नहीं: किसी दूसरी कुंजी से हस्ताक्षरित। इसमें लॉगिन या Angel One की कुंजियाँ मत डालिए।</string>
+    <string name="copy_warning_title">⚠ यह Share Scan की असली प्रति नहीं है</string>
+    <string name="copy_warning_message">यह ऐप उस कुंजी से हस्ताक्षरित नहीं है जिससे Share Scan की हर रिलीज़ बनती है। किसी ने इसे बदला या ख़ुद बनाकर बाँटा है, और इसमें आपकी जानकारी चुराने वाला कोड भी हो सकता है।\n\nइसमें लॉगिन मत कीजिए और Angel One की कुंजियाँ मत डालिए। इसे अनइंस्टॉल करके असली ऐप सिर्फ़ GitHub रिलीज़ से इंस्टॉल कीजिए; अनइंस्टॉल किए बिना असली ऐप इसके ऊपर इंस्टॉल नहीं होगा।</string>
+    <string name="copy_warning_get">असली ऐप लें</string>
+    <string name="copy_warning_close">बंद करें</string>
     <string name="about_updates_title">क्या नया है</string>
     <string name="about_update_head">v%1$s · %2$s</string>
     <string name="about_update_head_installed">v%1$s · %2$s • आपका संस्करण</string>
