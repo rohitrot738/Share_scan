@@ -1,6 +1,6 @@
-Install command complete in 1002 ms
-== 1. Update required (network on)
-  api (before launch): HTTP/2 200  access-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning x-ratelimit-remaining: 49 x-ratelimit-reset: 1796996375 
+Install command complete in 1679 ms
+== 1. Update required: Back leaves the app
+  api (before launch): HTTP/2 200  access-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning x-ratelimit-remaining: 56 x-ratelimit-reset: 1796995960 
   tapped बंद करें
   screenshot update
   update:
@@ -33,48 +33,36 @@ Install command complete in 1002 ms
     अभी कोई नतीजा नहीं
     ऊपर का बटन दबाएँ — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
   tapped menuButton
-  screenshot update-after-menu-tap
-  update-after-menu-tap:
-    नया version ज़रूरी है
-    1.2.167 • अभी 1.1.0
-    App आगे चलाने के लिए यह update ज़रूरी है। एक टैप में download होकर पुराने app के ऊपर install होगा; watchlist, settings और सौदे वैसे ही रहेंगे।
-    GitHub से लें
-    Update करें
+  after Back on the update screen:  topResumedActivity=ActivityRecord{ca05229 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+  screenshot after-back
+  after-back:
+    Fri, Dec 11
+    Gmail
+    Photos
+    YouTube
+    Phone
+    Messages
+    Chrome
     Share Scan
-    v1.1.0
-    NSE • BSE pre-breakout scanner
-    Breakout स्कैन
-    Support स्कैन
-    Order Block
-    बाज़ार बंद · AUTO हर 30 मिनट
-    स्कैन के लिए तैयार
-    Settings में चुने exchanges (NSE, SME, BSE) के सभी stocks को breakout setup, trend, volume, momentum और liquidity पर rank करके top candidates निकालता है।
-    SCAN
-    —
-    स्कैन हुए
-    —
-    Top score
-    —
-    Volume spikes
-    Top candidates
-    Filters
-    ★ Watchlist
-    सेक्टर
-    Score ↓
-    अभी कोई नतीजा नहीं
-    ऊपर का बटन दबाएँ — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
+== 2. Update: download, then the installer
   tapped updateAction
   screenshot update-downloading
   update-downloading:
+    Unknown
+    Staging app…
+  screenshot installer
+  installer:
     Share Scan
     For your security, your phone currently isn’t allowed to install unknown apps from this source. You can change this in Settings.
     Cancel
     Settings
-  after Back on the update screen:  topResumedActivity=ActivityRecord{b1a6105 u0 com.rohit.share_scan/.MainActivity t8}
-== 2. Offline: no update screen, settings without the update switch
-  tapped बंद करें
-  screenshot offline-main
-  offline-main:
+  screenshot update-ready
+  update-ready:
+    Update download हो गया
+    1.2.167 • अभी 1.1.0
+    Install दबाएँ। पहली बार Android “इस source से install” की अनुमति माँगेगा — उसे चालू करके back दबाएँ, install वहीं से आगे चलेगा।
+    GitHub से लें
+    Install करें
     Share Scan
     v1.1.0
     NSE • BSE pre-breakout scanner
@@ -98,64 +86,4 @@ Install command complete in 1002 ms
     Score ↓
     अभी कोई नतीजा नहीं
     ऊपर का बटन दबाएँ — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
-  tapped menuButton
-  tapped सेटिंग्स
-  screenshot settings
-  settings:
-    सेटिंग्स
-    बदलाव तुरंत लागू होते हैं
-    APP
-    स्कैन के दौरान स्क्रीन ऑन रखें
-    बंद करें तो स्क्रीन बंद हो जाने पर भी स्कैन background में notification के साथ चलता रहेगा
-    आसमान का animation
-    तारे, टूटते तारे और चमक चलें; बंद करने पर आसमान रुका रहेगा (battery बचेगी)
-    Cards पर products के icon
-    Company के नाम के आगे उसके मुख्य products के icon, जैसे 🛞 🚗
-    ग्लास मोड
-    ग्लास इफ़ेक्ट
-    बंद करने पर बोर्ड, कार्ड, बटन और sheets सादे और ठोस • कोई कांच, चमक या धुंधलापन नहीं
-    स्कैन बोर्ड, कार्ड, sheets, chips और switches का कांच • चुनते ही पूरा app उसी में
-    धुंधला
-    पारदर्शी
-    गहरा
-    रंगीन
-    इंद्रधनुषी
-    ठोस
-    अभी: हल्का धुंधला कांच, पीछे आसमान झलके • default
-    चार्ट
-    Stock detail का बड़ा बटन कहाँ खुले: chart की site या trading app
-    TradingView
-    Chartink
-    Google Finance
-    Screener.in
-    Groww
-    Angel One
-== 3. Login required
-  tapped बंद करें
-  screenshot login
-  login:
-    अकाउंट
-    Share Scan चलाने के लिए login ज़रूरी है। Google, GitHub या email से login करें; इस फ़ोन की watchlist आपके अकाउंट में चली जाएगी।
-    Google से लॉगिन
-    GitHub से लॉगिन
-    या email और password से
-    Email
-    Password
-    लॉगिन
-    नया अकाउंट बनाएँ
-    पासवर्ड भूल गए?
-    🔒 Login पर कौन-सी जानकारी कहाँ रहती है: गोपनीयता नीति
-  screenshot login-after-swipe
-  login-after-swipe:
-    अकाउंट
-    Share Scan चलाने के लिए login ज़रूरी है। Google, GitHub या email से login करें; इस फ़ोन की watchlist आपके अकाउंट में चली जाएगी।
-    Google से लॉगिन
-    GitHub से लॉगिन
-    या email और password से
-    Email
-    Password
-    लॉगिन
-    नया अकाउंट बनाएँ
-    पासवर्ड भूल गए?
-    🔒 Login पर कौन-सी जानकारी कहाँ रहती है: गोपनीयता नीति
-  after Back on the login:  topResumedActivity=ActivityRecord{e465011 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+  after closing the installer:  topResumedActivity=ActivityRecord{bc49ecb u0 com.rohit.share_scan/.MainActivity t9}
