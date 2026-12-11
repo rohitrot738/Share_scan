@@ -1,0 +1,111 @@
+Install command complete in 634 ms
+== 1. Update required: Back leaves the app
+  api (before launch): HTTP/2 200  access-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning x-ratelimit-remaining: 55 x-ratelimit-reset: 1796995482 
+  tapped बंद करें
+  screenshot update
+  update:
+    नया version ज़रूरी है
+    1.2.167 • अभी 1.1.0
+    App आगे चलाने के लिए यह update ज़रूरी है। एक टैप में download होकर पुराने app के ऊपर install होगा; watchlist, settings और सौदे वैसे ही रहेंगे।
+    Update करें
+    Share Scan
+    v1.1.0
+    NSE • BSE pre-breakout scanner
+    Breakout स्कैन
+    Support स्कैन
+    Order Block
+    बाज़ार बंद · AUTO हर 30 मिनट
+    स्कैन के लिए तैयार
+    Settings में चुने exchanges (NSE, SME, BSE) के सभी stocks को breakout setup, trend, volume, momentum और liquidity पर rank करके top candidates निकालता है।
+    SCAN
+    —
+    स्कैन हुए
+    —
+    Top score
+    —
+    Volume spikes
+    Top candidates
+    Filters
+    ★ Watchlist
+    सेक्टर
+    Score ↓
+    अभी कोई नतीजा नहीं
+    ऊपर का बटन दबाएँ — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
+  tapped menuButton
+  after Back on the update screen:  topResumedActivity=ActivityRecord{11f756f u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+  screenshot after-back
+  after-back:
+    Fri, Dec 11
+    Gmail
+    Photos
+    YouTube
+    Phone
+    Messages
+    Chrome
+    Share Scan
+== 2. Update: download, then the installer
+  tapped updateAction
+  screenshot update-downloading
+  update-downloading:
+    नया version ज़रूरी है
+    1.2.167 • अभी 1.1.0
+    Download हो रहा है… 0%
+    Share Scan
+    v1.1.0
+    NSE • BSE pre-breakout scanner
+    Breakout स्कैन
+    Support स्कैन
+    Order Block
+    बाज़ार बंद · AUTO हर 30 मिनट
+    स्कैन के लिए तैयार
+    Settings में चुने exchanges (NSE, SME, BSE) के सभी stocks को breakout setup, trend, volume, momentum और liquidity पर rank करके top candidates निकालता है।
+    SCAN
+    —
+    स्कैन हुए
+    —
+    Top score
+    —
+    Volume spikes
+    Top candidates
+    Filters
+    ★ Watchlist
+    सेक्टर
+    Score ↓
+    अभी कोई नतीजा नहीं
+    ऊपर का बटन दबाएँ — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
+  screenshot installer
+  installer:
+    Share Scan
+    For your security, your phone currently isn’t allowed to install unknown apps from this source. You can change this in Settings.
+    Cancel
+    Settings
+  screenshot update-ready
+  update-ready:
+    Update download हो गया
+    1.2.167 • अभी 1.1.0
+    Install दबाएँ। पहली बार Android “इस source से install” की अनुमति माँगेगा — उसे चालू करके back दबाएँ, install वहीं से आगे चलेगा।
+    Install करें
+    Share Scan
+    v1.1.0
+    NSE • BSE pre-breakout scanner
+    Breakout स्कैन
+    Support स्कैन
+    Order Block
+    बाज़ार बंद · AUTO हर 30 मिनट
+    स्कैन के लिए तैयार
+    Settings में चुने exchanges (NSE, SME, BSE) के सभी stocks को breakout setup, trend, volume, momentum और liquidity पर rank करके top candidates निकालता है।
+    SCAN
+    —
+    स्कैन हुए
+    —
+    Top score
+    —
+    Volume spikes
+    Top candidates
+    Filters
+    ★ Watchlist
+    सेक्टर
+    Score ↓
+    अभी कोई नतीजा नहीं
+    ऊपर का बटन दबाएँ — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
+  after closing the installer:  topResumedActivity=ActivityRecord{99eb3ba u0 com.rohit.share_scan/.MainActivity t9}
