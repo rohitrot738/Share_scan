@@ -1,9 +1,14 @@
-Install command complete in 698 ms
+Install command complete in 1002 ms
 == 1. Update required (network on)
+  api (before launch): HTTP/2 200  access-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning x-ratelimit-remaining: 49 x-ratelimit-reset: 1796996375 
   tapped बंद करें
-  never saw updateAction
   screenshot update
   update:
+    नया version ज़रूरी है
+    1.2.167 • अभी 1.1.0
+    App आगे चलाने के लिए यह update ज़रूरी है। एक टैप में download होकर पुराने app के ऊपर install होगा; watchlist, settings और सौदे वैसे ही रहेंगे।
+    GitHub से लें
+    Update करें
     Share Scan
     v1.1.0
     NSE • BSE pre-breakout scanner
@@ -28,57 +33,44 @@ Install command complete in 698 ms
     अभी कोई नतीजा नहीं
     ऊपर का बटन दबाएँ — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
   tapped menuButton
-FINDING: the menu opened under the update screen
   screenshot update-after-menu-tap
   update-after-menu-tap:
+    नया version ज़रूरी है
+    1.2.167 • अभी 1.1.0
+    App आगे चलाने के लिए यह update ज़रूरी है। एक टैप में download होकर पुराने app के ऊपर install होगा; watchlist, settings और सौदे वैसे ही रहेंगे।
+    GitHub से लें
+    Update करें
     Share Scan
-    Version 1.1.0
-    शुरुआती गाइड
-    App की हर चीज़ आसान भाषा में, कदम-दर-कदम, screenshots के साथ (हिन्दी)
-    अकाउंट
-    लॉगिन नहीं
-    सूचनाएँ
-    Alerts, खबरें और app की गड़बड़ी, सब एक जगह
-    स्कैन
-    NSE, SME, BSE • हर exchange में sectors on/off • live auto-scan
-    Paper Trading
-    नकली पैसे, असली भाव: intraday और delivery की practice
-    आज के Intraday
-    App खुद चुनता है: कौन BUY, कौन SELL
-    Footprint और Order Flow
-    Imported executed trades • bid × ask volume, delta, POC और symbol ranking
-    Angel One live data
-    अपनी SmartAPI keys जोड़ें • live भाव, Bid/Ask और footprint
-    बड़े पैसे की चाल
-    Delivery, bulk/block deals और promoter: चुपचाप खरीद और operator का जाल
-    Trade log
-    लिए गए trades, नफ़ा-नुकसान, रोज़ की सीमा और 15:15 का square-off
-  could not find updateAction
+    v1.1.0
+    NSE • BSE pre-breakout scanner
+    Breakout स्कैन
+    Support स्कैन
+    Order Block
+    बाज़ार बंद · AUTO हर 30 मिनट
+    स्कैन के लिए तैयार
+    Settings में चुने exchanges (NSE, SME, BSE) के सभी stocks को breakout setup, trend, volume, momentum और liquidity पर rank करके top candidates निकालता है।
+    SCAN
+    —
+    स्कैन हुए
+    —
+    Top score
+    —
+    Volume spikes
+    Top candidates
+    Filters
+    ★ Watchlist
+    सेक्टर
+    Score ↓
+    अभी कोई नतीजा नहीं
+    ऊपर का बटन दबाएँ — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
+  tapped updateAction
   screenshot update-downloading
   update-downloading:
     Share Scan
-    Version 1.1.0
-    शुरुआती गाइड
-    App की हर चीज़ आसान भाषा में, कदम-दर-कदम, screenshots के साथ (हिन्दी)
-    अकाउंट
-    लॉगिन नहीं
-    सूचनाएँ
-    Alerts, खबरें और app की गड़बड़ी, सब एक जगह
-    स्कैन
-    NSE, SME, BSE • हर exchange में sectors on/off • live auto-scan
-    Paper Trading
-    नकली पैसे, असली भाव: intraday और delivery की practice
-    आज के Intraday
-    App खुद चुनता है: कौन BUY, कौन SELL
-    Footprint और Order Flow
-    Imported executed trades • bid × ask volume, delta, POC और symbol ranking
-    Angel One live data
-    अपनी SmartAPI keys जोड़ें • live भाव, Bid/Ask और footprint
-    बड़े पैसे की चाल
-    Delivery, bulk/block deals और promoter: चुपचाप खरीद और operator का जाल
-    Trade log
-    लिए गए trades, नफ़ा-नुकसान, रोज़ की सीमा और 15:15 का square-off
-  after Back on the update screen:  topResumedActivity=ActivityRecord{db3051e u0 com.rohit.share_scan/.MainActivity t8}
+    For your security, your phone currently isn’t allowed to install unknown apps from this source. You can change this in Settings.
+    Cancel
+    Settings
+  after Back on the update screen:  topResumedActivity=ActivityRecord{b1a6105 u0 com.rohit.share_scan/.MainActivity t8}
 == 2. Offline: no update screen, settings without the update switch
   tapped बंद करें
   screenshot offline-main
@@ -166,4 +158,4 @@ FINDING: the menu opened under the update screen
     नया अकाउंट बनाएँ
     पासवर्ड भूल गए?
     🔒 Login पर कौन-सी जानकारी कहाँ रहती है: गोपनीयता नीति
-  after Back on the login:  topResumedActivity=ActivityRecord{b283ba5 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+  after Back on the login:  topResumedActivity=ActivityRecord{e465011 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
