@@ -4,7 +4,7 @@ name: Gate shots
 on:
   push:
     branches: ['claude/legal-pages-*']
-    paths: ['.github/gate-shots.sh']
+    paths: ['.github/gate-shots.sh', '.github/workflows/gate-shots.yml']
 permissions:
   contents: write
 concurrency:
@@ -70,5 +70,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add gate-shots
           git commit -m "Add gate shots" || exit 0
+          # The CI-only patch stays out of the branch.
+          git checkout -- app
           git pull --rebase -X theirs origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
