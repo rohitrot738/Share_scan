@@ -1,3 +1,3 @@
 release APK: 22309427 bytes
 mapping.txt: 313877 lines
-V3.0 Signer: certificate SHA-256 digest: 0bcea72923106c7bddda85d8c2463b643e3f3ac2e378118bc5cf07d3896cd5d6
+V3.0 Signer: certificate SHA-256 digest: 9d103a3f3cd1a62ed04dc75743563441725c5363fa34c68d736e6f8f267dee46
