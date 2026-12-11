@@ -1,0 +1,87 @@
+== app/build/intermediates/linked_resources_binary_format/release/processReleaseResources/linked-resources-binary-format-release.ap_
+plurals  default  1
+plurals  hi       1
+string   default  2082
+string   en       1889
+string   hi       2024
+string   hi-Latn  1892
+== app/build/intermediates/linked_resources_for_bundle_proto_format/release/bundleReleaseResources/linked-resources-proto-format.ap_
+    with self.open(name, "r", pwd) as fp:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/zipfile/__init__.py", line 1718, in open
+    zinfo = self.getinfo(name)
+  File "/usr/lib/python3.14/zipfile/__init__.py", line 1646, in getinfo
+    raise KeyError(
+        'There is no item named %r in the archive' % name)
+KeyError: "There is no item named 'resources.arsc' in the archive"
+== app/build/intermediates/optimized_processed_res/release/optimizeReleaseResources/resources-release-optimize.ap_
+plurals  default  1
+plurals  hi       1
+string   default  2022
+string   en       1889
+string   hi       1973
+string   hi-Latn  1892
+== app/build/intermediates/shrunk_resources_binary_format/release/convertReleaseProtoResources/shrunk-resources-release-binary-format.ap_
+plurals  default  1
+plurals  hi       1
+string   default  2022
+string   en       1889
+string   hi       1973
+string   hi-Latn  1892
+== app/build/intermediates/shrunk_resources_proto_format/release/shrinkReleaseRes/shrunk-resources-release-proto-format.ap_
+    with self.open(name, "r", pwd) as fp:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/zipfile/__init__.py", line 1718, in open
+    zinfo = self.getinfo(name)
+  File "/usr/lib/python3.14/zipfile/__init__.py", line 1646, in getinfo
+    raise KeyError(
+        'There is no item named %r in the archive' % name)
+KeyError: "There is no item named 'resources.arsc' in the archive"
+== app/build/outputs/apk/release/app-release-unsigned.apk
+plurals  default  1
+plurals  hi       1
+string   default  2022
+string   en       1889
+string   hi       1973
+string   hi-Latn  1892
+== aapt2 link and optimize lines
+Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/aapt2-proto/8.6.1-11315950/aapt2-proto-8.6.1-11315950.pom to /home/runner/.gradle/.tmp/gradle_download17032063390036707759bin
+Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/aapt2-proto/8.6.1-11315950/aapt2-proto-8.6.1-11315950.module to /home/runner/.gradle/.tmp/gradle_download3159595360200130811bin
+Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/aapt2-proto/8.6.1-11315950/aapt2-proto-8.6.1-11315950.jar to /home/runner/.gradle/.tmp/gradle_download9946569098533898884bin
+Transforming aapt2-proto-8.6.1-11315950.jar (com.android.tools.build:aapt2-proto:8.6.1-11315950) with InstrumentationAnalysisTransform
+Caching disabled for InstrumentationAnalysisTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.android.tools.build/aapt2-proto/8.6.1-11315950/bfe391dbe6e6b74fd7341daa4074beb3da640ae0/aapt2-proto-8.6.1-11315950.jar because:
+Transforming aapt2-proto-8.6.1-11315950.jar (com.android.tools.build:aapt2-proto:8.6.1-11315950) with InstrumentationAnalysisTransform
+Transforming aapt2-proto-8.6.1-11315950.jar (com.android.tools.build:aapt2-proto:8.6.1-11315950) with MergeInstrumentationAnalysisTransform
+Caching disabled for MergeInstrumentationAnalysisTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.android.tools.build/aapt2-proto/8.6.1-11315950/bfe391dbe6e6b74fd7341daa4074beb3da640ae0/aapt2-proto-8.6.1-11315950.jar because:
+Transforming aapt2-proto-8.6.1-11315950.jar (com.android.tools.build:aapt2-proto:8.6.1-11315950) with ExternalDependencyInstrumentingArtifactTransform
+Caching disabled for ExternalDependencyInstrumentingArtifactTransform: /home/runner/.gradle/caches/modules-2/files-2.1/com.android.tools.build/aapt2-proto/8.6.1-11315950/bfe391dbe6e6b74fd7341daa4074beb3da640ae0/aapt2-proto-8.6.1-11315950.jar because:
+Tasks to be executed: [task ':app:checkKotlinGradlePluginConfigurationErrors', task ':app:preBuild', task ':app:preReleaseBuild', task ':app:dataBindingMergeDependencyArtifactsRelease', task ':app:generateReleaseResValues', task ':app:generateReleaseResources', task ':app:hinglishStrings', task ':app:mergeReleaseResources', task ':app:packageReleaseResources', task ':app:parseReleaseLocalResources', task ':app:dataBindingGenBaseClassesRelease', task ':app:generateReleaseBuildConfig', task ':app:checkReleaseAarMetadata', task ':app:mapReleaseSourceSetPaths', task ':app:createReleaseCompatibleScreenManifests', task ':app:extractDeepLinksRelease', task ':app:processReleaseMainManifest', task ':app:processReleaseManifest', task ':app:processReleaseManifestForPackage', task ':app:processReleaseResources', task ':app:compileReleaseKotlin', task ':app:buildKotlinToolingMetadata', task ':app:javaPreCompileRelease', task ':app:compileReleaseJavaWithJavac', task ':app:extractProguardFiles', task ':app:generateReleaseLintVitalReportModel', task ':app:lintVitalAnalyzeRelease', task ':app:lintVitalReportRelease', task ':app:lintVitalRelease', task ':app:mergeReleaseJniLibFolders', task ':app:mergeReleaseNativeLibs', task ':app:stripReleaseDebugSymbols', task ':app:extractReleaseNativeSymbolTables', task ':app:mergeReleaseNativeDebugMetadata', task ':app:checkReleaseDuplicateClasses', task ':app:mergeReleaseArtProfile', task ':app:expandReleaseArtProfileWildcards', task ':app:mergeReleaseGeneratedProguardFiles', task ':app:processReleaseJavaRes', task ':app:mergeReleaseJavaResource', task ':app:mergeReleaseStartupProfile', task ':app:minifyReleaseWithR8', task ':app:compileReleaseArtProfile', task ':app:mergeReleaseShaders', task ':app:compileReleaseShaders', task ':app:generateReleaseAssets', task ':app:mergeReleaseAssets', task ':app:compressReleaseAssets', task ':app:extractReleaseVersionControlInfo', task ':app:processApplicationManifestReleaseForBundle', task ':app:bundleReleaseResources', task ':app:shrinkReleaseRes', task ':app:convertReleaseProtoResources', task ':app:optimizeReleaseResources', task ':app:collectReleaseDependencies', task ':app:sdkReleaseDependencyData', task ':app:writeReleaseAppMetadata', task ':app:writeReleaseSigningConfigVersions', task ':app:packageRelease', task ':app:createReleaseApkListingFileRedirect', task ':app:assembleRelease']
+Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/aapt2/8.6.1-11315950/aapt2-8.6.1-11315950.pom to /home/runner/.gradle/.tmp/gradle_download15678871526173648356bin
+Downloading https://dl.google.com/dl/android/maven2/com/android/tools/build/aapt2/8.6.1-11315950/aapt2-8.6.1-11315950-linux.jar to /home/runner/.gradle/.tmp/gradle_download9238366552745864854bin
+Transforming aapt2-8.6.1-11315950-linux.jar (com.android.tools.build:aapt2:8.6.1-11315950) with Aapt2Extractor
+Caching disabled for Aapt2Extractor: /home/runner/.gradle/caches/modules-2/files-2.1/com.android.tools.build/aapt2/8.6.1-11315950/ab3cd0771ff191abb65decd83b99fb6ba795ca02/aapt2-8.6.1-11315950-linux.jar because:
+Compiling xml file /home/runner/.gradle/caches/8.10.2/transforms/dc1aa50c8fa8efa173c960b1458d4a44/transformed/material-1.12.0/res/animator/mtrl_extended_fab_change_size_collapse_motion_spec.xml to /home/runner/work/Share_scan/Share_scan/app/build/intermediates/merged_res/release/mergeReleaseResources/animator_mtrl_extended_fab_change_size_collapse_motion_spec.xml.flat
+Compiling xml file /home/runner/.gradle/caches/8.10.2/transforms/dc1aa50c8fa8efa173c960b1458d4a44/transformed/material-1.12.0/res/animator/m3_extended_fab_change_size_collapse_motion_spec.xml to /home/runner/work/Share_scan/Share_scan/app/build/intermediates/merged_res/release/mergeReleaseResources/animator_m3_extended_fab_change_size_collapse_motion_spec.xml.flat
+AAPT2 aapt2-8.6.1-11315950-linux Daemon #1: starting
+AAPT2 aapt2-8.6.1-11315950-linux Daemon #0: starting
+Compiling xml file /home/runner/.gradle/caches/8.10.2/transforms/dc1aa50c8fa8efa173c960b1458d4a44/transformed/material-1.12.0/res/animator/mtrl_fab_transformation_sheet_collapse_spec.xml to /home/runner/work/Share_scan/Share_scan/app/build/intermediates/merged_res/release/mergeReleaseResources/animator_mtrl_fab_transformation_sheet_collapse_spec.xml.flat
+AAPT2 aapt2-8.6.1-11315950-linux Daemon #2: starting
+INFO: /home/runner/work/Share_scan/Share_scan/app/build/intermediates/default_proguard_files/global/proguard-android-optimize.txt-8.6.1:21:1-22:1: R8: Proguard configuration rule does not match anything: `-keep public class com.google.vending.licensing.ILicensingService {
+INFO: /home/runner/work/Share_scan/Share_scan/app/build/intermediates/default_proguard_files/global/proguard-android-optimize.txt-8.6.1:22:1-23:1: R8: Proguard configuration rule does not match anything: `-keep public class com.android.vending.licensing.ILicensingService {
+INFO: /home/runner/work/Share_scan/Share_scan/app/build/intermediates/default_proguard_files/global/proguard-android-optimize.txt-8.6.1:23:1-24:1: R8: Proguard configuration rule does not match anything: `-keep public class com.google.android.vending.licensing.ILicensingService {
+INFO: /home/runner/work/Share_scan/Share_scan/app/build/intermediates/default_proguard_files/global/proguard-android-optimize.txt-8.6.1:68:1-70:1: R8: Proguard configuration rule does not match anything: `-keep class android.support.annotation.Keep {
+INFO: /home/runner/work/Share_scan/Share_scan/app/build/intermediates/default_proguard_files/global/proguard-android-optimize.txt-8.6.1:70:1-52: R8: Proguard configuration rule does not match anything: `-keep @android.support.annotation.Keep class * {
+INFO: /home/runner/work/Share_scan/Share_scan/app/build/intermediates/default_proguard_files/global/proguard-android-optimize.txt-8.6.1:72:1-74:2: R8: Proguard configuration rule does not match anything: `-keepclasseswithmembers class * {
+INFO: /home/runner/work/Share_scan/Share_scan/app/build/intermediates/default_proguard_files/global/proguard-android-optimize.txt-8.6.1:76:1-78:2: R8: Proguard configuration rule does not match anything: `-keepclasseswithmembers class * {
+INFO: /home/runner/work/Share_scan/Share_scan/app/build/intermediates/default_proguard_files/global/proguard-android-optimize.txt-8.6.1:80:1-82:2: R8: Proguard configuration rule does not match anything: `-keepclasseswithmembers class * {
+AAPT2 aapt2-8.6.1-11315950-linux Daemon #0: shutdown
+AAPT2 aapt2-8.6.1-11315950-linux Daemon #1: shutdown
+AAPT2 aapt2-8.6.1-11315950-linux Daemon #2: shutdown
+AAPT2 aapt2-8.6.1-11315950-linux Daemon #3: starting
+Resolve mutations for :app:optimizeReleaseResources (Thread[Execution worker,5,main]) started.
+:app:optimizeReleaseResources (Thread[Execution worker,5,main]) started.
+> Task :app:optimizeReleaseResources
+Custom actions are attached to task ':app:optimizeReleaseResources'.
+Caching disabled for task ':app:optimizeReleaseResources' because:
+Task ':app:optimizeReleaseResources' is not up-to-date because:
+AAPT2 aapt2-8.6.1-11315950-linux Daemon #3: shutdown
