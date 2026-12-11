@@ -1,0 +1,169 @@
+Install command complete in 698 ms
+== 1. Update required (network on)
+  tapped बंद करें
+  never saw updateAction
+  screenshot update
+  update:
+    Share Scan
+    v1.1.0
+    NSE • BSE pre-breakout scanner
+    Breakout स्कैन
+    Support स्कैन
+    Order Block
+    बाज़ार बंद · AUTO हर 30 मिनट
+    स्कैन के लिए तैयार
+    Settings में चुने exchanges (NSE, SME, BSE) के सभी stocks को breakout setup, trend, volume, momentum और liquidity पर rank करके top candidates निकालता है।
+    SCAN
+    —
+    स्कैन हुए
+    —
+    Top score
+    —
+    Volume spikes
+    Top candidates
+    Filters
+    ★ Watchlist
+    सेक्टर
+    Score ↓
+    अभी कोई नतीजा नहीं
+    ऊपर का बटन दबाएँ — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
+  tapped menuButton
+FINDING: the menu opened under the update screen
+  screenshot update-after-menu-tap
+  update-after-menu-tap:
+    Share Scan
+    Version 1.1.0
+    शुरुआती गाइड
+    App की हर चीज़ आसान भाषा में, कदम-दर-कदम, screenshots के साथ (हिन्दी)
+    अकाउंट
+    लॉगिन नहीं
+    सूचनाएँ
+    Alerts, खबरें और app की गड़बड़ी, सब एक जगह
+    स्कैन
+    NSE, SME, BSE • हर exchange में sectors on/off • live auto-scan
+    Paper Trading
+    नकली पैसे, असली भाव: intraday और delivery की practice
+    आज के Intraday
+    App खुद चुनता है: कौन BUY, कौन SELL
+    Footprint और Order Flow
+    Imported executed trades • bid × ask volume, delta, POC और symbol ranking
+    Angel One live data
+    अपनी SmartAPI keys जोड़ें • live भाव, Bid/Ask और footprint
+    बड़े पैसे की चाल
+    Delivery, bulk/block deals और promoter: चुपचाप खरीद और operator का जाल
+    Trade log
+    लिए गए trades, नफ़ा-नुकसान, रोज़ की सीमा और 15:15 का square-off
+  could not find updateAction
+  screenshot update-downloading
+  update-downloading:
+    Share Scan
+    Version 1.1.0
+    शुरुआती गाइड
+    App की हर चीज़ आसान भाषा में, कदम-दर-कदम, screenshots के साथ (हिन्दी)
+    अकाउंट
+    लॉगिन नहीं
+    सूचनाएँ
+    Alerts, खबरें और app की गड़बड़ी, सब एक जगह
+    स्कैन
+    NSE, SME, BSE • हर exchange में sectors on/off • live auto-scan
+    Paper Trading
+    नकली पैसे, असली भाव: intraday और delivery की practice
+    आज के Intraday
+    App खुद चुनता है: कौन BUY, कौन SELL
+    Footprint और Order Flow
+    Imported executed trades • bid × ask volume, delta, POC और symbol ranking
+    Angel One live data
+    अपनी SmartAPI keys जोड़ें • live भाव, Bid/Ask और footprint
+    बड़े पैसे की चाल
+    Delivery, bulk/block deals और promoter: चुपचाप खरीद और operator का जाल
+    Trade log
+    लिए गए trades, नफ़ा-नुकसान, रोज़ की सीमा और 15:15 का square-off
+  after Back on the update screen:  topResumedActivity=ActivityRecord{db3051e u0 com.rohit.share_scan/.MainActivity t8}
+== 2. Offline: no update screen, settings without the update switch
+  tapped बंद करें
+  screenshot offline-main
+  offline-main:
+    Share Scan
+    v1.1.0
+    NSE • BSE pre-breakout scanner
+    Breakout स्कैन
+    Support स्कैन
+    Order Block
+    बाज़ार बंद · AUTO हर 30 मिनट
+    स्कैन के लिए तैयार
+    Settings में चुने exchanges (NSE, SME, BSE) के सभी stocks को breakout setup, trend, volume, momentum और liquidity पर rank करके top candidates निकालता है।
+    SCAN
+    —
+    स्कैन हुए
+    —
+    Top score
+    —
+    Volume spikes
+    Top candidates
+    Filters
+    ★ Watchlist
+    सेक्टर
+    Score ↓
+    अभी कोई नतीजा नहीं
+    ऊपर का बटन दबाएँ — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
+  tapped menuButton
+  tapped सेटिंग्स
+  screenshot settings
+  settings:
+    सेटिंग्स
+    बदलाव तुरंत लागू होते हैं
+    APP
+    स्कैन के दौरान स्क्रीन ऑन रखें
+    बंद करें तो स्क्रीन बंद हो जाने पर भी स्कैन background में notification के साथ चलता रहेगा
+    आसमान का animation
+    तारे, टूटते तारे और चमक चलें; बंद करने पर आसमान रुका रहेगा (battery बचेगी)
+    Cards पर products के icon
+    Company के नाम के आगे उसके मुख्य products के icon, जैसे 🛞 🚗
+    ग्लास मोड
+    ग्लास इफ़ेक्ट
+    बंद करने पर बोर्ड, कार्ड, बटन और sheets सादे और ठोस • कोई कांच, चमक या धुंधलापन नहीं
+    स्कैन बोर्ड, कार्ड, sheets, chips और switches का कांच • चुनते ही पूरा app उसी में
+    धुंधला
+    पारदर्शी
+    गहरा
+    रंगीन
+    इंद्रधनुषी
+    ठोस
+    अभी: हल्का धुंधला कांच, पीछे आसमान झलके • default
+    चार्ट
+    Stock detail का बड़ा बटन कहाँ खुले: chart की site या trading app
+    TradingView
+    Chartink
+    Google Finance
+    Screener.in
+    Groww
+    Angel One
+== 3. Login required
+  tapped बंद करें
+  screenshot login
+  login:
+    अकाउंट
+    Share Scan चलाने के लिए login ज़रूरी है। Google, GitHub या email से login करें; इस फ़ोन की watchlist आपके अकाउंट में चली जाएगी।
+    Google से लॉगिन
+    GitHub से लॉगिन
+    या email और password से
+    Email
+    Password
+    लॉगिन
+    नया अकाउंट बनाएँ
+    पासवर्ड भूल गए?
+    🔒 Login पर कौन-सी जानकारी कहाँ रहती है: गोपनीयता नीति
+  screenshot login-after-swipe
+  login-after-swipe:
+    अकाउंट
+    Share Scan चलाने के लिए login ज़रूरी है। Google, GitHub या email से login करें; इस फ़ोन की watchlist आपके अकाउंट में चली जाएगी।
+    Google से लॉगिन
+    GitHub से लॉगिन
+    या email और password से
+    Email
+    Password
+    लॉगिन
+    नया अकाउंट बनाएँ
+    पासवर्ड भूल गए?
+    🔒 Login पर कौन-सी जानकारी कहाँ रहती है: गोपनीयता नीति
+  after Back on the login:  topResumedActivity=ActivityRecord{b283ba5 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
