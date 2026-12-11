@@ -1,4 +1,4 @@
-# Temporary: the privacy policy and terms on an emulator. Removed before merging.
+# Temporary: the R8 release build on an emulator (copy warning, privacy policy, terms, the menu). Removed before merging.
 name: Legal shots
 on:
   push:
@@ -19,12 +19,26 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Debug APK of this branch
+      - name: R8 release APK of this branch, signed with a CI key
         run: |
+          mkdir -p legal-build
           curl -sSL https://services.gradle.org/distributions/gradle-8.10.2-bin.zip -o gradle.zip
           unzip -q gradle.zip -d "$RUNNER_TEMP"
-          "$RUNNER_TEMP/gradle-8.10.2/bin/gradle" -q :app:assembleDebug
-          cp app/build/outputs/apk/debug/app-debug.apk app.apk
+          if ! "$RUNNER_TEMP/gradle-8.10.2/bin/gradle" :app:assembleRelease > legal-build/build.log 2>&1; then
+            cp app/build/outputs/mapping/release/missing_rules.txt legal-build/ 2>/dev/null
+            tail -120 legal-build/build.log; exit 1
+          fi
+          TOOLS="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
+          keytool -genkeypair -keystore ci.jks -storepass android -keypass android -alias ci -keyalg RSA -keysize 2048 \
+            -validity 30 -dname CN=CI > /dev/null
+          "$TOOLS/zipalign" -p -f 4 app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk
+          "$TOOLS/apksigner" sign --ks ci.jks --ks-pass pass:android --out app.apk aligned.apk
+          {
+            echo "release APK: $(stat -c %s app.apk) bytes"
+            echo "mapping.txt: $(wc -l < app/build/outputs/mapping/release/mapping.txt) lines"
+            "$TOOLS/apksigner" verify --print-certs app.apk | grep SHA-256
+          } | tee legal-build/info.txt
+          grep -iE "warning|R8" legal-build/build.log | grep -v "^w: " | tail -40 > legal-build/warnings.txt || true
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -45,7 +59,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add legal-shots
+          git add legal-shots legal-build
           git commit -m "Add legal shots" || exit 0
           git pull --rebase -X theirs origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
