@@ -18,6 +18,7 @@
     <string name="account_sign_in">लॉगिन</string>
     <string name="account_create">नया खाता बनाएँ</string>
     <string name="account_forgot">पासवर्ड भूल गए?</string>
+    <string name="account_privacy">🔒 लॉगिन पर कौन-सी जानकारी कहाँ रहती है: गोपनीयता नीति</string>
     <string name="account_email_needed">ईमेल डालें</string>
     <string name="account_password_needed">पासवर्ड डालें</string>
     <string name="account_reset_sent">पासवर्ड बदलने का लिंक %1$s पर भेज दिया — इनबॉक्स (और स्पैम) देखें</string>
@@ -57,7 +58,7 @@
     <string name="account_sign_out">लॉग आउट</string>
     <string name="account_delete">खाता हटाएँ</string>
     <string name="account_delete_title">खाता हटाएँ?</string>
-    <string name="account_delete_message">आपका Share Scan खाता हमेशा के लिए हट जाएगा। इस फ़ोन की वॉचलिस्ट और सेटिंग्स बनी रहेंगी।</string>
+    <string name="account_delete_message">आपका Share Scan खाता और क्लाउड में रखी वॉचलिस्ट हमेशा के लिए हट जाएँगे। इस फ़ोन की वॉचलिस्ट और सेटिंग्स बनी रहेंगी।</string>
     <string name="account_delete_yes">हाँ, हटाएँ</string>
     <string name="account_deleted">खाता हट गया</string>
     <string name="account_save">सहेजें</string>

@@ -14,7 +14,7 @@
     <string name="menu_share">ऐप साझा करें</string>
     <string name="menu_share_body">दोस्तों को डाउनलोड लिंक भेजें</string>
     <string name="menu_about">ऐप के बारे में</string>
-    <string name="menu_about_body">संस्करण, डेटा स्रोत और अस्वीकरण</string>
+    <string name="menu_about_body">संस्करण, डेटा स्रोत, अस्वीकरण, गोपनीयता नीति और शर्तें</string>
     <string name="update_checking">अपडेट जाँचा जा रहा है…</string>
     <string name="update_found">नया संस्करण मिला — ऊपर की पट्टी से अपडेट करें</string>
     <string name="update_latest">आप नवीनतम संस्करण (%1$s) पर हैं</string>
@@ -105,6 +105,8 @@
     <string name="about_data_body">शेयर सूचियाँ: NSE (मेन बोर्ड और SME) और BSE भावपत्र • शेयर संख्या: NSE • रोज़ाना भाव: Yahoo Finance। डेटा कुछ देर पुराना हो सकता है।</string>
     <string name="about_disclaimer_title">अस्वीकरण</string>
     <string name="about_releases">GitHub पर सभी संस्करण</string>
+    <string name="about_privacy">🔒 गोपनीयता नीति</string>
+    <string name="about_terms">📜 नियम और शर्तें</string>
     <string name="about_updates_title">क्या नया है</string>
     <string name="about_update_head">v%1$s · %2$s</string>
     <string name="about_update_head_installed">v%1$s · %2$s • आपका संस्करण</string>

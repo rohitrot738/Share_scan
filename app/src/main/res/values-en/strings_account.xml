@@ -18,6 +18,7 @@
     <string name="account_sign_in">Sign in</string>
     <string name="account_create">Create a new account</string>
     <string name="account_forgot">Forgot password?</string>
+    <string name="account_privacy">🔒 What a login keeps, and where: privacy policy</string>
     <string name="account_email_needed">Enter your email</string>
     <string name="account_password_needed">Enter your password</string>
     <string name="account_reset_sent">Password reset link sent to %1$s — check your inbox (and spam)</string>
@@ -57,7 +58,7 @@
     <string name="account_sign_out">Sign out</string>
     <string name="account_delete">Delete account</string>
     <string name="account_delete_title">Delete account?</string>
-    <string name="account_delete_message">Your Share Scan account will be removed for good. The watchlist and settings on this phone stay.</string>
+    <string name="account_delete_message">Your Share Scan account and the watchlist kept in the cloud will be removed for good. The watchlist and settings on this phone stay.</string>
     <string name="account_delete_yes">Yes, delete</string>
     <string name="account_deleted">Account deleted</string>
     <string name="account_save">Save</string>

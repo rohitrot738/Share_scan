@@ -23,6 +23,7 @@
     <string name="account_sign_in">लॉगिन</string>
     <string name="account_create">नया अकाउंट बनाएँ</string>
     <string name="account_forgot">पासवर्ड भूल गए?</string>
+    <string name="account_privacy">🔒 Login पर कौन-सी जानकारी कहाँ रहती है: गोपनीयता नीति</string>
     <string name="account_email_needed">Email डालें</string>
     <string name="account_password_needed">Password डालें</string>
     <string name="account_reset_sent">पासवर्ड reset का link %1$s पर भेज दिया — inbox (और spam) देखें</string>
@@ -66,7 +67,7 @@
     <string name="account_sign_out">लॉग आउट</string>
     <string name="account_delete">अकाउंट डिलीट करें</string>
     <string name="account_delete_title">अकाउंट डिलीट करें?</string>
-    <string name="account_delete_message">आपका Share Scan अकाउंट हमेशा के लिए हट जाएगा। इस फ़ोन की watchlist और settings बनी रहेंगी।</string>
+    <string name="account_delete_message">आपका Share Scan अकाउंट और cloud में रखी watchlist हमेशा के लिए हट जाएँगे। इस फ़ोन की watchlist और settings बनी रहेंगी।</string>
     <string name="account_delete_yes">हाँ, डिलीट करें</string>
     <string name="account_deleted">अकाउंट डिलीट हो गया</string>
     <string name="account_save">सेव करें</string>

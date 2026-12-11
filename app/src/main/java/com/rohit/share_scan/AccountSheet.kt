@@ -40,9 +40,11 @@ import java.net.URL
  * The menu's Account sheet. Without a Firebase config it only explains that login is not set up; signed out it
  * offers Google, GitHub and email + password; signed in it shows the profile and the account's actions.
  * Requests run one at a time through [AccountManager], with the progress bar up and the buttons off meanwhile.
+ * Signed out, a link under the login opens the privacy policy ([onPrivacy]).
  */
 class AccountSheet(
     private val activity: AppCompatActivity,
+    private val onPrivacy: () -> Unit,
     private val onBack: () -> Unit,
 ) {
     private val ui = SheetAccountBinding.inflate(activity.layoutInflater)
@@ -95,6 +97,7 @@ class AccountSheet(
             }
             request(text(R.string.account_created)) { AccountManager.createAccount(activity, email, password) }
         }
+        ui.accountPrivacy.setOnClickListener { onPrivacy() }
         ui.accountForgot.setOnClickListener {
             val (email, _) = emailForm(needPassword = false) ?: return@setOnClickListener
             request(text(R.string.account_reset_sent, email)) { AccountManager.sendPasswordReset(activity, email) }

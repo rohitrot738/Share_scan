@@ -16,7 +16,7 @@
     <string name="menu_share">App शेयर करें</string>
     <string name="menu_share_body">दोस्तों को download link भेजें</string>
     <string name="menu_about">App के बारे में</string>
-    <string name="menu_about_body">Version, data source और disclaimer</string>
+    <string name="menu_about_body">Version, data source, disclaimer, गोपनीयता नीति और शर्तें</string>
 
     <!-- Manual update check -->
     <string name="update_checking">Update check हो रहा है…</string>
@@ -121,6 +121,8 @@
     <string name="about_data_body">Stock lists: NSE (main board और SME) और BSE bhavcopy • Shares: NSE • Daily prices: Yahoo Finance। Data कुछ देर पुराना हो सकता है।</string>
     <string name="about_disclaimer_title">Disclaimer</string>
     <string name="about_releases">GitHub पर सभी versions</string>
+    <string name="about_privacy">🔒 गोपनीयता नीति</string>
+    <string name="about_terms">📜 नियम और शर्तें</string>
     <string name="about_updates_title">क्या नया है</string>
     <!-- One update's heading: "v1.2.120 · 20 Oct 2026". -->
     <string name="about_update_head">v%1$s · %2$s</string>

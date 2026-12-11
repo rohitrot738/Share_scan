@@ -1403,7 +1403,7 @@ class MainActivity : AppCompatActivity() {
     private fun onMenuPick(entry: MenuSheet.Entry) {
         when (entry) {
             MenuSheet.Entry.GUIDE -> showMenuSheet { GuideSheet(this, ::openMenu).show() }
-            MenuSheet.Entry.ACCOUNT -> showMenuSheet { AccountSheet(this, ::openMenu).show() }
+            MenuSheet.Entry.ACCOUNT -> openAccount()
             MenuSheet.Entry.USAGE -> showMenuSheet { UsageSheet(this, ::openMenu).show() }
             MenuSheet.Entry.NOTIFICATIONS -> showMenuSheet { NotificationSheet(this, ::openInboxEntry, ::openMenu).show() }
             MenuSheet.Entry.SCAN -> showMenuSheet {
@@ -1438,9 +1438,23 @@ class MainActivity : AppCompatActivity() {
             }
             MenuSheet.Entry.HELP -> showMenuSheet { HelpSheet(this, ::openMenu).show() }
             MenuSheet.Entry.SHARE -> shareApp()
-            MenuSheet.Entry.ABOUT -> showMenuSheet {
-                AboutSheet(this, updates.installedName, updates.installedCode, ::shareApp, ::openReleases, ::openMenu).show()
-            }
+            MenuSheet.Entry.ABOUT -> openAbout()
+        }
+    }
+
+    private fun openAccount() {
+        showMenuSheet {
+            AccountSheet(this, { showMenuSheet { GuideSheet(this, ::openAccount, GuideSheet.PRIVACY).show() } }, ::openMenu).show()
+        }
+    }
+
+    private fun openAbout() {
+        showMenuSheet {
+            AboutSheet(
+                this, updates.installedName, updates.installedCode, ::shareApp, ::openReleases,
+                { page -> showMenuSheet { GuideSheet(this, ::openAbout, page).show() } },
+                ::openMenu,
+            ).show()
         }
     }
 

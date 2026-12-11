@@ -699,13 +699,14 @@ class HelpSheet(private val activity: AppCompatActivity, private val onBack: () 
     }
 }
 
-/** Version, data sources, disclaimer and links. */
+/** Version, data sources, disclaimer and links, the privacy policy and the terms among them ([onPage] opens one). */
 class AboutSheet(
     private val activity: AppCompatActivity,
     private val version: String,
     private val build: Long,
     private val onShare: () -> Unit,
     private val onReleases: () -> Unit,
+    private val onPage: (String) -> Unit,
     private val onBack: () -> Unit,
 ) {
     fun show(): BottomSheetDialog {
@@ -713,6 +714,8 @@ class AboutSheet(
         ui.aboutVersion.text = activity.getString(R.string.about_version, version, build.toInt())
         ui.aboutShare.setOnClickListener { onShare() }
         ui.aboutReleases.setOnClickListener { onReleases() }
+        ui.aboutPrivacy.setOnClickListener { onPage(GuideSheet.PRIVACY) }
+        ui.aboutTerms.setOnClickListener { onPage(GuideSheet.TERMS) }
         bindUpdates(ui)
         return activity.showSheet(ui.root, ui.sheetTopBar, onBack)
     }

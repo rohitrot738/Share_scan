@@ -14,7 +14,7 @@
     <string name="menu_share">Share the app</string>
     <string name="menu_share_body">Send friends the download link</string>
     <string name="menu_about">About the app</string>
-    <string name="menu_about_body">Version, data sources and disclaimer</string>
+    <string name="menu_about_body">Version, data sources, disclaimer, privacy policy and terms</string>
     <string name="update_checking">Checking for updates…</string>
     <string name="update_found">A new version is out — update from the banner above</string>
     <string name="update_latest">You\'re on the latest version (%1$s)</string>
@@ -105,6 +105,8 @@
     <string name="about_data_body">Stock lists: NSE (main board and SME) and BSE bhavcopy • Shares: NSE • Daily prices: Yahoo Finance. Data may be a little delayed.</string>
     <string name="about_disclaimer_title">Disclaimer</string>
     <string name="about_releases">All versions on GitHub</string>
+    <string name="about_privacy">🔒 Privacy policy</string>
+    <string name="about_terms">📜 Terms of use</string>
     <string name="about_updates_title">What\'s new</string>
     <string name="about_update_head">v%1$s · %2$s</string>
     <string name="about_update_head_installed">v%1$s · %2$s • your version</string>

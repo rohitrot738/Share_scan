@@ -161,6 +161,32 @@
                 app:cornerRadius="16dp"
                 app:icon="@drawable/ic_open_in_new"
                 app:iconGravity="textStart" />
+
+            <!-- The privacy policy and the terms (assets/legal), opened in GuideSheet. -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/aboutPrivacy"
+                    style="@style/Widget.ShareScan.TextButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/about_privacy"
+                    android:textAllCaps="false" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/aboutTerms"
+                    style="@style/Widget.ShareScan.TextButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/about_terms"
+                    android:textAllCaps="false" />
+            </LinearLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </LinearLayout>

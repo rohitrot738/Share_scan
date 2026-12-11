@@ -218,6 +218,17 @@
                             android:textAllCaps="false" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
+
+                <!-- What a login keeps, and where: the privacy policy (assets/legal/privacy.html). -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/accountPrivacy"
+                    style="@style/Widget.ShareScan.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/account_privacy"
+                    android:textAllCaps="false" />
             </LinearLayout>
 
             <!-- Signed in: profile, details and account actions. -->

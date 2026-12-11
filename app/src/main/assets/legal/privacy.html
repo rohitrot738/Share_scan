@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- The privacy policy shown in the app (Menu → App के बारे में → गोपनीयता नीति, GuideSheet). It says only what the
+     app's code does; LegalAssetTest checks that every site the code reaches is named here. The app is always dark. -->
+<html lang="hi" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Share Scan की गोपनीयता नीति</title>
+<style>
+/* The app's own Devanagari fonts (res/font), so the page reads the same without internet. */
+@font-face { font-family: "LegalDisplay"; src: url("file:///android_res/font/mukta_bold.ttf"); font-weight: 600 800; }
+@font-face { font-family: "LegalBody"; src: url("file:///android_res/font/hind_regular.ttf"); font-weight: 400 500; }
+@font-face { font-family: "LegalBody"; src: url("file:///android_res/font/hind_bold.ttf"); font-weight: 600 800; }
+:root {
+  --bg: #0e0b21; --surface: #17132e; --ink: #ece9fb; --muted: #a7a2c8; --line: #2c2752;
+  --accent: #a98bff; --accent-soft: #262050; color-scheme: dark;
+  --display: "LegalDisplay", "Noto Sans Devanagari", sans-serif;
+  --body: "LegalBody", "Noto Sans Devanagari", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16.5px; line-height: 1.75; }
+main { max-width: 720px; margin: 0 auto; padding: 8px 16px 48px; }
+a { color: var(--accent); text-underline-offset: 3px; }
+h1, h2 { font-family: var(--display); line-height: 1.25; margin: 0; }
+h1 { font-size: 1.9rem; font-weight: 700; }
+h2 { font-size: 1.25rem; font-weight: 700; margin-top: 1.8em; }
+p { margin: .7em 0; }
+ul { padding-left: 1.3em; margin: .6em 0; }
+li { margin: .35em 0; }
+.date { color: var(--muted); font-size: .95rem; margin-top: 4px; }
+.short { background: var(--accent-soft); border: 1px solid var(--line); border-radius: 14px; padding: 4px 16px; margin-top: 18px; }
+.muted { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>गोपनीयता नीति</h1>
+  <p class="date">लागू: 11 दिसंबर 2026</p>
+
+  <p>यह नीति बताती है कि Share Scan app आपकी कौन-सी जानकारी कहाँ रखता है, कहाँ भेजता है और क्यों। Share Scan एक अकेले developer का बनाया app है (GitHub पर <b>rohitrot738</b>), जो GitHub से मुफ़्त मिलता है। इस पेज में "हम" का मतलब app बनाने वाला है।</p>
+
+  <div class="short">
+    <p><b>छोटे में:</b></p>
+    <ul>
+      <li>App में कोई विज्ञापन, analytics या tracking नहीं है। आपकी जानकारी बेची नहीं जाती।</li>
+      <li>Login न करें तो app आपकी कोई निजी जानकारी नहीं भेजता। बस दिन में एक बार एक random नंबर और app का version भेजता है, ताकि पता चले कि कितने फ़ोन पर app चल रहा है।</li>
+      <li>Login करें तो आपका email, नाम और watchlist Google के Firebase पर रहते हैं, ताकि दूसरे फ़ोन पर भी वही watchlist मिले।</li>
+      <li>Angel One की keys सिर्फ़ आपके फ़ोन पर, ताले में (encrypted) रहती हैं, और सिर्फ़ Angel One को जाती हैं। हमारे पास कभी नहीं आतीं।</li>
+    </ul>
+  </div>
+
+  <h2>1. आपके फ़ोन पर क्या रहता है</h2>
+  <p>App ये चीज़ें सिर्फ़ आपके फ़ोन में रखता है: watchlist, settings, पेपर ट्रेडिंग के नकली सौदे, trade log, सूचनाएँ, app में आई कोई गड़बड़ी (crash) का हाल, और बाज़ार के data की copy। ये हमें नहीं भेजी जातीं।</p>
+  <p>अगर आपके फ़ोन में Google का backup चालू है, तो Android अपने-आप app की settings और watchlist आपके Google खाते में backup कर सकता है। Angel One की keys इस backup में भी शामिल नहीं होतीं।</p>
+
+  <h2>2. Login करने पर (Google Firebase)</h2>
+  <p>Login ज़रूरी नहीं है। Menu → अकाउंट से Google, GitHub या email + password से login कर सकते हैं। यह Google के <b>Firebase</b> से चलता है। Login करने पर Firebase ये चीज़ें रखता है:</p>
+  <ul>
+    <li>आपका email, नाम और photo (Google या GitHub से आए हों तो)।</li>
+    <li>आपने किस तरीक़े से login किया, खाता कब बना और आख़िरी बार login कब हुआ।</li>
+    <li>आपके खाते का एक पहचान-नंबर (UID)।</li>
+    <li>आपकी watchlist (शेयरों के नाम) और उसे आख़िरी बार कब बदला गया।</li>
+  </ul>
+  <p>Watchlist सिर्फ़ इसलिए रखी जाती है कि वह आपके हर फ़ोन पर एक जैसी रहे। Database के नियमों से कोई दूसरा user आपकी watchlist नहीं पढ़ सकता। App बनाने वाला Firebase project का मालिक है, इसलिए Firebase के control panel में login की सूची और watchlist तकनीकी रूप से देख सकता है। हम इन्हें app चलाने के अलावा किसी काम में नहीं लेते और किसी को नहीं देते।</p>
+  <p>Firebase पर Google की अपनी नीति भी लागू होती है, और आपका data Google के servers पर रहता है, जो भारत से बाहर भी हो सकते हैं।</p>
+
+  <h2>3. App के इस्तेमाल की गिनती</h2>
+  <p>दिन में एक बार हर फ़ोन Firebase पर तीन चीज़ें लिखता है: फ़ोन पर बना एक random नंबर, app का version और समय। यह नंबर आपके नाम, खाते, फ़ोन नंबर या फ़ोन की किसी पहचान से जुड़ा नहीं है। इसे सिर्फ़ app बनाने वाला देख सकता है, यह जानने के लिए कि कितने फ़ोन पर app चल रहा है। App हटाकर फिर से डालने पर नया random नंबर बनता है।</p>
+
+  <h2>4. Angel One (broker) की keys</h2>
+  <p>Menu → Angel One live data में आप अपनी API key, client ID, PIN और TOTP key डालते हैं। ये चारों सिर्फ़ आपके फ़ोन पर रहती हैं। इन पर ऐसा ताला (AES encryption) लगता है जिसकी चाबी Android के Keystore से बाहर नहीं निकलती। ये फ़ोन के backup और नए फ़ोन में transfer, दोनों से बाहर रहती हैं।</p>
+  <p>Login के समय सिर्फ़ API key, client ID, PIN और उस पल का 6 अंकों वाला code Angel One के server (angelone.in) पर जाते हैं। TOTP key खुद कभी फ़ोन से बाहर नहीं जाती। ये चीज़ें न हमारे पास आती हैं, न GitHub पर, न Firebase पर। App Angel One से सिर्फ़ भाव लेता है, कोई असली order नहीं लगाता।</p>
+
+  <h2>5. App किन जगहों से data लेता है</h2>
+  <p>भाव, ख़बरें और फ़ाइलें लेने के लिए app आपके फ़ोन से सीधे इन sites से बात करता है:</p>
+  <ul>
+    <li><b>Yahoo Finance</b> (yahoo.com): भाव और candles।</li>
+    <li><b>NSE</b> (nseindia.com) और <b>BSE</b> (bseindia.com): बाज़ार की फ़ाइलें, सूचनाएँ और सौदे।</li>
+    <li><b>Google</b> (google.com): शेयर की ख़बरें, और Google Finance का पेज।</li>
+    <li><b>GitHub</b> (github.com, githubusercontent.com): app के नए version, और हर शाम बनने वाली data फ़ाइलें।</li>
+    <li><b>Groww</b> (groww.in): किसी शेयर का Groww वाला पेज ढूँढने के लिए।</li>
+    <li><b>Angel One</b> (angelone.in): सिर्फ़ अगर आपने अपनी keys डाली हैं।</li>
+    <li><b>TradingView</b> (tradingview.com), <b>Screener</b> (screener.in) और <b>Chartink</b> (chartink.com): ये सिर्फ़ तब browser में खुलते हैं जब आप chart या company का link दबाते हैं।</li>
+  </ul>
+  <p>किसी भी website की तरह, ये sites आपके फ़ोन का internet पता (IP address) और जिस शेयर का data माँगा गया, वह देख सकती हैं। App इन्हें आपकी कोई निजी जानकारी नहीं भेजता। इन sites पर उनकी अपनी नीतियाँ लागू होती हैं।</p>
+
+  <h2>6. सूचनाएँ और update</h2>
+  <p>Stop-loss, target और बाक़ी सूचनाएँ आपके फ़ोन पर ही बनती हैं। इनके लिए कोई push server नहीं है। App GitHub पर नया version देखता है और आपकी हाँ के बाद ही उसे download करके install करता है।</p>
+
+  <h2>7. अपना data हटाना</h2>
+  <ul>
+    <li><b>Logout</b> (Menu → अकाउंट): फ़ोन cloud से जुड़ना बंद कर देता है। Cloud वाली watchlist बनी रहती है।</li>
+    <li><b>अकाउंट हटाना</b> (Menu → अकाउंट → अकाउंट डिलीट करें): आपका login और cloud में रखी watchlist, दोनों हमेशा के लिए हट जाते हैं। फ़ोन पर रखी चीज़ें बनी रहती हैं।</li>
+    <li><b>Angel One की keys</b>: Menu → Angel One live data → हटाएँ से।</li>
+    <li><b>फ़ोन से सब कुछ</b>: फ़ोन की Settings → Apps → Share Scan → Storage → Clear data, या app uninstall करें।</li>
+  </ul>
+  <p>इस्तेमाल की गिनती वाला random नंबर किसी व्यक्ति से जुड़ा नहीं है, इसलिए उसे किसी एक व्यक्ति के नाम से ढूँढकर हटाया नहीं जा सकता।</p>
+
+  <h2>8. आपके अधिकार</h2>
+  <p>भारत के Digital Personal Data Protection Act, 2023 के तहत आप पूछ सकते हैं कि आपकी कौन-सी जानकारी रखी है, उसे ठीक करवा सकते हैं, हटवा सकते हैं, और शिकायत कर सकते हैं। नाम app में ख़ुद बदला जा सकता है, और खाता ख़ुद हटाया जा सकता है। बाक़ी किसी बात के लिए नीचे दिए तरीक़े से संपर्क करें।</p>
+
+  <h2>9. सुरक्षा</h2>
+  <p>App का हर data internet पर सुरक्षित रास्ते (HTTPS) से जाता है, और Angel One की keys पर ताला लगता है। फिर भी कोई तरीक़ा सौ प्रतिशत सुरक्षित नहीं होता, इसलिए अपना फ़ोन screen lock से सुरक्षित रखें।</p>
+
+  <h2>10. उम्र</h2>
+  <p>App शेयर बाज़ार के लिए है और 18 साल से ज़्यादा उम्र वालों के लिए बना है। हम जान-बूझकर बच्चों की जानकारी नहीं रखते।</p>
+
+  <h2>11. बदलाव</h2>
+  <p>इस नीति में बदलाव होने पर ऊपर की तारीख़ बदलेगी, और App के बारे में → "क्या नया है" में लिखा आएगा।</p>
+
+  <h2>12. संपर्क</h2>
+  <p>सवाल या शिकायत के लिए app के GitHub पेज पर issue खोलें: <a href="https://github.com/rohitrot738/Share_scan/issues">github.com/rohitrot738/Share_scan/issues</a>। वहाँ लिखी बात सबको दिखती है, इसलिए उसमें अपना email, फ़ोन नंबर या कोई key मत लिखिए।</p>
+
+  <p class="muted">App इस्तेमाल करने की शर्तें: <a href="terms.html">नियम और शर्तें</a></p>
+</main>
+</body>
+</html>

@@ -229,8 +229,11 @@ object AccountManager {
         user.updatePassword(new).await()
     }
 
+    /** The account and its cloud watchlist; the watchlist first, since only the account itself may delete it. */
     suspend fun deleteAccount(context: Context) {
-        requireUser(context).delete().await()
+        val user = requireUser(context)
+        CloudWatchlist.forget(context)
+        user.delete().await()
         clearCredentials(context)
     }
 
