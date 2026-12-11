@@ -98,10 +98,21 @@ adb install -r app.apk | tail -1 >> "$LOG"
 adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS
 adb logcat -c
 
+# What GitHub's API tells this machine (the emulator goes out through it): a used-up rate limit finds no release.
+api() { echo "  api ($1): $(curl -s -o /dev/null -D - https://api.github.com/repos/rohitrot738/Share_scan/releases/latest | grep -iE '^HTTP|x-ratelimit-remaining|x-ratelimit-reset' | tr -d '\r' | tr '\n' ' ')" >> "$LOG"; }
+
 echo "== 1. Update required (network on)" >> "$LOG"
+api "before launch"
 adb shell am start -W -n "$PKG/.MainActivity" > /dev/null; sleep 25
 close_warning
-wait_for updateAction && sleep 2
+if ! wait_for updateAction; then
+  # The launch check found nothing: the menu's check finds the same release and brings the update screen up.
+  api "after the launch check"
+  adb logcat -d --pid="$(adb shell pidof $PKG)" | tail -150 > "$OUT/app-log.txt"
+  entry "Update देखें"; sleep 15
+  wait_for updateAction
+fi
+sleep 2
 shot update
 tap id menuButton; sleep 2
 center text "शुरुआती गाइड" > /dev/null && echo "FINDING: the menu opened under the update screen" | tee -a "$LOG"
