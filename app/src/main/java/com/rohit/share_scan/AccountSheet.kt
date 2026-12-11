@@ -300,16 +300,24 @@ class AccountSheet(
         )
     }
 
+    /**
+     * Says plainly, before anything happens, that the cloud data goes for good and does not come back with a later
+     * login of the same account, and offers signing out for someone who only wants to leave.
+     */
     private fun confirmDelete() {
         showDialog(
             MaterialAlertDialogBuilder(activity)
                 .setTitle(R.string.account_delete_title)
                 .setMessage(R.string.account_delete_message)
                 .setNegativeButton(R.string.account_cancel, null)
+                .setNeutralButton(R.string.account_delete_sign_out) { _, _ ->
+                    request(text(R.string.account_signed_out_toast)) { AccountManager.signOut(activity) }
+                }
                 .setPositiveButton(R.string.account_delete_yes) { _, _ ->
                     request(text(R.string.account_deleted)) { AccountManager.deleteAccount(activity) }
                 },
         )
+        childDialog?.getButton(AlertDialog.BUTTON_POSITIVE)?.setTextColor(ContextCompat.getColor(activity, R.color.bear))
     }
 
     /** Firebase wants a fresh login before deleting the account; signing out lets the user log straight back in. */

@@ -66,9 +66,10 @@
     <string name="account_linked">%1$s जुड़ गया — अब इससे भी लॉगिन कर सकते हैं</string>
     <string name="account_sign_out">लॉग आउट</string>
     <string name="account_delete">अकाउंट डिलीट करें</string>
-    <string name="account_delete_title">अकाउंट डिलीट करें?</string>
-    <string name="account_delete_message">आपका Share Scan अकाउंट और cloud में रखी watchlist हमेशा के लिए हट जाएँगे। इस फ़ोन की watchlist और settings बनी रहेंगी।</string>
-    <string name="account_delete_yes">हाँ, डिलीट करें</string>
+    <string name="account_delete_title">⚠ अकाउंट हमेशा के लिए डिलीट करें?</string>
+    <string name="account_delete_message">डिलीट करते ही cloud में रखा आपका सारा data हमेशा के लिए ख़त्म हो जाएगा: आपका Share Scan अकाउंट (नाम, email, login) और cloud वाली watchlist। इसे कोई वापस नहीं ला सकता।\n\nइसी Google, GitHub या email से दोबारा login करने पर भी पुराना कुछ नहीं मिलेगा; बिल्कुल नया, खाली अकाउंट बनेगा।\n\nइस फ़ोन की watchlist, settings, पेपर ट्रेड और trade log इसी फ़ोन पर बने रहेंगे।\n\nसिर्फ़ बाहर निकलना है तो डिलीट नहीं, लॉग आउट करें: तब cloud की watchlist बची रहती है।</string>
+    <string name="account_delete_yes">हाँ, हमेशा के लिए डिलीट करें</string>
+    <string name="account_delete_sign_out">सिर्फ़ लॉग आउट</string>
     <string name="account_deleted">अकाउंट डिलीट हो गया</string>
     <string name="account_save">सेव करें</string>
     <string name="account_cancel">रहने दें</string>

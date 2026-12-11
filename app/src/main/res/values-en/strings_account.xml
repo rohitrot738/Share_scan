@@ -57,9 +57,10 @@
     <string name="account_linked">%1$s linked — you can sign in with it too now</string>
     <string name="account_sign_out">Sign out</string>
     <string name="account_delete">Delete account</string>
-    <string name="account_delete_title">Delete account?</string>
-    <string name="account_delete_message">Your Share Scan account and the watchlist kept in the cloud will be removed for good. The watchlist and settings on this phone stay.</string>
-    <string name="account_delete_yes">Yes, delete</string>
+    <string name="account_delete_title">⚠ Delete your account for good?</string>
+    <string name="account_delete_message">Deleting erases all your data in the cloud for good: your Share Scan account (name, email, login) and the cloud watchlist. No one can bring it back.\n\nSigning in again with the same Google, GitHub or email brings back nothing old; it makes a new, empty account.\n\nThe watchlist, settings, paper trades and trade log on this phone stay on this phone.\n\nIf you only want to leave, sign out instead of deleting: the cloud watchlist is kept.</string>
+    <string name="account_delete_yes">Yes, delete for good</string>
+    <string name="account_delete_sign_out">Just sign out</string>
     <string name="account_deleted">Account deleted</string>
     <string name="account_save">Save</string>
     <string name="account_cancel">Cancel</string>

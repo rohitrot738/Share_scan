@@ -57,9 +57,10 @@
     <string name="account_linked">%1$s जुड़ गया — अब इससे भी लॉगिन कर सकते हैं</string>
     <string name="account_sign_out">लॉग आउट</string>
     <string name="account_delete">खाता हटाएँ</string>
-    <string name="account_delete_title">खाता हटाएँ?</string>
-    <string name="account_delete_message">आपका Share Scan खाता और क्लाउड में रखी वॉचलिस्ट हमेशा के लिए हट जाएँगे। इस फ़ोन की वॉचलिस्ट और सेटिंग्स बनी रहेंगी।</string>
-    <string name="account_delete_yes">हाँ, हटाएँ</string>
+    <string name="account_delete_title">⚠ खाता हमेशा के लिए हटाएँ?</string>
+    <string name="account_delete_message">हटाते ही क्लाउड में रखा आपका सारा डेटा हमेशा के लिए ख़त्म हो जाएगा: आपका Share Scan खाता (नाम, ईमेल, लॉगिन) और क्लाउड वाली वॉचलिस्ट। इसे कोई वापस नहीं ला सकता।\n\nइसी Google, GitHub या ईमेल से दोबारा लॉगिन करने पर भी पुराना कुछ नहीं मिलेगा; बिल्कुल नया, खाली खाता बनेगा।\n\nइस फ़ोन की वॉचलिस्ट, सेटिंग्स, पेपर ट्रेड और ट्रेड लॉग इसी फ़ोन पर बने रहेंगे।\n\nसिर्फ़ बाहर निकलना है तो खाता न हटाएँ, लॉग आउट करें: तब क्लाउड की वॉचलिस्ट बची रहती है।</string>
+    <string name="account_delete_yes">हाँ, हमेशा के लिए हटाएँ</string>
+    <string name="account_delete_sign_out">सिर्फ़ लॉग आउट</string>
     <string name="account_deleted">खाता हट गया</string>
     <string name="account_save">सहेजें</string>
     <string name="account_cancel">रहने दें</string>
