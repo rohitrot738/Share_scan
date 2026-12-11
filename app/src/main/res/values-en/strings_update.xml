@@ -11,6 +11,5 @@
     <string name="update_action_download">Update</string>
     <string name="update_action_install">Install</string>
     <string name="update_action_retry">Try again</string>
-    <string name="update_action_github">Get it from GitHub</string>
     <string name="update_install_failed">Couldn\'t open the installer</string>
 </resources>

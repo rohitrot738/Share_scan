@@ -12,6 +12,5 @@
     <string name="update_action_download">Update करें</string>
     <string name="update_action_install">Install करें</string>
     <string name="update_action_retry">फिर से कोशिश करें</string>
-    <string name="update_action_github">GitHub से लें</string>
     <string name="update_install_failed">Installer नहीं खुल पाया</string>
 </resources>

@@ -242,7 +242,6 @@ class MainActivity : AppCompatActivity() {
             styleScanPanel()
         }
         ui.updateAction.setOnClickListener { updates.proceed() }
-        ui.updateGithub.setOnClickListener { openReleases() }
         // After the list's own Back handlers (setUpListTools), so it comes first while the update screen is up.
         onBackPressedDispatcher.addCallback(this, leaveOnBack)
         ui.menuButton.setOnClickListener { openMenu() }
