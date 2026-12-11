@@ -25,8 +25,8 @@ Starting a Gradle Daemon (subsequent builds will be faster)
 
 > Task :app:packageReleaseResources
 > Task :app:generateReleaseBuildConfig
-> Task :app:checkReleaseAarMetadata
 > Task :app:mapReleaseSourceSetPaths
+> Task :app:checkReleaseAarMetadata
 > Task :app:createReleaseCompatibleScreenManifests
 > Task :app:extractDeepLinksRelease
 > Task :app:parseReleaseLocalResources
@@ -34,7 +34,6 @@ Starting a Gradle Daemon (subsequent builds will be faster)
 > Task :app:dataBindingGenBaseClassesRelease
 > Task :app:processReleaseManifest
 > Task :app:buildKotlinToolingMetadata
-> Task :app:processReleaseManifestForPackage
 > Task :app:javaPreCompileRelease
 > Task :app:extractProguardFiles
 > Task :app:mergeReleaseJniLibFolders
@@ -42,28 +41,23 @@ Starting a Gradle Daemon (subsequent builds will be faster)
 > Task :app:stripReleaseDebugSymbols NO-SOURCE
 > Task :app:extractReleaseNativeSymbolTables NO-SOURCE
 > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
-> Task :app:processReleaseResources
+> Task :app:processReleaseManifestForPackage
 > Task :app:checkReleaseDuplicateClasses
-> Task :app:mergeReleaseStartupProfile
 > Task :app:mergeReleaseArtProfile
+> Task :app:mergeReleaseStartupProfile
 > Task :app:mergeReleaseShaders
 > Task :app:compileReleaseShaders NO-SOURCE
 > Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:processReleaseResources
 > Task :app:mergeReleaseAssets
 > Task :app:extractReleaseVersionControlInfo
 > Task :app:processApplicationManifestReleaseForBundle
 > Task :app:collectReleaseDependencies
 > Task :app:sdkReleaseDependencyData
 > Task :app:writeReleaseAppMetadata
-
-> Task :app:compileReleaseKotlin
-e: The daemon has terminated unexpectedly on startup attempt #1 with error code: 0. The daemon process output:
-    1. Kotlin compile daemon is ready
-
-> Task :app:writeReleaseSigningConfigVersions
 > Task :app:compressReleaseAssets
+> Task :app:writeReleaseSigningConfigVersions
 > Task :app:bundleReleaseResources
-
 > Task :app:compileReleaseKotlin
 w: file:///home/runner/work/Share_scan/Share_scan/app/src/main/java/com/rohit/share_scan/FootprintCanvasView.kt:31:51 'field scaledDensity: Float' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/Share_scan/Share_scan/app/src/main/java/com/rohit/share_scan/SwipeRevealLayout.kt:68:24 'static fun postInvalidateOnAnimation(p0: View): Unit' is deprecated. Deprecated in Java.
@@ -88,5 +82,5 @@ w: file:///home/runner/work/Share_scan/Share_scan/app/src/main/java/com/rohit/sh
 > Task :app:createReleaseApkListingFileRedirect
 > Task :app:assembleRelease
 
-BUILD SUCCESSFUL in 4m 28s
+BUILD SUCCESSFUL in 4m 15s
 51 actionable tasks: 51 executed
