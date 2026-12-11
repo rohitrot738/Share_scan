@@ -28,9 +28,6 @@ object Prefs {
     /** [ScanSectors.key] of the scan [LAST_RANKS] came from; ranks of other stocks are not compared. */
     const val LAST_RANKS_SCOPE = "last_ranks_scope"
 
-    /** Version code of a release the user chose "बाद में" for; its banner stays hidden. */
-    const val UPDATE_DISMISSED = "update_dismissed"
-
     /** [ThemeChoice.key] of the picked theme. */
     const val THEME = "theme"
 
@@ -123,8 +120,7 @@ object Prefs {
      */
     const val SCAN_SECTORS = "scan_sectors_"
 
-    /** Booleans from the Settings sheet; the first three are on by default, the SME and BSE scans off. */
-    const val CHECK_UPDATES = "check_updates"
+    /** Booleans from the Settings sheet; the first two are on by default, the SME and BSE scans off. */
     const val KEEP_SCREEN_ON = "keep_screen_on"
     const val INCLUDE_NSE = "include_nse"
     const val INCLUDE_SME = "include_sme"

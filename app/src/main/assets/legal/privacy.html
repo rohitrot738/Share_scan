@@ -43,8 +43,8 @@ li { margin: .35em 0; }
     <p><b>छोटे में:</b></p>
     <ul>
       <li>App में कोई विज्ञापन, analytics या tracking नहीं है। आपकी जानकारी बेची नहीं जाती।</li>
-      <li>Login न करें तो app आपकी कोई निजी जानकारी नहीं भेजता। बस दिन में एक बार एक random नंबर और app का version भेजता है, ताकि पता चले कि कितने फ़ोन पर app चल रहा है।</li>
-      <li>Login करें तो आपका email, नाम और watchlist Google के Firebase पर रहते हैं, ताकि दूसरे फ़ोन पर भी वही watchlist मिले।</li>
+      <li>App चलाने के लिए login ज़रूरी है। आपका email, नाम और watchlist Google के Firebase पर रहते हैं, ताकि दूसरे फ़ोन पर भी वही watchlist मिले।</li>
+      <li>इसके अलावा दिन में एक बार एक random नंबर और app का version जाता है, ताकि पता चले कि कितने फ़ोन पर app चल रहा है।</li>
       <li>Angel One की keys सिर्फ़ आपके फ़ोन पर, ताले में (encrypted) रहती हैं, और सिर्फ़ Angel One को जाती हैं। हमारे पास कभी नहीं आतीं।</li>
     </ul>
   </div>
@@ -53,8 +53,8 @@ li { margin: .35em 0; }
   <p>App ये चीज़ें सिर्फ़ आपके फ़ोन में रखता है: watchlist, settings, पेपर ट्रेडिंग के नकली सौदे, trade log, सूचनाएँ, app में आई कोई गड़बड़ी (crash) का हाल, और बाज़ार के data की copy। ये हमें नहीं भेजी जातीं।</p>
   <p>अगर आपके फ़ोन में Google का backup चालू है, तो Android अपने-आप app की settings और watchlist आपके Google खाते में backup कर सकता है। Angel One की keys इस backup में भी शामिल नहीं होतीं।</p>
 
-  <h2>2. Login करने पर (Google Firebase)</h2>
-  <p>Login ज़रूरी नहीं है। Menu → अकाउंट से Google, GitHub या email + password से login कर सकते हैं। यह Google के <b>Firebase</b> से चलता है। Login करने पर Firebase ये चीज़ें रखता है:</p>
+  <h2>2. Login (Google Firebase)</h2>
+  <p>App चलाने के लिए login ज़रूरी है: पहली बार खोलने पर, और logout या अकाउंट डिलीट के बाद, app पहले login माँगता है। Google, GitHub या email + password से login कर सकते हैं। यह Google के <b>Firebase</b> से चलता है। Login करने पर Firebase ये चीज़ें रखता है:</p>
   <ul>
     <li>आपका email, नाम और photo (Google या GitHub से आए हों तो)।</li>
     <li>आपने किस तरीक़े से login किया, खाता कब बना और आख़िरी बार login कब हुआ।</li>
@@ -85,12 +85,12 @@ li { margin: .35em 0; }
   <p>किसी भी website की तरह, ये sites आपके फ़ोन का internet पता (IP address) और जिस शेयर का data माँगा गया, वह देख सकती हैं। App इन्हें आपकी कोई निजी जानकारी नहीं भेजता। इन sites पर उनकी अपनी नीतियाँ लागू होती हैं।</p>
 
   <h2>6. सूचनाएँ और update</h2>
-  <p>Stop-loss, target और बाक़ी सूचनाएँ आपके फ़ोन पर ही बनती हैं। इनके लिए कोई push server नहीं है। App GitHub पर नया version देखता है और आपकी हाँ के बाद ही उसे download करके install करता है।</p>
+  <p>Stop-loss, target और बाक़ी सूचनाएँ आपके फ़ोन पर ही बनती हैं। इनके लिए कोई push server नहीं है। App हर बार खुलने पर (और खुला रहे तो आधे घंटे बाद फिर) GitHub पर नया version देखता है। नया version आने पर उसे install करना ज़रूरी है; तब तक app आगे नहीं चलता। Download आपके बटन दबाने पर ही शुरू होता है, और install से पहले Android भी आपसे पूछता है। Internet न हो और app GitHub तक न पहुँच पाए, तो app बिना update के चलता रहता है।</p>
 
   <h2>7. अपना data हटाना</h2>
   <ul>
-    <li><b>Logout</b> (Menu → अकाउंट): फ़ोन cloud से जुड़ना बंद कर देता है। Cloud वाली watchlist बनी रहती है।</li>
-    <li><b>अकाउंट हटाना</b> (Menu → अकाउंट → अकाउंट डिलीट करें): आपका login और cloud में रखी watchlist, दोनों हमेशा के लिए हट जाते हैं, और उसी account से दोबारा login करने पर भी वापस नहीं आते। डिलीट से पहले app इसकी चेतावनी देता है। फ़ोन पर रखी चीज़ें बनी रहती हैं।</li>
+    <li><b>Logout</b> (Menu → अकाउंट): फ़ोन cloud से जुड़ना बंद कर देता है। Cloud वाली watchlist बनी रहती है। App फिर से चलाने के लिए दोबारा login करना होगा।</li>
+    <li><b>अकाउंट हटाना</b> (Menu → अकाउंट → अकाउंट डिलीट करें): आपका login और cloud में रखी watchlist, दोनों हमेशा के लिए हट जाते हैं, और उसी account से दोबारा login करने पर भी वापस नहीं आते। डिलीट से पहले app इसकी चेतावनी देता है। फ़ोन पर रखी चीज़ें बनी रहती हैं, पर app फिर से चलाने के लिए नया अकाउंट बनाना होगा।</li>
     <li><b>Angel One की keys</b>: Menu → Angel One live data → हटाएँ से।</li>
     <li><b>फ़ोन से सब कुछ</b>: फ़ोन की Settings → Apps → Share Scan → Storage → Clear data, या app uninstall करें।</li>
   </ul>

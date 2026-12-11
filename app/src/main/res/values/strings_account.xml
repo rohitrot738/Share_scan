@@ -8,6 +8,7 @@
     <!-- Account sheet -->
     <string name="account_title">अकाउंट</string>
     <string name="account_subtitle_signed_out">Google, GitHub या email से लॉगिन करें</string>
+    <string name="account_subtitle_required">Share Scan चलाने के लिए login ज़रूरी है। Google, GitHub या email से login करें; इस फ़ोन की watchlist आपके अकाउंट में चली जाएगी।</string>
     <string name="account_subtitle_signed_in">आपकी profile और लॉगिन</string>
     <string name="account_subtitle_unconfigured">लॉगिन जल्द आ रहा है</string>
     <string name="account_unconfigured_title">लॉगिन अभी सेट नहीं है</string>

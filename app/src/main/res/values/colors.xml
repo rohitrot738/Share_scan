@@ -56,4 +56,7 @@
     <color name="galaxy_surface_high">#1D1347</color>
     <color name="galaxy_surface_highest">#271A58</color>
     <color name="galaxy_primary_inverse">#5B3FD0</color>
+
+    <!-- Behind the required-update card (activity_main updateGate): the app all but hidden under it. -->
+    <color name="gate_scrim">#F2040410</color>
 </resources>

@@ -323,9 +323,6 @@ class SettingsSheet(
     private var confirmDialog: AlertDialog? = null
 
     fun show(): BottomSheetDialog {
-        ui.settingUpdates.isChecked = settings.checkUpdates
-        ui.settingUpdates.setOnCheckedChangeListener { _, on -> settings.checkUpdates = on }
-        ui.settingUpdatesRow.setOnClickListener { ui.settingUpdates.toggle() }
         ui.settingScreen.isChecked = settings.keepScreenOn
         ui.settingScreen.setOnCheckedChangeListener { _, on ->
             settings.keepScreenOn = on

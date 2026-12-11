@@ -1,12 +1,11 @@
 package com.rohit.share_scan
 
 import android.app.Application
-import android.content.Context
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.os.Build
-import androidx.core.content.edit
+import android.os.SystemClock
 import androidx.core.content.pm.PackageInfoCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -27,7 +26,7 @@ import java.net.URL
 
 enum class UpdateStep { AVAILABLE, DOWNLOADING, READY, FAILED }
 
-/** What a check the user asked for found; automatic checks on launch stay silent. */
+/** What a check the user asked for found; the automatic checks stay silent. */
 sealed interface UpdateCheck {
     data object Found : UpdateCheck
     data class UpToDate(val version: String) : UpdateCheck
@@ -36,7 +35,7 @@ sealed interface UpdateCheck {
     data object Disabled : UpdateCheck
 }
 
-/** A newer release the banner offers; [apk] is set once it is downloaded and checked. */
+/** A newer release the update screen asks for; [apk] is set once it is downloaded and checked. */
 data class UpdateOffer(
     val release: ReleaseInfo,
     val installedName: String,
@@ -46,13 +45,13 @@ data class UpdateOffer(
 )
 
 /**
- * Looks for a newer signed release on launch and, when the user asks, downloads its APK through Android's download
- * manager ([UpdateDownload]), which goes on with the app closed, so the system installer can put it over this one. The
- * launch check can be switched off in Settings; the menu checks on demand. Debug builds never check: they carry a
- * different key.
+ * Looks for a newer signed release on launch, and again when the app comes back to the screen [AppGate.RECHECK_MS]
+ * later. A newer release is required: the update screen covers the app until it is installed (MainActivity). Its button
+ * downloads the APK through Android's download manager ([UpdateDownload]), which goes on with the app closed, so the
+ * system installer can put it over this one. The menu checks on demand. Debug builds never check: they carry a
+ * different key. A check that cannot run (offline) finds nothing and blocks nothing.
  */
 class UpdateViewModel(application: Application) : AndroidViewModel(application) {
-    private val prefs = application.getSharedPreferences(Prefs.FILE, Context.MODE_PRIVATE)
     private val folder = File(application.cacheDir, UPDATE_FOLDER)
     /** A notification asked to install once the APK is ready ([installWhenReady]). */
     private var installAsked = false
@@ -62,8 +61,10 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
     private val debuggable = (application.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
     private var downloadJob: Job? = null
     private var checkJob: Job? = null
+    /** When the last check began ([SystemClock.elapsedRealtime]); null before the first. */
+    private var lastCheckAt: Long? = null
 
-    /** The banner's content; null hides it. */
+    /** The update screen's content; null hides it. */
     val offer: StateFlow<UpdateOffer?> = state.asStateFlow()
 
     /** APKs ready for the system installer, sent once right after a download finishes. */
@@ -83,12 +84,17 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
         val installed = packageInfo()
         installedName = installed?.versionName.orEmpty()
         installedCode = installed?.let(PackageInfoCompat::getLongVersionCode) ?: 0L
-        if (!debuggable && AppSettings(application).checkUpdates) {
-            checkJob = viewModelScope.launch { check(manual = false) }
-        }
+        checkIfDue()
     }
 
-    /** The menu's "Update देखें": checks even when launch checks are off or this release was put off. */
+    /** The launch check, and the one when the app comes back to the screen after [AppGate.RECHECK_MS]. */
+    fun checkIfDue() {
+        if (debuggable || state.value != null || checkJob?.isActive == true) return
+        if (!AppGate.checkDue(lastCheckAt, SystemClock.elapsedRealtime())) return
+        checkJob = viewModelScope.launch { check() }
+    }
+
+    /** The menu's "Update देखें": checks at once. */
     fun checkNow() {
         if (debuggable) {
             checks.trySend(UpdateCheck.Disabled)
@@ -97,18 +103,18 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
         val running = checkJob
         checkJob = viewModelScope.launch {
             running?.join()
-            checks.send(if (state.value != null) UpdateCheck.Found else check(manual = true))
+            checks.send(if (state.value != null) UpdateCheck.Found else check())
         }
     }
 
-    private suspend fun check(manual: Boolean): UpdateCheck {
+    private suspend fun check(): UpdateCheck {
+        lastCheckAt = SystemClock.elapsedRealtime()
         // Without our own version every release would look newer.
         if (installedCode <= 0L) return UpdateCheck.Failed
         val latest = withContext(Dispatchers.IO) { runCatching { fetchLatest() }.getOrNull() } ?: return UpdateCheck.Failed
         val release = latest.takeIf { AppUpdate.isNewer(it, installedCode) }
         val apk = withContext(Dispatchers.IO) { keepOnly(release) }
         if (release == null) return UpdateCheck.UpToDate(installedName)
-        if (!manual && prefs.getInt(Prefs.UPDATE_DISMISSED, 0) == release.versionCode) return UpdateCheck.Found
         val offer = UpdateOffer(release = release, installedName = installedName)
         when {
             apk != null -> ready(offer, apk, justDownloaded = false)
@@ -133,13 +139,13 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
         if (current?.step == UpdateStep.READY && apk != null && apk.isFile) installs.trySend(apk) else installAsked = true
     }
 
-    /** The banner's main button: downloads the APK, or hands it to the installer again once downloaded. */
+    /** The update screen's button: downloads the APK, or hands it to the installer again once downloaded. */
     fun proceed() {
         val current = state.value ?: return
         val apk = current.apk
         when {
             current.step == UpdateStep.DOWNLOADING -> Unit
-            // The cache can be cleared while the banner shows; then the APK is fetched again.
+            // The cache can be cleared while the update screen shows; then the APK is fetched again.
             current.step == UpdateStep.READY && apk != null && apk.isFile -> installs.trySend(apk)
             else -> download(current)
         }
@@ -185,7 +191,7 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     /**
-     * The APK is here: the banner offers to install it. The installer opens at once when a notification asked for it, or
+     * The APK is here: the update screen offers to install it. The installer opens at once when a notification asked for it, or
      * when the download [justDownloaded] with the app on the screen; an APK kept from before waits for the button.
      */
     private fun ready(current: UpdateOffer, apk: File, justDownloaded: Boolean) {
@@ -194,16 +200,6 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
             installAsked = false
             installs.trySend(apk)
         }
-    }
-
-    /** "बाद में": hides the banner until a release newer than this one comes out, and drops a download under way. */
-    fun dismiss() {
-        val current = state.value ?: return
-        downloadJob?.cancel()
-        UpdateDownload.cancel(getApplication())
-        Notifier.cancelUpdateReady(getApplication())
-        prefs.edit { putInt(Prefs.UPDATE_DISMISSED, current.release.versionCode) }
-        state.value = null
     }
 
     private fun fetchLatest(): ReleaseInfo? {

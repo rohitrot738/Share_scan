@@ -172,7 +172,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
     </div>
     <h2>5 कदम में शुरुआत</h2>
     <ol class="quick">
-      <li><b>App install करें</b><span>GitHub से ShareScan.apk download करके install करें।</span></li>
+      <li><b>App install करें</b><span>GitHub से ShareScan.apk download करके install करें, फिर Google, GitHub या email से login करें।</span></li>
       <li><b>पहला scan चलाएँ</b><span>ऊपर के scan बोर्ड या हरी pill से SCAN दबाएँ, 2 से 5 मिनट रुकें।</span></li>
       <li><b>List पढ़ें</b><span>सबसे ऊपर सबसे अच्छे score वाले stocks। STRONG वाले पहले देखें।</span></li>
       <li><b>Stock खोलें</b><span>Line दबाएँ: score क्यों, R/S, ख़बरें और trade plan।</span></li>
@@ -184,7 +184,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
     <nav class="toc" id="contents" aria-label="विषय-सूची">
       <h2>विषय-सूची</h2>
       <ol>
-        <li><a href="#install">App install और update</a></li>
+        <li><a href="#install">App install, login और update</a></li>
         <li><a href="#scan">पहला scan</a></li>
         <li><a href="#list">Stocks की list पढ़ना</a></li>
         <li><a href="#score">Score कैसे बनता है</a></li>
@@ -213,7 +213,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
 
     <!-- 1 -->
     <section class="lesson" id="install">
-      <div class="lesson-head"><span class="n">1</span><div><h2>App install और update</h2><p>पहली बार phone में लगाना, और नया version आने पर update।</p></div></div>
+      <div class="lesson-head"><span class="n">1</span><div><h2>App install, login और update</h2><p>पहली बार phone में लगाना, login करना, और नया version आने पर update।</p></div></div>
       <div class="cols">
         <div>
           <h3>Install करना</h3>
@@ -222,11 +222,30 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
             <li>Download पूरा होने पर file खोलें। Android पहली बार पूछेगा "इस source से install करने दें?"। Browser या Files app के लिए <span class="ui">Allow</span> चालू करें, फिर back दबाएँ।</li>
             <li><span class="ui">Install</span> दबाएँ। App का नाम <b>Share Scan</b> है, हरे R वाला icon।</li>
             <li>पहली बार खोलने पर notification की अनुमति माँगी जाए तो <span class="ui">Allow</span> दें, ताकि alerts आ सकें।</li>
+            <li>फिर app login माँगेगा। Login के बिना app आगे नहीं चलता (नीचे देखें)।</li>
           </ol>
           <div class="callout warn"><b>सिर्फ़ इसी link से</b>असली app सिर्फ़ GitHub के इसी पते से मिलता है। WhatsApp, Telegram या किसी दूसरी site पर मिला ShareScan.apk किसी ने बदला हुआ हो सकता है। असली app में <span class="ui">Menu</span> → <span class="ui">App के बारे में</span> में version के नीचे "🔐 असली copy" लिखा आता है (<a href="#genuine">भाग 21</a>)।</div>
-          <h3>Update करना</h3>
-          <p>नया version आने पर app में सबसे ऊपर एक banner दिखता है: <span class="ui">Update करें</span> दबाएँ, download होने के बाद <span class="ui">Install करें</span>। नया version पुराने के ऊपर install होता है, आपकी watchlist, filters और settings वैसे ही रहते हैं। हर release एक ही पक्की key से sign है, इसलिए uninstall करने की ज़रूरत नहीं।</p>
-          <p>खुद देखना हो तो <span class="ui">Menu</span> → <span class="ui">Update देखें</span>। क्या नया आया, यह <span class="ui">Menu</span> → <span class="ui">App के बारे में</span> → "क्या नया है" में मिलता है।</p>
+          <h3 id="login">Login करना (ज़रूरी)</h3>
+          <p>Share Scan चलाने के लिए login ज़रूरी है। पहली बार app खोलने पर, और <span class="ui">लॉग आउट</span> या अकाउंट डिलीट के बाद, नीचे से <b>अकाउंट</b> वाला पन्ना खुलता है। उसके ऊपर लिखा होता है "Share Scan चलाने के लिए login ज़रूरी है"। इस पन्ने को बंद करने का ✕ नहीं होता, और Back दबाने पर app बंद हो जाता है। Login होते ही पन्ना अपने-आप हट जाता है और app खुल जाता है।</p>
+          <ol>
+            <li><b>Google से:</b> <span class="ui">Google से लॉगिन</span> दबाएँ और फ़ोन में जुड़ा अपना Google account चुनें।</li>
+            <li><b>GitHub से:</b> <span class="ui">GitHub से लॉगिन</span> दबाएँ। Browser में GitHub खुलेगा; वहाँ login करके इजाज़त दें, app अपने-आप लौट आएगा।</li>
+            <li><b>Email से:</b> Email और Password भरें (password कम से कम 6 अक्षर)। पहली बार हों तो <span class="ui">नया अकाउंट बनाएँ</span>, पहले बना चुके हों तो <span class="ui">लॉगिन</span>। Password याद न हो तो <span class="ui">पासवर्ड भूल गए?</span> से email पर नया password बनाने का link आता है।</li>
+            <li>पन्ने पर नीचे <span class="ui">🔒 गोपनीयता नीति</span> का link है: login करने पर कौन-सी जानकारी कहाँ रहती है, वह वहाँ लिखा है।</li>
+          </ol>
+          <div class="callout tip"><b>उदाहरण</b>मान लीजिए आपने अब तक login नहीं किया था और फ़ोन की watchlist में 8 शेयर हैं। नया version install करके app खोलते ही login माँगा जाएगा। Google से login करते ही वे 8 शेयर आपके अकाउंट में चले जाते हैं; कुछ नहीं खोता। कल नया फ़ोन लें और उसी Google से login करें, तो वही 8 शेयर वहाँ भी मिलेंगे।</div>
+          <div class="callout warn"><b>सावधानी</b>पहली बार login के लिए internet चाहिए; उसके बाद login फ़ोन में याद रहता है। अपना password या Google का code किसी को न बताएँ; Share Scan login के समय Angel One की keys कभी नहीं माँगता। <span class="ui">लॉग आउट</span> करेंगे तो app फिर login माँगेगा, और अकाउंट डिलीट करेंगे तो app चलाने के लिए नया अकाउंट बनाना होगा।</div>
+          <h3>Update करना (ज़रूरी)</h3>
+          <p>नया version आने पर पूरी screen पर <b>"नया version ज़रूरी है"</b> वाला card आ जाता है। उसे install किए बिना app आगे नहीं चलता: नीचे की list और Menu तब तक नहीं खुलते, और Back दबाने पर app बंद हो जाता है। Card पर नया और अभी वाला version लिखा होता है, जैसे "1.2.168 • अभी 1.2.167"।</p>
+          <ol>
+            <li><span class="ui">Update करें</span> दबाएँ। Download शुरू होता है और card पर कितने प्रतिशत हुआ, यह दिखता है। App बंद कर दें तो भी download चलता रहता है।</li>
+            <li>Download पूरा होने पर <span class="ui">Install करें</span> दबाएँ। पहली बार Android "इस source से install करने दें?" पूछे तो Share Scan के लिए चालू करके back दबाएँ, फिर <span class="ui">Update</span> दबाएँ।</li>
+            <li>नया version पुराने के ऊपर install होकर खुल जाता है। Watchlist, filters, settings और पेपर ट्रेड वैसे ही रहते हैं; हर release एक ही पक्की key से sign है, इसलिए uninstall करने की ज़रूरत नहीं।</li>
+            <li>App में download बार-बार अटके तो <span class="ui">GitHub से लें</span> दबाएँ: browser में releases का पन्ना खुलता है, वहाँ से ShareScan.apk download करके install करें।</li>
+          </ol>
+          <p>App हर बार खुलने पर नया version देखता है, और खुला रह गया हो तो आधे घंटे बाद screen पर लौटने पर फिर देखता है। खुद देखना हो तो <span class="ui">Menu</span> → <span class="ui">Update देखें</span>। सेटिंग्स में पहले update check बंद करने का बटन था, वह अब हटा दिया गया है। क्या नया आया, यह <span class="ui">Menu</span> → <span class="ui">App के बारे में</span> → "क्या नया है" में मिलता है।</p>
+          <div class="callout tip"><b>उदाहरण</b>सुबह 9:05 बजे app खोला, आपके फ़ोन में 1.2.167 है और GitHub पर 1.2.168 आ चुका है। Card पर "1.2.168 • अभी 1.2.167" आता है। <span class="ui">Update करें</span> दबाने पर लगभग 22 MB download होता है; अच्छे internet पर 1 से 2 मिनट में install होकर app 1.2.168 पर खुल जाता है, और 9:15 पर बाज़ार खुलने से पहले scan तैयार।</div>
+          <div class="callout warn"><b>सावधानी</b>Internet न हो या GitHub न खुले, तो app बिना update के चलता रहता है और अगली बार internet मिलने पर फिर पूछता है। बाज़ार के समय update आए तो सौदे के बीच रुकावट हो सकती है, इसलिए सुबह 9:15 से पहले एक बार app खोलकर देख लें। Update सिर्फ़ इसी card से या GitHub के पते से लें; WhatsApp या किसी और से भेजा APK न लें (<a href="#genuine">भाग 21</a>)।</div>
           <div class="callout tip">
             <b>Background में चलने दें</b>
             बाज़ार के समय का auto-scan और alerts app बंद होने पर भी चलें, इसके लिए <span class="ui">Menu</span> → <span class="ui">स्कैन</span> में "Background में चलने दें" दबाकर अनुमति दें। Xiaomi, Redmi, Vivo, Oppo, Realme जैसे phones में App info में "Autostart" भी चालू करें, वरना Android battery बचाने के लिए इन्हें रोक सकता है।
@@ -673,7 +692,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
             <li><b>पोर्टफोलियो बाँटें</b>: रकम डालें, app उसे watchlist के stocks में बाँटता है। कम उतार-चढ़ाव वाले stock को ज़्यादा हिस्सा, साथ में शेयर और tax (1 साल से कम = short-term 20%, ज़्यादा = long-term 12.5%)।</li>
             <li>बाएँ swipe करके हटाएँ, दबाकर रखें तो अपना खरीद भाव डालें, ↻ से भाव ताज़ा।</li>
           </ul>
-          <div class="callout tip"><b>Login करें, watchlist न खोएँ</b><span class="ui">Menu</span> → <span class="ui">अकाउंट</span> से Google, GitHub या email से login करें। Watchlist cloud पर रहती है: नए phone में उसी account से login करें, वही stocks मिलेंगे।</div>
+          <div class="callout tip"><b>Watchlist हर phone पर</b>App login के साथ चलता है, इसलिए watchlist cloud पर भी रहती है: नए phone में उसी account से login करें, वही stocks मिलेंगे।</div>
         </div>
         <div class="shots">
           <figure><img src="img/watchlist.jpg" alt="Watchlist page: औसत return, pills, sort और stocks की पट्टियाँ" loading="lazy" width="360" height="800"><figcaption>Watchlist page</figcaption></figure>
@@ -1149,7 +1168,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
             <li><b>Trade log</b>: भाग 12।</li>
             <li><b>Track record</b>: हर दिन के top 10 STRONG picks 1, 5 और 10 दिन बाद कितने चले, Nifty 50 के मुकाबले। इससे पता चलता है score कितना काम कर रहा है।</li>
             <li><b>सेक्टर की ताकत</b>: आज कौन सा sector सबसे मज़बूत; दबाकर उसी के stocks।</li>
-            <li><b>सेटिंग्स</b>: update check, scan के दौरान screen ऑन, आसमान का animation, ग्लास मोड और उसके styles, products के icon, chart कहाँ खुले (TradingView, Chartink, Google Finance, Screener, Groww, Angel One, Zerodha), और डेटा: watchlist साफ़ करना, filters reset, NEW/▲▼ history साफ़।</li>
+            <li><b>सेटिंग्स</b>: scan के दौरान screen ऑन, आसमान का animation, ग्लास मोड और उसके styles, products के icon, chart कहाँ खुले (TradingView, Chartink, Google Finance, Screener, Groww, Angel One, Zerodha), और डेटा: watchlist साफ़ करना, filters reset, NEW/▲▼ history साफ़।</li>
             <li><b>भाषा और Font</b>: 3 भाषाएँ (Hinglish, हिन्दी, English) और 7 fonts। Hinglish में हिन्दी के साथ बाज़ार के आम English शब्द (breakout, target, stop) वैसे ही रहते हैं; हिन्दी में सब देवनागरी में; English में सब English में।</li>
             <li><b>थीम</b>: 10 से ज़्यादा रंग (Galaxy, Nebula, Aurora, Midnight, Sunset, Ocean, Emerald, Mars, Royal Gold, Frost…)।</li>
             <li><b>Background</b>: Galaxy (बड़े cards, आकाशगंगा) या Space Glass (compact table, नीचे तैरती bar)। Space Glass में हर जगह के chips, on/off switches (सेटिंग्स, Paper Trading, स्कैन, trade window, stock detail) और BUY/SELL, MIS/CNC जैसे बटन भी सादे outline वाले हो जाते हैं, थीम के रंग में; Galaxy में सब glass वाले।</li>
@@ -1165,7 +1184,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
             <li>एक पेज के आख़िर में दूसरे पेज का link है। <span class="ui">←</span> दबाने पर वापस App के बारे में आ जाते हैं।</li>
             <li>Login करने से पहले भी <span class="ui">Menu</span> → <span class="ui">अकाउंट</span> में login के बटनों के नीचे वाला 🔒 link यही गोपनीयता नीति खोलता है।</li>
           </ol>
-          <div class="callout tip"><b>उदाहरण</b>मान लीजिए आपने Google से login किया और watchlist में 12 शेयर हैं। तब Firebase में आपका email, नाम, photo, login का तरीक़ा, और वही 12 शेयरों के नाम रहते हैं। Login न करें तो भी हर फ़ोन दिन में 1 बार तीन चीज़ें भेजता है: एक random नंबर, app का version (जैसे 1.2.167) और समय, बस। Angel One की 4 keys (API key, client ID, PIN, TOTP key) फ़ोन पर ताले में रहती हैं। Login के समय API key, client ID, PIN और TOTP key से बना उस पल का 6 अंकों वाला code सिर्फ़ Angel One को जाते हैं; TOTP key ख़ुद कभी फ़ोन से बाहर नहीं जाती।</div>
+          <div class="callout tip"><b>उदाहरण</b>मान लीजिए आपने Google से login किया और watchlist में 12 शेयर हैं। तब Firebase में आपका email, नाम, photo, login का तरीक़ा, और वही 12 शेयरों के नाम रहते हैं। इसके अलावा हर फ़ोन दिन में 1 बार तीन चीज़ें भेजता है: एक random नंबर, app का version (जैसे 1.2.167) और समय, बस। Angel One की 4 keys (API key, client ID, PIN, TOTP key) फ़ोन पर ताले में रहती हैं। Login के समय API key, client ID, PIN और TOTP key से बना उस पल का 6 अंकों वाला code सिर्फ़ Angel One को जाते हैं; TOTP key ख़ुद कभी फ़ोन से बाहर नहीं जाती।</div>
           <div class="callout warn"><b>सावधानी</b>App निवेश सलाह नहीं देता, और बनाने वाला SEBI में registered सलाहकार नहीं है। हर सौदे का नफ़ा-नुकसान आपका है। <span class="ui">अकाउंट डिलीट करें</span> से login और cloud वाली watchlist हट जाती है, पर फ़ोन की watchlist, पेपर ट्रेड और settings बनी रहती हैं; वे फ़ोन की Settings → Apps → Share Scan → Storage → Clear data से हटती हैं। सवाल GitHub पर issue खोलकर पूछ सकते हैं, पर वहाँ लिखी बात सबको दिखती है, इसलिए अपना email, फ़ोन नंबर या कोई key वहाँ मत लिखिए।</div>
           <h3 id="genuine">🔐 असली app कैसे पहचानें</h3>
           <p>Share Scan की हर release एक ही पक्की key से sign होती है, जो सिर्फ़ बनाने वाले के पास है। Sign को app पर लगी मुहर समझिए। कोई app को खोलकर बदले, उसमें अपना code डाले और दोबारा बाँटे, तो उस पर उसकी अपनी मुहर लगती है, असली नहीं। App हर बार खुलते समय फ़ोन पर ही यह मुहर देखता है; इसके लिए कुछ भी फ़ोन से बाहर नहीं जाता।</p>
@@ -1218,6 +1237,8 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
         <div><dt>गोपनीयता नीति (Privacy policy)</dt><dd>वह पेज जो बताता है कि app आपकी कौन-सी जानकारी कहाँ रखता है, कहाँ भेजता है और कैसे हटती है (<a href="#legal">भाग 21</a>)।</dd></div>
         <div><dt>असली copy (Release key, sign)</dt><dd>हर release पर बनाने वाले की पक्की key से लगी डिजिटल मुहर। App उसे देखकर बताता है कि वह GitHub वाला असली app है या किसी की बदली हुई copy (<a href="#genuine">भाग 21</a>)।</dd></div>
         <div><dt>नियम और शर्तें (Terms)</dt><dd>App इस्तेमाल करने की शर्तें: यह निवेश सलाह नहीं, data देर से या ग़लत भी आ सकता है, और हर सौदे का फ़ैसला आपका (<a href="#legal">भाग 21</a>)।</dd></div>
+        <div><dt>Login (लॉगिन)</dt><dd>अपने Google, GitHub या email वाले अकाउंट से app में पहचान बताना। Share Scan login के बिना नहीं चलता; login से watchlist हर फ़ोन पर एक जैसी रहती है।</dd></div>
+        <div><dt>ज़रूरी update</dt><dd>नया version आने पर पूरी screen पर आने वाला card; उसे install किए बिना app आगे नहीं चलता। Internet न हो तो app पुराने version पर चलता रहता है।</dd></div>
         <div><dt>Firebase</dt><dd>Google की सेवा, जिससे app का login चलता है और login करने वालों की watchlist cloud में रहती है।</dd></div>
         <div><dt>⚠ (संभावना के tab पर)</dt><dd>यह लक्ष्य अपनी जाँच में खरा नहीं उतरा, या उसके हाल के असली नाम पैमाने से नीचे गए। उसके नाम उसी tab में दिखते हैं, पर list, detail और शाम की सूचना में नहीं आते।</dd></div>
         <div><dt>चांस</dt><dd>संभावना के card पर: जाँच में इतने ही पक्के नामों में से कितने % लक्ष्य तक पहुँचे थे। 81% का मतलब है पहले ऐसे 100 में से लगभग 81 पहुँचे; यह नहीं कि यह शेयर ज़रूर पहुँचेगा।</dd></div>
@@ -1319,7 +1340,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
         <div><h3>🎯 संभावना की शाम वाली सूचना नहीं आई।</h3><p>तीन वजहें हो सकती हैं: (1) उस शाम किसी tab में कोई नाम नहीं था, तब सूचना नहीं आती; (2) <span class="ui">Menu</span> → <span class="ui">स्कैन</span> में "🎯 संभावना की सूचना" बंद है; (3) phone ने app को background में रोक दिया (<a href="#alerts">भाग 14</a> की "Notification नहीं आ रहे?" वाली बात देखें)। Chip दबाकर नाम कभी भी देख सकते हैं; file शाम लगभग 7:30 के बाद आती है, उससे पहले पिछली शाम के नाम दिखते हैं।</p></div>
         <div><h3>दोस्त ने WhatsApp पर Share Scan का APK भेजा है। क्या उसे install करूँ?</h3><p>नहीं। App सिर्फ़ github.com/rohitrot738/Share_scan/releases से लीजिए, क्योंकि बाहर से आया APK किसी ने बदला हो सकता है। Install कर चुके हों तो <span class="ui">Menu</span> → <span class="ui">App के बारे में</span> देखें: version के नीचे हरा "🔐 असली copy" हो तो ठीक है, लाल "⚠ असली copy नहीं" हो तो उसे uninstall करके GitHub वाला लें (<a href="#genuine">भाग 21</a>)।</p></div>
         <div><h3>App खुलते ही "⚠ यह Share Scan की असली copy नहीं है" क्यों आया?</h3><p>आपके फ़ोन वाला app उस key से sign नहीं है जिससे हर असली release बनती है, यानी किसी ने उसे बदलकर या ख़ुद बनाकर बाँटा है। उसमें login मत कीजिए और Angel One की keys मत डालिए। उसे uninstall करें और <span class="ui">असली app लें</span> से GitHub वाला ShareScan.apk install करें (<a href="#genuine">भाग 21</a>)।</p></div>
-        <div><h3>App मेरी कौन-सी जानकारी लेता है, और कौन देख सकता है?</h3><p>Login न करें तो कोई निजी जानकारी नहीं; बस दिन में एक बार एक random नंबर, app का version और समय, ताकि पता चले कितने फ़ोन पर app चल रहा है। Login करें तो email, नाम, photo और watchlist Google के Firebase में रहते हैं। दूसरा कोई user इन्हें नहीं पढ़ सकता; app बनाने वाला Firebase का मालिक होने से इन्हें देख सकता है, पर किसी को नहीं देता। कोई विज्ञापन या tracking नहीं, और Angel One की keys फ़ोन से बाहर नहीं जातीं। पूरी बात <span class="ui">Menu</span> → <span class="ui">App के बारे में</span> → <span class="ui">🔒 गोपनीयता नीति</span> में (<a href="#legal">भाग 21</a>)।</p></div>
+        <div><h3>App मेरी कौन-सी जानकारी लेता है, और कौन देख सकता है?</h3><p>App login के साथ चलता है, इसलिए आपका email, नाम, photo और watchlist Google के Firebase में रहते हैं। इसके अलावा दिन में एक बार एक random नंबर, app का version और समय जाता है, ताकि पता चले कितने फ़ोन पर app चल रहा है। दूसरा कोई user इन्हें नहीं पढ़ सकता; app बनाने वाला Firebase का मालिक होने से इन्हें देख सकता है, पर किसी को नहीं देता। कोई विज्ञापन या tracking नहीं, और Angel One की keys फ़ोन से बाहर नहीं जातीं। पूरी बात <span class="ui">Menu</span> → <span class="ui">App के बारे में</span> → <span class="ui">🔒 गोपनीयता नीति</span> में (<a href="#legal">भाग 21</a>)।</p></div>
         <div><h3>अपना सारा data कैसे हटाऊँ?</h3><p><span class="ui">Menu</span> → <span class="ui">अकाउंट</span> → <span class="ui">अकाउंट डिलीट करें</span> से login और cloud वाली watchlist हमेशा के लिए हट जाती है। दबाते ही पहले ⚠ चेतावनी आती है; उसे पढ़कर ही <span class="ui">हाँ, हमेशा के लिए डिलीट करें</span> दबाएँ (Firebase नई login माँगे तो एक बार logout करके फिर login करें और दोबारा दबाएँ)। Angel One की keys <span class="ui">Menu</span> → <span class="ui">Angel One live data</span> → <span class="ui">हटाएँ</span> से। फ़ोन पर रखी बाक़ी चीज़ें फ़ोन की Settings → Apps → Share Scan → Storage → Clear data से, या app हटाने से।</p></div>
         <div><h3>अकाउंट डिलीट करके उसी account से फिर login करूँ तो पुराना data मिलेगा?</h3><p>नहीं। डिलीट करते ही cloud वाला अकाउंट और watchlist हमेशा के लिए मिट जाते हैं। उसी Google, GitHub या email से दोबारा login करने पर बिल्कुल नया, खाली अकाउंट बनता है (email वाले अकाउंट को <span class="ui">नया अकाउंट बनाएँ</span> से फिर से बनाना पड़ता है)। उदाहरण: watchlist में 12 शेयर थे और आपने अकाउंट डिलीट किया। उसी फ़ोन पर वे 12 शेयर फ़ोन में बने रहते हैं, और नए अकाउंट से login करते ही फिर cloud में चढ़ जाते हैं। पर अगर फ़ोन भी बदल गया, तो नए फ़ोन पर वे 12 शेयर नहीं मिलेंगे। पेपर ट्रेड, trade log, settings और Angel One की keys कभी cloud में जाते ही नहीं, इसलिए अकाउंट डिलीट से उन पर असर नहीं पड़ता। सिर्फ़ बाहर निकलना हो तो डिलीट नहीं, <span class="ui">लॉग आउट</span> करें: तब cloud की watchlist बची रहती है और उसी account से login करने पर वापस आ जाती है।</p></div>
         <div><h3>किसी शेयर के card में "data नहीं" लिखा है।</h3><p>BSE-only और trade-to-trade (BE, BZ) शेयरों का delivery data NSE नहीं देता, और जिस दिन शेयर में सौदा ही न हुआ हो उस दिन भी नहीं।</p></div>
@@ -1347,7 +1368,9 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
         <div><h3>Notification ग़लती से हटा दिया, अब कहाँ देखूँ?</h3><p><span class="ui">Menu</span> → <span class="ui">सूचनाएँ</span>। पिछले 30 दिन के सारे alerts वहाँ समय के साथ रहते हैं, phone की पट्टी से हटने के बाद भी; card दबाने पर वही शेयर या हिस्सा खुलता है। Phone पर notifications बंद हों, तब भी alerts वहाँ जमा होते रहते हैं।</p></div>
         <div><h3>Update install नहीं हो रहा।</h3><p>पहली बार Android "इस source से install" की अनुमति माँगता है; उसे चालू करके back दबाएँ। Phone में जगह कम हो तो थोड़ी खाली करें।</p></div>
         <div><h3>क्या app मेरे broker में order डालता है?</h3><p>नहीं। App कभी असली order नहीं भेजता। Order ticket copy करके आप ख़ुद broker app में डालते हैं।</p></div>
-        <div><h3>Phone बदला तो watchlist?</h3><p>Login किया हो तो नए phone में उसी account से login करें, watchlist वापस। Login के बिना watchlist सिर्फ़ उसी phone में रहती है।</p></div>
+        <div><h3>Phone बदला तो watchlist?</h3><p>नए phone में उसी account से login करें, watchlist वापस।</p></div>
+        <div><h3>App खुलते ही login क्यों माँगता है, और उसे बंद क्यों नहीं कर पा रहा?</h3><p>Share Scan अब login के साथ ही चलता है। Login का पन्ना बंद करने का ✕ नहीं होता, और Back दबाने पर app बंद हो जाता है। Google, GitHub या email में से किसी एक से login करें; पहली बार internet चाहिए। फ़ोन की watchlist आपके अकाउंट में चली जाती है (<a href="#login">भाग 1</a>)।</p></div>
+        <div><h3>"नया version ज़रूरी है" आया, update किए बिना app क्यों नहीं चल रहा?</h3><p>हर नया version install करना अब ज़रूरी है, ताकि सबके पास सुधरा हुआ app रहे। <span class="ui">Update करें</span>, फिर <span class="ui">Install करें</span> दबाएँ; watchlist और settings वैसे ही रहते हैं। Download अटके तो <span class="ui">GitHub से लें</span>। Internet न हो तो app पुराने version पर ही चलता रहता है (<a href="#install">भाग 1</a>)।</p></div>
         <div><h3>Order Block board पर कोई F&amp;O शेयर क्यों नहीं दिखता?</h3><p>चार वजहें हो सकती हैं: (1) वह आज Choppy है, यानी open के दोनों तरफ़ झूल रहा है; (2) वह अपने कॉलम के top 20 में नहीं; (3) पिछले scan में उसका ATR नहीं मिला (नीचे "ATR नहीं" में गिना जाता है), या scan में NSE बंद था; (4) Yahoo ने उसका आज का open नहीं दिया ("203 में से 201 के भाव मिले")। Screen दोबारा खोलने पर छूटे शेयर फिर माँगे जाते हैं। ज़्यादा: <a href="#orderblock">Order Block screen</a>।</p></div>
         <div><h3>Order Block screen पहली बार 20-40 सेकंड क्यों लेती है?</h3><p>दिन में पहली बार वह हर F&amp;O शेयर (लगभग 200) का आज का open एक-एक करके पढ़ती है, और Yahoo को ज़्यादा तेज़ माँगने पर वह रोक देता है, इसलिए माँगें धीरे-धीरे जाती हैं। Open दिन भर नहीं बदलता, इसलिए उसी दिन दोबारा खोलने पर board तुरंत आता है।</p></div>
         <div><h3>छुट्टी या शनिवार-रविवार को Order Block में कुछ नहीं हिलता?</h3><p>सही है। शनिवार-रविवार को, और हर दिन 9:15 से पहले और 3:30 के बाद, "बाज़ार बंद · आख़िरी session" लिखा आता है और board आख़िरी दिन के बंद भावों से एक बार बनता है; LIVE bar, चमक और चलती lines बाज़ार खुलने पर ही चलती हैं, ताकि battery और data बेकार न जाए। सोमवार से शुक्रवार के बीच पड़ने वाली exchange की छुट्टी app को पता नहीं होती: उस दिन LIVE दिखता है, पर भाव पिछले session के ही रहते हैं, इसलिए board और chart वही रहते हैं।</p></div>

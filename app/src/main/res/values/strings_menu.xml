@@ -6,7 +6,7 @@
     <!-- Beside the app's name at the top of the main screen. -->
     <string name="header_version">v%1$s</string>
     <string name="menu_settings">सेटिंग्स</string>
-    <string name="menu_settings_body">ग्लास मोड, आसमान, update check, चार्ट site और डेटा</string>
+    <string name="menu_settings_body">ग्लास मोड, आसमान, चार्ट site और डेटा</string>
     <string name="menu_theme">थीम</string>
     <string name="menu_theme_body">अभी: %1$s</string>
     <string name="menu_update">Update देखें</string>
@@ -20,7 +20,7 @@
 
     <!-- Manual update check -->
     <string name="update_checking">Update check हो रहा है…</string>
-    <string name="update_found">नया version मिला — ऊपर banner से update करें</string>
+    <string name="update_found">नया version मिला — app चलाने के लिए इसे install करें</string>
     <string name="update_latest">आप latest version (%1$s) पर हैं</string>
     <string name="update_check_failed">Update check नहीं हो पाया — इंटरनेट कनेक्शन जाँचें</string>
     <string name="update_check_debug">यह debug build है — update सिर्फ़ release APK में आते हैं</string>
@@ -31,8 +31,6 @@
     <string name="settings_title">सेटिंग्स</string>
     <string name="settings_subtitle">बदलाव तुरंत लागू होते हैं</string>
     <string name="settings_section_app">App</string>
-    <string name="settings_updates">App खुलने पर update check करें</string>
-    <string name="settings_updates_body">नया version आते ही ऊपर banner दिखेगा</string>
     <string name="settings_screen">स्कैन के दौरान स्क्रीन ऑन रखें</string>
     <string name="settings_screen_body">बंद करें तो स्क्रीन बंद हो जाने पर भी स्कैन background में notification के साथ चलता रहेगा</string>
     <string name="settings_section_scan">स्कैन में क्या शामिल हो</string>

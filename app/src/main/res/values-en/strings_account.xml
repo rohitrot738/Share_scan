@@ -5,6 +5,7 @@
     <string name="account_signed_in_generic">Signed in</string>
     <string name="account_title">Account</string>
     <string name="account_subtitle_signed_out">Sign in with Google, GitHub or email</string>
+    <string name="account_subtitle_required">Share Scan needs you to sign in. Sign in with Google, GitHub or email; the watchlist on this phone moves into your account.</string>
     <string name="account_subtitle_signed_in">Your profile and sign-in</string>
     <string name="account_subtitle_unconfigured">Sign-in coming soon</string>
     <string name="account_unconfigured_title">Sign-in isn\'t set up yet</string>

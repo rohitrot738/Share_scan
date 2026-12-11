@@ -5,6 +5,7 @@
     <string name="account_signed_in_generic">लॉगिन है</string>
     <string name="account_title">खाता</string>
     <string name="account_subtitle_signed_out">Google, GitHub या ईमेल से लॉगिन करें</string>
+    <string name="account_subtitle_required">Share Scan चलाने के लिए लॉगिन ज़रूरी है। Google, GitHub या ईमेल से लॉगिन करें; इस फ़ोन की वॉचलिस्ट आपके खाते में चली जाएगी।</string>
     <string name="account_subtitle_signed_in">आपकी प्रोफ़ाइल और लॉगिन</string>
     <string name="account_subtitle_unconfigured">लॉगिन जल्द आ रहा है</string>
     <string name="account_unconfigured_title">लॉगिन अभी तैयार नहीं है</string>

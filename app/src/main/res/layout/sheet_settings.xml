@@ -38,39 +38,6 @@
                 android:text="@string/settings_section_app" />
 
             <LinearLayout
-                android:id="@+id/settingUpdatesRow"
-                style="@style/SettingsRow"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="12dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        style="@style/SettingsRowTitle"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/settings_updates" />
-
-                    <TextView
-                        style="@style/SettingsRowBody"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/settings_updates_body" />
-                </LinearLayout>
-
-                <com.google.android.material.materialswitch.MaterialSwitch
-                    android:id="@+id/settingUpdates"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:contentDescription="@string/settings_updates" />
-            </LinearLayout>
-
-            <LinearLayout
                 android:id="@+id/settingScreenRow"
                 style="@style/SettingsRow"
                 android:layout_width="match_parent"
