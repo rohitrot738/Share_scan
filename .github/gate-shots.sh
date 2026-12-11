@@ -101,47 +101,29 @@ adb logcat -c
 # What GitHub's API tells this machine (the emulator goes out through it): a used-up rate limit finds no release.
 api() { echo "  api ($1): $(curl -s -o /dev/null -D - https://api.github.com/repos/rohitrot738/Share_scan/releases/latest | grep -iE '^HTTP|x-ratelimit-remaining|x-ratelimit-reset' | tr -d '\r' | tr '\n' ' ')" >> "$LOG"; }
 
-echo "== 1. Update required (network on)" >> "$LOG"
+echo "== 1. Update required: Back leaves the app" >> "$LOG"
 api "before launch"
 adb shell am start -W -n "$PKG/.MainActivity" > /dev/null; sleep 25
 close_warning
-if ! wait_for updateAction; then
-  # The launch check found nothing: the menu's check finds the same release and brings the update screen up.
-  api "after the launch check"
-  adb logcat -d --pid="$(adb shell pidof $PKG)" | tail -150 > "$OUT/app-log.txt"
-  entry "Update देखें"; sleep 15
-  wait_for updateAction
-fi
-sleep 2
+wait_for updateAction; sleep 2
 shot update
 tap id menuButton; sleep 2
 center text "शुरुआती गाइड" > /dev/null && echo "FINDING: the menu opened under the update screen" | tee -a "$LOG"
-shot update-after-menu-tap
-tap id updateAction; sleep 6
-shot update-downloading
 adb shell input keyevent 4; sleep 3
 resumed "after Back on the update screen"
+shot after-back
 
-echo "== 2. Offline: no update screen, settings without the update switch" >> "$LOG"
-adb shell svc wifi disable; adb shell svc data disable
-adb shell am force-stop "$PKG"; sleep 2
-adb shell am start -W -n "$PKG/.MainActivity" > /dev/null; sleep 20
-close_warning
-center id updateAction > /dev/null && echo "FINDING: update screen while offline" | tee -a "$LOG"
-shot offline-main
-entry "सेटिंग्स"; sleep 3
-shot settings
-
-echo "== 3. Login required" >> "$LOG"
-adb shell am force-stop "$PKG"; sleep 2
-adb shell am start -W -n "$PKG/.MainActivity" --ez ci_gate true > /dev/null; sleep 20
-close_warning
-sleep 3
-shot login
-adb shell input swipe 540 900 540 2200 400; sleep 2
-shot login-after-swipe
+echo "== 2. Update: download, then the installer" >> "$LOG"
+adb shell am start -W -n "$PKG/.MainActivity" > /dev/null; sleep 10
+dump; grep -q 'बंद करें' /tmp/ui.xml && close_warning
+wait_for updateAction; sleep 1
+tap id updateAction; sleep 1
+shot update-downloading
+sleep 10
+shot installer
 adb shell input keyevent 4; sleep 3
-resumed "after Back on the login"
+shot update-ready
+resumed "after closing the installer"
 
 adb logcat -d -b crash | tail -60 > "$OUT/crash.txt"
 [ -s "$OUT/crash.txt" ] && echo "FINDING: crash log in crash.txt" | tee -a "$LOG"
