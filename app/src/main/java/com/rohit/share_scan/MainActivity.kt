@@ -179,7 +179,7 @@ class MainActivity : AppCompatActivity() {
         ui = ActivityMainBinding.inflate(layoutInflater)
         setContentView(ui.root)
         offerCrashReport()
-        if (savedInstanceState == null && CopyCheck.result(this) == CopyCheck.Result.COPY) warnOfCopy()
+        if (CopyCheck.result(this) == CopyCheck.Result.COPY) warnOfCopy()
         // Menu → Background picks the background and the layout with it: the Milky Way behind the cards, or Space
         // Glass's grid and price line behind the compact table. Either wears the theme's colours; the hidden view never
         // bakes or animates.
@@ -1633,6 +1633,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     private companion object {
+        /** The copy warning was closed in this run of the app ([warnOfCopy]). */
+        var copyWarningClosed = false
+
         /** The crash report's lines shown in its window; all of it is sent or copied. */
         const val CRASH_PREVIEW_LINES = 8
 
@@ -1670,13 +1673,22 @@ class MainActivity : AppCompatActivity() {
         const val BOOKS_WAIT_MS = 3_000L
     }
 
-    /** A copy signed with another key ([CopyCheck]): said each time the app opens, with the way to the real one. */
+    /**
+     * A copy signed with another key ([CopyCheck]): said each time the app starts, with the way to the real one. The
+     * screen can be re-created under the warning (the first start settles the language), which takes the dialog with
+     * it, so it comes back until it is closed.
+     */
     private fun warnOfCopy() {
+        if (copyWarningClosed) return
         MaterialAlertDialogBuilder(this)
             .setTitle(R.string.copy_warning_title)
             .setMessage(R.string.copy_warning_message)
-            .setPositiveButton(R.string.copy_warning_get) { _, _ -> openReleases() }
-            .setNegativeButton(R.string.copy_warning_close, null)
+            .setPositiveButton(R.string.copy_warning_get) { _, _ ->
+                copyWarningClosed = true
+                openReleases()
+            }
+            .setNegativeButton(R.string.copy_warning_close) { _, _ -> copyWarningClosed = true }
+            .setOnCancelListener { copyWarningClosed = true }
             .show()
     }
 
