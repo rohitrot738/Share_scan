@@ -270,7 +270,8 @@ def main():
     a = argparse.ArgumentParser()
     a.add_argument("--relay", type=int, default=0,
                    help="stay awake this many minutes, ticking every 15, with the next run queued (not with --dry)")
-    a.add_argument("--within", type=int, default=TICK_MINUTES, help="a single tick: minutes ahead a job may be waited for")
+    a.add_argument("--within", type=int, default=TICK_MINUTES,
+                   help="a single tick: minutes ahead a job may be waited for")
     a.add_argument("--watch", action="store_true", help="also run failed jobs again and keep the issues")
     a.add_argument("--dry", action="store_true", help="read GitHub, change nothing")
     args = a.parse_args()
