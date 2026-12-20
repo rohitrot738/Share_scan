@@ -135,6 +135,102 @@ class Ticks(unittest.TestCase):
         self.assertIn("cr360-cache.yml", [w for w, _ in f.started])
 
 
+def evening_ran(evening):
+    """Every job of the evening of [evening] as run at its time."""
+    return [(w, due) for due, w in ec.plan(evening)]
+
+
+class Relay(unittest.TestCase):
+    """A run that stays awake, ticks every 15 minutes itself, and keeps its successor queued."""
+
+    def go(self, f, minutes, successor=None):
+        queued = [] if successor is None else successor
+        ticks = []
+
+        def tick(within):
+            ticks.append((f.t, within))
+            f.go(within=within)
+        ec.relay(f.now, f.sleep, tick, lambda: bool(queued), lambda: queued.append(f.t) or True, minutes,
+                 log=lambda *a: None)
+        return ticks, queued
+
+    def test_it_ticks_every_15_minutes_for_its_time_and_queues_one_successor(self):
+        f = Fake(at(2026, 12, 10, 12, 0))
+        ticks, queued = self.go(f, 60)
+        self.assertEqual([t for t, _ in ticks], [at(2026, 12, 10, 12, 0), at(2026, 12, 10, 12, 15),
+                                                 at(2026, 12, 10, 12, 30), at(2026, 12, 10, 12, 45)])
+        self.assertEqual(queued, [at(2026, 12, 10, 12, 0)])
+
+    def test_it_never_outlives_its_time(self):
+        f = Fake(at(2026, 12, 10, 17, 55), evening_ran(dt.date(2026, 12, 9)))  # 18:11 is due 16 minutes after the end
+        ticks, _ = self.go(f, 15)
+        self.assertLessEqual(f.t, at(2026, 12, 10, 18, 10))
+        self.assertEqual(f.started, [])
+        self.assertTrue(all(within <= 15 for _, within in ticks))
+
+    def test_one_relay_after_another_starts_each_job_at_its_time(self):
+        f = Fake(at(2026, 12, 10, 9, 7), evening_ran(dt.date(2026, 12, 9)))
+        while f.t < at(2026, 12, 11, 2, 0):
+            self.go(f, ec.RELAY_MINUTES, successor=[])
+        self.assertEqual(f.started, [
+            ("setups-learn.yml", at(2026, 12, 10, 18, 11)),
+            ("sambhavna.yml", at(2026, 12, 10, 18, 41)),
+            ("big-money.yml", at(2026, 12, 10, 19, 15)),
+            ("cr360-cache.yml", at(2026, 12, 10, 20, 7)),
+            ("big-money.yml", at(2026, 12, 10, 21, 15)),
+            ("big-money.yml", at(2026, 12, 11, 0, 15)),
+        ])
+
+    def test_a_successor_that_could_not_be_queued_is_tried_again_at_the_next_tick(self):
+        f = Fake(at(2026, 12, 10, 12, 0))
+        tries = []
+        ec.relay(f.now, f.sleep, lambda within: None, lambda: len(tries) >= 2,
+                 lambda: tries.append(f.t) or len(tries) >= 2, 45, log=lambda *a: None)
+        self.assertEqual(tries, [at(2026, 12, 10, 12, 0), at(2026, 12, 10, 12, 15)])
+
+    def test_trouble_with_github_does_not_stop_the_ticks(self):
+        f = Fake(at(2026, 12, 10, 12, 0))
+        ticks = []
+
+        def broken():
+            raise OSError("GitHub did not answer")
+
+        def tick(within):
+            ticks.append(f.t)
+            if len(ticks) == 1:
+                raise RuntimeError("runs: 502")
+        ec.relay(f.now, f.sleep, tick, broken, broken, 30, log=lambda *a: None)
+        self.assertEqual(ticks, [at(2026, 12, 10, 12, 0), at(2026, 12, 10, 12, 15)])
+
+    def test_a_relay_fits_in_a_github_job_with_room_to_spare(self):
+        self.assertLessEqual(ec.RELAY_MINUTES + ec.TICK_MINUTES, 340)  # the job may run 355 minutes
+
+
+class Successor(unittest.TestCase):
+    """Which runs of the bot count as the one queued behind this run."""
+
+    def has(self, runs):
+        real_get, real_env = ec._get, dict(os.environ)
+        ec._get = lambda path: {"workflow_runs": runs}
+        os.environ.update(GITHUB_RUN_ID="7", GITHUB_REPOSITORY="o/r")
+        try:
+            return ec._has_successor()
+        finally:
+            ec._get = real_get
+            os.environ.clear()
+            os.environ.update(real_env)
+
+    def test_a_run_by_hand_or_a_tick_waiting_in_the_queue_counts(self):
+        self.assertTrue(self.has([{"id": 8, "event": "workflow_dispatch", "status": "pending"}]))
+        self.assertTrue(self.has([{"id": 9, "event": "schedule", "status": "queued"}]))
+
+    def test_this_run_a_pushed_one_and_ones_already_going_or_done_do_not(self):
+        self.assertFalse(self.has([{"id": 7, "event": "workflow_dispatch", "status": "queued"},
+                                   {"id": 8, "event": "push", "status": "queued"},
+                                   {"id": 9, "event": "workflow_dispatch", "status": "in_progress"},
+                                   {"id": 10, "event": "schedule", "status": "completed"}]))
+
+
 def a_run(rid, created, conclusion="failure", attempt=1, status="completed", event="workflow_dispatch"):
     return {"id": rid, "created": created, "status": status, "conclusion": conclusion, "attempt": attempt,
             "event": event, "url": f"https://github.com/o/r/actions/runs/{rid}"}

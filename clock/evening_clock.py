@@ -3,12 +3,15 @@ issue when it fails again, closing it when the job next succeeds. It needs nothi
 
 GitHub starts scheduled workflows on this repository hours late (3 to 5 hours in October 2026, 7 to 15 in December,
 and on some days not at all), while a run asked for by hand starts at once. So the evening's jobs have no schedule
-of their own. Instead this bot ticks every 15 minutes (.github/workflows/evening-clock.yml): those ticks come late
-too, but they keep coming, and a tick that finds a job due within [TICK_MINUTES] waits for its time and starts it by
-hand; one that finds a job's time passed with no run since starts it at once. A start by hand (a person, or Claude's
-scheduled task when the ticks stop) may wait out the whole evening ([EVENING_MINUTES]).
+of their own, and the bot does not wait for GitHub's either: each of its runs is a relay ([relay]). It stays awake
+for [RELAY_MINUTES] and ticks every 15 minutes itself; a tick that finds a job due within [TICK_MINUTES] waits for
+its time and starts it by hand, and one that finds a job's time passed with no run since starts it at once. First,
+though, it asks for its own successor: a run by hand of this workflow, which GitHub holds in the queue until this
+run ends (one at a time, .github/workflows/evening-clock.yml) and then starts. So one run is always awake, day and
+night, with nobody to wake it. The workflow's own 15-minute schedule stays as the spare: should the relay ever
+break, the first scheduled tick that GitHub delivers starts it again.
 
-  python clock/evening_clock.py [--within MINUTES] [--watch] [--dry]    (GH_TOKEN, GITHUB_REPOSITORY)
+  python clock/evening_clock.py [--relay MINUTES | --within MINUTES] [--watch] [--dry]    (GH_TOKEN, GITHUB_REPOSITORY)
 """
 import argparse
 import datetime as dt
@@ -31,7 +34,11 @@ SLOTS = (
     ("big-money.yml", "00:15", False),  # for a file NSE put out late
 )
 TICK_MINUTES = 20  # a tick waits for a job due this soon (ticks are 15 minutes apart)
-EVENING_MINUTES = 345  # a start by hand may wait this long (its job may run six hours)
+EVERY = dt.timedelta(minutes=15)  # between two ticks of a relay
+RELAY_MINUTES = 320  # a relay stays awake this long, then its successor takes over (its GitHub job may run 355)
+EVENING_MINUTES = 345  # a single tick asked for by hand may wait this long
+CLOCK = "evening-clock.yml"  # the bot's own workflow, whose next run each relay queues
+WAITING = ("queued", "pending", "waiting", "requested")  # a run GitHub has not started yet
 CATCH_UP = dt.timedelta(hours=18)  # a job whose time passed longer ago than this is left for its next evening
 WATCHED = ("setups-learn.yml", "sambhavna.yml", "big-money.yml", "cr360-cache.yml")
 FAILED = ("failure", "timed_out")
@@ -91,6 +98,31 @@ def run(now, sleep, ran_since, dispatch, within=TICK_MINUTES, dry=False, log=pri
         if not ok:
             failed.append(workflow)
     return failed
+
+
+def relay(now, sleep, tick, has_successor, start_successor, minutes, log=print):
+    """Stays awake for [minutes], ticking every 15 minutes ([tick] gets the minutes it may wait, never past the end).
+    Before each tick it makes sure a successor is queued behind this run, so that the bot is awake again the moment
+    this run ends; a successor that could not be queued is asked for again at the next tick."""
+    end = now() + dt.timedelta(minutes=minutes)
+    while True:
+        began = now()
+        try:
+            if not has_successor():
+                log(f"{began:%d %b %H:%M} next run: {'queued' if start_successor() else 'COULD NOT QUEUE'}")
+        except Exception as e:  # GitHub did not answer; the next tick asks again
+            log(f"{began:%d %b %H:%M} next run: {e!r}")
+        left = (end - now()).total_seconds() / 60
+        try:
+            tick(max(0, min(TICK_MINUTES, int(left))))
+        except Exception as e:  # one tick's trouble does not stop the relay
+            log(f"{began:%d %b %H:%M} tick: {e!r}")
+        nxt = began + EVERY
+        if nxt >= end:
+            return
+        wait = (nxt - now()).total_seconds()
+        if wait > 0:
+            sleep(wait)
 
 
 def look_after(now, runs_of, rerun, open_issues, open_issue, close_issue, log=print):
@@ -173,6 +205,14 @@ def _dispatch(workflow):
     return status == 204
 
 
+def _has_successor():
+    """Whether a run of the bot other than this one waits in the queue (its successor, or a scheduled tick)."""
+    got = _get(f"/repos/{_repo()}/actions/workflows/{CLOCK}/runs?branch=main&per_page=20")
+    me = os.environ.get("GITHUB_RUN_ID", "")
+    return any(str(r["id"]) != me and r.get("event") != "push" and r.get("status") in WAITING
+               for r in got.get("workflow_runs", []))
+
+
 def _runs_of(workflow):
     got = _get(f"/repos/{_repo()}/actions/workflows/{workflow}/runs?branch=main&per_page=20")
     return [{"id": r["id"], "created": _when(r["created_at"]), "status": r["status"], "conclusion": r["conclusion"],
@@ -228,23 +268,35 @@ def _close_issue(workflow, number, run):
 
 def main():
     a = argparse.ArgumentParser()
-    a.add_argument("--within", type=int, default=TICK_MINUTES, help="minutes ahead a job may be waited for")
+    a.add_argument("--relay", type=int, default=0,
+                   help="stay awake this many minutes, ticking every 15, with the next run queued (not with --dry)")
+    a.add_argument("--within", type=int, default=TICK_MINUTES, help="a single tick: minutes ahead a job may be waited for")
     a.add_argument("--watch", action="store_true", help="also run failed jobs again and keep the issues")
     a.add_argument("--dry", action="store_true", help="read GitHub, change nothing")
     args = a.parse_args()
 
     def log(*m):
         print(*m, flush=True)
-    now = dt.datetime.now(IST)
-    log(f"tick {now:%d %b %H:%M} IST, waits up to {args.within} minutes{' (dry)' if args.dry else ''}")
-    if args.watch:
-        if args.dry:
-            look_after(now, _runs_of, lambda r: "would", _open_issues, lambda w, r: "would", lambda w, n, r: "would",
-                       log=log)
-        else:
-            look_after(now, _runs_of, _rerun, _open_issues, _open_issue, _close_issue, log=log)
-    run(lambda: dt.datetime.now(IST), time.sleep, _ran_since, _dispatch, within=args.within, dry=args.dry, log=log)
-    return 0  # trouble is logged and the next tick tries again; a red tick every 15 minutes would only be noise
+
+    def clock():
+        return dt.datetime.now(IST)
+
+    def tick(within):
+        if args.watch:
+            if args.dry:
+                look_after(clock(), _runs_of, lambda r: "would", _open_issues, lambda w, r: "would",
+                           lambda w, n, r: "would", log=log)
+            else:
+                look_after(clock(), _runs_of, _rerun, _open_issues, _open_issue, _close_issue, log=log)
+        run(clock, time.sleep, _ran_since, _dispatch, within=within, dry=args.dry, log=log)
+
+    if args.relay and not args.dry:
+        log(f"relay from {clock():%d %b %H:%M} IST for {args.relay} minutes")
+        relay(clock, time.sleep, tick, _has_successor, lambda: _dispatch(CLOCK), args.relay, log=log)
+    else:
+        log(f"tick {clock():%d %b %H:%M} IST, waits up to {args.within} minutes{' (dry)' if args.dry else ''}")
+        tick(args.within)
+    return 0  # trouble is logged and the next tick tries again; a red run would only be noise
 
 
 if __name__ == "__main__":
