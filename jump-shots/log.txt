@@ -1,0 +1,219 @@
+Success
+total 1236
+-rw------- 1 u0_a192 u0_a192 495183 2026-12-20 15:26 big-money.json.gz
+-rw------- 1 u0_a192 u0_a192 631996 2026-12-20 15:26 cr360.json.gz
+-rw-r--r-- 1 u0_a192 u0_a192  14760 2026-12-20 15:26 early-today.json
+-rw------- 1 u0_a192 u0_a192    185 2026-12-20 15:26 notifications.json
+-rw------- 1 u0_a192 u0_a192     24 2026-12-20 15:26 profileInstalled
+-rw------- 1 u0_a192 u0_a192  72755 2026-12-20 15:26 sambhavna.json
+-rw------- 1 u0_a192 u0_a192   5840 2026-12-20 15:26 setups.json
+emulator day 2026-12-20
+== the sheet
+  screenshot sheet
+  sheet:
+    🎯 Likely risers
+    From the 18 Dec close, for the next trading day · made at 20:48
+    ⚠ 8% jump tomorrow
+    ⚠ 5% jump tomorrow
+    ⚠ 8% in 5 days
+    1% intraday
+    5% in 4 weeks
+    ⚠ 20% in 6 months
+    🔍 Jump check
+    ⚠ 🚀 Jump starting
+    Intraday: buy at the next day's open and at once place a sell order 1% above the open; if 1% does not come that day, sell by 3:15. Note: the ones that miss 1% often lose much more than 1%; see the average trade in the check below.
+    Check: 4 periods of the past 2 years that the learning had never seen. Of 752 names, 83% reached the target and 17% closed at a loss. Any share picked at random: 59% reached it. The average trade: +0.1%.
+    ASIANENE · ₹289.46 · chance 82%
+    Target ≈ ₹292.35 (+1% on the open) · the same day / Closed up anyway when it fell short: 1% / Why: daily range 9.2%, 5-day volume 1.4× its 50-day average / Of 626 like it before, 516 got there
+    TRUALT · ₹236.80 · chance 82%
+    Target ≈ ₹239.17 (+1% on the open) · the same day / Closed up anyway when it fell short: 1% / Why: daily range 17.3%, 5-day volume 1.6× its 50-day average / Of 626 like it before, 516 got there
+  could not find उछाल की जाँच
+  screenshot jumps-1
+  jumps-1:
+    🎯 Likely risers
+    From the 18 Dec close, for the next trading day · made at 20:48
+    ⚠ 8% jump tomorrow
+    ⚠ 5% jump tomorrow
+    ⚠ 8% in 5 days
+    1% intraday
+    5% in 4 weeks
+    ⚠ 20% in 6 months
+    🔍 Jump check
+    ⚠ 🚀 Jump starting
+    Intraday: buy at the next day's open and at once place a sell order 1% above the open; if 1% does not come that day, sell by 3:15. Note: the ones that miss 1% often lose much more than 1%; see the average trade in the check below.
+    Check: 4 periods of the past 2 years that the learning had never seen. Of 752 names, 83% reached the target and 17% closed at a loss. Any share picked at random: 59% reached it. The average trade: +0.1%.
+    ASIANENE · ₹289.46 · chance 82%
+    Target ≈ ₹292.35 (+1% on the open) · the same day / Closed up anyway when it fell short: 1% / Why: daily range 9.2%, 5-day volume 1.4× its 50-day average / Of 626 like it before, 516 got there
+    TRUALT · ₹236.80 · chance 82%
+    Target ≈ ₹239.17 (+1% on the open) · the same day / Closed up anyway when it fell short: 1% / Why: daily range 17.3%, 5-day volume 1.6× its 50-day average / Of 626 like it before, 516 got there
+  screenshot jumps-2
+  jumps-2:
+    🎯 Likely risers
+    From the 18 Dec close, for the next trading day · made at 20:48
+    Intraday: buy at the next day's open and at once place a sell order 1% above the open; if 1% does not come that day, sell by 3:15. Note: the ones that miss 1% often lose much more than 1%; see the average trade in the check below.
+    Check: 4 periods of the past 2 years that the learning had never seen. Of 752 names, 83% reached the target and 17% closed at a loss. Any share picked at random: 59% reached it. The average trade: +0.1%.
+    ASIANENE · ₹289.46 · chance 82%
+    Target ≈ ₹292.35 (+1% on the open) · the same day / Closed up anyway when it fell short: 1% / Why: daily range 9.2%, 5-day volume 1.4× its 50-day average / Of 626 like it before, 516 got there
+    TRUALT · ₹236.80 · chance 82%
+    Target ≈ ₹239.17 (+1% on the open) · the same day / Closed up anyway when it fell short: 1% / Why: daily range 17.3%, 5-day volume 1.6× its 50-day average / Of 626 like it before, 516 got there
+    JAYBARMARU · ₹112.65 · chance 82%
+    Target ≈ ₹113.78 (+1% on the open) · the same day / Closed up anyway when it fell short: 1% / Why: daily range 8.2% / Of 626 like it before, 516 got there
+    Last 30 days: 21 names · 17 got there (81%) · 19% at a loss
+    These names are a chance learned from five years of prices, not a promise. Even on a tab that passed its check about 1 in 5 names closed at a loss, and on a ⚠ tab far more. Put in only what you can lose, and keep a stop-loss of your own. A share stuck at its upper circuit cannot be bought in the morning. This is data, not advice.
+  screenshot jumps-3
+  jumps-3:
+    🎯 Likely risers
+    From the 18 Dec close, for the next trading day · made at 20:48
+    Intraday: buy at the next day's open and at once place a sell order 1% above the open; if 1% does not come that day, sell by 3:15. Note: the ones that miss 1% often lose much more than 1%; see the average trade in the check below.
+    Check: 4 periods of the past 2 years that the learning had never seen. Of 752 names, 83% reached the target and 17% closed at a loss. Any share picked at random: 59% reached it. The average trade: +0.1%.
+    ASIANENE · ₹289.46 · chance 82%
+    Target ≈ ₹292.35 (+1% on the open) · the same day / Closed up anyway when it fell short: 1% / Why: daily range 9.2%, 5-day volume 1.4× its 50-day average / Of 626 like it before, 516 got there
+    TRUALT · ₹236.80 · chance 82%
+    Target ≈ ₹239.17 (+1% on the open) · the same day / Closed up anyway when it fell short: 1% / Why: daily range 17.3%, 5-day volume 1.6× its 50-day average / Of 626 like it before, 516 got there
+    JAYBARMARU · ₹112.65 · chance 82%
+    Target ≈ ₹113.78 (+1% on the open) · the same day / Closed up anyway when it fell short: 1% / Why: daily range 8.2% / Of 626 like it before, 516 got there
+    Last 30 days: 21 names · 17 got there (81%) · 19% at a loss
+    These names are a chance learned from five years of prices, not a promise. Even on a tab that passed its check about 1 in 5 names closed at a loss, and on a ⚠ tab far more. Put in only what you can lose, and keep a stop-loss of your own. A share stuck at its upper circuit cannot be bought in the morning. This is data, not advice.
+  screenshot jumps-4
+  jumps-4:
+    🎯 Likely risers
+    From the 18 Dec close, for the next trading day · made at 20:48
+    Intraday: buy at the next day's open and at once place a sell order 1% above the open; if 1% does not come that day, sell by 3:15. Note: the ones that miss 1% often lose much more than 1%; see the average trade in the check below.
+    Check: 4 periods of the past 2 years that the learning had never seen. Of 752 names, 83% reached the target and 17% closed at a loss. Any share picked at random: 59% reached it. The average trade: +0.1%.
+    ASIANENE · ₹289.46 · chance 82%
+    Target ≈ ₹292.35 (+1% on the open) · the same day / Closed up anyway when it fell short: 1% / Why: daily range 9.2%, 5-day volume 1.4× its 50-day average / Of 626 like it before, 516 got there
+    TRUALT · ₹236.80 · chance 82%
+    Target ≈ ₹239.17 (+1% on the open) · the same day / Closed up anyway when it fell short: 1% / Why: daily range 17.3%, 5-day volume 1.6× its 50-day average / Of 626 like it before, 516 got there
+    JAYBARMARU · ₹112.65 · chance 82%
+    Target ≈ ₹113.78 (+1% on the open) · the same day / Closed up anyway when it fell short: 1% / Why: daily range 8.2% / Of 626 like it before, 516 got there
+    Last 30 days: 21 names · 17 got there (81%) · 19% at a loss
+    These names are a chance learned from five years of prices, not a promise. Even on a tab that passed its check about 1 in 5 names closed at a loss, and on a ⚠ tab far more. Put in only what you can lose, and keep a stop-loss of your own. A share stuck at its upper circuit cannot be bought in the morning. This is data, not advice.
+  screenshot jumps-5
+  jumps-5:
+    🎯 Likely risers
+    From the 18 Dec close, for the next trading day · made at 20:48
+    Intraday: buy at the next day's open and at once place a sell order 1% above the open; if 1% does not come that day, sell by 3:15. Note: the ones that miss 1% often lose much more than 1%; see the average trade in the check below.
+    Check: 4 periods of the past 2 years that the learning had never seen. Of 752 names, 83% reached the target and 17% closed at a loss. Any share picked at random: 59% reached it. The average trade: +0.1%.
+    ASIANENE · ₹289.46 · chance 82%
+    Target ≈ ₹292.35 (+1% on the open) · the same day / Closed up anyway when it fell short: 1% / Why: daily range 9.2%, 5-day volume 1.4× its 50-day average / Of 626 like it before, 516 got there
+    TRUALT · ₹236.80 · chance 82%
+    Target ≈ ₹239.17 (+1% on the open) · the same day / Closed up anyway when it fell short: 1% / Why: daily range 17.3%, 5-day volume 1.6× its 50-day average / Of 626 like it before, 516 got there
+    JAYBARMARU · ₹112.65 · chance 82%
+    Target ≈ ₹113.78 (+1% on the open) · the same day / Closed up anyway when it fell short: 1% / Why: daily range 8.2% / Of 626 like it before, 516 got there
+    Last 30 days: 21 names · 17 got there (81%) · 19% at a loss
+    These names are a chance learned from five years of prices, not a promise. Even on a tab that passed its check about 1 in 5 names closed at a loss, and on a ⚠ tab far more. Put in only what you can lose, and keep a stop-loss of your own. A share stuck at its upper circuit cannot be bought in the morning. This is data, not advice.
+  screenshot jumps-6
+  jumps-6:
+    🎯 Likely risers
+    From the 18 Dec close, for the next trading day · made at 20:48
+    Intraday: buy at the next day's open and at once place a sell order 1% above the open; if 1% does not come that day, sell by 3:15. Note: the ones that miss 1% often lose much more than 1%; see the average trade in the check below.
+    Check: 4 periods of the past 2 years that the learning had never seen. Of 752 names, 83% reached the target and 17% closed at a loss. Any share picked at random: 59% reached it. The average trade: +0.1%.
+    ASIANENE · ₹289.46 · chance 82%
+    Target ≈ ₹292.35 (+1% on the open) · the same day / Closed up anyway when it fell short: 1% / Why: daily range 9.2%, 5-day volume 1.4× its 50-day average / Of 626 like it before, 516 got there
+    TRUALT · ₹236.80 · chance 82%
+    Target ≈ ₹239.17 (+1% on the open) · the same day / Closed up anyway when it fell short: 1% / Why: daily range 17.3%, 5-day volume 1.6× its 50-day average / Of 626 like it before, 516 got there
+    JAYBARMARU · ₹112.65 · chance 82%
+    Target ≈ ₹113.78 (+1% on the open) · the same day / Closed up anyway when it fell short: 1% / Why: daily range 8.2% / Of 626 like it before, 516 got there
+    Last 30 days: 21 names · 17 got there (81%) · 19% at a loss
+    These names are a chance learned from five years of prices, not a promise. Even on a tab that passed its check about 1 in 5 names closed at a loss, and on a ⚠ tab far more. Put in only what you can lose, and keep a stop-loss of your own. A share stuck at its upper circuit cannot be bought in the morning. This is data, not advice.
+  could not find उछाल शुरू
+  screenshot early-1
+  early-1:
+    Share Scan
+    v1.2.999
+    NSE • BSE pre-breakout scanner
+    Breakout scan
+    Support scan
+    Order Block
+    Market closed · AUTO every 30 min
+    Ready to scan
+    Ranks every stock on the exchanges picked in Settings (NSE, SME, BSE) on breakout setup, trend, volume, momentum and liquidity, and picks out the top candidates.
+    SCAN
+    —
+    Scanned
+    —
+    Top score
+    —
+    Volume spikes
+    Top candidates
+    Filters
+    ★ Watchlist
+    Sectors
+    Score ↓
+    No results yet
+    Tap the button above — once the scan finishes, the top candidates show here by score.
+  screenshot early-2
+  early-2:
+    SCAN
+    —
+    Scanned
+    —
+    Top score
+    —
+    Volume spikes
+    Top candidates
+    Filters
+    ★ Watchlist
+    Sectors
+    Score ↓
+    No results yet
+    Tap the button above — once the scan finishes, the top candidates show here by score.
+  screenshot early-3
+  early-3:
+    —
+    Scanned
+    —
+    Top score
+    —
+    Volume spikes
+    Top candidates
+    Filters
+    ★ Watchlist
+    Sectors
+    Score ↓
+    No results yet
+    Tap the button above — once the scan finishes, the top candidates show here by score.
+  screenshot early-4
+  early-4:
+    —
+    Scanned
+    —
+    Top score
+    —
+    Volume spikes
+    Top candidates
+    Filters
+    ★ Watchlist
+    Sectors
+    Score ↓
+    No results yet
+    Tap the button above — once the scan finishes, the top candidates show here by score.
+== the setting
+  could not get back to the main screen
+  could not find menuButton
+  could not find settingLive
+  screenshot setting
+  setting:
+    Calendar
+    Camera
+    Chrome
+    Clock
+    Contacts
+    Drive
+    Files
+    Gmail
+    Google
+    Maps
+    Messages
+    Phone
+    Photos
+    Settings
+    Share Scan
+    TMoble
+    YouTube
+    YT Music
+    YouTube
+    Settings
+    Photos
+    Gmail
+    Search apps, web and more
