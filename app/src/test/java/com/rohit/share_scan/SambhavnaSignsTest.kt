@@ -94,4 +94,14 @@ class SambhavnaSignsTest {
         assertEquals(Unit.FOLD, SambhavnaSigns.unit("deliv_20"))
         assertEquals(Unit.NET_CRORE, SambhavnaSigns.unit("deal_net5"))
     }
+
+    @Test
+    fun theIndustryAndLastHourNumbersAreWrittenAsTheScreenSaysThem() {
+        // The jump check's common list (learner/sambhavna.py jump_common) may name them.
+        assertEquals("+1.2%", SambhavnaSigns.number("sec_chg1", 0.012))
+        assertEquals("−3.0%", SambhavnaSigns.number("vs_sec", -0.03))
+        assertEquals("+0.8%", SambhavnaSigns.number("lh_chg", 0.008))
+        assertEquals("40%", SambhavnaSigns.number("sec_up5", 0.4))
+        assertEquals("25%", SambhavnaSigns.number("lh_vol", 0.25))
+    }
 }

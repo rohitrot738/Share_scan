@@ -203,6 +203,63 @@ class SambhavnaBookTest {
 
     private val ist = ZoneId.of("Asia/Kolkata")
 
+    private val withJumps = sample.dropLast(1) + """,
+        "jumps":{"session":"2026-12-09","count":3,"caught":1,"top50":2,"kept":true,
+         "log30":{"sessions":30,"risers":412,"caught":20,"top50":61},
+         "common":{"8":[["vol1_50",2.1,0.9,0.8],["sec_chg1",0.012,0.001,0.4],["mystery",1,2,3]]},
+         "risers":[
+          {"symbol":"KRSNAA","market":"NSE","sector":"Healthcare","rise":0.1999,"gap":0.05,"vol":271.7,"at_high":true,"locked":false,
+           "sec_chg1":0.004,"chance":0.31,"rank":4,"signs":4,"named":["spike1","day","mystery"],"deliv":0.42,"deal_net5":-1.5,"filings":0,"filings_day":2},
+          {"symbol":"JARO","market":"NSE","sector":"","rise":0.0999,"gap":null,"vol":null,"at_high":false,"locked":true,
+           "sec_chg1":null,"chance":null,"rank":null,"signs":null,"named":[],"deliv":null,"deal_net5":null,"filings":null,"filings_day":null}]},
+        "early":{"version":1,"from":"2026-09-24","to":"2026-12-09","sessions":60,"checkpoints":[30,45,60,90,120,180],
+         "bands":{"rise":[0.03,0.04,0.05,0.06],"pace":[0.25,0.5,1.0],"off":[-0.03,-0.01]},"min_cell":40,
+         "base":{"n":5000,"hit":0.11,"mean":-0.002},
+         "check":{"alerts":41,"hit":0.56,"mean":0.013,"lost":0.2,"sessions":20,"from":"2026-11-11","to":"2026-12-09","passes":true},
+         "cells":[{"k":30,"level":1,"key":[1,2,2],"n":60,"hit":0.6,"mean":0.02,"lost":0.1,"alert":true}]}
+        }
+    """.trimIndent()
+
+    @Test
+    fun parsesTheJumpCheck() {
+        val j = SambhavnaBook.parse(withJumps).jumps!!
+        assertEquals(LocalDate.of(2026, 12, 9), j.session)
+        assertEquals(3, j.count)
+        assertEquals(1, j.caught)
+        assertEquals(2, j.top50)
+        assertTrue(j.kept)
+        assertEquals(SambhavnaBook.JumpLog(30, 412, 20, 61), j.log30)
+        assertEquals(listOf("vol1_50", "sec_chg1"), j.common.map { it.code })
+        val k = j.risers[0]
+        assertEquals("KRSNAA", k.symbol)
+        assertEquals("Healthcare", k.sector)
+        assertEquals(0.1999, k.rise, 1e-9)
+        assertEquals(271.7, k.vol!!, 1e-9)
+        assertTrue(k.atHigh)
+        assertEquals(0.31, k.chance!!, 1e-9)
+        assertEquals(4, k.rank)
+        assertEquals(4, k.signs)
+        // An id the app does not know is left out; the rest in the screen's order.
+        assertEquals(listOf(Kind.SPIKE1, Kind.DAY), k.named)
+        assertEquals(-1.5, k.dealNet5!!, 1e-9)
+        assertEquals(2, k.filingsDay)
+        val jaro = j.risers[1]
+        assertTrue(jaro.locked)
+        assertNull(jaro.chance)
+        assertNull(jaro.rank)
+        assertNull(jaro.gap)
+        assertEquals(60, SambhavnaBook.parse(withJumps).early!!.sessions)
+    }
+
+    @Test
+    fun missingJumpsAndEarlyAreNull() {
+        val book = SambhavnaBook.parse(sample)
+        assertNull(book.jumps)
+        assertNull(book.early)
+        // The targets read as before.
+        assertEquals(listOf(Kind.DAY, Kind.SWING, Kind.MONTH), SambhavnaBook.parse(withJumps).targets.map { it.kind })
+    }
+
     private fun at(y: Int, m: Int, d: Int, h: Int, min: Int) = ZonedDateTime.of(y, m, d, h, min, 0, 0, ist)
 
     @Test

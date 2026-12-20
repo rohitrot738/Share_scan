@@ -25,6 +25,10 @@ class SambhavnaBook(
     val madeTime: String?,
     /** In the file's order, only the targets the app knows. */
     val targets: List<Target>,
+    /** 🔍 उछाल की जाँच: the session's 8%+ risers and what the evening before knew of them; null in an older file. */
+    val jumps: Jumps? = null,
+    /** 🚀 उछाल शुरू's morning table; null when the job had none. */
+    val early: EarlyBook? = null,
 ) {
     /** The targets, in the order the screen shows them (jumps first, as the approved screen has them). */
     enum class Kind(val id: String) {
@@ -97,6 +101,53 @@ class SambhavnaBook(
         val unknown: Int,
     )
 
+    /** A share that closed 8%+ over the close before, and the evening before it ([Jumps]). */
+    data class Riser(
+        val symbol: String,
+        val market: String,
+        val sector: String,
+        val rise: Double,
+        /** The opening gap over the close before. */
+        val gap: Double?,
+        /** The day's volume ÷ the 50-session mean. */
+        val vol: Double?,
+        /** Closed at the day's high. */
+        val atHigh: Boolean,
+        /** Locked at its upper limit all day: high = low. */
+        val locked: Boolean,
+        /** Its industry's median move that day. */
+        val secChg1: Double?,
+        /** The evening before: its कल 8% chance and rank among all shares, as computed then; null when not kept. */
+        val chance: Double?,
+        val rank: Int?,
+        /** Of the four jump signs, how many it carried; null without that evening's row. */
+        val signs: Int?,
+        /** The tabs that named it that evening, in the screen's order. */
+        val named: List<Kind>,
+        val deliv: Double?,
+        val dealNet5: Double?,
+        /** Filings that evening, and on the day itself. */
+        val filings: Int?,
+        val filingsDay: Int?,
+    )
+
+    data class JumpLog(val sessions: Int, val risers: Int, val caught: Int, val top50: Int)
+
+    data class Jumps(
+        val session: LocalDate?,
+        val count: Int,
+        /** Named in any tab the evening before. */
+        val caught: Int,
+        /** In the top 50 by that evening's कल 8% chance. */
+        val top50: Int,
+        /** Whether the evening before's chances were kept (blank chances otherwise). */
+        val kept: Boolean,
+        val risers: List<Riser>,
+        val log30: JumpLog?,
+        /** What the risers of the last 60 sessions had in common the evening before, most telling first. */
+        val common: List<Common>,
+    )
+
     data class Target(
         val kind: Kind,
         /** The gain over the next open, e.g. 0.05. */
@@ -161,9 +212,55 @@ class SambhavnaBook(
                     madeTime = root.text("made")?.let { made -> runCatching { ZonedDateTime.parse(made).toLocalTime() }.getOrNull() }
                         ?.let { String.format(java.util.Locale.US, "%02d:%02d", it.hour, it.minute) },
                     targets = targets,
+                    jumps = root.optJSONObject("jumps")?.let { runCatching { jumps(it) }.getOrNull() },
+                    early = EarlyBook.parse(root.optJSONObject("early")),
                 )
             }.getOrNull()
         } ?: EMPTY
+
+        private fun jumps(o: JSONObject) = Jumps(
+            session = o.text("session")?.let(LocalDate::parse),
+            count = o.optInt("count"),
+            caught = o.optInt("caught"),
+            top50 = o.optInt("top50"),
+            kept = o.optBoolean("kept"),
+            risers = o.optJSONArray("risers")?.objects()?.mapNotNull { runCatching { riser(it) }.getOrNull() }.orEmpty(),
+            log30 = o.optJSONObject("log30")?.let { JumpLog(it.optInt("sessions"), it.optInt("risers"), it.optInt("caught"), it.optInt("top50")) },
+            common = o.optJSONObject("common")?.optJSONArray("8")?.let(::commonRows).orEmpty(),
+        )
+
+        private fun riser(o: JSONObject): Riser {
+            val named = o.optJSONArray("named")?.let { a -> (0 until a.length()).mapNotNull { Kind.of(a.optString(it)) } }.orEmpty()
+            return Riser(
+                symbol = o.getString("symbol"),
+                market = o.optString("market", "NSE"),
+                sector = o.optString("sector"),
+                rise = o.getDouble("rise"),
+                gap = o.number("gap"),
+                vol = o.number("vol"),
+                atHigh = o.optBoolean("at_high"),
+                locked = o.optBoolean("locked"),
+                secChg1 = o.number("sec_chg1"),
+                chance = o.number("chance"),
+                rank = o.number("rank")?.toInt(),
+                signs = o.number("signs")?.toInt(),
+                named = named.distinct().sortedBy { it.ordinal },
+                deliv = o.number("deliv"),
+                dealNet5 = o.number("deal_net5"),
+                filings = o.number("filings")?.toInt(),
+                filingsDay = o.number("filings_day")?.toInt(),
+            )
+        }
+
+        /** Common rows [code, risers' middle, rest's middle, gap, "share"?] the app can say. */
+        private fun commonRows(rows: JSONArray): List<Common> = rows.arrays().mapNotNull { r ->
+            val code = r.optString(0)
+            val risers = r.optDouble(1)
+            val rest = r.optDouble(2)
+            // A filing count comes as the share with one or more ("share" fifth).
+            val share = r.optString(4) == "share"
+            if (code in SambhavnaSigns.KNOWN && risers.isFinite() && rest.isFinite()) Common(code, risers, rest, share) else null
+        }
 
         private fun target(o: JSONObject): Target? {
             val kind = Kind.of(o.optString("id")) ?: return null
@@ -187,16 +284,7 @@ class SambhavnaBook(
             val known = (base + added).map(::sign)
             val common = o.optJSONObject("common")?.let { c ->
                 c.keys().asSequence().mapNotNull { key -> key.toIntOrNull()?.let { it to c.getJSONArray(key) } }.sortedBy { it.first }
-                    .associate { (rise, rows) ->
-                        rise to rows.arrays().mapNotNull { r ->
-                            val code = r.optString(0)
-                            val risers = r.optDouble(1)
-                            val rest = r.optDouble(2)
-                            // A filing count comes as the share with one or more ("share" fifth).
-                            val share = r.optString(4) == "share"
-                            if (code in SambhavnaSigns.KNOWN && risers.isFinite() && rest.isFinite()) Common(code, risers, rest, share) else null
-                        }
-                    }
+                    .associate { (rise, rows) -> rise to commonRows(rows) }
             }.orEmpty()
             return Signs(
                 base = base.mapNotNull(::sign),
