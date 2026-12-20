@@ -35,6 +35,7 @@
     <string name="early_base">Of all %1$s such moments, %2$s reached 8%% that day.</string>
     <string name="early_check">Check (the last %1$d sessions, not learned from): %2$d alerts, %3$s reached 8%% that day, mean result %4$s, %5$s closed at a loss.</string>
     <string name="early_held">⚠ The table did not pass its check: in the last %1$d sessions only %3$s of %2$d alerts reached 8%%, mean result %4$s (passing takes 30+ alerts, half reaching 8%%, a mean of +1%%). So no notice is sent; the list below is to look at only.</string>
+    <string name="early_held_none">⚠ The table has found no group yet in which half or more reached 8%% with a mean result of +1%% or better. So the check on the last %1$d sessions made no alert at all (passing takes 30+), and no notice is sent; the list below is to look at only.</string>
     <string name="early_no_check">⚠ Too few sessions for the check yet (%1$d). No notice is sent until it passes.</string>
     <string name="early_stale">⚠ The table is from %1$s, more than 4 days old: notices are off.</string>
     <string name="early_no_table">The morning table is not made yet. The evening job builds it, adding 15-minute data every day.</string>

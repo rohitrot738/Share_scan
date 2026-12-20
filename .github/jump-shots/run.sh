@@ -141,7 +141,7 @@ adb shell am force-stop "$PKG"; sleep 2
 adb shell am start -W -n "$PKG/.MainActivity" > /dev/null; sleep 15
 close_warning
 entry "स्कैन"; sleep 3
-tap id settingLive; sleep 2
+# Auto-scan is on by default, so the 🚀 switch under it is live; it is left as it is.
 shot setting-0
 for k in 1 2; do center id settingEarlyAlertsRow > /dev/null && break; up; done
 shot setting

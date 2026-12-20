@@ -248,6 +248,8 @@ class SambhavnaSheet(
             val warning = when {
                 !table.fresh(today) -> activity.getString(R.string.early_stale, table.to?.let(BigMoneyText::day) ?: "—")
                 c == null -> activity.getString(R.string.early_no_check, table.sessions)
+                // No cell alerting leaves no hit or mean to quote, only why there were no alerts.
+                !c.passes && c.alerts == 0 -> activity.getString(R.string.early_held_none, c.sessions)
                 !c.passes -> activity.getString(R.string.early_held, c.sessions, c.alerts, SambhavnaText.pct(c.hit), SambhavnaNumbers.signed(c.mean))
                 else -> null
             }
