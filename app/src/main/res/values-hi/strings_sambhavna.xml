@@ -85,6 +85,11 @@
     <string name="sambhavna_sign_score">ऐप का स्कोर</string>
     <string name="sambhavna_sign_mkt_chg1">उस दिन बाज़ार का बीच का बदलाव</string>
     <string name="sambhavna_sign_mkt_up">उस दिन चढ़े शेयरों का हिस्सा</string>
+    <string name="sambhavna_sign_sec_chg1" formatted="false">उस दिन उद्योग का बीच का बदलाव</string>
+    <string name="sambhavna_sign_vs_sec" formatted="false">उद्योग के मुक़ाबले बदलाव</string>
+    <string name="sambhavna_sign_sec_up5" formatted="false">उद्योग के 5%+ चढ़े शेयर</string>
+    <string name="sambhavna_sign_lh_chg" formatted="false">आख़िरी घंटे का बदलाव</string>
+    <string name="sambhavna_sign_lh_vol" formatted="false">आख़िरी घंटे में दिन के वॉल्यूम का हिस्सा</string>
     <string name="sambhavna_sign_fil_any1">पिछली शाम से आई कंपनी की सूचनाएँ (फ़ाइलिंग)</string>
     <string name="sambhavna_sign_fil_results1">पिछली शाम से आए तिमाही नतीजे</string>
     <string name="sambhavna_sign_fil_any5">पिछली 5 शामों में आई कंपनी की सूचनाएँ</string>

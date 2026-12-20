@@ -15,6 +15,9 @@ object EarlyMove {
     /** The move the table is about: the day's high this far over the previous close. */
     const val JUMP = 0.08
 
+    /** The evening learning's floor (median turnover a session, crore): the table learned from no thinner share. */
+    const val MIN_TURNOVER_CR = 0.5
+
     /** Minutes after 09:15 at which the table took its snapshots. */
     val CHECKPOINTS: List<Int> = listOf(30, 45, 60, 90, 120, 180)
 

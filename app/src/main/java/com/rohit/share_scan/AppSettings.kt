@@ -231,6 +231,11 @@ class AppSettings(context: Context) {
         get() = prefs.getBoolean(Prefs.SAMBHAVNA_ALERTS, true)
         set(value) = prefs.edit { putBoolean(Prefs.SAMBHAVNA_ALERTS, value) }
 
+    /** 🚀 उछाल शुरू: a notice when a scan finds a share 2–8% up whose like shares often went on to 8% ([EarlyToday]). */
+    var earlyAlerts: Boolean
+        get() = prefs.getBoolean(Prefs.EARLY_ALERTS, true)
+        set(value) = prefs.edit { putBoolean(Prefs.EARLY_ALERTS, value) }
+
     /** Watchlisted stocks' news: the morning's round-up and big filings as they come ([NewsAlerts]). */
     var newsAlerts: Boolean
         get() = prefs.getBoolean(Prefs.NEWS_ALERTS, true)

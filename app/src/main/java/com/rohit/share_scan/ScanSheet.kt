@@ -78,6 +78,9 @@ class ScanSheet(
             ui.settingLiveAlerts.isEnabled = live
             ui.settingLiveAlertsRow.isEnabled = live
             ui.settingLiveAlertsRow.alpha = if (live) 1f else DISABLED_ALPHA
+            ui.settingEarlyAlerts.isEnabled = live
+            ui.settingEarlyAlertsRow.isEnabled = live
+            ui.settingEarlyAlertsRow.alpha = if (live) 1f else DISABLED_ALPHA
             val notifying = (live && settings.liveAlerts) || settings.watchAlerts || settings.newsAlerts || settings.bigMoneyAlerts || settings.sambhavnaAlerts
             ui.settingNotifyBlocked.isVisible = notifying && !Notifier.canPost(activity)
             refreshBackground()
@@ -112,6 +115,12 @@ class ScanSheet(
             changed()
         }
         ui.settingLiveAlertsRow.setOnClickListener { if (ui.settingLiveAlerts.isEnabled) ui.settingLiveAlerts.toggle() }
+        ui.settingEarlyAlerts.isChecked = settings.earlyAlerts
+        ui.settingEarlyAlerts.setOnCheckedChangeListener { _, on ->
+            settings.earlyAlerts = on
+            changed()
+        }
+        ui.settingEarlyAlertsRow.setOnClickListener { if (ui.settingEarlyAlerts.isEnabled) ui.settingEarlyAlerts.toggle() }
         ui.settingWatchAlerts.isChecked = settings.watchAlerts
         ui.settingWatchAlerts.setOnCheckedChangeListener { _, on ->
             settings.watchAlerts = on

@@ -28,6 +28,7 @@ object Notifier {
     private const val CHANNEL_NEWS = "stock_news"
     private const val CHANNEL_BIG_MONEY = "big_money"
     private const val CHANNEL_SAMBHAVNA = "sambhavna"
+    private const val CHANNEL_EARLY = "early_move"
     private const val ID_LIVE = 1
 
     /** The running scan's notification, which [ScanService] runs in the foreground under. */
@@ -39,6 +40,7 @@ object Notifier {
     private const val ID_PAPER = 7
     private const val ID_BIG_MONEY = 8
     private const val ID_SAMBHAVNA = 9
+    private const val ID_EARLY = 10
     private const val ID_BIG_MONEY_BASE = 80_000
     /** Each stock's news alert replaces its previous one; its "पूरी ख़बर" button counts on from [NEWS_READ_BASE]. */
     private const val ID_NEWS_BASE = 70_000
@@ -49,6 +51,9 @@ object Notifier {
     private const val ID_WATCH_BASE = 1_000
     /** Request codes of the live finds' per-stock buttons: one after another from here. */
     private const val LIVE_ACTION_BASE = 100
+
+    /** Request codes of the 🚀 notice's per-stock buttons. */
+    private const val EARLY_ACTION_BASE = 120
 
     /** The intent extra a notification passes to [MainActivity]: the stock to open. */
     const val EXTRA_SYMBOL = "symbol"
@@ -109,6 +114,10 @@ object Notifier {
         manager.createNotificationChannel(
             NotificationChannel(CHANNEL_SAMBHAVNA, context.getString(R.string.notify_channel_sambhavna), NotificationManager.IMPORTANCE_DEFAULT)
                 .apply { description = context.getString(R.string.settings_sambhavna_alerts_body) },
+        )
+        manager.createNotificationChannel(
+            NotificationChannel(CHANNEL_EARLY, context.getString(R.string.notify_channel_early), NotificationManager.IMPORTANCE_HIGH)
+                .apply { description = context.getString(R.string.settings_early_alerts_body) },
         )
     }
 
@@ -487,6 +496,34 @@ object Notifier {
                 .setAutoCancel(true),
             NotificationLog.Entry(System.currentTimeMillis(), NotificationLog.Kind.SAMBHAVNA, title, body, null, NotificationLog.Opens.SAMBHAVNA),
         )
+    }
+
+    /**
+     * 🚀 उछाल शुरू ([EarlyToday]): shares 2–8% up whose like shares often went on to 8% that day, each with how many
+     * like it the table saw and how many of them got there. A tap opens the first; a button opens each of the first few.
+     */
+    fun earlyMoves(base: Context, items: List<EarlyToday.Item>) {
+        val context = Languages.localized(base)
+        if (items.isEmpty()) return
+        val title = context.getString(R.string.notify_early_title, items.size)
+        val lines = items.take(MAX_LINES).map {
+            context.getString(R.string.notify_early_line, it.symbol, SambhavnaNumbers.signed(it.rise), StockFormat.count(it.n), SambhavnaNumbers.pct(it.hit))
+        }
+        val style = NotificationCompat.InboxStyle()
+        lines.forEach(style::addLine)
+        val builder = NotificationCompat.Builder(context, CHANNEL_EARLY)
+            .setSmallIcon(R.drawable.ic_trending_up)
+            .setContentTitle(title)
+            .setContentText(items.joinToString(", ") { it.symbol })
+            .setStyle(style)
+            .setContentIntent(open(context, items.first().symbol, ID_EARLY))
+            .setAutoCancel(true)
+        if (items.size > 1) {
+            items.take(MAX_ACTIONS).forEachIndexed { index, item ->
+                builder.addAction(0, item.symbol, open(context, item.symbol, EARLY_ACTION_BASE + index))
+            }
+        }
+        post(context, ID_EARLY, builder, NotificationLog.Entry(System.currentTimeMillis(), NotificationLog.Kind.EARLY, title, lines.joinToString("\n"), items.first().symbol))
     }
 
     /** "breakout • volume 2.4× ✓", or the volume marked as too low when it is under [BreakoutSetup.VOLUME_RVOL]. */
