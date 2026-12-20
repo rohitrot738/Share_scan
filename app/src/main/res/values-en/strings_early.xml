@@ -18,7 +18,7 @@
     <string name="jumps_card_at_high">Closed at the day\'s high</string>
     <string name="jumps_card_locked">Stuck at the upper circuit all day: it could not be bought at the open</string>
     <string name="jumps_card_sector">Its industry (%1$s), median move that day: %2$s</string>
-    <string name="jumps_card_chance">The evening before: \"8%% jump tomorrow\" chance %1$s, %2$s of all shares</string>
+    <string name="jumps_card_chance">The evening before: \"8%% jump tomorrow\" chance %1$s, rank %2$s among all shares</string>
     <string name="jumps_card_no_chance">The evening before\'s chance was not kept</string>
     <string name="jumps_card_signs">Carried %1$d of the 4 jump signs</string>
     <string name="jumps_card_named">Named the evening before: %1$s</string>
