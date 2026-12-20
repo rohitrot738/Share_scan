@@ -73,11 +73,11 @@ def threshold(code, op, value):
     return round(float(value), 4)
 
 
-def common(d, best, most=5, codes=CODES):
-    """For each of THRESHOLDS ("2", "3", "5"): the [most] codes whose median among rows with [best] at or over it
+def common(d, best, most=5, codes=CODES, thresholds=THRESHOLDS):
+    """For each of [thresholds] ("2", "3", "5"): the [most] codes whose median among rows with [best] at or over it
     differs most from the rest's, as [code, risers' median, rest's median, gap in the code's spread]."""
     out = {}
-    for t in THRESHOLDS:
+    for t in thresholds:
         up = (best >= t).to_numpy()
         rows = []
         for code in codes:

@@ -8,6 +8,10 @@ name: Sambhavna
 # The rows carry the news too (learner/events.py): the filings that filings.yml reads every hour from NSE's RSS feed
 # (read once more here, for tonight), and NSE's delivery files and the big-money store's deals, kept in
 # sambhavna-market.json.gz, which this job reads back five years, 15 minutes a run, and publishes.
+# The rows builder also reads each liquid share's last 60 days of 15-minute bars (learner/Intraday.kt); learner/early.py
+# keeps them in sambhavna-intraday.csv.gz (400 sessions) and learns 🚀 उछाल शुरू's morning table from them, and the
+# evening learning gets each share's last hour from that store. Tonight's "कल 8%" chance of every share is kept in
+# sambhavna-jumps.json.gz for tomorrow's 🔍 उछाल की जाँच. Both stores are published with the rest.
 # The check (each target's rule judged on four three-month windows the learning never saw) runs on Saturday mornings,
 # and on an evening whose kept check is more than six days old; other evenings only learn and name.
 # A push that changes the app's code or the learner compiles the rows builder and runs the learner's tests; a run on
@@ -55,6 +59,7 @@ jobs:
           python -I learner/test_sambhavna.py
           python -I learner/test_signs.py
           python -I learner/test_events.py
+          python -I learner/test_early.py
       - name: Kotlin compiler and org.json
         run: |
           curl -sSL -o kotlinc.zip https://github.com/JetBrains/kotlin/releases/download/v2.0.21/kotlin-compiler-2.0.21.zip
@@ -86,7 +91,8 @@ jobs:
       - name: Fetch the news stores
         if: github.event_name != 'push'
         run: |
-          for f in sambhavna-filings.json.gz sambhavna-market.json.gz big-money-store.json.gz; do
+          for f in sambhavna-filings.json.gz sambhavna-market.json.gz big-money-store.json.gz \
+                   sambhavna-intraday.csv.gz sambhavna-jumps.json.gz; do
             if gh release download "$TAG" -p "$f"; then
               echo "$f fetched."
             elif gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq '.assets[].name' | grep -qx "$f"; then
@@ -107,16 +113,26 @@ jobs:
           java -Xmx6g -cp "out:$RUNNER_TEMP/json.jar:$RUNNER_TEMP/kotlinc/lib/kotlin-stdlib.jar" \
             com.rohit.share_scan.sambhavna.SambhavnaRowsKt rows.csv.gz 40 intraday.csv.gz
           ls -la rows.csv.gz intraday.csv.gz
+      - name: Morning table
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: |
+          python -I learner/early.py intraday.csv.gz sambhavna-intraday.csv.gz early.json
+          ls -la sambhavna-intraday.csv.gz early.json
       - name: Learn and name
         if: github.event_name != 'push'
         run: |
           check=""
           if [ "${{ github.event.schedule }}" = '41 3 * * 6' ] || [ "${{ github.event.inputs.check }}" = 'true' ]; then check=--check; fi
-          python -I learner/sambhavna.py rows.csv.gz $check --filings sambhavna-filings.json.gz --market sambhavna-market.json.gz
-          ls -la sambhavna*.json
+          python -I learner/sambhavna.py rows.csv.gz $check --filings sambhavna-filings.json.gz --market sambhavna-market.json.gz \
+            --intraday sambhavna-intraday.csv.gz --early early.json --jumps-file sambhavna-jumps.json.gz
+          ls -la sambhavna*.json sambhavna-jumps.json.gz
       - name: Publish
         if: github.event_name != 'push' && env.PUBLISH == 'true'
-        run: gh release upload "$TAG" sambhavna.json sambhavna-check.json sambhavna-record.json sambhavna-market.json.gz --clobber
+        run: |
+          files="sambhavna.json sambhavna-check.json sambhavna-record.json sambhavna-market.json.gz sambhavna-jumps.json.gz"
+          if [ -f sambhavna-intraday.csv.gz ]; then files="$files sambhavna-intraday.csv.gz"; fi
+          gh release upload "$TAG" $files --clobber
       - name: Keep the files of a branch's run
         if: github.event_name != 'push' && env.PUBLISH != 'true'
         uses: actions/upload-artifact@v4
@@ -125,4 +141,6 @@ jobs:
           path: |
             sambhavna*.json
             sambhavna-*.json.gz
+            sambhavna-intraday.csv.gz
+            early.json
           retention-days: 7
