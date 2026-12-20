@@ -3,9 +3,13 @@
 // close (compiled with the app's scoring code, as the app would have shown them), some raw numbers of the candles
 // before it, and what the price did after it (next day, 5, 20 and 125 sessions; blank where those sessions have not
 // come yet). learner/sambhavna.py learns from the rows and names the evening's shares. Only closes of shares that
-// trade enough (the app's own floor, MIN_TURNOVER_CR) are written: thinly traded ones are never named.
+// trade enough (the app's own floor, MIN_TURNOVER_CR) are written: thinly traded ones are never named. Each row also
+// names the share's industry (data/sectors.json), for the industry numbers the learner works out.
 //
-//     kotlinc ... -d out && java -cp out:... com.rohit.share_scan.sambhavna.SambhavnaRowsKt rows.csv.gz 40
+// Given a third file name, it also reads the last 60 days of 15-minute bars of each share whose latest close was
+// written and writes their snapshots there (learner/Intraday.kt), for 🚀 उछाल शुरू (learner/early.py).
+//
+//     kotlinc ... -d out && java -cp out:... com.rohit.share_scan.sambhavna.SambhavnaRowsKt rows.csv.gz 40 [intraday.csv.gz]
 package com.rohit.share_scan.sambhavna
 
 import com.rohit.share_scan.BreakoutSignals
@@ -13,6 +17,7 @@ import com.rohit.share_scan.Listing
 import com.rohit.share_scan.Market
 import com.rohit.share_scan.MarketClock
 import com.rohit.share_scan.NseScanner
+import com.rohit.share_scan.SectorBook
 import com.rohit.share_scan.SetupCondition
 import com.rohit.share_scan.TradePlan
 import org.json.JSONObject
@@ -83,6 +88,8 @@ private fun listings(today: LocalDate): List<Listing> {
 }
 
 private class Chart(
+    /** The Yahoo ticker the chart came from: the 15-minute bars are asked of the same one. */
+    val ticker: String,
     val days: LongArray,
     val open: DoubleArray,
     val close: DoubleArray,
@@ -110,13 +117,13 @@ private fun chart(listing: Listing): Chart? {
             Thread.sleep(if (status == 429) 5_000L * attempt else 2_000L)
         }
         if (body.isEmpty()) continue
-        val parsed = runCatching { parse(body) }.getOrNull()
+        val parsed = runCatching { parse(ticker, body) }.getOrNull()
         if (parsed != null && parsed.close.size > WINDOW + 5) return parsed
     }
     return null
 }
 
-private fun parse(body: String): Chart? {
+private fun parse(ticker: String, body: String): Chart? {
     val result = JSONObject(body).getJSONObject("chart").optJSONArray("result")?.optJSONObject(0) ?: return null
     val stamps = result.optJSONArray("timestamp") ?: return null
     val quote = result.optJSONObject("indicators")?.optJSONArray("quote")?.optJSONObject(0) ?: return null
@@ -148,11 +155,11 @@ private fun parse(body: String): Chart? {
         low += minOf(hi, lo, cl, op)
         volume += vo
     }
-    return Chart(days.toLongArray(), open.toDoubleArray(), close.toDoubleArray(), high.toDoubleArray(), low.toDoubleArray(), volume.toDoubleArray())
+    return Chart(ticker, days.toLongArray(), open.toDoubleArray(), close.toDoubleArray(), high.toDoubleArray(), low.toDoubleArray(), volume.toDoubleArray())
 }
 
 private val HEADER = listOf(
-    "symbol", "market", "day",
+    "symbol", "market", "sector", "day",
     // The app's own numbers at the close.
     "score", "prev_score", "rvol", "chg1", "chg5", "chg20", "from_high", "day_pos", "calm", "quiet_vol", "turnover_cr", "mask",
     "atr_pct", "vs_sma20", "vs_sma50", "rsi", "macd_gap", "macd_age", "vs_high20", "vs_low10",
@@ -171,8 +178,8 @@ private fun f(v: Double?): String = when {
     else -> String.format(Locale.US, "%.5g", v)
 }
 
-/** One row per past close of [chart], as CSV lines. */
-private fun rows(listing: Listing, chart: Chart): String {
+/** One row per past close of [chart], as CSV lines; and whether the latest close is among them. */
+private fun rows(listing: Listing, sector: String, chart: Chart): Pair<String, Boolean> {
     val n = chart.close.size
     val close = chart.close.toList()
     val high = chart.high.toList()
@@ -180,6 +187,7 @@ private fun rows(listing: Listing, chart: Chart): String {
     val volume = chart.volume.toList()
     val out = StringBuilder()
     var previous: Double? = null
+    var latest = false
     for (t in WINDOW - 1 until n) {
         val from = t - (WINDOW - 1)
         val s = BreakoutSignals.analyse(close.subList(from, t + 1), high.subList(from, t + 1), low.subList(from, t + 1), volume.subList(from, t + 1))
@@ -230,7 +238,7 @@ private fun rows(listing: Listing, chart: Chart): String {
             return best
         }
         val values = listOf(
-            listing.symbol, listing.market.name, chart.days[t].toString(),
+            listing.symbol, listing.market.name, sector.replace(',', ' '), chart.days[t].toString(),
             f(s.score), f(before), f(s.rvol), f(s.change1d), f(s.change5d), f(s.change20), f(s.fromHighPct), f(s.dayPosition),
             f(s.calm), f(s.quietVolume), f(s.medianTurnoverCr), mask.toString(),
             f(st.atr14 / price * 100), f(price / st.sma20 - 1), f(st.sma50?.let { price / it - 1 }), f(st.rsi14),
@@ -247,17 +255,40 @@ private fun rows(listing: Listing, chart: Chart): String {
             f(bestHigh(20)), f(ahead(20) { c[it] / price - 1 }), f(bestHigh(125)), f(ahead(125) { c[it] / price - 1 }),
         )
         out.append(values.joinToString(",")).append('\n')
+        if (t == n - 1) latest = true
     }
-    return out.toString()
+    return out.toString() to latest
+}
+
+/** The snapshot lines of [chart]'s share from its last 60 days of 15-minute bars; none when they do not load. */
+private fun intraday(listing: Listing, chart: Chart): List<String> {
+    val url = "https://query1.finance.yahoo.com/v8/finance/chart/${chart.ticker}?range=60d&interval=15m"
+    for (attempt in 1..3) {
+        val (status, text) = get(url, agent = APP_AGENT)
+        statuses.computeIfAbsent(status) { AtomicInteger() }.incrementAndGet()
+        if (status == 200) {
+            val bars = runCatching { Intraday.parse(text) }.getOrDefault(emptyList())
+            return Intraday.lines(listing.symbol, listing.market.name, chart.days, chart.close, chart.high, chart.volume, bars)
+        }
+        if (status == 404) break
+        Thread.sleep(if (status == 429) 5_000L * attempt else 2_000L)
+    }
+    return emptyList()
 }
 
 fun main(args: Array<String>) {
     val file = File(args.getOrElse(0) { "rows.csv.gz" })
     val minutes = args.getOrNull(1)?.toDoubleOrNull() ?: 100.0
     val deadline = System.currentTimeMillis() + (minutes * 60_000).toLong()
+    val intradayFile = args.getOrNull(2)?.let(::File)
+    val sectors = SectorBook.parse(runCatching { File("data/sectors.json").readText() }.getOrNull())
+    log("industries: ${sectors.size} shares known")
     val stocks = listings(LocalDate.now(INDIA))
     val writer = OutputStreamWriter(GZIPOutputStream(file.outputStream().buffered()), Charsets.UTF_8)
     writer.write(HEADER.joinToString(",") + "\n")
+    val intradayWriter = intradayFile?.let { OutputStreamWriter(GZIPOutputStream(it.outputStream().buffered()), Charsets.UTF_8) }
+    intradayWriter?.write(Intraday.HEADER.joinToString(",") + "\n")
+    val sessions = AtomicInteger()
     val done = AtomicInteger()
     val charted = AtomicInteger()
     val lines = AtomicInteger()
@@ -270,12 +301,21 @@ fun main(args: Array<String>) {
             val chart = runCatching { chart(listing) }.getOrNull()
             if (chart != null) {
                 charted.incrementAndGet()
-                val text = runCatching { rows(listing, chart) }.onFailure { e ->
+                val (text, latest) = runCatching { rows(listing, sectors.of(listing.isin), chart) }.onFailure { e ->
                     if (failed.compareAndSet(false, true)) log("rows of ${listing.symbol} failed: ${e.stackTraceToString().take(1500)}")
-                }.getOrDefault("")
+                }.getOrDefault("" to false)
                 if (text.isNotEmpty()) synchronized(writer) {
                     writer.write(text)
                     lines.addAndGet(text.count { it == '\n' })
+                }
+                if (intradayWriter != null && latest && System.currentTimeMillis() < deadline) {
+                    val snapshots = runCatching { intraday(listing, chart) }.onFailure { e ->
+                        if (failed.compareAndSet(false, true)) log("15-minute bars of ${listing.symbol} failed: ${e.stackTraceToString().take(1500)}")
+                    }.getOrDefault(emptyList())
+                    if (snapshots.isNotEmpty()) synchronized(intradayWriter) {
+                        snapshots.forEach { intradayWriter.write(it + "\n") }
+                        sessions.addAndGet(snapshots.size)
+                    }
                 }
             }
             val count = done.incrementAndGet()
@@ -289,6 +329,7 @@ fun main(args: Array<String>) {
     pool.shutdown()
     pool.awaitTermination(minutes.toLong() + 5, TimeUnit.MINUTES)
     writer.close()
-    log("charted ${charted.get()} of ${stocks.size}, rows ${lines.get()}; Yahoo ${answers()}")
+    intradayWriter?.close()
+    log("charted ${charted.get()} of ${stocks.size}, rows ${lines.get()}, 15-minute sessions ${sessions.get()}; Yahoo ${answers()}")
     check(charted.get() >= 500) { "too few stocks charted (${charted.get()})" }
 }

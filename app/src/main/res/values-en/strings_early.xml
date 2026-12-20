@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_early_alerts">🚀 Jump starting alerts</string>
+    <string name="settings_early_alerts_body" formatted="false">From 9:45 to 12:45, when a share is 2–8% up and shares like it often went on to 8% that day (only while the table passes its check)</string>
+    <string name="notify_channel_early">🚀 Jump starting</string>
+    <string name="notify_early_title">🚀 Jump starting: %1$d shares</string>
+    <string name="notify_early_line">%1$s %2$s · of %3$s like it, %4$s reached 8%% that day</string>
+
+    <string name="jumps_tab">🔍 Jump check</string>
+    <string name="jumps_body">The shares that closed 8%% or more above the previous close on %1$s, and what the app knew of each the evening before. It shows plainly how many jumps were foreseen and how many came suddenly on news.</string>
+    <string name="jumps_summary">%1$d shares closed 8%%+ up. Named in a tab the evening before: %2$d · In the top 50 by the \"8%% jump tomorrow\" chance: %3$d</string>
+    <string name="jumps_summary_unkept">%1$d shares closed 8%%+ up. Named in a tab the evening before: %2$d</string>
+    <string name="jumps_not_kept" formatted="false">The evening before\'s \"8% jump tomorrow\" chances were not kept, so there is no top-50 count today.</string>
+    <string name="jumps_log">Over the last %1$d sessions: %2$d jumps, %3$d named beforehand in a tab, %4$d in the top 50.</string>
+    <string name="jumps_none" formatted="false">No share closed 8%+ up this session.</string>
+    <string name="jumps_more">%1$d more shares closed 8%%+ up (the %2$d biggest are shown).</string>
+    <string name="jumps_card_title">%1$s  %2$s</string>
+    <string name="jumps_card_open">At the open: %1$s · volume %2$s times the usual</string>
+    <string name="jumps_card_at_high">Closed at the day\'s high</string>
+    <string name="jumps_card_locked">Stuck at the upper circuit all day: it could not be bought at the open</string>
+    <string name="jumps_card_sector">Its industry (%1$s), median move that day: %2$s</string>
+    <string name="jumps_card_chance">The evening before: \"8%% jump tomorrow\" chance %1$s, rank %2$s among all shares</string>
+    <string name="jumps_card_no_chance">The evening before\'s chance was not kept</string>
+    <string name="jumps_card_signs">Carried %1$d of the 4 jump signs</string>
+    <string name="jumps_card_named">Named the evening before: %1$s</string>
+    <string name="jumps_card_not_named">Not named in any tab the evening before</string>
+    <string name="jumps_card_news">Delivery %1$s · bulk/block %2$s</string>
+    <string name="jumps_card_filings">filings: the evening before %1$s, that day %2$s</string>
+    <string name="jumps_card_no_deal">none</string>
+    <string name="jumps_common_title" formatted="false">What the shares that closed 8%+ up the next day had in common the evening before (last 60 sessions):</string>
+    <string name="jumps_caution">Most big jumps come on that day\'s news (results, orders, deals) that nobody knows in the evening, so a small count here is no surprise; the morning 🚀 Jump starting notice tries to catch them as they move.</string>
+
+    <string name="early_tab">🚀 Jump starting</string>
+    <string name="early_body">After each scan from 9:45 to 12:45: a share 2–8%% above the previous close is matched with shares like it in the last %1$d sessions of 15-minute data (as far up, volume coming as fast, as far from the day\'s high, a recent 8%% jump or not), counting how many of them went on to 8%% that day.</string>
+    <string name="early_base">Of all %1$s such moments, %2$s reached 8%% that day.</string>
+    <string name="early_check">Check (the last %1$d sessions, not learned from): %2$d alerts, %3$s reached 8%% that day, mean result %4$s, %5$s closed at a loss.</string>
+    <string name="early_held">⚠ The table did not pass its check: in the last %1$d sessions only %3$s of %2$d alerts reached 8%%, mean result %4$s (passing takes 30+ alerts, half reaching 8%%, a mean of +1%%). So no notice is sent; the list below is to look at only.</string>
+    <string name="early_held_none">⚠ The table has found no group yet in which half or more reached 8%% with a mean result of +1%% or better. So the check on the last %1$d sessions made no alert at all (passing takes 30+), and no notice is sent; the list below is to look at only.</string>
+    <string name="early_no_check">⚠ Too few sessions for the check yet (%1$d). No notice is sent until it passes.</string>
+    <string name="early_stale">⚠ The table is from %1$s, more than 4 days old: notices are off.</string>
+    <string name="early_no_table">The morning table is not made yet. The evening job builds it, adding 15-minute data every day.</string>
+    <string name="early_today">2–8%% up in today\'s %1$s scan:</string>
+    <string name="early_none_today" formatted="false">No share 2–8% up in any scan from 9:45 to 12:45 today yet.</string>
+    <string name="early_card_title">%1$s  %2$s</string>
+    <string name="early_card_alert">🚀 %1$s  %2$s</string>
+    <string name="early_card_now">At %1$d minutes: volume already %2$s times a usual day · %3$s</string>
+    <string name="early_off_high">%1$s under the day\'s high</string>
+    <string name="early_card_jumper" formatted="false">Jumped 8% once in the last 60 sessions</string>
+    <string name="early_card_cell">Of %1$s shares like it, %2$s reached 8%% that day, mean result %3$s</string>
+    <string name="early_card_no_cell">Too little past data for shares like it</string>
+    <string name="early_at_high">at the day\'s high</string>
+    <string name="early_caution" formatted="false">These are past figures, not advice. Many shares that reach 8% fall back after it, and those that do not can close at a loss. Keep a stop-loss of your own and put in only what you can lose.</string>
+</resources>

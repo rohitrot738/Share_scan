@@ -5,6 +5,7 @@
 #   sambhavna.json         the evening's names per target, the check and the track record (the app reads this one)
 #   sambhavna-check.json   the check: each target's rule judged on four three-month windows the learning never saw
 #   sambhavna-record.json  every name ever published and what came of it
+#   sambhavna-jumps.json.gz  tonight's "कल 8%" chance of every share, kept for tomorrow's jump check, and its log
 #
 #     python3 -I learner/sambhavna.py rows.csv.gz [--check]
 #
@@ -22,6 +23,16 @@
 # The rows also carry the news (learner/events.py): filings, delivery and bulk/block deals, from the stores given with
 # --filings and --market, each counting only what was public by the evening. The learning learns from them; the sign
 # search may use one tonight only where it covered the sessions of two of the check's windows.
+#
+# Every row also carries how its industry moved that session (sec_chg1, sec_up5, vs_sec) and, from the 15-minute store
+# learner/early.py keeps (--intraday), how the share traded in its last hour (lh_chg, lh_vol).
+#
+# 🔍 उछाल की जाँच ("jumps" in sambhavna.json): the latest session's shares that closed 8%+ over the close before, and
+# what the evening before knew of each: its "कल 8%" chance and rank as computed that evening (kept overnight in
+# sambhavna-jumps.json.gz, never computed again by a learning that has seen the jump), how many of the four jump signs it
+# carried, whether any tab named it, and its news; with how many risers were foreseen tonight and over 30 sessions, and
+# what the risers of the last 60 sessions had in common the evening before. 🚀 उछाल शुरू's table (learner/early.py,
+# --early) is passed on as "early".
 import argparse
 import collections
 import datetime
@@ -78,7 +89,7 @@ TARGETS = {
 ORDER = ["day", "swing", "spike5", "spike1", "month", "jump5"]
 OUTCOMES = {"n_open1", "n_high1", "n_low1", "n_close1", "n_o2h1", "n_o2c1", "n_high5", "n_spike5", "n_close5",
             "n_high20", "n_close20", "n_high125", "n_close125"}
-NOT_FEATURES = OUTCOMES | {"symbol", "market", "day", "mask", "locked", "best", "end", "p", "p_raw"}
+NOT_FEATURES = OUTCOMES | {"symbol", "market", "sector", "day", "mask", "locked", "best", "end", "p", "p_raw"}
 # The reasons a card can give, each with how it stands out: "high" values, "low" ones, or the trend's two together.
 WHY = [("spikes60", "high"), ("since_spike", "low"), ("range", "high"), ("vol5_50", "high"), ("chg5", "high"),
        ("chg20", "high"), ("trend", "trend")]
@@ -197,10 +208,14 @@ def close_of(row):
 PERCENT = ("chg1", "chg5", "chg20", "atr_pct")
 
 
-def load(path, filings=None, market=None):
-    """The rows, with the news numbers of the stores given (learner/events.py); a number with no value on the
-    latest session is left out, so tonight's names never meet a blank the learning seldom saw."""
-    d = pd.read_csv(path, dtype={"symbol": str, "market": str})
+SECTOR_MIN = 3  # shares of an industry in a session for its numbers to count
+
+
+def load(path, filings=None, market=None, intraday=None):
+    """The rows, with their industry's numbers, the news numbers of the stores given (learner/events.py) and the last
+    hour's from the 15-minute store ([intraday]); a number with no value on the latest session is left out, so
+    tonight's names never meet a blank the learning seldom saw."""
+    d = pd.read_csv(path, dtype={"symbol": str, "market": str, "sector": str})
     for c in PERCENT:
         if c in d.columns:
             d[c] = d[c] / 100
@@ -211,6 +226,15 @@ def load(path, filings=None, market=None):
     d["mkt_up"] = by_day["chg1"].transform(lambda x: (x > 0).mean()).astype(np.float32)
     d["mkt_chg1"] = by_day["chg1"].transform("median").astype(np.float32)
     d["mkt_chg5"] = by_day["chg5"].transform("median").astype(np.float32)
+    if "sector" in d.columns:
+        d["sector"] = d["sector"].fillna("")
+        d = d.assign(_up5=(d.chg1 >= 0.05).astype(np.float32))
+        group = d.groupby(["day", "sector"])
+        ok = (d.sector != "") & (group["chg1"].transform("size") >= SECTOR_MIN)
+        d["sec_chg1"] = group["chg1"].transform("median").where(ok).astype(np.float32)
+        d["sec_up5"] = group["_up5"].transform("mean").where(ok).astype(np.float32)
+        d["vs_sec"] = (d.chg1 - d.sec_chg1).astype(np.float32)
+        d = d.drop(columns="_up5")
     mask = d["mask"].fillna(0).astype(np.int64).to_numpy()
     for bit in range(40):
         col = (mask >> bit) & 1
@@ -223,6 +247,16 @@ def load(path, filings=None, market=None):
             if cols[c][latest].notna().any():
                 d[c] = cols[c].astype(np.float32)
             else:
+                print(f"{c}: no value on the latest session, left out", flush=True)
+    if intraday is not None and len(intraday):
+        lh = intraday[["symbol", "market", "day", "lh_chg", "lh_vol"]].drop_duplicates(["symbol", "market", "day"])
+        d = d.merge(lh.astype({"day": d.day.dtype}), on=["symbol", "market", "day"], how="left")
+        latest = d.day == d.day.max()
+        for c in ("lh_chg", "lh_vol"):
+            if d.loc[latest, c].notna().any():
+                d[c] = d[c].astype(np.float32)
+            else:
+                d = d.drop(columns=c)
                 print(f"{c}: no value on the latest session, left out", flush=True)
     return prepare_outcomes(d)
 
@@ -349,17 +383,25 @@ def live_signs(d, kept, session, codes=None):
             "tried": found["tried"], "common": sg.common(known, known.best, codes=sg.CODES + events_in(d))}
 
 
-def picks(d, tid, feats, checked, added=()):
-    """The evening's names for [tid]: learned from every close whose outcome is known, applied to the latest; a signs
-    rule's learned from the base signs' closes, and named with the [added] signs."""
-    _, _, target, ahead, rule = TARGETS[tid]
+def chance_today(d, tid, feats):
+    """The latest session's rows with their chance [p] for [tid]: learned from every close whose outcome is known (a
+    signs rule's from the base signs' closes)."""
+    _, _, target, _, rule = TARGETS[tid]
     k = with_outcome(d, tid)
     if rule.signs:
         k = k[sg.holds(k, sg.BASE)]
-    latest = d.day.max()
-    today = d[d.day == latest]
-    chance = fit(k, feats, target)
-    today = today.assign(p=chance(today))
+    today = d[d.day == d.day.max()]
+    return today.assign(p=fit(k, feats, target)(today))
+
+
+def picks(d, tid, feats, checked, added=(), keep=None):
+    """The evening's names for [tid]: learned from every close whose outcome is known, applied to the latest; a signs
+    rule's learned from the base signs' closes, and named with the [added] signs. Every share's chance goes into
+    [keep] when given ([chances_of])."""
+    rule = TARGETS[tid][4]
+    today = chance_today(d, tid, feats)
+    if keep is not None:
+        keep.update(chances_of(today))
     out = []
     for _, row in name(today, rule, added).iterrows():
         out.append({
@@ -368,6 +410,109 @@ def picks(d, tid, feats, checked, added=()):
             "why": [[code, value] for code, value in why(today, row)],
         })
     return out
+
+
+# ---- 🔍 उछाल की जाँच ----
+
+JUMP_RISE = 0.08  # a riser closed this far over the close before
+JUMP_LIST = 60  # risers listed, highest first
+JUMP_TOP = 50  # "in the top 50" by tonight's "कल 8%" chance
+JUMP_LOG = 60  # sessions the log keeps
+JUMP_RECENT = 30  # sessions the tab sums
+JUMP_COMMON = 60  # sessions of risers the common list is of
+JUMP_TID = "spike1"
+
+
+def chances_of(today):
+    """Each share's chance [p] and its rank among all (1 = the likeliest): {"SYM|MARKET": [p, rank]}."""
+    rank = today.p.rank(ascending=False, method="first").astype(int)
+    return {f"{sym}|{mkt}": [round(float(p), 4), int(r)] for sym, mkt, p, r in zip(today.symbol, today.market, today.p, rank)}
+
+
+def chances_file(kept, session, before, tonight):
+    """The chances to keep: the evening before's (a run again tonight still finds them) and tonight's."""
+    old = (kept or {}).get("chances") or {}
+    out = {before: old[before]} if before in old else {}
+    out[session] = tonight
+    return out
+
+
+def num(value, places=4):
+    """A number for the file; None when blank."""
+    if value is None:
+        return None
+    try:
+        v = float(value)
+    except (TypeError, ValueError):
+        return None
+    return None if math.isnan(v) else round(v, places)
+
+
+def jumps(d, kept, record, session):
+    """The jump check of [session] ("jumps" in sambhavna.json) and the log to keep. [kept] is the chances file
+    (sambhavna-jumps.json.gz), [record] the track record with every name each evening published."""
+    days = np.sort(d.day.unique())
+    latest = days[-1]
+    before = iso(days[-2]) if len(days) > 1 else None
+    today = d[d.day == latest]
+    prev = d[d.day == days[-2]].drop_duplicates(["symbol", "market"]).set_index(["symbol", "market"]) \
+        if len(days) > 1 else None
+    chances = ((kept or {}).get("chances") or {}).get(before)
+    named = collections.defaultdict(set)
+    for e in record:
+        if e.get("session") == before:
+            named[(e["symbol"], e.get("market", "NSE"))].add(e["target"])
+    risers = today[today.chg1 >= JUMP_RISE - 1e-9].sort_values("chg1", ascending=False)
+    rows = []
+    caught = top = 0
+    for _, r in risers.iterrows():
+        key = (r["symbol"], r["market"])
+        b = prev.loc[key] if prev is not None and key in prev.index else None
+        c = chances.get(f"{key[0]}|{key[1]}") if chances else None
+        tabs = sorted(named.get(key, ()), key=lambda t: ORDER.index(t) if t in ORDER else 99)
+        caught += bool(tabs)
+        top += bool(c and c[1] <= JUMP_TOP)
+
+        def before_of(code):
+            return num(b[code]) if b is not None and code in b.index else None
+        signs = None
+        if b is not None:
+            one = pd.DataFrame([b])
+            signs = int(sum(bool(sg.holds(one, [sign]).iloc[0]) for sign in sg.BASE))
+        rows.append({
+            "symbol": key[0], "market": key[1], "sector": str(r.get("sector") or "") if "sector" in r else "",
+            "rise": num(r["chg1"]), "gap": num(r.get("gap")), "vol": num(r.get("vol1_50"), 2),
+            "at_high": bool(num(r.get("upper_wick")) is not None and r["upper_wick"] <= 0.001
+                            and (num(r.get("body")) or 0) >= 0),
+            "locked": bool(num(r.get("range")) is not None and r["range"] < 1e-4),
+            "sec_chg1": num(r.get("sec_chg1")), "chance": c[0] if c else None, "rank": c[1] if c else None,
+            "signs": signs, "named": tabs, "deliv": before_of("deliv"), "deal_net5": before_of("deal_net5"),
+            "filings": before_of("fil_any1"), "filings_day": num(r.get("fil_any1")),
+        })
+    entry = {"session": session, "count": len(rows), "caught": caught, "top50": top, "kept": chances is not None,
+             "risers": rows[:JUMP_LIST]}
+    log = [x for x in ((kept or {}).get("log") or []) if x.get("session") != session]
+    log = (log + [{"session": session, "risers": len(rows), "caught": caught, "top50": top,
+                   "kept": chances is not None}])[-JUMP_LOG:]
+    recent = log[-JUMP_RECENT:]
+    entry["log30"] = {"sessions": len(recent), "risers": sum(x["risers"] for x in recent),
+                      "caught": sum(x["caught"] for x in recent), "top50": sum(x["top50"] for x in recent)}
+    entry["common"] = jump_common(d)
+    return entry, log
+
+
+def jump_common(d):
+    """What the closes followed by an 8%+ close over close had in common, over the latest [JUMP_COMMON] sessions
+    whose next close is known."""
+    if "n_close1" not in d.columns:
+        return {}
+    known = d[d.n_close1.notna()]
+    days = np.sort(known.day.unique())[-JUMP_COMMON:]
+    rows = known[known.day.isin(days)]
+    if not len(rows):
+        return {}
+    codes = sg.CODES + events_in(d) + [c for c in ("sec_chg1", "sec_up5", "vs_sec", "lh_chg", "lh_vol") if c in d.columns]
+    return sg.common(rows, rows.n_close1, codes=codes, thresholds=(JUMP_RISE,))
 
 
 # ---- The track record ----
@@ -486,11 +631,21 @@ def main():
     a.add_argument("--record-file", default="sambhavna-record.json")
     a.add_argument("--filings", help="sambhavna-filings.json.gz (learner/events_fetch.py)")
     a.add_argument("--market", help="sambhavna-market.json.gz (learner/events_fetch.py)")
+    a.add_argument("--intraday", help="sambhavna-intraday.csv.gz (learner/early.py)")
+    a.add_argument("--early", help="early.json, the morning table (learner/early.py)")
+    a.add_argument("--jumps-file", default="sambhavna-jumps.json.gz")
     args = a.parse_args()
 
     filings = read_gz(args.filings) if args.filings else None
     market = read_gz(args.market) if args.market else None
-    d = load(args.rows, filings, ev.unpack_market(market) if market else None)
+    intraday = None
+    if args.intraday and os.path.exists(args.intraday):
+        try:
+            intraday = pd.read_csv(args.intraday, usecols=["symbol", "market", "day", "lh_chg", "lh_vol"],
+                                   dtype={"symbol": str, "market": str})
+        except (OSError, ValueError) as err:
+            print(f"{args.intraday}: not read ({err!r}), the last hour is left out", flush=True)
+    d = load(args.rows, filings, ev.unpack_market(market) if market else None, intraday)
     events = events_in(d)
     print(f"news numbers: {events}", flush=True)
     feats = features(d)
@@ -523,13 +678,40 @@ def main():
     record = [e for e in record if e["session"] >= keep_from and e["session"] != session]
     sessions = [iso(x) for x in np.sort(d.day.unique())[-RECORD_SESSIONS - 1:-1]]
 
+    record_before = record
+    tonight = {}
     out, record = evening(ORDER, checks, record, session, sessions,
-                          lambda tid, c: picks(d, tid, feats, c, found["added"]), signs=found)
+                          lambda tid, c: picks(d, tid, feats, c, found["added"],
+                                               keep=tonight if tid == JUMP_TID else None), signs=found)
+
+    jumps_kept = read_gz(args.jumps_file) if os.path.exists(args.jumps_file) else None
+    try:
+        jump_check, log = jumps(d, jumps_kept, record_before, session)
+        print(f"jumps: {jump_check['count']} risers, {jump_check['caught']} named, {jump_check['top50']} in the top "
+              f"{JUMP_TOP}, chances kept {jump_check['kept']}", flush=True)
+    except Exception as e:  # the rest of the evening stands without it
+        print(f"jump check failed: {e!r}", flush=True)
+        jump_check, log = None, (jumps_kept or {}).get("log") or []
+    if not tonight:
+        try:
+            tonight = chances_of(chance_today(d, JUMP_TID, feats))
+        except Exception as e:
+            print(f"tonight's chances not kept: {e!r}", flush=True)
+    days = np.sort(d.day.unique())
+    with gzip.open(args.jumps_file + ".tmp", "wt", encoding="utf-8") as f:
+        json.dump({"v": 1, "session": session,
+                   "chances": chances_file(jumps_kept, session, iso(days[-2]) if len(days) > 1 else None, tonight),
+                   "log": log}, f, separators=(",", ":"))
+    os.replace(args.jumps_file + ".tmp", args.jumps_file)
+
+    early = read_json(args.early, None) if args.early else None
+    if not (isinstance(early, dict) and early.get("version") == 1):
+        early = None
 
     write_json(args.record_file, record)
     write_json(args.out, {"version": 1, "session": session, "checked": kept["made"],
                           "made": datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30)))
-                          .isoformat(timespec="minutes"), "targets": out})
+                          .isoformat(timespec="minutes"), "targets": out, "jumps": jump_check, "early": early})
 
 
 if __name__ == "__main__":

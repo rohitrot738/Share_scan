@@ -110,6 +110,8 @@ data class ScanResult(
     val setupMask: Long = 0L,
     /** What each part of [score] was made of ([ScoreFactors]); null in a scan saved before they were kept. */
     val factors: ScoreFactors? = null,
+    /** Today's move for 🚀 उछाल शुरू ([EarlyMove]) while the session trades; not kept with a saved scan. */
+    val early: EarlyMove.Inputs? = null,
 ) {
     /** Rupee value traded in the latest session, in crore. */
     val turnoverCr: Double get() = price * volume / CRORE
@@ -564,6 +566,7 @@ object NseScanner {
             support = signals.support,
             setupMask = setupMask(signals),
             factors = signals.factors,
+            early = signals.early,
         )
     }
 

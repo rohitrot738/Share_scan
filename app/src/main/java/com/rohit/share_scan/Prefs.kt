@@ -84,6 +84,9 @@ object Prefs {
     const val BIG_MONEY_ALERTS = "big_money_alerts"
     const val SAMBHAVNA_ALERTS = "sambhavna_alerts"
 
+    /** 🚀 उछाल शुरू's morning notice ([EarlyToday]); on by default. */
+    const val EARLY_ALERTS = "early_alerts"
+
     /** The session whose 🎯 संभावना names were last told ([SambhavnaNotices]). */
     const val SAMBHAVNA_TOLD = "sambhavna_told"
 

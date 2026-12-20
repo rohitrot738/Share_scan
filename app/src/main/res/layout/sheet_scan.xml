@@ -114,6 +114,40 @@
                     android:contentDescription="@string/settings_live_alerts" />
             </LinearLayout>
 
+            <!-- 🚀 उछाल शुरू: the morning notice of shares 2–8% up whose like shares often went on to 8% (EarlyToday). -->
+            <LinearLayout
+                android:id="@+id/settingEarlyAlertsRow"
+                style="@style/SettingsRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/SettingsRowTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/settings_early_alerts" />
+
+                    <TextView
+                        style="@style/SettingsRowBody"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/settings_early_alerts_body" />
+                </LinearLayout>
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/settingEarlyAlerts"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/settings_early_alerts" />
+            </LinearLayout>
+
             <LinearLayout
                 android:id="@+id/settingWatchAlertsRow"
                 style="@style/SettingsRow"

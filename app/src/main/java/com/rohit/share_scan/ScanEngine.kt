@@ -308,6 +308,7 @@ object ScanEngine {
             }
         }
         watchAlerts(app, ranked + extras)
+        runCatching { earlyMoves(app, ranked) }
         val settings = AppSettings(app)
         if (trigger == Trigger.AUTO && settings.liveAlerts && previous != null) {
             val filters = ScanFilters.decode(prefs(app).getString(Prefs.FILTERS, null))
@@ -360,6 +361,25 @@ object ScanEngine {
         )
     }
 
+    /**
+     * 🚀 उछाल शुरू after a scan: today's 2–8% risers looked up in the evening's morning table, kept for the 🎯 संभावना
+     * tab, and a notice for those whose cell alerts, once a share a day ([EarlyToday]).
+     */
+    private fun earlyMoves(app: Context, results: List<ScanResult>) {
+        val file = File(app.filesDir, EARLY_FILE)
+        val before = EarlyToday.decode(file.takeIf { it.isFile }?.readText())
+        val (today, tell) = EarlyToday.scan(before, results, SambhavnaRepository.book(app).early, MarketClock.now())
+        if (today === before) return
+        file.writeText(today.encode())
+        // The setting is greyed out while auto-scan is off, so then nothing is notified; the tab still lists them.
+        val settings = AppSettings(app)
+        if (tell.isNotEmpty() && settings.liveScan && settings.earlyAlerts) Notifier.earlyMoves(app, tell)
+    }
+
+    /** Today's 🚀 उछाल शुरू list, as the latest scan in the morning left it. */
+    fun earlyToday(context: Context): EarlyToday =
+        EarlyToday.decode(File(context.filesDir, EARLY_FILE).takeIf { it.isFile }?.let { runCatching { it.readText() }.getOrNull() })
+
     /** Steps each watchlisted stock's alerts on [results] and posts what they raise. */
     private fun watchAlerts(app: Context, results: List<ScanResult>) {
         val prefs = prefs(app)
@@ -408,6 +428,7 @@ object ScanEngine {
 
     private const val SCAN_FILE = "last_scan.gz"
     private const val JOURNAL_FILE = "track_record.json"
+    private const val EARLY_FILE = "early-today.json"
     private const val WAIT_SLACK_MS = 30_000L
     private const val LOAD_WAIT_S = 20L
     private const val REFRESH_WAIT_MS = 120_000L

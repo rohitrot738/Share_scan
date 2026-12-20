@@ -85,6 +85,11 @@
     <string name="sambhavna_sign_score">the app\'s score</string>
     <string name="sambhavna_sign_mkt_chg1">the market\'s middle change that day</string>
     <string name="sambhavna_sign_mkt_up">share of the market that rose that day</string>
+    <string name="sambhavna_sign_sec_chg1" formatted="false">the industry\'s median move that day</string>
+    <string name="sambhavna_sign_vs_sec" formatted="false">move against its industry</string>
+    <string name="sambhavna_sign_sec_up5" formatted="false">industry shares up 5%+</string>
+    <string name="sambhavna_sign_lh_chg" formatted="false">the last hour\'s move</string>
+    <string name="sambhavna_sign_lh_vol" formatted="false">the last hour\'s share of the day\'s volume</string>
     <string name="sambhavna_sign_fil_any1">company filings since the last evening</string>
     <string name="sambhavna_sign_fil_results1">results filed since the last evening</string>
     <string name="sambhavna_sign_fil_any5">company filings in the last 5 evenings</string>

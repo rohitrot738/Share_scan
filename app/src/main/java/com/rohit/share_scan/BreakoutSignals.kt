@@ -161,6 +161,8 @@ object BreakoutSignals {
         val calm: Double = 1.0,
         /** What each part was made of. */
         val factors: ScoreFactors? = null,
+        /** While [live]: today's move for 🚀 उछाल शुरू ([EarlyMove]); null otherwise or for a thinly traded share. */
+        val early: EarlyMove.Inputs? = null,
     )
 
     /**
@@ -221,7 +223,13 @@ object BreakoutSignals {
         } else {
             emptyList()
         }
-        return signals.copy(live = live, pastScores = past)
+        // Today's forming bar against the sessions before it, as the evening's table saw each past morning.
+        val early = if (live && n >= 2 && signals.medianTurnoverCr >= EarlyMove.MIN_TURNOVER_CR) {
+            EarlyMove.inputs(c[n - 2], c[n - 1], h[n - 1], l[n - 1], v[n - 1], EarlyMove.vol50(v, n - 2), EarlyMove.spikes60(c, h, n - 2))
+        } else {
+            null
+        }
+        return signals.copy(live = live, pastScores = past, early = early)
     }
 
     /**

@@ -373,6 +373,122 @@ class Load(unittest.TestCase):
         self.assertEqual(s.events_in(d), [])
 
 
+class Industry(unittest.TestCase):
+    def rows_file(self, tmp, sectors):
+        path = os.path.join(tmp, "rows.csv")
+        frame([{"symbol": sym, "market": "NSE", "sector": sec, "day": s.iso_day("2026-12-09"), "chg1": chg, "chg5": 0.0,
+                "chg20": 0.0, "atr_pct": 3.0, "range": 0.06, "mask": 0, "n_open1": 0.0, "n_high1": 0.01, "n_low1": -0.01}
+               for sym, sec, chg in sectors]).to_csv(path, index=False)
+        return path
+
+    def test_industry_numbers_need_three_shares(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = s.load(self.rows_file(tmp, [("A", "Metals", 1.0), ("B", "Metals", 6.0), ("C", "Metals", 2.0),
+                                            ("D", "Power", 9.0), ("E", "Power", 1.0), ("F", "", 3.0)]))
+        d = d.set_index("symbol")
+        self.assertAlmostEqual(float(d.sec_chg1["A"]), 0.02, places=6)
+        self.assertAlmostEqual(float(d.sec_up5["A"]), 1 / 3, places=6)
+        self.assertAlmostEqual(float(d.vs_sec["B"]), 0.04, places=6)
+        self.assertTrue(np.isnan(d.sec_chg1["D"]))  # two Power shares that session: too few
+        self.assertTrue(np.isnan(d.sec_chg1["F"]))  # industry unknown
+
+    def test_sector_is_not_a_feature(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = s.load(self.rows_file(tmp, [("A", "Metals", 1.0), ("B", "Metals", 6.0), ("C", "Metals", 2.0)]))
+        self.assertNotIn("sector", s.features(d))
+        self.assertIn("sec_chg1", s.features(d))
+
+    def test_last_hour_numbers_joined(self):
+        day = s.iso_day("2026-12-09")
+        intraday = frame([{"symbol": "A", "market": "NSE", "day": day, "lh_chg": 0.012, "lh_vol": 0.3}])
+        with tempfile.TemporaryDirectory() as tmp:
+            d = s.load(self.rows_file(tmp, [("A", "Metals", 1.0), ("B", "Metals", 6.0), ("C", "Metals", 2.0)]),
+                       intraday=intraday)
+        d = d.set_index("symbol")
+        self.assertAlmostEqual(float(d.lh_chg["A"]), 0.012, places=6)
+        self.assertTrue(np.isnan(d.lh_vol["B"]))
+        self.assertIn("lh_chg", s.features(d.reset_index()))
+
+
+def jump_rows():
+    """Two sessions of four shares: R rose 9% on the latest, L 10% locked all day, Q 3%; the evening before R carried
+    all four base signs and was named by कल 8%."""
+    prev, last = s.iso_day("2026-12-17"), s.iso_day("2026-12-18")
+    base = {"market": "NSE", "sector": "Metals", "spikes60": 3, "since_spike": 4, "vol1_50": 1.4, "range": 0.06,
+            "gap": 0.0, "upper_wick": 0.01, "body": 0.01, "sec_chg1": 0.01, "deliv": 0.4, "deal_net5": 0.0,
+            "fil_any1": 0.0, "n_close1": np.nan}
+    rows = [
+        {**base, "symbol": "R", "day": prev, "chg1": 0.01, "n_close1": 0.09},
+        {**base, "symbol": "L", "day": prev, "chg1": 0.0, "spikes60": 0, "n_close1": 0.10},
+        {**base, "symbol": "Q", "day": prev, "chg1": 0.0, "n_close1": 0.03},
+        {**base, "symbol": "R", "day": last, "chg1": 0.09, "gap": 0.05, "upper_wick": 0.0, "vol1_50": 4.7,
+         "fil_any1": 1.0},
+        {**base, "symbol": "L", "day": last, "chg1": 0.10, "range": 0.0, "upper_wick": 0.0, "body": 0.0},
+        {**base, "symbol": "Q", "day": last, "chg1": 0.03},
+    ]
+    return frame(rows)
+
+
+class Jumps(unittest.TestCase):
+    def test_chances_rank_highest_first(self):
+        today = frame([{"symbol": "A", "market": "NSE", "p": 0.1}, {"symbol": "B", "market": "BSE", "p": 0.3},
+                       {"symbol": "C", "market": "NSE", "p": 0.2}])
+        self.assertEqual(s.chances_of(today), {"A|NSE": [0.1, 3], "B|BSE": [0.3, 1], "C|NSE": [0.2, 2]})
+
+    def test_riser_shows_the_evening_before(self):
+        kept = {"chances": {"2026-12-17": {"R|NSE": [0.31, 4], "L|NSE": [0.02, 900]}}, "log": []}
+        record = [{"session": "2026-12-17", "target": "spike1", "symbol": "R", "market": "NSE"},
+                  {"session": "2026-12-16", "target": "day", "symbol": "R", "market": "NSE"}]
+        out, log = s.jumps(jump_rows(), kept, record, "2026-12-18")
+        self.assertEqual([r["symbol"] for r in out["risers"]], ["L", "R"])
+        r = {x["symbol"]: x for x in out["risers"]}["R"]
+        self.assertEqual(r["chance"], 0.31)
+        self.assertEqual(r["rank"], 4)
+        self.assertEqual(r["signs"], 4)
+        self.assertEqual(r["named"], ["spike1"])
+        self.assertAlmostEqual(r["rise"], 0.09)
+        self.assertAlmostEqual(r["gap"], 0.05)
+        self.assertAlmostEqual(r["vol"], 4.7)
+        self.assertTrue(r["at_high"])
+        self.assertFalse(r["locked"])
+        self.assertEqual(r["filings_day"], 1)
+        self.assertEqual(out["count"], 2)
+        self.assertEqual(out["caught"], 1)
+        self.assertEqual(out["top50"], 1)
+        self.assertTrue(out["kept"])
+        self.assertEqual(log[-1], {"session": "2026-12-18", "risers": 2, "caught": 1, "top50": 1, "kept": True})
+
+    def test_locked_riser_marked(self):
+        out, _ = s.jumps(jump_rows(), None, [], "2026-12-18")
+        l = {x["symbol"]: x for x in out["risers"]}["L"]
+        self.assertTrue(l["locked"])
+        self.assertEqual(l["signs"], 3)
+
+    def test_chance_blank_when_kept_for_another_evening(self):
+        kept = {"chances": {"2026-12-16": {"R|NSE": [0.31, 4]}}, "log": []}
+        out, log = s.jumps(jump_rows(), kept, [], "2026-12-18")
+        r = {x["symbol"]: x for x in out["risers"]}["R"]
+        self.assertIsNone(r["chance"])
+        self.assertIsNone(r["rank"])
+        self.assertFalse(out["kept"])
+        self.assertEqual(out["top50"], 0)
+
+    def test_log_keeps_sixty_and_sums_thirty(self):
+        old = [{"session": f"2026-09-{d:02d}", "risers": 2, "caught": 1, "top50": 0, "kept": True} for d in range(1, 31)]
+        old += [{"session": f"2026-10-{d:02d}", "risers": 3, "caught": 0, "top50": 1, "kept": True} for d in range(1, 31)]
+        old += [{"session": "2026-12-18", "risers": 99, "caught": 0, "top50": 0, "kept": False}]  # tonight's again
+        out, log = s.jumps(jump_rows(), {"chances": {}, "log": old}, [], "2026-12-18")
+        self.assertEqual(len(log), 60)
+        self.assertEqual(log[0]["session"], "2026-09-02")
+        self.assertEqual(log[-1]["risers"], 2)
+        self.assertEqual(out["log30"], {"sessions": 30, "risers": 29 * 3 + 2, "caught": 0, "top50": 29})
+
+    def test_kept_chances_carry_the_evening_before(self):
+        kept = {"chances": {"2026-12-17": {"R|NSE": [0.31, 4]}, "2026-12-10": {}}}
+        self.assertEqual(s.chances_file(kept, "2026-12-18", "2026-12-17", {"A|NSE": [0.5, 1]}),
+                         {"2026-12-17": {"R|NSE": [0.31, 4]}, "2026-12-18": {"A|NSE": [0.5, 1]}})
+
+
 class Close(unittest.TestCase):
     def test_close_from_the_log_price(self):
         self.assertAlmostEqual(s.close_of({"log_price": math.log(123.45)}), 123.45, places=2)

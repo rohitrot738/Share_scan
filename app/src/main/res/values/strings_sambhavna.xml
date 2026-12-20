@@ -85,6 +85,11 @@
     <string name="sambhavna_sign_score">app का score</string>
     <string name="sambhavna_sign_mkt_chg1">उस दिन बाज़ार का बीच का बदलाव</string>
     <string name="sambhavna_sign_mkt_up">उस दिन चढ़े share का हिस्सा</string>
+    <string name="sambhavna_sign_sec_chg1" formatted="false">उस दिन उद्योग का बीच का बदलाव</string>
+    <string name="sambhavna_sign_vs_sec" formatted="false">उद्योग के मुक़ाबले बदलाव</string>
+    <string name="sambhavna_sign_sec_up5" formatted="false">उद्योग के 5%+ चढ़े shares</string>
+    <string name="sambhavna_sign_lh_chg" formatted="false">आख़िरी घंटे का बदलाव</string>
+    <string name="sambhavna_sign_lh_vol" formatted="false">आख़िरी घंटे में दिन की volume का हिस्सा</string>
     <string name="sambhavna_sign_fil_any1">पिछली शाम से आई company की filings</string>
     <string name="sambhavna_sign_fil_results1">पिछली शाम से आए results</string>
     <string name="sambhavna_sign_fil_any5">पिछली 5 शाम में आई company की filings</string>

@@ -15,13 +15,14 @@ object SambhavnaSigns {
     private val COUNTS = setOf("spikes60", "since_spike", "up_streak", "fil_any1", "fil_results1", "fil_any5", "fil_order5")
 
     /** Changes, written with their sign. */
-    private val SIGNED = setOf("chg1", "chg5", "chg20", "chg60", "gap", "body", "high_close_20", "vs_sma20", "vs_sma50", "mkt_chg1")
+    private val SIGNED = setOf("chg1", "chg5", "chg20", "chg60", "gap", "body", "high_close_20", "vs_sma20", "vs_sma50", "mkt_chg1",
+        "sec_chg1", "vs_sec", "lh_chg")
 
     /** Spreads and rises from a low, never below nothing. */
     private val SPREADS = setOf("upper_wick", "range", "atr_pct", "max_up20", "vs_low10")
 
     /** Shares of a whole: where the close sat in the day, the share of the market that rose. */
-    private val SHARES = setOf("day_pos", "mkt_up", "deliv")
+    private val SHARES = setOf("day_pos", "mkt_up", "deliv", "sec_up5", "lh_vol")
 
     private val ONE_DECIMAL = setOf("vol1_50", "vol5_50", "rsi", "turnover_cr", "deliv_20")
 
@@ -66,6 +67,9 @@ object SambhavnaSigns {
 
     /** Whether [value] of [code] is a net sale, which the screen says in words. */
     fun netSell(code: String, value: Double): Boolean = code in NET && value < 0
+
+    /** Whether [value] of [code] is no deal at all, or one that would be written as "0.0" crore. */
+    fun noDeal(code: String, value: Double): Boolean = code in NET && Math.abs(value) < 0.05
 
     /** A share of the risers (or the rest) with a filing: "40%". */
     fun share(value: Double): String = String.format(Locale.US, "%.0f%%", value * 100)

@@ -25,6 +25,10 @@ import kotlinx.coroutines.withContext
  * the sheet opens on one that passed. A tab with no names says "आज कोई पक्का share नहीं". The कल 5% उछाल tab also
  * shows its signs, how all shares with its base signs did against the learning's top 10, and what the risers had in
  * common, above its numbered names. A fresh file is fetched as the sheet opens when one is due.
+ *
+ * After the targets come two more tabs: 🔍 उछाल की जाँच (the latest session's 8%+ risers and what the evening before knew
+ * of each, [SambhavnaBook.jumps]) and 🚀 उछाल शुरू (the morning table, [SambhavnaBook.early], and today's 2–8% risers
+ * the scans found, [EarlyToday]); the latter is marked ⚠ when its table failed its check or is stale.
  */
 class SambhavnaSheet(
     private val activity: AppCompatActivity,
@@ -36,7 +40,11 @@ class SambhavnaSheet(
     private val ui = SheetListBinding.inflate(activity.layoutInflater)
     private val dp = activity.resources.displayMetrics.density
     private var tab: SambhavnaBook.Kind? = null
+    private var extra: Extra? = null
     private var checked = false
+
+    /** The tabs after the targets'. */
+    private enum class Extra { JUMPS, EARLY }
 
     fun show(): BottomSheetDialog {
         ui.listTitle.setText(R.string.sambhavna_title)
@@ -63,14 +71,27 @@ class SambhavnaSheet(
             ui.listSubtitle.text = activity.getString(if (checked) R.string.sambhavna_no_file else R.string.sambhavna_loading)
             return
         }
-        ui.listSubtitle.text = SambhavnaText.subtitle(activity, book, MarketClock.now().toLocalDate())
+        val today = MarketClock.now().toLocalDate()
+        ui.listSubtitle.text = SambhavnaText.subtitle(activity, book, today)
         val tabs = book.tabs
-        val target = tabs.firstOrNull { it.kind == tab } ?: tabs.firstOrNull { it.kind == book.opening }
-        tab = target?.kind
-        if (target == null) {
+        val early = ScanEngine.earlyToday(activity)
+        val extras = buildList {
+            if (book.jumps != null) add(Extra.JUMPS)
+            if (book.early != null || (early.date == today && early.items.isNotEmpty())) add(Extra.EARLY)
+        }
+        var showing = extra?.takeIf { it in extras }
+        val target = if (showing != null) null else tabs.firstOrNull { it.kind == tab } ?: tabs.firstOrNull { it.kind == book.opening }
+        if (target == null && showing == null) showing = extras.firstOrNull()
+        tab = target?.kind ?: tab
+        extra = showing
+        if (tabs.size + extras.size > 1) addTabs(tabs, extras, target?.kind, showing, today)
+        if (showing == Extra.JUMPS) {
+            book.jumps?.let(::addJumps)
+        } else if (showing == Extra.EARLY) {
+            addEarly(book.early, early, today)
+        } else if (target == null) {
             text(activity.getString(R.string.sambhavna_no_tabs), R.color.text_secondary, 13.5f, top = 8)
         } else {
-            if (tabs.size > 1) addTabs(tabs)
             if (target.held) addWarning(target)
             text(SambhavnaText.body(activity, target.kind), R.color.text_secondary, 13f, top = 12)
             target.check?.let { c ->
@@ -97,6 +118,7 @@ class SambhavnaSheet(
             target.picks.forEachIndexed { i, pick -> addCard(target, pick, if (numbered) i + 1 else null) }
             addRecord(target)
         }
+        if (showing != null) return
         val unchecked = book.unchecked
         if (unchecked.isNotEmpty()) {
             text(activity.getString(R.string.sambhavna_held, unchecked.joinToString(", ") { SambhavnaText.tab(activity, it.kind) }), R.color.text_secondary, 12f, top = 16)
@@ -104,26 +126,179 @@ class SambhavnaSheet(
         text(activity.getString(R.string.sambhavna_caution), R.color.text_secondary, 11f, top = 16)
     }
 
-    private fun addTabs(tabs: List<SambhavnaBook.Target>) {
+    private fun addTabs(tabs: List<SambhavnaBook.Target>, extras: List<Extra>, selected: SambhavnaBook.Kind?, showing: Extra?, today: java.time.LocalDate) {
         val group = ChipGroup(activity).apply {
             isSingleSelection = true
             isSelectionRequired = true
         }
-        for (each in tabs) {
+        fun chip(name: String, held: Boolean, checked: Boolean, pick: () -> Unit) {
             val chip = ChipChoiceBinding.inflate(activity.layoutInflater, group, true).root
             chip.id = View.generateViewId()
-            val name = SambhavnaText.tab(activity, each.kind)
-            chip.text = if (each.held) activity.getString(R.string.sambhavna_tab_held, name) else name
-            chip.isChecked = each.kind == tab
+            chip.text = if (held) activity.getString(R.string.sambhavna_tab_held, name) else name
+            chip.isChecked = checked
             chip.setOnClickListener {
-                if (tab != each.kind) {
-                    tab = each.kind
+                if (!checked) {
+                    pick()
                     render()
                 }
             }
         }
+        for (each in tabs) {
+            chip(SambhavnaText.tab(activity, each.kind), each.held, showing == null && each.kind == selected) {
+                tab = each.kind
+                extra = null
+            }
+        }
+        for (each in extras) {
+            val (name, held) = when (each) {
+                Extra.JUMPS -> activity.getString(R.string.jumps_tab) to false
+                Extra.EARLY -> activity.getString(R.string.early_tab) to (book.early?.let { !it.passes || !it.fresh(today) } ?: true)
+            }
+            chip(name, held, showing == each) { extra = each }
+        }
         ui.listItems.addView(group, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
     }
+
+    /** 🔍 उछाल की जाँच: how many risers were foreseen, a card for each, what the risers had in common. */
+    private fun addJumps(j: SambhavnaBook.Jumps) {
+        text(activity.getString(R.string.jumps_body, j.session?.let(BigMoneyText::day) ?: "—"), R.color.text_secondary, 13f, top = 12)
+        // With no chances kept the evening before, there is no top-50 count to give.
+        val summary = if (j.kept) {
+            activity.getString(R.string.jumps_summary, j.count, j.caught, j.top50)
+        } else {
+            activity.getString(R.string.jumps_summary_unkept, j.count, j.caught)
+        }
+        text(summary, R.color.text_primary, 14f, top = 8)
+        if (!j.kept) text(activity.getString(R.string.jumps_not_kept), R.color.text_secondary, 12f, top = 2)
+        j.log30?.takeIf { it.sessions > 1 }?.let {
+            text(activity.getString(R.string.jumps_log, it.sessions, it.risers, it.caught, it.top50), R.color.text_secondary, 12.5f, top = 4)
+        }
+        if (j.risers.isEmpty()) text(activity.getString(R.string.jumps_none), R.color.text_primary, 15f, top = 16)
+        j.risers.forEach(::addRiser)
+        if (j.count > j.risers.size) {
+            text(activity.getString(R.string.jumps_more, j.count - j.risers.size, j.risers.size), R.color.text_secondary, 12f, top = 8)
+        }
+        val lines = j.common.take(COMMON_LINES + 2).mapNotNull { SambhavnaText.common(activity, it) }
+        if (lines.isNotEmpty()) {
+            text(activity.getString(R.string.jumps_common_title), R.color.text_primary, 14f, top = 18)
+            text(lines.joinToString("\n"), R.color.text_secondary, 12.5f, top = 4)
+        }
+        text(activity.getString(R.string.jumps_caution), R.color.text_secondary, 11f, top = 16)
+    }
+
+    private fun addRiser(r: SambhavnaBook.Riser) {
+        val card = ItemHelpBinding.inflate(activity.layoutInflater, ui.listItems, true)
+        card.helpTitle.text = activity.getString(R.string.jumps_card_title, r.symbol, SambhavnaNumbers.signed(r.rise))
+        val foreseen = r.named.isNotEmpty() || (r.rank ?: Int.MAX_VALUE) <= JUMP_TOP
+        card.helpTitle.setTextColor(ContextCompat.getColor(activity, if (foreseen) R.color.bull else R.color.text_primary))
+        val deal = r.dealNet5?.let { v ->
+            if (SambhavnaSigns.noDeal("deal_net5", v)) {
+                activity.getString(R.string.jumps_card_no_deal)
+            } else {
+                SambhavnaSigns.number("deal_net5", v)?.let {
+                    activity.getString(if (SambhavnaSigns.netSell("deal_net5", v)) R.string.sambhavna_unit_net_sell else R.string.sambhavna_unit_net_buy, it)
+                }
+            }
+        }
+        // Each part only when its store had numbers for that session, so a gap in a store adds no row of dashes.
+        val news = listOfNotNull(
+            if (r.deliv != null || deal != null) {
+                activity.getString(R.string.jumps_card_news, r.deliv?.let { SambhavnaSigns.number("deliv", it) } ?: "—", deal ?: "—")
+            } else {
+                null
+            },
+            if (r.filings != null || r.filingsDay != null) {
+                activity.getString(R.string.jumps_card_filings, r.filings?.toString() ?: "—", r.filingsDay?.toString() ?: "—")
+            } else {
+                null
+            },
+        ).joinToString(" · ").ifEmpty { null }
+        val lines = listOfNotNull(
+            activity.getString(R.string.jumps_card_open, r.gap?.let(SambhavnaNumbers::signed) ?: "—", r.vol?.let(::oneDecimal) ?: "—"),
+            when {
+                r.locked -> activity.getString(R.string.jumps_card_locked)
+                r.atHigh -> activity.getString(R.string.jumps_card_at_high)
+                else -> null
+            },
+            r.secChg1?.takeIf { r.sector.isNotEmpty() }?.let { activity.getString(R.string.jumps_card_sector, r.sector, SambhavnaNumbers.signed(it)) },
+            if (r.chance != null && r.rank != null) {
+                activity.getString(R.string.jumps_card_chance, SambhavnaText.pct(r.chance), StockFormat.count(r.rank))
+            } else {
+                activity.getString(R.string.jumps_card_no_chance)
+            },
+            r.signs?.let { activity.getString(R.string.jumps_card_signs, it) },
+            if (r.named.isNotEmpty()) {
+                activity.getString(R.string.jumps_card_named, r.named.joinToString(", ") { SambhavnaText.tab(activity, it) })
+            } else {
+                activity.getString(R.string.jumps_card_not_named)
+            },
+            news,
+        )
+        card.helpBody.text = lines.joinToString("\n")
+        card.helpBody.isVisible = true
+        card.root.setOnClickListener { onSymbol(r.symbol) }
+    }
+
+    /** 🚀 उछाल शुरू: the table and its check, then today's 2–8% risers from the latest morning scan. */
+    private fun addEarly(table: EarlyBook?, early: EarlyToday, today: java.time.LocalDate) {
+        if (table == null) {
+            text(activity.getString(R.string.early_no_table), R.color.text_secondary, 13f, top = 12)
+        } else {
+            val c = table.check
+            val warning = when {
+                !table.fresh(today) -> activity.getString(R.string.early_stale, table.to?.let(BigMoneyText::day) ?: "—")
+                c == null -> activity.getString(R.string.early_no_check, table.sessions)
+                // No cell alerting leaves no hit or mean to quote, only why there were no alerts.
+                !c.passes && c.alerts == 0 -> activity.getString(R.string.early_held_none, c.sessions)
+                !c.passes -> activity.getString(R.string.early_held, c.sessions, c.alerts, SambhavnaText.pct(c.hit), SambhavnaNumbers.signed(c.mean))
+                else -> null
+            }
+            warning?.let { text(it, R.color.bear, 13f, top = 12) }
+            text(activity.getString(R.string.early_body, table.sessions), R.color.text_secondary, 13f, top = 12)
+            table.base?.let { text(activity.getString(R.string.early_base, StockFormat.count(it.n), SambhavnaText.pct(it.hit)), R.color.text_secondary, 12.5f, top = 6) }
+            if (c != null && c.passes) {
+                text(
+                    activity.getString(R.string.early_check, c.sessions, c.alerts, SambhavnaText.pct(c.hit), SambhavnaNumbers.signed(c.mean), SambhavnaText.pct(c.lost)),
+                    R.color.text_secondary,
+                    12.5f,
+                    top = 4,
+                )
+            }
+        }
+        val items = if (early.date == today) early.items else emptyList()
+        if (items.isEmpty()) {
+            text(activity.getString(R.string.early_none_today), R.color.text_primary, 15f, top = 16)
+        } else {
+            text(activity.getString(R.string.early_today, early.time ?: "—"), R.color.text_primary, 14f, top = 16)
+            items.forEach(::addEarlyCard)
+        }
+        text(activity.getString(R.string.early_caution), R.color.text_secondary, 11f, top = 16)
+    }
+
+    private fun addEarlyCard(i: EarlyToday.Item) {
+        val card = ItemHelpBinding.inflate(activity.layoutInflater, ui.listItems, true)
+        card.helpTitle.text = activity.getString(if (i.alert) R.string.early_card_alert else R.string.early_card_title, i.symbol, SambhavnaNumbers.signed(i.rise))
+        card.helpTitle.setTextColor(ContextCompat.getColor(activity, if (i.alert) R.color.bull else R.color.text_primary))
+        val off = if (i.offHigh > -0.0005) {
+            activity.getString(R.string.early_at_high)
+        } else {
+            activity.getString(R.string.early_off_high, String.format(java.util.Locale.US, "%.1f%%", -i.offHigh * 100))
+        }
+        val lines = listOfNotNull(
+            activity.getString(R.string.early_card_now, i.k, oneDecimal(i.pace), off),
+            if (i.jumper) activity.getString(R.string.early_card_jumper) else null,
+            if (i.n > 0) {
+                activity.getString(R.string.early_card_cell, StockFormat.count(i.n), SambhavnaText.pct(i.hit), SambhavnaNumbers.signed(i.mean))
+            } else {
+                activity.getString(R.string.early_card_no_cell)
+            },
+        )
+        card.helpBody.text = lines.joinToString("\n")
+        card.helpBody.isVisible = true
+        card.root.setOnClickListener { onSymbol(i.symbol) }
+    }
+
+    private fun oneDecimal(value: Double): String = String.format(java.util.Locale.US, "%.1f", value)
 
     /** A held tab's warning: why its names do not count, from its check, or from its live record when that held it. */
     private fun addWarning(target: SambhavnaBook.Target) {
@@ -224,6 +399,9 @@ class SambhavnaSheet(
     private companion object {
         /** Of each rise's list, the codes shown, most telling first. */
         const val COMMON_LINES = 3
+
+        /** "Foreseen" by chance: in the top 50 that evening, as the learner counts it. */
+        const val JUMP_TOP = 50
     }
 
     private fun text(value: String, colour: Int, size: Float, top: Int = 10): TextView {

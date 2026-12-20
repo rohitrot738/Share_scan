@@ -51,6 +51,12 @@ class SambhavnaSignsTest {
         assertTrue(SambhavnaSigns.netSell("deal_net5", -1.5))
         assertFalse(SambhavnaSigns.netSell("deal_net5", 0.5))
         assertFalse(SambhavnaSigns.netSell("chg5", -0.5))
+        // No deal, or one too small to show as ₹0.1 crore, is "none", not "₹0.0 crore net buying".
+        assertTrue(SambhavnaSigns.noDeal("deal_net5", 0.0))
+        assertTrue(SambhavnaSigns.noDeal("deal_net5", -0.04))
+        assertFalse(SambhavnaSigns.noDeal("deal_net5", 0.05))
+        assertFalse(SambhavnaSigns.noDeal("deal_net5", -1.5))
+        assertFalse(SambhavnaSigns.noDeal("chg5", 0.0))
     }
 
     @Test
@@ -93,5 +99,15 @@ class SambhavnaSignsTest {
         assertEquals(Unit.NONE, SambhavnaSigns.unit("deliv"))
         assertEquals(Unit.FOLD, SambhavnaSigns.unit("deliv_20"))
         assertEquals(Unit.NET_CRORE, SambhavnaSigns.unit("deal_net5"))
+    }
+
+    @Test
+    fun theIndustryAndLastHourNumbersAreWrittenAsTheScreenSaysThem() {
+        // The jump check's common list (learner/sambhavna.py jump_common) may name them.
+        assertEquals("+1.2%", SambhavnaSigns.number("sec_chg1", 0.012))
+        assertEquals("−3.0%", SambhavnaSigns.number("vs_sec", -0.03))
+        assertEquals("+0.8%", SambhavnaSigns.number("lh_chg", 0.008))
+        assertEquals("40%", SambhavnaSigns.number("sec_up5", 0.4))
+        assertEquals("25%", SambhavnaSigns.number("lh_vol", 0.25))
     }
 }
