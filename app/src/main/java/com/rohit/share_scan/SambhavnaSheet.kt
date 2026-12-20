@@ -162,7 +162,13 @@ class SambhavnaSheet(
     /** 🔍 उछाल की जाँच: how many risers were foreseen, a card for each, what the risers had in common. */
     private fun addJumps(j: SambhavnaBook.Jumps) {
         text(activity.getString(R.string.jumps_body, j.session?.let(BigMoneyText::day) ?: "—"), R.color.text_secondary, 13f, top = 12)
-        text(activity.getString(R.string.jumps_summary, j.count, j.caught, j.top50), R.color.text_primary, 14f, top = 8)
+        // With no chances kept the evening before, there is no top-50 count to give.
+        val summary = if (j.kept) {
+            activity.getString(R.string.jumps_summary, j.count, j.caught, j.top50)
+        } else {
+            activity.getString(R.string.jumps_summary_unkept, j.count, j.caught)
+        }
+        text(summary, R.color.text_primary, 14f, top = 8)
         if (!j.kept) text(activity.getString(R.string.jumps_not_kept), R.color.text_secondary, 12f, top = 2)
         j.log30?.takeIf { it.sessions > 1 }?.let {
             text(activity.getString(R.string.jumps_log, it.sessions, it.risers, it.caught, it.top50), R.color.text_secondary, 12.5f, top = 4)
@@ -186,21 +192,27 @@ class SambhavnaSheet(
         val foreseen = r.named.isNotEmpty() || (r.rank ?: Int.MAX_VALUE) <= JUMP_TOP
         card.helpTitle.setTextColor(ContextCompat.getColor(activity, if (foreseen) R.color.bull else R.color.text_primary))
         val deal = r.dealNet5?.let { v ->
-            SambhavnaSigns.number("deal_net5", v)?.let {
-                activity.getString(if (SambhavnaSigns.netSell("deal_net5", v)) R.string.sambhavna_unit_net_sell else R.string.sambhavna_unit_net_buy, it)
+            if (SambhavnaSigns.noDeal("deal_net5", v)) {
+                activity.getString(R.string.jumps_card_no_deal)
+            } else {
+                SambhavnaSigns.number("deal_net5", v)?.let {
+                    activity.getString(if (SambhavnaSigns.netSell("deal_net5", v)) R.string.sambhavna_unit_net_sell else R.string.sambhavna_unit_net_buy, it)
+                }
             }
         }
-        val news = if (r.deliv != null || deal != null || r.filings != null || r.filingsDay != null) {
-            activity.getString(
-                R.string.jumps_card_news,
-                r.deliv?.let { SambhavnaSigns.number("deliv", it) } ?: "—",
-                deal ?: "—",
-                r.filings?.toString() ?: "—",
-                r.filingsDay?.toString() ?: "—",
-            )
-        } else {
-            null
-        }
+        // Each part only when its store had numbers for that session, so a gap in a store adds no row of dashes.
+        val news = listOfNotNull(
+            if (r.deliv != null || deal != null) {
+                activity.getString(R.string.jumps_card_news, r.deliv?.let { SambhavnaSigns.number("deliv", it) } ?: "—", deal ?: "—")
+            } else {
+                null
+            },
+            if (r.filings != null || r.filingsDay != null) {
+                activity.getString(R.string.jumps_card_filings, r.filings?.toString() ?: "—", r.filingsDay?.toString() ?: "—")
+            } else {
+                null
+            },
+        ).joinToString(" · ").ifEmpty { null }
         val lines = listOfNotNull(
             activity.getString(R.string.jumps_card_open, r.gap?.let(SambhavnaNumbers::signed) ?: "—", r.vol?.let(::oneDecimal) ?: "—"),
             when {

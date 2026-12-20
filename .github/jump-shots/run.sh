@@ -129,17 +129,24 @@ close_warning
 shot sheet
 tap has "उछाल की जाँच"; sleep 3
 for k in 1 2 3 4 5 6; do shot "jumps-$k"; up; done
-for k in 1 2 3 4 5 6 7 8; do down; done
-sleep 1
+# Dragging the sheet back down closes it, so it is opened afresh for the 🚀 tab.
+adb shell am force-stop "$PKG"; sleep 2
+adb shell am start -W -n "$PKG/.MainActivity" --ez sambhavna true > /dev/null; sleep 15
+close_warning
 tap has "उछाल शुरू"; sleep 3
 for k in 1 2 3 4; do shot "early-$k"; up; done
 
 echo "== the setting" >> "$LOG"
-adb shell input keyevent 4; sleep 2
+adb shell am force-stop "$PKG"; sleep 2
+adb shell am start -W -n "$PKG/.MainActivity" > /dev/null; sleep 15
+close_warning
 entry "स्कैन"; sleep 3
 tap id settingLive; sleep 2
+shot setting-0
 for k in 1 2; do center id settingEarlyAlertsRow > /dev/null && break; up; done
 shot setting
+up
+shot setting-2
 
 adb logcat -d -b crash | tail -60 > "$OUT/crash.txt"
 [ -s "$OUT/crash.txt" ] && echo "FINDING: crash log in crash.txt" | tee -a "$LOG"

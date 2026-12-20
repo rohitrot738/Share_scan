@@ -9,6 +9,7 @@
     <string name="jumps_tab">🔍 उछाल की जाँच</string>
     <string name="jumps_body">%1$s को जो शेयर पिछले बंद भाव से 8%% या ज़्यादा ऊपर बंद हुए, और उससे पहले की शाम ऐप को उनके बारे में क्या पता था। इससे साफ़ दिखता है कि कितने उछाल पहले से पहचाने गए और कितने अचानक ख़बर पर आए।</string>
     <string name="jumps_summary">%1$d शेयर 8%%+ ऊपर बंद हुए। पिछली शाम किसी टैब में नाम था: %2$d · \"कल 8%%\" के चांस में शीर्ष 50 में थे: %3$d</string>
+    <string name="jumps_summary_unkept">%1$d शेयर 8%%+ ऊपर बंद हुए। पिछली शाम किसी टैब में नाम था: %2$d</string>
     <string name="jumps_not_kept" formatted="false">पिछली शाम का \"कल 8%\" चांस नहीं रखा गया था, इसलिए शीर्ष 50 की गिनती आज नहीं है।</string>
     <string name="jumps_log">पिछले %1$d सत्रों में: %2$d उछाल, %3$d का नाम पहले से किसी टैब में था, %4$d शीर्ष 50 में थे।</string>
     <string name="jumps_none" formatted="false">इस सत्र में कोई शेयर 8%+ ऊपर बंद नहीं हुआ।</string>
@@ -23,7 +24,9 @@
     <string name="jumps_card_signs">उछाल के 4 संकेतों में से %1$d थे</string>
     <string name="jumps_card_named">पिछली शाम नाम था: %1$s</string>
     <string name="jumps_card_not_named">पिछली शाम किसी टैब में नाम नहीं था</string>
-    <string name="jumps_card_news">डिलीवरी %1$s · बल्क/ब्लॉक %2$s · फ़ाइलिंग: पिछली शाम %3$s, उस दिन %4$s</string>
+    <string name="jumps_card_news">डिलीवरी %1$s · बल्क/ब्लॉक %2$s</string>
+    <string name="jumps_card_filings">फ़ाइलिंग: पिछली शाम %1$s, उस दिन %2$s</string>
+    <string name="jumps_card_no_deal">कोई नहीं</string>
     <string name="jumps_common_title" formatted="false">पिछले 60 सत्रों में जो शेयर अगले दिन 8%+ ऊपर बंद हुए, उनमें एक शाम पहले क्या आम था:</string>
     <string name="jumps_caution">ज़्यादातर बड़े उछाल उसी दिन की ख़बर (नतीजे, ऑर्डर, सौदे) पर आते हैं, जो शाम को किसी को पता नहीं होती। इसलिए यह गिनती छोटी रहे तो हैरानी नहीं; सुबह की 🚀 उछाल शुरू वाली सूचना उन्हें चलते-चलते पकड़ने की कोशिश करती है।</string>
 

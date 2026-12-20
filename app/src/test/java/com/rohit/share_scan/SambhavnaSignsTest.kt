@@ -51,6 +51,12 @@ class SambhavnaSignsTest {
         assertTrue(SambhavnaSigns.netSell("deal_net5", -1.5))
         assertFalse(SambhavnaSigns.netSell("deal_net5", 0.5))
         assertFalse(SambhavnaSigns.netSell("chg5", -0.5))
+        // No deal, or one too small to show as ₹0.1 crore, is "none", not "₹0.0 crore net buying".
+        assertTrue(SambhavnaSigns.noDeal("deal_net5", 0.0))
+        assertTrue(SambhavnaSigns.noDeal("deal_net5", -0.04))
+        assertFalse(SambhavnaSigns.noDeal("deal_net5", 0.05))
+        assertFalse(SambhavnaSigns.noDeal("deal_net5", -1.5))
+        assertFalse(SambhavnaSigns.noDeal("chg5", 0.0))
     }
 
     @Test

@@ -68,6 +68,9 @@ object SambhavnaSigns {
     /** Whether [value] of [code] is a net sale, which the screen says in words. */
     fun netSell(code: String, value: Double): Boolean = code in NET && value < 0
 
+    /** Whether [value] of [code] is no deal at all, or one that would be written as "0.0" crore. */
+    fun noDeal(code: String, value: Double): Boolean = code in NET && Math.abs(value) < 0.05
+
     /** A share of the risers (or the rest) with a filing: "40%". */
     fun share(value: Double): String = String.format(Locale.US, "%.0f%%", value * 100)
 }

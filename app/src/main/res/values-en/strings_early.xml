@@ -9,6 +9,7 @@
     <string name="jumps_tab">🔍 Jump check</string>
     <string name="jumps_body">The shares that closed 8%% or more above the previous close on %1$s, and what the app knew of each the evening before. It shows plainly how many jumps were foreseen and how many came suddenly on news.</string>
     <string name="jumps_summary">%1$d shares closed 8%%+ up. Named in a tab the evening before: %2$d · In the top 50 by the \"8%% jump tomorrow\" chance: %3$d</string>
+    <string name="jumps_summary_unkept">%1$d shares closed 8%%+ up. Named in a tab the evening before: %2$d</string>
     <string name="jumps_not_kept" formatted="false">The evening before\'s \"8% jump tomorrow\" chances were not kept, so there is no top-50 count today.</string>
     <string name="jumps_log">Over the last %1$d sessions: %2$d jumps, %3$d named beforehand in a tab, %4$d in the top 50.</string>
     <string name="jumps_none" formatted="false">No share closed 8%+ up this session.</string>
@@ -23,7 +24,9 @@
     <string name="jumps_card_signs">Carried %1$d of the 4 jump signs</string>
     <string name="jumps_card_named">Named the evening before: %1$s</string>
     <string name="jumps_card_not_named">Not named in any tab the evening before</string>
-    <string name="jumps_card_news">Delivery %1$s · bulk/block %2$s · filings: the evening before %3$s, that day %4$s</string>
+    <string name="jumps_card_news">Delivery %1$s · bulk/block %2$s</string>
+    <string name="jumps_card_filings">filings: the evening before %1$s, that day %2$s</string>
+    <string name="jumps_card_no_deal">none</string>
     <string name="jumps_common_title" formatted="false">What the shares that closed 8%+ up the next day had in common the evening before (last 60 sessions):</string>
     <string name="jumps_caution">Most big jumps come on that day\'s news (results, orders, deals) that nobody knows in the evening, so a small count here is no surprise; the morning 🚀 Jump starting notice tries to catch them as they move.</string>
 
