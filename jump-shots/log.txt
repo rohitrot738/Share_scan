@@ -1,136 +1,125 @@
 Success
+  app locales after first start: Locales for com.rohit.share_scan for user 0 are [hi-Latn]
+    <string name="language">hi-Latn</string>
+  app locales now: Locales for com.rohit.share_scan for user 0 are [hi-Latn]
 total 1236
--rw------- 1 u0_a192 u0_a192 495183 2026-12-20 15:26 big-money.json.gz
--rw------- 1 u0_a192 u0_a192 631996 2026-12-20 15:26 cr360.json.gz
--rw-r--r-- 1 u0_a192 u0_a192  14760 2026-12-20 15:26 early-today.json
--rw------- 1 u0_a192 u0_a192    185 2026-12-20 15:26 notifications.json
--rw------- 1 u0_a192 u0_a192     24 2026-12-20 15:26 profileInstalled
--rw------- 1 u0_a192 u0_a192  72755 2026-12-20 15:26 sambhavna.json
--rw------- 1 u0_a192 u0_a192   5840 2026-12-20 15:26 setups.json
+-rw------- 1 u0_a192 u0_a192 495183 2026-12-20 15:38 big-money.json.gz
+-rw------- 1 u0_a192 u0_a192 631996 2026-12-20 15:38 cr360.json.gz
+-rw-r--r-- 1 u0_a192 u0_a192  14760 2026-12-20 15:39 early-today.json
+-rw------- 1 u0_a192 u0_a192    238 2026-12-20 15:38 notifications.json
+-rw------- 1 u0_a192 u0_a192     24 2026-12-20 15:38 profileInstalled
+-rw------- 1 u0_a192 u0_a192  72755 2026-12-20 15:39 sambhavna.json
+-rw------- 1 u0_a192 u0_a192   5840 2026-12-20 15:38 setups.json
 emulator day 2026-12-20
 == the sheet
+  could not find बंद करें
   screenshot sheet
   sheet:
-    🎯 Likely risers
-    From the 18 Dec close, for the next trading day · made at 20:48
-    ⚠ 8% jump tomorrow
-    ⚠ 5% jump tomorrow
-    ⚠ 8% in 5 days
-    1% intraday
-    5% in 4 weeks
-    ⚠ 20% in 6 months
-    🔍 Jump check
-    ⚠ 🚀 Jump starting
-    Intraday: buy at the next day's open and at once place a sell order 1% above the open; if 1% does not come that day, sell by 3:15. Note: the ones that miss 1% often lose much more than 1%; see the average trade in the check below.
-    Check: 4 periods of the past 2 years that the learning had never seen. Of 752 names, 83% reached the target and 17% closed at a loss. Any share picked at random: 59% reached it. The average trade: +0.1%.
-    ASIANENE · ₹289.46 · chance 82%
-    Target ≈ ₹292.35 (+1% on the open) · the same day / Closed up anyway when it fell short: 1% / Why: daily range 9.2%, 5-day volume 1.4× its 50-day average / Of 626 like it before, 516 got there
-    TRUALT · ₹236.80 · chance 82%
-    Target ≈ ₹239.17 (+1% on the open) · the same day / Closed up anyway when it fell short: 1% / Why: daily range 17.3%, 5-day volume 1.6× its 50-day average / Of 626 like it before, 516 got there
-  could not find उछाल की जाँच
+    🎯 संभावना
+    18 Dec के close से, अगले कारोबारी दिन के लिए · 20:48 बने
+    ⚠ कल 8% उछाल
+    ⚠ कल 5% उछाल
+    ⚠ 5 दिन में 8%
+    आज 1%
+    4 हफ़्ते 5%
+    ⚠ 6 महीने 20%
+    🔍 उछाल की जाँच
+    ⚠ 🚀 उछाल शुरू
+    Intraday: अगले दिन खुलते ही खरीदें और तुरंत खुलने के भाव से 1% ऊपर बेचने का order लगा दें; उस दिन 1% न मिले तो 3:15 तक बेच दें। ध्यान: जो 1% तक नहीं पहुँचते, उनमें नुकसान अक्सर 1% से कहीं बड़ा होता है; नीचे जाँच का औसत नतीजा देखें।
+    जाँच: पिछले 2 साल के 4 दौर, जो सीखने ने पहले कभी नहीं देखे थे। 752 नाम में से 83% लक्ष्य तक पहुँचे, 17% नुकसान में बंद हुए। कोई भी share चुनते तो 59% पहुँचते। एक सौदे का औसत नतीजा: +0.1%।
+    ASIANENE · ₹289.46 · चांस 82%
+    लक्ष्य ≈ ₹292.35 (खुलने के भाव से +1%) · उसी दिन / न पहुँचे तो भी ऊपर बंद: 1% / क्यों: रोज़ का उतार-चढ़ाव 9.2%, 5 दिन का volume 50 दिन के औसत का 1.4 गुना / पहले ऐसे 626 में से 516 पहुँचे
+    TRUALT · ₹236.80 · चांस 82%
+    लक्ष्य ≈ ₹239.17 (खुलने के भाव से +1%) · उसी दिन / न पहुँचे तो भी ऊपर बंद: 1% / क्यों: रोज़ का उतार-चढ़ाव 17.3%, 5 दिन का volume 50 दिन के औसत का 1.6 गुना / पहले ऐसे 626 में से 516 पहुँचे
+  tapped उछाल की जाँच
   screenshot jumps-1
   jumps-1:
-    🎯 Likely risers
-    From the 18 Dec close, for the next trading day · made at 20:48
-    ⚠ 8% jump tomorrow
-    ⚠ 5% jump tomorrow
-    ⚠ 8% in 5 days
-    1% intraday
-    5% in 4 weeks
-    ⚠ 20% in 6 months
-    🔍 Jump check
-    ⚠ 🚀 Jump starting
-    Intraday: buy at the next day's open and at once place a sell order 1% above the open; if 1% does not come that day, sell by 3:15. Note: the ones that miss 1% often lose much more than 1%; see the average trade in the check below.
-    Check: 4 periods of the past 2 years that the learning had never seen. Of 752 names, 83% reached the target and 17% closed at a loss. Any share picked at random: 59% reached it. The average trade: +0.1%.
-    ASIANENE · ₹289.46 · chance 82%
-    Target ≈ ₹292.35 (+1% on the open) · the same day / Closed up anyway when it fell short: 1% / Why: daily range 9.2%, 5-day volume 1.4× its 50-day average / Of 626 like it before, 516 got there
-    TRUALT · ₹236.80 · chance 82%
-    Target ≈ ₹239.17 (+1% on the open) · the same day / Closed up anyway when it fell short: 1% / Why: daily range 17.3%, 5-day volume 1.6× its 50-day average / Of 626 like it before, 516 got there
+    🎯 संभावना
+    18 Dec के close से, अगले कारोबारी दिन के लिए · 20:48 बने
+    ⚠ कल 8% उछाल
+    ⚠ कल 5% उछाल
+    ⚠ 5 दिन में 8%
+    आज 1%
+    4 हफ़्ते 5%
+    ⚠ 6 महीने 20%
+    🔍 उछाल की जाँच
+    ⚠ 🚀 उछाल शुरू
+    18 Dec को जो shares पिछले बंद भाव से 8% या ज़्यादा ऊपर बंद हुए, और उससे पहले की शाम app को उनके बारे में क्या पता था। इससे साफ़ दिखता है कि कितने उछाल पहले से पहचाने गए और कितने अचानक ख़बर पर आए।
+    KRSNAA +15.4%
+    खुलते ही: −0.4% · volume रोज़ के 39.2 गुना / उद्योग (Healthcare) का बीच का बदलाव उस दिन: +0.8% / पिछली शाम का चांस नहीं रखा गया / उछाल के 4 संकेतों में से 0 थे / पिछली शाम किसी tab में नाम नहीं था / Delivery 62% · bulk/block ₹0.0 करोड़ की शुद्ध ख़रीद · filings: पिछली शाम —, उस दिन —
+    GUJINJEC +10.2%
+    खुलते ही: −2.3% · volume रोज़ के 3.0 गुना / दिन के high पर बंद हुआ / उद्योग (Healthcare) का बीच का बदलाव उस दिन: +0.8% / पिछली शाम का चांस नहीं रखा गया / उछाल के 4 संकेतों में से 3 थे / पिछली शाम किसी tab में नाम नहीं था
   screenshot jumps-2
   jumps-2:
-    🎯 Likely risers
-    From the 18 Dec close, for the next trading day · made at 20:48
-    Intraday: buy at the next day's open and at once place a sell order 1% above the open; if 1% does not come that day, sell by 3:15. Note: the ones that miss 1% often lose much more than 1%; see the average trade in the check below.
-    Check: 4 periods of the past 2 years that the learning had never seen. Of 752 names, 83% reached the target and 17% closed at a loss. Any share picked at random: 59% reached it. The average trade: +0.1%.
-    ASIANENE · ₹289.46 · chance 82%
-    Target ≈ ₹292.35 (+1% on the open) · the same day / Closed up anyway when it fell short: 1% / Why: daily range 9.2%, 5-day volume 1.4× its 50-day average / Of 626 like it before, 516 got there
-    TRUALT · ₹236.80 · chance 82%
-    Target ≈ ₹239.17 (+1% on the open) · the same day / Closed up anyway when it fell short: 1% / Why: daily range 17.3%, 5-day volume 1.6× its 50-day average / Of 626 like it before, 516 got there
-    JAYBARMARU · ₹112.65 · chance 82%
-    Target ≈ ₹113.78 (+1% on the open) · the same day / Closed up anyway when it fell short: 1% / Why: daily range 8.2% / Of 626 like it before, 516 got there
-    Last 30 days: 21 names · 17 got there (81%) · 19% at a loss
-    These names are a chance learned from five years of prices, not a promise. Even on a tab that passed its check about 1 in 5 names closed at a loss, and on a ⚠ tab far more. Put in only what you can lose, and keep a stop-loss of your own. A share stuck at its upper circuit cannot be bought in the morning. This is data, not advice.
+    🎯 संभावना
+    18 Dec के close से, अगले कारोबारी दिन के लिए · 20:48 बने
+    18 Dec को जो shares पिछले बंद भाव से 8% या ज़्यादा ऊपर बंद हुए, और उससे पहले की शाम app को उनके बारे में क्या पता था। इससे साफ़ दिखता है कि कितने उछाल पहले से पहचाने गए और कितने अचानक ख़बर पर आए।
+    KRSNAA +15.4%
+    खुलते ही: −0.4% · volume रोज़ के 39.2 गुना / उद्योग (Healthcare) का बीच का बदलाव उस दिन: +0.8% / पिछली शाम का चांस नहीं रखा गया / उछाल के 4 संकेतों में से 0 थे / पिछली शाम किसी tab में नाम नहीं था / Delivery 62% · bulk/block ₹0.0 करोड़ की शुद्ध ख़रीद · filings: पिछली शाम —, उस दिन —
+    GUJINJEC +10.2%
+    खुलते ही: −2.3% · volume रोज़ के 3.0 गुना / दिन के high पर बंद हुआ / उद्योग (Healthcare) का बीच का बदलाव उस दिन: +0.8% / पिछली शाम का चांस नहीं रखा गया / उछाल के 4 संकेतों में से 3 थे / पिछली शाम किसी tab में नाम नहीं था
+    SPMLINFRA +10.0%
+    खुलते ही: +0.3% · volume रोज़ के 27.7 गुना / उद्योग (Construction) का बीच का बदलाव उस दिन: −0.3% / पिछली शाम का चांस नहीं रखा गया / उछाल के 4 संकेतों में से 0 थे / पिछली शाम किसी tab में नाम नहीं था / Delivery 73% · bulk/block ₹0.0 करोड़ की शुद्ध ख़रीद · filings: पिछली शाम —, उस दिन —
   screenshot jumps-3
   jumps-3:
-    🎯 Likely risers
-    From the 18 Dec close, for the next trading day · made at 20:48
-    Intraday: buy at the next day's open and at once place a sell order 1% above the open; if 1% does not come that day, sell by 3:15. Note: the ones that miss 1% often lose much more than 1%; see the average trade in the check below.
-    Check: 4 periods of the past 2 years that the learning had never seen. Of 752 names, 83% reached the target and 17% closed at a loss. Any share picked at random: 59% reached it. The average trade: +0.1%.
-    ASIANENE · ₹289.46 · chance 82%
-    Target ≈ ₹292.35 (+1% on the open) · the same day / Closed up anyway when it fell short: 1% / Why: daily range 9.2%, 5-day volume 1.4× its 50-day average / Of 626 like it before, 516 got there
-    TRUALT · ₹236.80 · chance 82%
-    Target ≈ ₹239.17 (+1% on the open) · the same day / Closed up anyway when it fell short: 1% / Why: daily range 17.3%, 5-day volume 1.6× its 50-day average / Of 626 like it before, 516 got there
-    JAYBARMARU · ₹112.65 · chance 82%
-    Target ≈ ₹113.78 (+1% on the open) · the same day / Closed up anyway when it fell short: 1% / Why: daily range 8.2% / Of 626 like it before, 516 got there
-    Last 30 days: 21 names · 17 got there (81%) · 19% at a loss
-    These names are a chance learned from five years of prices, not a promise. Even on a tab that passed its check about 1 in 5 names closed at a loss, and on a ⚠ tab far more. Put in only what you can lose, and keep a stop-loss of your own. A share stuck at its upper circuit cannot be bought in the morning. This is data, not advice.
+    🎯 संभावना
+    18 Dec के close से, अगले कारोबारी दिन के लिए · 20:48 बने
+    GUJINJEC +10.2%
+    खुलते ही: −2.3% · volume रोज़ के 3.0 गुना / दिन के high पर बंद हुआ / उद्योग (Healthcare) का बीच का बदलाव उस दिन: +0.8% / पिछली शाम का चांस नहीं रखा गया / उछाल के 4 संकेतों में से 3 थे / पिछली शाम किसी tab में नाम नहीं था
+    SPMLINFRA +10.0%
+    खुलते ही: +0.3% · volume रोज़ के 27.7 गुना / उद्योग (Construction) का बीच का बदलाव उस दिन: −0.3% / पिछली शाम का चांस नहीं रखा गया / उछाल के 4 संकेतों में से 0 थे / पिछली शाम किसी tab में नाम नहीं था / Delivery 73% · bulk/block ₹0.0 करोड़ की शुद्ध ख़रीद · filings: पिछली शाम —, उस दिन —
+    JARO +10.0%
+    खुलते ही: +0.6% · volume रोज़ के 17.9 गुना / उद्योग (Consumer Services) का बीच का बदलाव उस दिन: +0.1% / पिछली शाम का चांस नहीं रखा गया / उछाल के 4 संकेतों में से 0 थे / पिछली शाम किसी tab में नाम नहीं था / Delivery 28% · bulk/block ₹0.0 करोड़ की शुद्ध ख़रीद · filings: पिछली शाम —, उस दिन —
+    SETL +10.0%
+    खुलते ही: +2.4% · volume रोज़ के 3.8 गुना / दिन के high पर बंद हुआ / उद्योग (Capital Goods) का बीच का बदलाव उस दिन: −0.4% / पिछली शाम का चांस नहीं रखा गया / उछाल के 4 संकेतों में से 4 थे / पिछली शाम किसी tab में नाम नहीं था / Delivery 50% · bulk/block ₹0.0 करोड़ की शुद्ध ख़रीद · filings: पिछली शाम —, उस दिन —
   screenshot jumps-4
   jumps-4:
-    🎯 Likely risers
-    From the 18 Dec close, for the next trading day · made at 20:48
-    Intraday: buy at the next day's open and at once place a sell order 1% above the open; if 1% does not come that day, sell by 3:15. Note: the ones that miss 1% often lose much more than 1%; see the average trade in the check below.
-    Check: 4 periods of the past 2 years that the learning had never seen. Of 752 names, 83% reached the target and 17% closed at a loss. Any share picked at random: 59% reached it. The average trade: +0.1%.
-    ASIANENE · ₹289.46 · chance 82%
-    Target ≈ ₹292.35 (+1% on the open) · the same day / Closed up anyway when it fell short: 1% / Why: daily range 9.2%, 5-day volume 1.4× its 50-day average / Of 626 like it before, 516 got there
-    TRUALT · ₹236.80 · chance 82%
-    Target ≈ ₹239.17 (+1% on the open) · the same day / Closed up anyway when it fell short: 1% / Why: daily range 17.3%, 5-day volume 1.6× its 50-day average / Of 626 like it before, 516 got there
-    JAYBARMARU · ₹112.65 · chance 82%
-    Target ≈ ₹113.78 (+1% on the open) · the same day / Closed up anyway when it fell short: 1% / Why: daily range 8.2% / Of 626 like it before, 516 got there
-    Last 30 days: 21 names · 17 got there (81%) · 19% at a loss
-    These names are a chance learned from five years of prices, not a promise. Even on a tab that passed its check about 1 in 5 names closed at a loss, and on a ⚠ tab far more. Put in only what you can lose, and keep a stop-loss of your own. A share stuck at its upper circuit cannot be bought in the morning. This is data, not advice.
+    🎯 संभावना
+    18 Dec के close से, अगले कारोबारी दिन के लिए · 20:48 बने
+    खुलते ही: +0.3% · volume रोज़ के 27.7 गुना / उद्योग (Construction) का बीच का बदलाव उस दिन: −0.3% / पिछली शाम का चांस नहीं रखा गया / उछाल के 4 संकेतों में से 0 थे / पिछली शाम किसी tab में नाम नहीं था / Delivery 73% · bulk/block ₹0.0 करोड़ की शुद्ध ख़रीद · filings: पिछली शाम —, उस दिन —
+    JARO +10.0%
+    खुलते ही: +0.6% · volume रोज़ के 17.9 गुना / उद्योग (Consumer Services) का बीच का बदलाव उस दिन: +0.1% / पिछली शाम का चांस नहीं रखा गया / उछाल के 4 संकेतों में से 0 थे / पिछली शाम किसी tab में नाम नहीं था / Delivery 28% · bulk/block ₹0.0 करोड़ की शुद्ध ख़रीद · filings: पिछली शाम —, उस दिन —
+    SETL +10.0%
+    खुलते ही: +2.4% · volume रोज़ के 3.8 गुना / दिन के high पर बंद हुआ / उद्योग (Capital Goods) का बीच का बदलाव उस दिन: −0.4% / पिछली शाम का चांस नहीं रखा गया / उछाल के 4 संकेतों में से 4 थे / पिछली शाम किसी tab में नाम नहीं था / Delivery 50% · bulk/block ₹0.0 करोड़ की शुद्ध ख़रीद · filings: पिछली शाम —, उस दिन —
+    PROTEAN +9.9%
+    खुलते ही: +0.5% · volume रोज़ के 5.6 गुना / उद्योग (Information Technology) का बीच का बदलाव उस दिन: −0.6% / पिछली शाम का चांस नहीं रखा गया / उछाल के 4 संकेतों में से 4 थे / पिछली शाम किसी tab में नाम नहीं था / Delivery 57% · bulk/block ₹0.0 करोड़ की शुद्ध ख़रीद · filings: पिछली शाम —, उस दिन —
   screenshot jumps-5
   jumps-5:
-    🎯 Likely risers
-    From the 18 Dec close, for the next trading day · made at 20:48
-    Intraday: buy at the next day's open and at once place a sell order 1% above the open; if 1% does not come that day, sell by 3:15. Note: the ones that miss 1% often lose much more than 1%; see the average trade in the check below.
-    Check: 4 periods of the past 2 years that the learning had never seen. Of 752 names, 83% reached the target and 17% closed at a loss. Any share picked at random: 59% reached it. The average trade: +0.1%.
-    ASIANENE · ₹289.46 · chance 82%
-    Target ≈ ₹292.35 (+1% on the open) · the same day / Closed up anyway when it fell short: 1% / Why: daily range 9.2%, 5-day volume 1.4× its 50-day average / Of 626 like it before, 516 got there
-    TRUALT · ₹236.80 · chance 82%
-    Target ≈ ₹239.17 (+1% on the open) · the same day / Closed up anyway when it fell short: 1% / Why: daily range 17.3%, 5-day volume 1.6× its 50-day average / Of 626 like it before, 516 got there
-    JAYBARMARU · ₹112.65 · chance 82%
-    Target ≈ ₹113.78 (+1% on the open) · the same day / Closed up anyway when it fell short: 1% / Why: daily range 8.2% / Of 626 like it before, 516 got there
-    Last 30 days: 21 names · 17 got there (81%) · 19% at a loss
-    These names are a chance learned from five years of prices, not a promise. Even on a tab that passed its check about 1 in 5 names closed at a loss, and on a ⚠ tab far more. Put in only what you can lose, and keep a stop-loss of your own. A share stuck at its upper circuit cannot be bought in the morning. This is data, not advice.
+    🎯 संभावना
+    18 Dec के close से, अगले कारोबारी दिन के लिए · 20:48 बने
+    SETL +10.0%
+    खुलते ही: +2.4% · volume रोज़ के 3.8 गुना / दिन के high पर बंद हुआ / उद्योग (Capital Goods) का बीच का बदलाव उस दिन: −0.4% / पिछली शाम का चांस नहीं रखा गया / उछाल के 4 संकेतों में से 4 थे / पिछली शाम किसी tab में नाम नहीं था / Delivery 50% · bulk/block ₹0.0 करोड़ की शुद्ध ख़रीद · filings: पिछली शाम —, उस दिन —
+    PROTEAN +9.9%
+    खुलते ही: +0.5% · volume रोज़ के 5.6 गुना / उद्योग (Information Technology) का बीच का बदलाव उस दिन: −0.6% / पिछली शाम का चांस नहीं रखा गया / उछाल के 4 संकेतों में से 4 थे / पिछली शाम किसी tab में नाम नहीं था / Delivery 57% · bulk/block ₹0.0 करोड़ की शुद्ध ख़रीद · filings: पिछली शाम —, उस दिन —
+    SIGACHI +9.8%
+    खुलते ही: +0.6% · volume रोज़ के 18.5 गुना / उद्योग (Healthcare) का बीच का बदलाव उस दिन: +0.8% / पिछली शाम का चांस नहीं रखा गया / उछाल के 4 संकेतों में से 0 थे / पिछली शाम किसी tab में नाम नहीं था / Delivery 61% · bulk/block ₹0.0 करोड़ की शुद्ध ख़रीद · filings: पिछली शाम —, उस दिन —
+    PARAGMILK +9.3%
   screenshot jumps-6
   jumps-6:
-    🎯 Likely risers
-    From the 18 Dec close, for the next trading day · made at 20:48
-    Intraday: buy at the next day's open and at once place a sell order 1% above the open; if 1% does not come that day, sell by 3:15. Note: the ones that miss 1% often lose much more than 1%; see the average trade in the check below.
-    Check: 4 periods of the past 2 years that the learning had never seen. Of 752 names, 83% reached the target and 17% closed at a loss. Any share picked at random: 59% reached it. The average trade: +0.1%.
-    ASIANENE · ₹289.46 · chance 82%
-    Target ≈ ₹292.35 (+1% on the open) · the same day / Closed up anyway when it fell short: 1% / Why: daily range 9.2%, 5-day volume 1.4× its 50-day average / Of 626 like it before, 516 got there
-    TRUALT · ₹236.80 · chance 82%
-    Target ≈ ₹239.17 (+1% on the open) · the same day / Closed up anyway when it fell short: 1% / Why: daily range 17.3%, 5-day volume 1.6× its 50-day average / Of 626 like it before, 516 got there
-    JAYBARMARU · ₹112.65 · chance 82%
-    Target ≈ ₹113.78 (+1% on the open) · the same day / Closed up anyway when it fell short: 1% / Why: daily range 8.2% / Of 626 like it before, 516 got there
-    Last 30 days: 21 names · 17 got there (81%) · 19% at a loss
-    These names are a chance learned from five years of prices, not a promise. Even on a tab that passed its check about 1 in 5 names closed at a loss, and on a ⚠ tab far more. Put in only what you can lose, and keep a stop-loss of your own. A share stuck at its upper circuit cannot be bought in the morning. This is data, not advice.
+    🎯 संभावना
+    18 Dec के close से, अगले कारोबारी दिन के लिए · 20:48 बने
+    खुलते ही: +0.5% · volume रोज़ के 5.6 गुना / उद्योग (Information Technology) का बीच का बदलाव उस दिन: −0.6% / पिछली शाम का चांस नहीं रखा गया / उछाल के 4 संकेतों में से 4 थे / पिछली शाम किसी tab में नाम नहीं था / Delivery 57% · bulk/block ₹0.0 करोड़ की शुद्ध ख़रीद · filings: पिछली शाम —, उस दिन —
+    SIGACHI +9.8%
+    खुलते ही: +0.6% · volume रोज़ के 18.5 गुना / उद्योग (Healthcare) का बीच का बदलाव उस दिन: +0.8% / पिछली शाम का चांस नहीं रखा गया / उछाल के 4 संकेतों में से 0 थे / पिछली शाम किसी tab में नाम नहीं था / Delivery 61% · bulk/block ₹0.0 करोड़ की शुद्ध ख़रीद · filings: पिछली शाम —, उस दिन —
+    PARAGMILK +9.3%
+    खुलते ही: +0.4% · volume रोज़ के 5.2 गुना / उद्योग (Fast Moving Consumer Goods) का बीच का बदलाव उस दिन: −0.3% / पिछली शाम का चांस नहीं रखा गया / उछाल के 4 संकेतों में से 3 थे / पिछली शाम किसी tab में नाम नहीं था / Delivery 30% · bulk/block ₹0.0 करोड़ की शुद्ध ख़रीद · filings: पिछली शाम —, उस दिन —
+    BSE +9.2%
+    खुलते ही: +5.6% · volume रोज़ के 4.0 गुना / उद्योग (Financial Services) का बीच का बदलाव उस दिन: +0.3% / पिछली शाम का चांस नहीं रखा गया / उछाल के 4 संकेतों में से 0 थे / पिछली शाम किसी tab में नाम नहीं था / Delivery 31% · bulk/block ₹0.0 करोड़ की शुद्ध ख़रीद · filings: पिछली शाम —, उस दिन —
   could not find उछाल शुरू
   screenshot early-1
   early-1:
     Share Scan
     v1.2.999
     NSE • BSE pre-breakout scanner
-    Breakout scan
-    Support scan
+    Breakout स्कैन
+    Support स्कैन
     Order Block
-    Market closed · AUTO every 30 min
-    Ready to scan
-    Ranks every stock on the exchanges picked in Settings (NSE, SME, BSE) on breakout setup, trend, volume, momentum and liquidity, and picks out the top candidates.
+    बाज़ार बंद · AUTO हर 30 मिनट
+    स्कैन के लिए तैयार
+    Settings में चुने exchanges (NSE, SME, BSE) के सभी stocks को breakout setup, trend, volume, momentum और liquidity पर rank करके top candidates निकालता है।
     SCAN
     —
-    Scanned
+    स्कैन हुए
     —
     Top score
     —
@@ -138,15 +127,16 @@ emulator day 2026-12-20
     Top candidates
     Filters
     ★ Watchlist
-    Sectors
+    सेक्टर
     Score ↓
-    No results yet
-    Tap the button above — once the scan finishes, the top candidates show here by score.
+    अभी कोई नतीजा नहीं
+    ऊपर का बटन दबाएँ — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
   screenshot early-2
   early-2:
+    Settings में चुने exchanges (NSE, SME, BSE) के सभी stocks को breakout setup, trend, volume, momentum और liquidity पर rank करके top candidates निकालता है।
     SCAN
     —
-    Scanned
+    स्कैन हुए
     —
     Top score
     —
@@ -154,14 +144,14 @@ emulator day 2026-12-20
     Top candidates
     Filters
     ★ Watchlist
-    Sectors
+    सेक्टर
     Score ↓
-    No results yet
-    Tap the button above — once the scan finishes, the top candidates show here by score.
+    अभी कोई नतीजा नहीं
+    ऊपर का बटन दबाएँ — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
   screenshot early-3
   early-3:
     —
-    Scanned
+    स्कैन हुए
     —
     Top score
     —
@@ -169,14 +159,14 @@ emulator day 2026-12-20
     Top candidates
     Filters
     ★ Watchlist
-    Sectors
+    सेक्टर
     Score ↓
-    No results yet
-    Tap the button above — once the scan finishes, the top candidates show here by score.
+    अभी कोई नतीजा नहीं
+    ऊपर का बटन दबाएँ — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
   screenshot early-4
   early-4:
     —
-    Scanned
+    स्कैन हुए
     —
     Top score
     —
@@ -184,10 +174,10 @@ emulator day 2026-12-20
     Top candidates
     Filters
     ★ Watchlist
-    Sectors
+    सेक्टर
     Score ↓
-    No results yet
-    Tap the button above — once the scan finishes, the top candidates show here by score.
+    अभी कोई नतीजा नहीं
+    ऊपर का बटन दबाएँ — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
 == the setting
   could not get back to the main screen
   could not find menuButton
