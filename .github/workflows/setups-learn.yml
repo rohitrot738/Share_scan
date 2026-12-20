@@ -42,7 +42,7 @@ jobs:
           files=""
           for f in BreakoutSignals NseScanner SupportFloor Indicators TradePlan TargetTimes StockFormat MarketClock RateGate \
                    SectorBook ScanFilters BreakoutSetup SetupConditions PlanOutcome PlanTuner SetupMiner SetupBook \
-                   Cr360Book Moat BigMoneyBook Products; do
+                   Cr360Book Moat BigMoneyBook Products EarlyMove; do
             files="$files $S/$f.kt"
           done
           "$RUNNER_TEMP/kotlinc/bin/kotlinc" -jvm-target 17 -nowarn -cp "$RUNNER_TEMP/json.jar" -d out $files learner/Learn.kt
