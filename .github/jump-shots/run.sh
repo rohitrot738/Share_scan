@@ -13,9 +13,11 @@ adb shell svc power stayon true
 adb shell settings put global hide_error_dialogs 1
 # The screen as XML; empty while the app never goes idle (a running scan redraws all the time).
 dump() {
-  adb shell rm -f /sdcard/ui.xml; : > /tmp/ui.xml
+  adb shell rm -f /data/local/tmp/ui.xml; : > /tmp/ui.xml
   for attempt in 1 2 3; do
-    if adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1; then adb exec-out cat /sdcard/ui.xml > /tmp/ui.xml; return 0; fi
+    adb shell uiautomator dump /data/local/tmp/ui.xml > /tmp/dump.out 2>&1
+    if adb exec-out cat /data/local/tmp/ui.xml > /tmp/ui.xml 2>/dev/null && grep -q '<node' /tmp/ui.xml; then return 0; fi
+    echo "  dump failed: $(tr '\n' ' ' < /tmp/dump.out | cut -c1-200)" >> "$LOG"
     sleep 2
   done
   return 1
@@ -98,12 +100,17 @@ push() {
 sleep 30
 adb install -r app.apk | tail -1 >> "$LOG"
 adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS
-adb shell cmd locale set-app-locales "$PKG" --locales hi-Latn
+adb shell cmd locale set-app-locales "$PKG" --locales hi-Latn 2>&1 | tr -d '\r' >> "$LOG"
 # First start makes the app's folders; then the files go in and it starts again.
 adb shell am start -W -n "$PKG/.MainActivity" > /dev/null; sleep 20
 close_warning
+echo "  app locales after first start: $(adb shell cmd locale get-app-locales "$PKG" 2>&1 | tr -d '\r')" >> "$LOG"
+adb shell run-as "$PKG" cat shared_prefs/scan.xml 2>/dev/null | grep -i lang >> "$LOG"
 adb shell am force-stop "$PKG"; sleep 2
-DAY=$(adb shell date +%F | tr -d '\r')
+adb shell cmd locale set-app-locales "$PKG" --locales hi-Latn 2>&1 | tr -d '\r' >> "$LOG"
+echo "  app locales now: $(adb shell cmd locale get-app-locales "$PKG" 2>&1 | tr -d '\r')" >> "$LOG"
+# The app's day is India's (MarketClock), whatever the emulator's zone.
+DAY=$(TZ=Asia/Kolkata date +%F)
 python3 - "$IN/early-today.json" "$DAY" > /tmp/early-today.json <<'PY'
 import json, sys
 o = json.load(open(sys.argv[1], encoding='utf-8'))

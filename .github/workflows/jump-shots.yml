@@ -43,13 +43,13 @@ jobs:
       - name: What it learned, and the 🚀 list of 18 Dec 10:00 from it
         run: |
           pip install -q pandas numpy
-          mkdir -p jump-shots
+          mkdir -p jump-diag
           cp evening/sambhavna.json .github/jump-shots/sambhavna.json
-          python -I .github/jump-shots/diag.py evening/sambhavna-intraday.csv.gz evening/early.json evening/sambhavna.json > jump-shots/diag.txt 2>&1 || true
+          python -I .github/jump-shots/diag.py evening/sambhavna-intraday.csv.gz evening/early.json evening/sambhavna.json > jump-diag/diag.txt 2>&1 || true
           python -I .github/jump-shots/prep_early.py evening/sambhavna-intraday.csv.gz evening/early.json 2026-12-18 45 10:00 \
-            .github/jump-shots/early-today.json > jump-shots/early-list.txt 2>&1
-          cp .github/jump-shots/early-today.json jump-shots/
-          tail -5 jump-shots/early-list.txt
+            .github/jump-shots/early-today.json > jump-diag/early-list.txt 2>&1
+          cp .github/jump-shots/early-today.json jump-diag/
+          tail -5 jump-diag/early-list.txt
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -70,7 +70,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add jump-shots
+          git add jump-shots jump-diag
           git commit -m "Add jump shots" || exit 0
           git pull --rebase -X theirs origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
