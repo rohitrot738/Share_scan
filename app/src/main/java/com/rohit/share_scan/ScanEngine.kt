@@ -361,7 +361,6 @@ object ScanEngine {
         )
     }
 
-    /** Steps each watchlisted stock's alerts on [results] and posts what they raise. */
     /**
      * 🚀 उछाल शुरू after a scan: today's 2–8% risers looked up in the evening's morning table, kept for the 🎯 संभावना
      * tab, and a notice for those whose cell alerts, once a share a day ([EarlyToday]).
@@ -372,13 +371,16 @@ object ScanEngine {
         val (today, tell) = EarlyToday.scan(before, results, SambhavnaRepository.book(app).early, MarketClock.now())
         if (today === before) return
         file.writeText(today.encode())
-        if (tell.isNotEmpty() && AppSettings(app).earlyAlerts) Notifier.earlyMoves(app, tell)
+        // The setting is greyed out while auto-scan is off, so then nothing is notified; the tab still lists them.
+        val settings = AppSettings(app)
+        if (tell.isNotEmpty() && settings.liveScan && settings.earlyAlerts) Notifier.earlyMoves(app, tell)
     }
 
     /** Today's 🚀 उछाल शुरू list, as the latest scan in the morning left it. */
     fun earlyToday(context: Context): EarlyToday =
         EarlyToday.decode(File(context.filesDir, EARLY_FILE).takeIf { it.isFile }?.let { runCatching { it.readText() }.getOrNull() })
 
+    /** Steps each watchlisted stock's alerts on [results] and posts what they raise. */
     private fun watchAlerts(app: Context, results: List<ScanResult>) {
         val prefs = prefs(app)
         val watchlist = prefs.getStringSet(Prefs.WATCHLIST, null).orEmpty()
