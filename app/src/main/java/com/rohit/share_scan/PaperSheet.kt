@@ -47,7 +47,7 @@ class PaperSheet(
     private val onStock: (String) -> Unit,
     private val onBack: (() -> Unit)?,
 ) {
-    private val ui = SheetPaperBinding.inflate(activity.layoutInflater)
+    private val ui = SheetPaperBinding.inflate(activity.layoutInflater).also { it.sheetTopBar.sheetTitle.setText(R.string.paper_title) }
     private lateinit var dialog: BottomSheetDialog
     private var tab = 0
     private var refreshing: Job? = null

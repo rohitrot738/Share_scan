@@ -11,19 +11,6 @@
         android:id="@+id/sheetTopBar"
         layout="@layout/sheet_top_bar" />
 
-    <TextView
-        android:id="@+id/tradeTitle"
-        style="@style/SheetTitle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content" />
-
-    <TextView
-        android:id="@+id/tradeSubtitle"
-        style="@style/SheetSubtitle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/trade_window_subtitle" />
-
     <androidx.core.widget.NestedScrollView
         android:id="@+id/tradeScroll"
         android:layout_width="match_parent"
@@ -36,6 +23,12 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingBottom="24dp">
+            <TextView
+                android:id="@+id/tradeSubtitle"
+                style="@style/SheetSubtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/trade_window_subtitle" />
 
             <!-- The chart, large, with the plan's levels. -->
             <LinearLayout

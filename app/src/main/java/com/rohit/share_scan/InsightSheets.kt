@@ -32,7 +32,7 @@ class TrackRecordSheet(
     private val ui = SheetListBinding.inflate(activity.layoutInflater)
 
     fun show(): BottomSheetDialog {
-        ui.listTitle.setText(R.string.record_title)
+        ui.sheetTopBar.sheetTitle.setText(R.string.record_title)
         ui.listSubtitle.text = activity.getString(R.string.record_subtitle, PickJournal.PICKS_PER_DAY)
         if (journal.days.isEmpty()) {
             note(activity.getString(R.string.record_empty_title), activity.getString(R.string.record_empty_body))
@@ -134,7 +134,7 @@ class SectorSheet(
     private val ui = SheetListBinding.inflate(activity.layoutInflater)
 
     fun show(): BottomSheetDialog {
-        ui.listTitle.setText(R.string.sector_title)
+        ui.sheetTopBar.sheetTitle.setText(R.string.sector_title)
         ui.listSubtitle.text = activity.getString(R.string.sector_subtitle, SectorStrength.MIN_STOCKS)
         lateinit var dialog: BottomSheetDialog
         val ranked = SectorStrength.rank(results)
@@ -205,7 +205,7 @@ class UsageSheet(
     private val ui = SheetListBinding.inflate(activity.layoutInflater)
 
     fun show(): BottomSheetDialog {
-        ui.listTitle.setText(R.string.usage_title)
+        ui.sheetTopBar.sheetTitle.setText(R.string.usage_title)
         ui.listSubtitle.text = activity.getString(R.string.usage_subtitle, OWNER_LOGIN)
         note(activity.getString(R.string.usage_loading_title), activity.getString(R.string.usage_loading_body))
         activity.lifecycleScope.launch {

@@ -800,6 +800,7 @@ class MainActivity : AppCompatActivity() {
             addView(content)
         }
         scanPanel = BottomSheetDialog(this).apply {
+            fillWidth()
             setContentView(root)
             behavior.state = BottomSheetBehavior.STATE_EXPANDED
             behavior.skipCollapsed = true

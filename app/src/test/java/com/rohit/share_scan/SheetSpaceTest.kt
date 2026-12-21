@@ -29,6 +29,8 @@ class SheetSpaceTest {
     private fun ancestors(e: Element): List<Element> =
         generateSequence(e.parentNode as? Element) { it.parentNode as? Element }.toList()
     private fun scrolls(e: Element) = ancestors(e).any { it.tagName.endsWith("ScrollView") || it.tagName.endsWith("RecyclerView") }
+    /** An item_ layout is a row of a list, so whatever it holds scrolls with the list. */
+    private fun isListRow(file: File) = file.name.startsWith("item_")
 
     @Test
     fun theTopBarCarriesTheSheetsName() {
@@ -48,7 +50,7 @@ class SheetSpaceTest {
 
     @Test
     fun theExplainingLineScrollsAwayWithThePage() {
-        val pinned = layouts.listFiles()!!.filter { it.name.endsWith(".xml") }.flatMap { file ->
+        val pinned = layouts.listFiles()!!.filter { it.name.endsWith(".xml") && !isListRow(it) }.flatMap { file ->
             elements(file.nameWithoutExtension)
                 .filter { it.getAttribute("style") == "@style/SheetSubtitle" && !scrolls(it) }
                 .map { "${file.name}: ${it.id().ifEmpty { it.getAttributeNS(ANDROID, "text") }}" }

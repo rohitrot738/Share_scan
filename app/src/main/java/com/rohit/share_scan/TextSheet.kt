@@ -60,7 +60,7 @@ class TextSheet(
     private val onBack: () -> Unit,
 ) {
     fun show(): BottomSheetDialog {
-        val ui = SheetTextBinding.inflate(activity.layoutInflater)
+        val ui = SheetTextBinding.inflate(activity.layoutInflater).also { it.sheetTopBar.sheetTitle.setText(R.string.text_title) }
         lateinit var dialog: BottomSheetDialog
         val language = Languages.current(activity)
         for (choice in AppLanguage.entries) {

@@ -10,18 +10,6 @@
         android:id="@+id/sheetTopBar"
         layout="@layout/sheet_top_bar" />
 
-    <TextView
-        style="@style/SheetTitle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/angel_title" />
-
-    <TextView
-        style="@style/SheetSubtitle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/angel_subtitle" />
-
     <com.google.android.material.progressindicator.LinearProgressIndicator
         android:id="@+id/angelProgress"
         android:layout_width="match_parent"
@@ -42,6 +30,12 @@
             android:orientation="vertical"
             android:paddingHorizontal="16dp"
             android:paddingBottom="24dp">
+            <TextView
+                style="@style/SheetSubtitle"
+                android:paddingHorizontal="4dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/angel_subtitle" />
 
             <TextView
                 android:id="@+id/angelStatus"

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Shorter on the landscape बाज़ार screen, so Entry, Stop, Target and R:R stay on screen under the chart. -->
-    <dimen name="ob_chart_height">170dp</dimen>
+    <!-- Lower on the landscape बाज़ार screen, so the sheet fits it; Entry, Stop, Target and R:R show only with a plan. -->
+    <dimen name="ob_chart_height">220dp</dimen>
 </resources>

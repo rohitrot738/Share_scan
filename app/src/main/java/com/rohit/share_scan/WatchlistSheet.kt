@@ -89,6 +89,10 @@ class WatchlistSheet(
         ui.watchRefresh.setOnClickListener { refresh() }
         ui.watchShowInList.setOnClickListener { menu(it) }
         ui.watchExport.setOnClickListener { share() }
+        // Its three buttons sit in the top bar beside ✕, on the line of the page's name, not on a line of their own.
+        ui.root.removeView(ui.watchActions)
+        ui.sheetTopBar.sheetActions.addView(ui.watchActions)
+        ui.watchActions.isVisible = true
         dialog = activity.showSheet(ui.root, ui.sheetTopBar, fullHeight = true)
         // Only what the page shows: a running scan's progress ticks leave it alone.
         watching = activity.lifecycleScope.launch {
@@ -125,7 +129,7 @@ class WatchlistSheet(
         shownCount = list.size
         summary = WatchBook.summary(all)
         pricedAt = state.savedAt
-        ui.watchTitle.text = activity.getString(R.string.watch_title, count)
+        ui.sheetTopBar.sheetTitle.text = activity.getString(R.string.watch_title, count)
         ui.watchEmpty.isVisible = all.isEmpty()
         ui.watchExport.isEnabled = list.any { it.stock.charted }
         ui.watchExport.alpha = if (ui.watchExport.isEnabled) 1f else 0.38f

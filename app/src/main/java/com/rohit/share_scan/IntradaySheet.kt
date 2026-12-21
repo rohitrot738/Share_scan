@@ -82,7 +82,7 @@ class IntradaySheet(
     private var job: Job? = null
 
     fun show(): BottomSheetDialog {
-        ui.listTitle.setText(R.string.intraday_title)
+        ui.sheetTopBar.sheetTitle.setText(R.string.intraday_title)
         val universe = IntradayPicks.universe(results)
         ui.listSubtitle.text = activity.getString(R.string.intraday_subtitle, universe.size)
         val dialog = activity.showSheet(ui.root, ui.sheetTopBar, onBack, fullHeight = true)

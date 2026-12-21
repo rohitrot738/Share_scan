@@ -30,7 +30,7 @@ class BrandSheet(
     fun show() {
         val ui = SheetListBinding.inflate(activity.layoutInflater)
         val groups = company.brands
-        ui.listTitle.text = activity.getString(R.string.brands_window_title, symbol, activity.getString(R.string.detail_brands_title))
+        ui.sheetTopBar.sheetTitle.text = activity.getString(R.string.brands_window_title, symbol, activity.getString(R.string.detail_brands_title))
         ui.listSubtitle.text = listOfNotNull(
             activity.getString(R.string.detail_brands_hint, groups.sumOf { it.brands.size }),
             company.brandSource?.let { activity.getString(R.string.detail_brands_credit, it) },

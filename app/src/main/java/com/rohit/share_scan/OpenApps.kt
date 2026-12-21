@@ -18,14 +18,23 @@ object OpenApps {
         groww: MaterialButton,
         angelOne: MaterialButton,
         zerodha: MaterialButton,
+        short: Boolean = false,
     ) {
         val site = chartSite.forMarket(stock.market)
         val siteBroker = site.broker
-        chart.text = when {
+        val full = when {
             site == ChartSite.SCREENER -> activity.getString(R.string.detail_open_screener)
             siteBroker != null -> activity.getString(R.string.broker_open_description, activity.getString(siteBroker.label))
             else -> activity.getString(R.string.detail_open_chart_on, activity.getString(site.label))
         }
+        // [short]: the chart shares one row with the three apps, so its button says only "चार्ट" (or "Screener");
+        // the whole line is still what a screen reader reads.
+        chart.text = when {
+            !short -> full
+            site == ChartSite.SCREENER -> activity.getString(R.string.detail_screener_short)
+            else -> activity.getString(R.string.detail_chart_short)
+        }
+        chart.contentDescription = full
         if (siteBroker != null) {
             chart.icon = siteBroker.icon(activity)
             chart.iconTint = null

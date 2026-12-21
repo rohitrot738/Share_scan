@@ -47,7 +47,7 @@ class SambhavnaSheet(
     private enum class Extra { JUMPS, EARLY }
 
     fun show(): BottomSheetDialog {
-        ui.listTitle.setText(R.string.sambhavna_title)
+        ui.sheetTopBar.sheetTitle.setText(R.string.sambhavna_title)
         val dialog = activity.showSheet(ui.root, ui.sheetTopBar, null, fullHeight = true)
         render()
         activity.lifecycleScope.launch {

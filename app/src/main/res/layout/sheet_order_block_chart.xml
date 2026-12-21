@@ -124,11 +124,14 @@
             android:textSize="13sp"
             android:visibility="gone" />
 
+        <!-- Entry, stop, target and R:R; hidden while there is no setup, which the status line above then says. -->
         <LinearLayout
+            android:id="@+id/planBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
             android:background="@drawable/bg_terminal_card"
+            android:visibility="gone"
             android:baselineAligned="false"
             android:orientation="horizontal"
             android:paddingVertical="10dp">

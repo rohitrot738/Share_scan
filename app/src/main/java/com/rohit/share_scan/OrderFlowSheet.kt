@@ -26,7 +26,7 @@ internal class OrderFlowSheet(
     private var selectedSymbol = dataset?.symbols?.firstOrNull()
 
     fun show(): BottomSheetDialog {
-        ui.listTitle.setText(R.string.orderflow_title)
+        ui.sheetTopBar.sheetTitle.setText(R.string.orderflow_title)
         ui.listSubtitle.setText(R.string.orderflow_subtitle)
         render()
         return activity.showSheet(ui.root, ui.sheetTopBar, onBack, fullHeight = true)
