@@ -1,0 +1,1367 @@
+Success
+density 420
+Physical size: 1080x2400
+  01-home-empty (19:23:26 IST):
+    Share Scan
+    v1.2.999
+    NSE • BSE pre-breakout scanner
+    Breakout स्कैन
+    Support स्कैन
+    Order Block
+    बाज़ार बंद · AUTO हर 30 मिनट
+    स्कैन के लिए तैयार
+    Settings में चुने exchanges (NSE, SME, BSE) के सभी stocks को breakout setup, trend, volume, momentum और liquidity पर rank करके top candidates निकालता है।
+    SCAN
+    —
+    स्कैन हुए
+    —
+    Top score
+    —
+    Volume spikes
+    Top candidates
+    Filters
+    ★ Watchlist
+    सेक्टर
+    Score ↓
+    अभी कोई नतीजा नहीं
+    ऊपर का बटन दबाएँ — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
+--- a scan
+  tapped startButton
+  (ui dump failed)
+  02-home-scanning (19:24:49 IST):
+  (ui dump failed)
+  (ui dump failed)
+  (ui dump failed)
+  scan done after ~171s
+  03-home-list (19:27:49 IST):
+    Share Scan
+    v1.2.999
+    NSE • BSE pre-breakout scanner
+    Breakout स्कैन
+    Support स्कैन
+    Order Block
+    बाज़ार बंद · AUTO हर 30 मिनट
+    स्कैन पूरा
+    2640 top candidates • आज 19:27 का scan
+    दोबारा स्कैन करें
+    Clear scan
+    2,668
+    स्कैन हुए
+    94.3
+    Top score
+    224
+    Volume spikes
+    Top candidates
+    2,668
+    टैप करें → details
+    Filters
+    ★ Watchlist
+    सेक्टर
+    Score ↓
+    1
+    AZAD
+    NSE
+    📰 Order
+    ✈️🏭🛡️ Azad Engineering · Capital Goods
+    ▲ 5.33% आज · ▲ 6.46% 5D
+    MCap ₹18,501 Cr · Vol 26 L · R/S 62
+    Support ₹2,204.50 · 6 महीने · 4 बार
+    🎯 High-probability breakout • volume 5.18×
+    ₹2,864.80
+    RVOL 5.18×
+    STRONG
+    94.3
+    HAL
+    NSE
+  04-home-scrolled (19:27:56 IST):
+    Clear scan
+    2,668
+    स्कैन हुए
+    94.3
+    Top score
+    224
+    Volume spikes
+    Top candidates
+    2,668
+    टैप करें → details
+    Filters
+    ★ Watchlist
+    सेक्टर
+    Score ↓
+    1
+    AZAD
+    NSE
+    📰 Order
+    ✈️🏭🛡️ Azad Engineering · Capital Goods
+    ▲ 5.33% आज · ▲ 6.46% 5D
+    MCap ₹18,501 Cr · Vol 26 L · R/S 62
+    Support ₹2,204.50 · 6 महीने · 4 बार
+    🎯 High-probability breakout • volume 5.18×
+    ₹2,864.80
+    RVOL 5.18×
+    STRONG
+    94.3
+    2
+    HAL
+    NSE
+    ✈️🏭 Hindustan Aeronautics · Capital Goods
+    ▲ 3.61% आज · ▲ 4.95% 5D
+    MCap ₹3.9 लाख Cr · Vol 40.6 L · R/S 67
+    Support ₹4,269.90 · 6+ महीने · 2 बार
+    🎯 High-probability breakout • volume 3.87×
+    ₹5,762.50
+    RVOL 3.87×
+    STRONG
+    94.3
+    3
+    PARAS
+    NSE
+    🛡️🏭 Paras Defence and Space Technologies · Capital Goods
+    ▲ 8.47% आज · ▲ 8.06% 5D
+    MCap ₹13,002 Cr · Vol 52.6 L · R/S 67
+    Support ₹1,133.20 · 6 महीने · 4 बार
+    ₹1,613.40
+    RVOL 2.12×
+    STRONG
+    93.7
+    METROPOLIS
+    NSE
+    🔬 Metropolis Healthcare · Healthcare
+  05-home-scrolled-more (19:28:04 IST):
+    2,668
+    स्कैन हुए
+    94.3
+    Top score
+    224
+    Volume spikes
+    Top candidates
+    2,668
+    टैप करें → details
+    Filters
+    ★ Watchlist
+    सेक्टर
+    Score ↓
+    Support ₹2,204.50 · 6 महीने · 4 बार
+    🎯 High-probability breakout • volume 5.18×
+    STRONG
+    94.3
+    2
+    HAL
+    NSE
+    ✈️🏭 Hindustan Aeronautics · Capital Goods
+    ▲ 3.61% आज · ▲ 4.95% 5D
+    MCap ₹3.9 लाख Cr · Vol 40.6 L · R/S 67
+    Support ₹4,269.90 · 6+ महीने · 2 बार
+    🎯 High-probability breakout • volume 3.87×
+    ₹5,762.50
+    RVOL 3.87×
+    STRONG
+    94.3
+    3
+    PARAS
+    NSE
+    🛡️🏭 Paras Defence and Space Technologies · Capital Goods
+    ▲ 8.47% आज · ▲ 8.06% 5D
+    MCap ₹13,002 Cr · Vol 52.6 L · R/S 67
+    Support ₹1,133.20 · 6 महीने · 4 बार
+    ₹1,613.40
+    RVOL 2.12×
+    STRONG
+    93.7
+    4
+    METROPOLIS
+    NSE
+    🔬 Metropolis Healthcare · Healthcare
+    ▲ 4.99% आज · ▲ 7.35% 5D
+    MCap ₹13,746 Cr · Vol 13.7 L · R/S 69
+    Support ₹517.00 · 6+ महीने · 2 बार
+    🎯 High-probability breakout • volume 3.92×
+    ₹662.80
+    RVOL 3.92×
+    STRONG
+    92.8
+    5
+    ENGINERSIN
+    NSE
+    🏭🛢️🔥 Engineers India · Construction
+    ▲ 7.33% आज · ▲ 5.89% 5D
+    MCap ₹18,303 Cr · Vol 1 Cr · R/S 70
+    ₹325.65
+    RVOL 3.45×
+  06-home-tools-end (19:28:14 IST):
+    2,668
+    स्कैन हुए
+    94.3
+    Top score
+    224
+    Volume spikes
+    Top candidates
+    2,668
+    टैप करें → details
+    आज बदलाव
+    RVOL
+    5D बदलाव
+    Price
+    R/S
+    Support ₹2,204.50 · 6 महीने · 4 बार
+    🎯 High-probability breakout • volume 5.18×
+    STRONG
+    94.3
+    2
+    HAL
+    NSE
+    ✈️🏭 Hindustan Aeronautics · Capital Goods
+    ▲ 3.61% आज · ▲ 4.95% 5D
+    MCap ₹3.9 लाख Cr · Vol 40.6 L · R/S 67
+    Support ₹4,269.90 · 6+ महीने · 2 बार
+    🎯 High-probability breakout • volume 3.87×
+    ₹5,762.50
+    RVOL 3.87×
+    STRONG
+    94.3
+    3
+    PARAS
+    NSE
+    🛡️🏭 Paras Defence and Space Technologies · Capital Goods
+    ▲ 8.47% आज · ▲ 8.06% 5D
+    MCap ₹13,002 Cr · Vol 52.6 L · R/S 67
+    Support ₹1,133.20 · 6 महीने · 4 बार
+    ₹1,613.40
+    RVOL 2.12×
+    STRONG
+    93.7
+    4
+    METROPOLIS
+    NSE
+    🔬 Metropolis Healthcare · Healthcare
+    ▲ 4.99% आज · ▲ 7.35% 5D
+    MCap ₹13,746 Cr · Vol 13.7 L · R/S 69
+    Support ₹517.00 · 6+ महीने · 2 बार
+    🎯 High-probability breakout • volume 3.92×
+    ₹662.80
+    RVOL 3.92×
+    STRONG
+    92.8
+    5
+    ENGINERSIN
+    NSE
+    🏭🛢️🔥 Engineers India · Construction
+    ▲ 7.33% आज · ▲ 5.89% 5D
+    MCap ₹18,303 Cr · Vol 1 Cr · R/S 70
+    ₹325.65
+    RVOL 3.45×
+  07-home-modes-end (19:28:28 IST):
+    Share Scan
+    v1.2.999
+    NSE • BSE pre-breakout scanner
+    Support स्कैन
+    Order Block
+    बाज़ार
+    🎯 संभावना
+    बाज़ार बंद · AUTO हर 30 मिनट
+    स्कैन पूरा
+    2640 top candidates • आज 19:27 का scan
+    दोबारा स्कैन करें
+    Clear scan
+    2,668
+    स्कैन हुए
+    94.3
+    Top score
+    224
+    Volume spikes
+    Top candidates
+    2,668
+    टैप करें → details
+    आज बदलाव
+    RVOL
+    5D बदलाव
+    Price
+    R/S
+    1
+    AZAD
+    NSE
+    📰 Order
+    ✈️🏭🛡️ Azad Engineering · Capital Goods
+    ▲ 5.33% आज · ▲ 6.46% 5D
+    MCap ₹18,501 Cr · Vol 26 L · R/S 62
+    Support ₹2,204.50 · 6 महीने · 4 बार
+    🎯 High-probability breakout • volume 5.18×
+    ₹2,864.80
+    RVOL 5.18×
+    STRONG
+    94.3
+    HAL
+    NSE
+--- the list's tools
+  could not find filterChip
+  10-filters-1 (19:28:45 IST):
+    2640 top candidates • आज 19:27 का scan
+    दोबारा स्कैन करें
+    Clear scan
+    2,668
+    स्कैन हुए
+    94.3
+    Top score
+    224
+    Volume spikes
+    Top candidates
+    2,668
+    टैप करें → details
+    आज बदलाव
+    RVOL
+    5D बदलाव
+    Price
+    R/S
+    1
+    AZAD
+    NSE
+    📰 Order
+    ✈️🏭🛡️ Azad Engineering · Capital Goods
+    ▲ 5.33% आज · ▲ 6.46% 5D
+    MCap ₹18,501 Cr · Vol 26 L · R/S 62
+    Support ₹2,204.50 · 6 महीने · 4 बार
+    🎯 High-probability breakout • volume 5.18×
+    ₹2,864.80
+    RVOL 5.18×
+    STRONG
+    94.3
+    2
+    HAL
+    NSE
+    ✈️🏭 Hindustan Aeronautics · Capital Goods
+    ▲ 3.61% आज · ▲ 4.95% 5D
+    MCap ₹3.9 लाख Cr · Vol 40.6 L · R/S 67
+    Support ₹4,269.90 · 6+ महीने · 2 बार
+    🎯 High-probability breakout • volume 3.87×
+    ₹5,762.50
+    RVOL 3.87×
+    STRONG
+    94.3
+    3
+    PARAS
+    NSE
+    🛡️🏭 Paras Defence and Space Technologies · Capital Goods
+    ▲ 8.47% आज · ▲ 8.06% 5D
+    MCap ₹13,002 Cr · Vol 52.6 L · R/S 67
+    Support ₹1,133.20 · 6 महीने · 4 बार
+    ₹1,613.40
+    RVOL 2.12×
+  10-filters-2 (19:28:53 IST):
+    2,668
+    स्कैन हुए
+    94.3
+    Top score
+    224
+    Volume spikes
+    Top candidates
+    2,668
+    टैप करें → details
+    आज बदलाव
+    RVOL
+    5D बदलाव
+    Price
+    R/S
+    1
+    AZAD
+    NSE
+    📰 Order
+    ✈️🏭🛡️ Azad Engineering · Capital Goods
+    ▲ 5.33% आज · ▲ 6.46% 5D
+    MCap ₹18,501 Cr · Vol 26 L · R/S 62
+    Support ₹2,204.50 · 6 महीने · 4 बार
+    🎯 High-probability breakout • volume 5.18×
+    ₹2,864.80
+    RVOL 5.18×
+    STRONG
+    94.3
+    2
+    HAL
+    NSE
+    ✈️🏭 Hindustan Aeronautics · Capital Goods
+    ▲ 3.61% आज · ▲ 4.95% 5D
+    MCap ₹3.9 लाख Cr · Vol 40.6 L · R/S 67
+    Support ₹4,269.90 · 6+ महीने · 2 बार
+    🎯 High-probability breakout • volume 3.87×
+    ₹5,762.50
+    RVOL 3.87×
+    STRONG
+    94.3
+    3
+    PARAS
+    NSE
+    🛡️🏭 Paras Defence and Space Technologies · Capital Goods
+    ▲ 8.47% आज · ▲ 8.06% 5D
+    MCap ₹13,002 Cr · Vol 52.6 L · R/S 67
+    Support ₹1,133.20 · 6 महीने · 4 बार
+    ₹1,613.40
+    RVOL 2.12×
+    STRONG
+    93.7
+    4
+    METROPOLIS
+    NSE
+    🔬 Metropolis Healthcare · Healthcare
+    ▲ 4.99% आज · ▲ 7.35% 5D
+    MCap ₹13,746 Cr · Vol 13.7 L · R/S 69
+    Support ₹517.00 · 6+ महीने · 2 बार
+    🎯 High-probability breakout • volume 3.92×
+    ₹662.80
+    RVOL 3.92×
+    STRONG
+    92.8
+  could not find sectorChip
+  11-sector-chip-1 (19:29:40 IST):
+    Calendar
+    Camera
+    Chrome
+    Clock
+    Contacts
+    Drive
+    Files
+    Gmail
+    Google
+    Maps
+    Messages
+    Phone
+    Photos
+    Settings
+    Share Scan
+    TMoble
+    YouTube
+    YT Music
+    YouTube
+    Settings
+    Photos
+    Gmail
+    Search apps, web and more
+  11-sector-chip-2 (19:29:46 IST):
+    Calendar
+    Camera
+    Chrome
+    Clock
+    Contacts
+    Drive
+    Files
+    Gmail
+    Google
+    Maps
+    Messages
+    Phone
+    Photos
+    Settings
+    Share Scan
+    TMoble
+    YouTube
+    YT Music
+    YouTube
+    Settings
+    Photos
+    Gmail
+    Search apps, web and more
+  could not find searchButton
+  12-search (19:30:34 IST):
+    Mon, Dec 21
+    Gmail
+    Photos
+    YouTube
+    Phone
+    Messages
+    Chrome
+    Share Scan
+--- a stock's sheet
+  could not find symbol
+  20-detail-1 (19:31:29 IST):
+    Internet, AndroidWifi
+    Internet
+    Bluetooth, On
+    Bluetooth
+    Flashlight, Camera in use
+    Flashlight
+    Do Not Disturb, Off
+    Do Not Disturb
+    Share Scan
+    🎯 कल के लिए 6 शेयर
+    •
+    8 minutes ago
+    आज 1%: SPAL, INA, SUBEXLTD · 4 हफ़्ते 5%: ELECTHERM, WAAREEINDO, INDOTECH
+    💰 21 Dec शाम: 9 शेयरों में चुपचाप खरीद
+    •
+    8 minutes ago
+    सबसे ज़्यादा: SYSTMTXC, FEDDERSHOL, YATRA · Menu → बड़े पैसे की चाल
+    Silent
+    Android System
+    2
+    Serial console enabled
+    Performance is impacted. To disable, check bootloader.
+    Configure AT Translated Set 2 keyboard
+    Tap to select language and layout
+    Manage
+    Clear all
+    2:01
+    Mon, Dec 21
+    100%
+  20-detail-2 (19:31:36 IST):
+    Mon, Dec 21
+    Gmail
+    Photos
+    YouTube
+    Phone
+    Messages
+    Chrome
+    Share Scan
+  20-detail-3 (19:31:42 IST):
+    Calendar
+    Camera
+    Chrome
+    Clock
+    Contacts
+    Drive
+    Files
+    Gmail
+    Google
+    Maps
+    Messages
+    Phone
+    Photos
+    Settings
+    Share Scan
+    TMoble
+    YouTube
+    YT Music
+    YouTube
+    Settings
+    Photos
+    Gmail
+    Search apps, web and more
+  20-detail-4 (19:31:48 IST):
+    Calendar
+    Camera
+    Chrome
+    Clock
+    Contacts
+    Drive
+    Files
+    Gmail
+    Google
+    Maps
+    Messages
+    Phone
+    Photos
+    Settings
+    Share Scan
+    TMoble
+    YouTube
+    YT Music
+    YouTube
+    Settings
+    Photos
+    Gmail
+    Search apps, web and more
+  20-detail-5 (19:31:55 IST):
+    Calendar
+    Camera
+    Chrome
+    Clock
+    Contacts
+    Drive
+    Files
+    Gmail
+    Google
+    Maps
+    Messages
+    Phone
+    Photos
+    Settings
+    Share Scan
+    TMoble
+    YouTube
+    YT Music
+    YouTube
+    Settings
+    Photos
+    Gmail
+    Search apps, web and more
+  20-detail-6 (19:32:01 IST):
+    Calendar
+    Camera
+    Chrome
+    Clock
+    Contacts
+    Drive
+    Files
+    Gmail
+    Google
+    Maps
+    Messages
+    Phone
+    Photos
+    Settings
+    Share Scan
+    TMoble
+    YouTube
+    YT Music
+    YouTube
+    Settings
+    Photos
+    Gmail
+    Search apps, web and more
+  20-detail-7 (19:32:07 IST):
+    Calendar
+    Camera
+    Chrome
+    Clock
+    Contacts
+    Drive
+    Files
+    Gmail
+    Google
+    Maps
+    Messages
+    Phone
+    Photos
+    Settings
+    Share Scan
+    TMoble
+    YouTube
+    YT Music
+    YouTube
+    Settings
+    Photos
+    Gmail
+    Search apps, web and more
+  20-detail-8 (19:32:13 IST):
+    Calendar
+    Camera
+    Chrome
+    Clock
+    Contacts
+    Drive
+    Files
+    Gmail
+    Google
+    Maps
+    Messages
+    Phone
+    Photos
+    Settings
+    Share Scan
+    TMoble
+    YouTube
+    YT Music
+    YouTube
+    Settings
+    Photos
+    Gmail
+    Search apps, web and more
+  could not find खबरें
+  could not find Order Flow
+  could not find जानकारी
+  could not find detailOpenTrade
+--- Paper Trading (home button)
+  could not find paperButton
+  30-paper-1 (19:34:16 IST):
+    Internet, AndroidWifi
+    Internet
+    Bluetooth, On
+    Bluetooth
+    Flashlight, Camera in use
+    Flashlight
+    Do Not Disturb, Off
+    Do Not Disturb
+    Share Scan
+    🎯 कल के लिए 6 शेयर
+    •
+    11 minutes ago
+    आज 1%: SPAL, INA, SUBEXLTD · 4 हफ़्ते 5%: ELECTHERM, WAAREEINDO, INDOTECH
+    💰 21 Dec शाम: 9 शेयरों में चुपचाप खरीद
+    •
+    11 minutes ago
+    सबसे ज़्यादा: SYSTMTXC, FEDDERSHOL, YATRA · Menu → बड़े पैसे की चाल
+    Silent
+    Android System
+    2
+    Serial console enabled
+    Performance is impacted. To disable, check bootloader.
+    Configure AT Translated Set 2 keyboard
+    Tap to select language and layout
+    Manage
+    Clear all
+    2:04
+    Mon, Dec 21
+    100%
+  30-paper-2 (19:34:23 IST):
+    Mon, Dec 21
+    Gmail
+    Photos
+    YouTube
+    Phone
+    Messages
+    Chrome
+    Share Scan
+  could not find paperNewOrder
+  could not find menuButton
+  could not find compactMenu
+  40-menu-1 (19:35:44 IST):
+    Mon, Dec 21
+    Gmail
+    Photos
+    YouTube
+    Phone
+    Messages
+    Chrome
+    Share Scan
+  40-menu-2 (19:35:50 IST):
+    Calendar
+    Camera
+    Chrome
+    Clock
+    Contacts
+    Drive
+    Files
+    Gmail
+    Google
+    Maps
+    Messages
+    Phone
+    Photos
+    Settings
+    Share Scan
+    TMoble
+    YouTube
+    YT Music
+    YouTube
+    Settings
+    Photos
+    Gmail
+    Search apps, web and more
+  40-menu-3 (19:35:57 IST):
+    Calendar
+    Camera
+    Chrome
+    Clock
+    Contacts
+    Drive
+    Files
+    Gmail
+    Google
+    Maps
+    Messages
+    Phone
+    Photos
+    Settings
+    Share Scan
+    TMoble
+    YouTube
+    YT Music
+    YouTube
+    Settings
+    Photos
+    Gmail
+    Search apps, web and more
+--- Menu → शुरुआती गाइड
+  could not find menuButton
+  could not find compactMenu
+  could not find शुरुआती गाइड
+--- Menu → अकाउंट
+  could not find menuButton
+  could not find compactMenu
+  could not find अकाउंट
+--- Menu → App का इस्तेमाल
+  could not find menuButton
+  could not find compactMenu
+  could not find App का इस्तेमाल
+--- Menu → सूचनाएँ
+  could not find menuButton
+  could not find compactMenu
+  could not find सूचनाएँ
+--- Menu → स्कैन
+  could not find menuButton
+  could not find compactMenu
+  could not find स्कैन
+--- Menu → आज के Intraday
+  could not find menuButton
+  could not find compactMenu
+  could not find आज के Intraday
+--- Menu → Trade log
+  could not find menuButton
+  could not find compactMenu
+  could not find Trade log
+--- Menu → Track record
+  could not find menuButton
+  could not find compactMenu
+  could not find Track record
+--- Menu → सेक्टर की ताकत
+  could not find menuButton
+  could not find compactMenu
+  could not find सेक्टर की ताकत
+--- Menu → बड़े पैसे की चाल
+  could not find menuButton
+  could not find compactMenu
+  could not find बड़े पैसे की चाल
+--- Menu → Footprint और Order Flow
+  could not find menuButton
+  could not find compactMenu
+  could not find Footprint और Order Flow
+--- Menu → Angel One live data
+  could not find menuButton
+  could not find compactMenu
+  could not find Angel One live data
+--- Menu → सेटिंग्स
+  could not find menuButton
+  could not find compactMenu
+  could not find सेटिंग्स
+--- Menu → रूप-रंग
+  could not find menuButton
+  could not find compactMenu
+  could not find रूप-रंग
+--- Menu → App के बारे में
+  could not find menuButton
+  could not find compactMenu
+  could not find App के बारे में
+--- Support स्कैन
+  could not find modeSupport
+  60-support-1 (19:54:52 IST):
+    Internet, AndroidWifi
+    Internet
+    Bluetooth, On
+    Bluetooth
+    Flashlight, Camera in use
+    Flashlight
+    Do Not Disturb, Off
+    Do Not Disturb
+    Share Scan
+    🎯 कल के लिए 6 शेयर
+    •
+    31 minutes ago
+    आज 1%: SPAL, INA, SUBEXLTD · 4 हफ़्ते 5%: ELECTHERM, WAAREEINDO, INDOTECH
+    💰 21 Dec शाम: 9 शेयरों में चुपचाप खरीद
+    •
+    31 minutes ago
+    सबसे ज़्यादा: SYSTMTXC, FEDDERSHOL, YATRA · Menu → बड़े पैसे की चाल
+    Silent
+    Android System
+    2
+    Serial console enabled
+    Performance is impacted. To disable, check bootloader.
+    Configure AT Translated Set 2 keyboard
+    Tap to select language and layout
+    Manage
+    Clear all
+    2:24
+    Mon, Dec 21
+    100%
+  60-support-2 (19:54:59 IST):
+    Mon, Dec 21
+    Gmail
+    Photos
+    YouTube
+    Phone
+    Messages
+    Chrome
+    Share Scan
+  could not find modeBreakout
+--- 🎯 संभावना
+  could not find modeSambhavna
+--- the other list layouts
+  could not find menuButton
+  could not find compactMenu
+  could not find रूप-रंग
+  could not find Layout
+  could not find Accordion
+  70-layout-accordion-1 (19:58:20 IST):
+    Internet, AndroidWifi
+    Internet
+    Bluetooth, On
+    Bluetooth
+    Flashlight, Camera in use
+    Flashlight
+    Do Not Disturb, Off
+    Do Not Disturb
+    Share Scan
+    🎯 कल के लिए 6 शेयर
+    •
+    35 minutes ago
+    आज 1%: SPAL, INA, SUBEXLTD · 4 हफ़्ते 5%: ELECTHERM, WAAREEINDO, INDOTECH
+    💰 21 Dec शाम: 9 शेयरों में चुपचाप खरीद
+    •
+    35 minutes ago
+    सबसे ज़्यादा: SYSTMTXC, FEDDERSHOL, YATRA · Menu → बड़े पैसे की चाल
+    Silent
+    Android System
+    2
+    Serial console enabled
+    Performance is impacted. To disable, check bootloader.
+    Configure AT Translated Set 2 keyboard
+    Tap to select language and layout
+    Manage
+    Clear all
+    2:28
+    Mon, Dec 21
+    100%
+  70-layout-accordion-2 (19:58:27 IST):
+    Mon, Dec 21
+    Gmail
+    Photos
+    YouTube
+    Phone
+    Messages
+    Chrome
+    Share Scan
+  could not find menuButton
+  could not find compactMenu
+  could not find रूप-रंग
+  could not find Layout
+  could not find Bento grid
+  71-layout-bento-1 (20:00:48 IST):
+    Mon, Dec 21
+    Gmail
+    Photos
+    YouTube
+    Phone
+    Messages
+    Chrome
+    Share Scan
+  71-layout-bento-2 (20:00:54 IST):
+    Calendar
+    Camera
+    Chrome
+    Clock
+    Contacts
+    Drive
+    Files
+    Gmail
+    Google
+    Maps
+    Messages
+    Phone
+    Photos
+    Settings
+    Share Scan
+    TMoble
+    YouTube
+    YT Music
+    YouTube
+    Settings
+    Photos
+    Gmail
+    Search apps, web and more
+  could not find menuButton
+  could not find compactMenu
+  could not find रूप-रंग
+  could not find Layout
+  could not find Swipe cards
+  72-layout-swipe-1 (20:03:15 IST):
+    Mon, Dec 21
+    Gmail
+    Photos
+    YouTube
+    Phone
+    Messages
+    Chrome
+    Share Scan
+  72-layout-swipe-2 (20:03:21 IST):
+    Calendar
+    Camera
+    Chrome
+    Clock
+    Contacts
+    Drive
+    Files
+    Gmail
+    Google
+    Maps
+    Messages
+    Phone
+    Photos
+    Settings
+    Share Scan
+    TMoble
+    YouTube
+    YT Music
+    YouTube
+    Settings
+    Photos
+    Gmail
+    Search apps, web and more
+  could not find menuButton
+  could not find compactMenu
+  could not find रूप-रंग
+  could not find Layout
+  could not find Background वाला
+  73-layout-auto-1 (20:05:41 IST):
+    Internet, AndroidWifi
+    Internet
+    Bluetooth, On
+    Bluetooth
+    Flashlight, Camera in use
+    Flashlight
+    Do Not Disturb, Off
+    Do Not Disturb
+    Share Scan
+    🎯 कल के लिए 6 शेयर
+    •
+    42 minutes ago
+    आज 1%: SPAL, INA, SUBEXLTD · 4 हफ़्ते 5%: ELECTHERM, WAAREEINDO, INDOTECH
+    💰 21 Dec शाम: 9 शेयरों में चुपचाप खरीद
+    •
+    42 minutes ago
+    सबसे ज़्यादा: SYSTMTXC, FEDDERSHOL, YATRA · Menu → बड़े पैसे की चाल
+    Silent
+    Android System
+    2
+    Serial console enabled
+    Performance is impacted. To disable, check bootloader.
+    Configure AT Translated Set 2 keyboard
+    Tap to select language and layout
+    Manage
+    Clear all
+    2:35
+    Mon, Dec 21
+    100%
+  73-layout-auto-2 (20:05:48 IST):
+    Mon, Dec 21
+    Gmail
+    Photos
+    YouTube
+    Phone
+    Messages
+    Chrome
+    Share Scan
+  could not find menuButton
+  could not find compactMenu
+  could not find रूप-रंग
+  could not find Background
+  could not find Space Glass
+  74-compact-1 (20:08:08 IST):
+    Mon, Dec 21
+    Gmail
+    Photos
+    YouTube
+    Phone
+    Messages
+    Chrome
+    Share Scan
+  74-compact-2 (20:08:14 IST):
+    Calendar
+    Camera
+    Chrome
+    Clock
+    Contacts
+    Drive
+    Files
+    Gmail
+    Google
+    Maps
+    Messages
+    Phone
+    Photos
+    Settings
+    Share Scan
+    TMoble
+    YouTube
+    YT Music
+    YouTube
+    Settings
+    Photos
+    Gmail
+    Search apps, web and more
+  could not find menuButton
+  could not find compactMenu
+  could not find रूप-रंग
+  could not find Background
+  could not find Galaxy
+  75-galaxy-again-1 (20:10:34 IST):
+    Internet, AndroidWifi
+    Internet
+    Bluetooth, On
+    Bluetooth
+    Flashlight, Camera in use
+    Flashlight
+    Do Not Disturb, Off
+    Do Not Disturb
+    Share Scan
+    🎯 कल के लिए 6 शेयर
+    •
+    47 minutes ago
+    आज 1%: SPAL, INA, SUBEXLTD · 4 हफ़्ते 5%: ELECTHERM, WAAREEINDO, INDOTECH
+    💰 21 Dec शाम: 9 शेयरों में चुपचाप खरीद
+    •
+    47 minutes ago
+    सबसे ज़्यादा: SYSTMTXC, FEDDERSHOL, YATRA · Menu → बड़े पैसे की चाल
+    Silent
+    Android System
+    2
+    Serial console enabled
+    Performance is impacted. To disable, check bootloader.
+    Configure AT Translated Set 2 keyboard
+    Tap to select language and layout
+    Manage
+    Clear all
+    2:40
+    Mon, Dec 21
+    100%
+  75-galaxy-again-2 (20:10:41 IST):
+    Mon, Dec 21
+    Gmail
+    Photos
+    YouTube
+    Phone
+    Messages
+    Chrome
+    Share Scan
+--- Order Block
+  80-ob-board-1 (20:12:16 IST):
+    Order Block · F&O
+    बाज़ार
+    Bullish/Bearish
+    बाज़ार बंद · आख़िरी session 21 Dec
+    ↗ Bullish
+    01
+    MAZDOCK
+    +2.92%
+    0.92
+    02
+    BDL
+    +2.26%
+    0.75
+    03
+    CROMPTON
+    +4.22%
+    0.69
+    04
+    TITAN
+    +1.70%
+    0.66
+    05
+    FORCEMOT
+    +2.63%
+    0.65
+    06
+    VMM
+    +3.23%
+    0.65
+    07
+    CUMMINSIND
+    +1.87%
+    0.57
+    08
+    GLENMARK
+    +1.34%
+    0.55
+    09
+    BEL
+    +1.66%
+    0.48
+    10
+    HDFCAMC
+    +1.09%
+    0.47
+    ↘ Bearish
+    01
+    INDIANB
+    -5.76%
+    1.99
+    02
+    LUPIN
+    -5.09%
+    1.99
+    03
+    BOSCHLTD
+    -4.23%
+    1.93
+    04
+    AMBUJACEM
+    -4.91%
+    1.85
+    05
+    SUZLON
+    -4.42%
+    1.72
+    06
+    WAAREEENER
+    -5.62%
+    1.70
+    07
+    PREMIERENE
+    -5.04%
+    1.65
+    08
+    PNB
+    -5.03%
+    1.56
+    09
+    SHREECEM
+    -4.12%
+    1.50
+    10
+    BANKINDIA
+    -6.51%
+    1.45
+    Choppy: 57 शेयर · F&O: 218 में से 218 के भाव मिले
+  80-ob-board-2 (20:12:23 IST):
+    Order Block · F&O
+    बाज़ार
+    Bullish/Bearish
+    बाज़ार बंद · आख़िरी session 21 Dec
+    ↗ Bullish
+    01
+    MAZDOCK
+    +2.92%
+    0.92
+    02
+    BDL
+    +2.26%
+    0.75
+    03
+    CROMPTON
+    +4.22%
+    0.69
+    04
+    TITAN
+    +1.70%
+    0.66
+    05
+    FORCEMOT
+    +2.63%
+    0.65
+    06
+    VMM
+    +3.23%
+    0.65
+    07
+    CUMMINSIND
+    +1.87%
+    0.57
+    08
+    GLENMARK
+    +1.34%
+    0.55
+    09
+    BEL
+    +1.66%
+    0.48
+    10
+    HDFCAMC
+    +1.09%
+    0.47
+    ↘ Bearish
+    01
+    INDIANB
+    -5.76%
+    1.99
+    02
+    LUPIN
+    -5.09%
+    1.99
+    03
+    BOSCHLTD
+    -4.23%
+    1.93
+    04
+    AMBUJACEM
+    -4.91%
+    1.85
+    05
+    SUZLON
+    -4.42%
+    1.72
+    06
+    WAAREEENER
+    -5.62%
+    1.70
+    07
+    PREMIERENE
+    -5.04%
+    1.65
+    08
+    PNB
+    -5.03%
+    1.56
+    09
+    SHREECEM
+    -4.12%
+    1.50
+    10
+    BANKINDIA
+    -6.51%
+    1.45
+    Choppy: 57 शेयर · F&O: 218 में से 218 के भाव मिले
+  81-ob-chart-1 (20:12:35 IST):
+    TITAN
+    4742.00
+    +1.70%
+    #4 Bullish
+    Entry
+    4671.80
+    Stop
+    4663.00
+    Target
+    4759.00
+    R:R
+    1:9.9
+    यह सलाह नहीं, सिर्फ़ chart का हिसाब है
+  81-ob-chart-2 (20:12:41 IST):
+    TITAN
+    4742.00
+    +1.70%
+    #4 Bullish
+    Entry
+    4671.80
+    Stop
+    4663.00
+    Target
+    4759.00
+    R:R
+    1:9.9
+    यह सलाह नहीं, सिर्फ़ chart का हिसाब है
+  tapped header
+  82-ob-full (20:12:53 IST):
+    NSE · EQUITY
+    TITAN
+    Titan Company · Consumer Durables
+    ₹4,742.00
+    ▲ 1.70% आज · ▼ 0.57% 5D
+    WATCH
+    70.4 / 100
+    जानकारी
+    खबरें · 38
+    Order Flow
+    क्या बनाती है
+    घड़ी / चश्मे
+    गहने
+    तस्वीरें: company की अपनी website और Wikimedia Commons से • किसी तस्वीर को दबाकर रखें तो उसका श्रेय
+    चार्ट
+    पिछले 60 सत्र · ▼ 2.83%
+    आज
+    3 महीने
+    ये सिर्फ़ price-volume पर आधारित अनुमान हैं — निवेश सलाह नहीं।
+    Groww
+    Angel One
+    Zerodha
+    TradingView पर चार्ट
+--- बाज़ार
+  90-market (20:15:35 IST):
+    बाज़ार · F&O
+    बाज़ार
+    Bullish/Bearish
+    बाज़ार बंद · आख़िरी session 21 Dec
+  91-market-lit (20:15:44 IST):
+    बाज़ार · F&O
+    बाज़ार
+    Bullish/Bearish
+    बाज़ार बंद · आख़िरी session 21 Dec
+  92-market-tap (20:15:55 IST):
+    BHARATFORG
+    1880.00
+    -1.80%
+    ↘ आज नीचे
+    Entry
+    1888.10
+    Stop
+    1890.19
+    Target
+    —
+    R:R
+    —
+    यह सलाह नहीं, सिर्फ़ chart का हिसाब है
+done at 20:16:05 IST
