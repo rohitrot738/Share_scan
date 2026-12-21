@@ -31,6 +31,11 @@ class GuideSheet(
                     .onFailure { Toast.makeText(activity, R.string.about_open_failed, Toast.LENGTH_SHORT).show() }
                 return true
             }
+
+            // The top bar names the page: the guide, the privacy policy or the terms, from the page's own title.
+            override fun onPageFinished(view: WebView, url: String?) {
+                ui.sheetTopBar.sheetTitle.text = view.title?.takeUnless { it.isBlank() || it.startsWith("file:") }.orEmpty()
+            }
         }
         ui.guideWeb.loadUrl(page)
         val dialog = activity.showSheet(ui.root, ui.sheetTopBar, onBack, fullHeight = true)

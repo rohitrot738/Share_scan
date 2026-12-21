@@ -130,9 +130,13 @@ xy=$(center id filterChip) && { read -r fx fy <<< "$xy"; adb shell input swipe 1
 shot 06-home-tools-end
 adb shell input swipe 80 "${fy:-1500}" 1000 "${fy:-1500}" 500; sleep 1; adb shell input swipe 80 "${fy:-1500}" 1000 "${fy:-1500}" 500; sleep 1
 top
-xy=$(center id modeBreakout) && { read -r mx my <<< "$xy"; adb shell input swipe 1000 "$my" 80 "$my" 500; sleep 1; }
-shot 07-home-modes-end
-adb shell input swipe 80 "${my:-300}" 1000 "${my:-300}" 500; sleep 1
+shot 07-home-top
+# The sort as one drop-down, and the Watchlist page with one stock starred.
+tap id sortChip && { sleep 2; shot 13-sort-dropdown; adb shell input keyevent 4; sleep 1; }
+home; up
+tap id star && sleep 2
+top; tap id watchlistChip && { sleep 4; shot 14-watchlist; }
+home
 
 echo "--- the list's tools" >> "$LOG"
 tap id filterChip; sleep 3; shot 10-filters-1; up; shot 10-filters-2; home
@@ -177,13 +181,13 @@ entry "App के बारे में" 55-about 2
 
 echo "--- Support स्कैन" >> "$LOG"
 home; tap id modeSupport; sleep 8; shot 60-support-1; up; shot 60-support-2
+top; tap id supportReachChip && { sleep 2; shot 62-reach-dropdown; adb shell input keyevent 4; sleep 1; }
 top; tap id modeBreakout; sleep 3
 
 echo "--- 🎯 संभावना" >> "$LOG"
 home
-xy=$(center id modeBreakout) && { read -r mx my <<< "$xy"; adb shell input swipe 1000 "$my" 80 "$my" 500; sleep 1; }
 tap id modeSambhavna && { sleep 8; unstall; shot 61-sambhavna-1; up; shot 61-sambhavna-2; up; shot 61-sambhavna-3; }
-home; adb shell input swipe 80 "${my:-300}" 1000 "${my:-300}" 500; sleep 1
+home
 
 echo "--- the other list layouts" >> "$LOG"
 look Layout "Accordion" 70-layout-accordion
