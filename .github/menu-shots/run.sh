@@ -154,6 +154,9 @@ shot menu-new-theme
 echo "--- App के बारे में" >> "$LOG"
 tap text "App के बारे में"; sleep 3
 shot about
+# Its buttons sit below क्या नया है: scrolled to, a swipe at a time.
+for k in 1 2 3 4 5 6; do center id aboutShare > /dev/null && break; up; done
+shot about-buttons
 check "App के बारे में has Update देखें" 'center id aboutUpdate > /dev/null'
 check "App के बारे में has App शेयर करें" 'center id aboutShare > /dev/null'
 tap id aboutUpdate; sleep 1
@@ -162,8 +165,8 @@ sleep 4
 check "Update देखें left App के बारे में open" 'center id aboutUpdate > /dev/null'
 tap id aboutShare; sleep 4
 shot share
-focus=$(adb shell dumpsys window | grep -m1 mCurrentFocus); echo "  focus: $focus" >> "$LOG"
-echo "$focus" | grep -qiE "chooser|resolver|intentresolver" && pass "App शेयर करें opened Android's share sheet" || finding "App शेयर करें opened no share sheet"
+dump; pkgs=$(grep -o 'package="[^"]*"' /tmp/ui.xml | sort -u | tr '\n' ' '); echo "  on screen: $pkgs" >> "$LOG"
+echo "$pkgs" | grep -qE 'package="(com.android.intentresolver|android)"' && pass "App शेयर करें opened Android's share sheet" || finding "App शेयर करें opened no share sheet"
 adb shell input keyevent 4; sleep 3
 adb shell input keyevent 4; sleep 3
 
