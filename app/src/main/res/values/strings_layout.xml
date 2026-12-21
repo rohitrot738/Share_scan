@@ -32,7 +32,4 @@
     <string name="cap_support">Supp ₹%1$s</string>
     <string name="cap_rs">R/S %1$s</string>
 
-    <!-- Help -->
-    <string name="help_layout_title">Layout: list का रूप</string>
-    <string name="help_layout_body">Menu → Layout में list का रूप चुनें। "Background वाला" में Galaxy पर बड़े cards और Space Glass पर compact table रहते हैं। Accordion में हर stock एक पतली line है; दबाने पर वहीं score की पट्टी, MCap, Volume, RVOL, R/S और support खुलते हैं, साथ में Alert, Chart और Details के buttons। Bento grid में दो कतारों में tiles हैं: score का गोल dial, पिछले 15 दिन की line, भाव और 5 दिन का बदलाव; tile को दबाकर रखने से watchlist में जुड़ता है। Swipe cards में आँकड़े छोटे capsules में हैं, और card को बाएँ खींचने पर ★ Watchlist और Chart के buttons दिखते हैं।</string>
 </resources>

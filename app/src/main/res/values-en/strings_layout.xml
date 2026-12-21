@@ -26,6 +26,4 @@
     <string name="cap_rvol">RVOL %1$s×</string>
     <string name="cap_support">Supp ₹%1$s</string>
     <string name="cap_rs">R/S %1$s</string>
-    <string name="help_layout_title">Layout: how the list looks</string>
-    <string name="help_layout_body">Pick how the list looks in Menu → Layout. \"The background\'s own\" keeps the big cards on Galaxy and the compact table on Space Glass. Accordion makes each stock one slim line; tap it and the score bar, MCap, Volume, RVOL, R/S and support open in place, with Alert, Chart and Details buttons. Bento grid lays out tiles in two columns: a round score dial, the last 15 days\' line, the price and the 5-day change; long-press a tile to add it to the watchlist. Swipe cards put the figures in small capsules, and dragging a card to the left shows the ★ Watchlist and Chart buttons.</string>
 </resources>
