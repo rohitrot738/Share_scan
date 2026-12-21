@@ -1,0 +1,282 @@
+Success
+  screenshot home at 18:09:08 IST
+  home:
+    Share Scan
+    v1.2.999
+    NSE • BSE pre-breakout scanner
+    Breakout स्कैन
+    Support स्कैन
+    Order Block
+    बाज़ार बंद · AUTO हर 30 मिनट
+    स्कैन के लिए तैयार
+    Settings में चुने exchanges (NSE, SME, BSE) के सभी stocks को breakout setup, trend, volume, momentum और liquidity पर rank करके top candidates निकालता है।
+    SCAN
+    —
+    स्कैन हुए
+    —
+    Top score
+    —
+    Volume spikes
+    Top candidates
+    Filters
+    ★ Watchlist
+    सेक्टर
+    Score ↓
+    अभी कोई नतीजा नहीं
+    ऊपर का बटन दबाएँ — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
+--- the Menu, top to bottom
+  tapped menuButton
+  screenshot menu at 18:09:18 IST
+  menu:
+    Share Scan
+    Version 1.2.999
+    शुरुआत
+    शुरुआती गाइड
+    App की हर चीज़ आसान भाषा में, कदम-दर-कदम, screenshots के साथ (हिन्दी)
+    अकाउंट
+    लॉगिन नहीं
+    सूचनाएँ
+    Alerts, खबरें और app की गड़बड़ी, सब एक जगह
+    SCAN और TRADING
+    स्कैन
+    NSE, SME, BSE • हर exchange में sectors on/off • live auto-scan
+    आज के Intraday
+    App खुद चुनता है: कौन BUY, कौन SELL
+    Paper Trading
+    नकली पैसे, असली भाव: intraday और delivery की practice
+    Trade log
+    लिए गए trades, नफ़ा-नुकसान, रोज़ की सीमा और 15:15 का square-off
+    Track record
+    हर दिन के STRONG picks बाद में कितने चले, Nifty के मुकाबले
+    बाज़ार का DATA
+    सेक्टर की ताकत
+  screenshot menu-end at 18:09:39 IST
+  menu-end:
+    Share Scan
+    Version 1.2.999
+    Track record
+    हर दिन के STRONG picks बाद में कितने चले, Nifty के मुकाबले
+    बाज़ार का DATA
+    सेक्टर की ताकत
+    कौन सा sector आज सबसे मज़बूत है • दबाकर उसी के stocks देखें
+    बड़े पैसे की चाल
+    Delivery, bulk/block deals और promoter: चुपचाप खरीद और operator का जाल
+    Footprint और Order Flow
+    Imported executed trades • bid × ask volume, delta, POC और symbol ranking
+    Angel One live data
+    अपनी SmartAPI keys जोड़ें • live भाव, Bid/Ask और footprint
+    APP
+    सेटिंग्स
+    ग्लास मोड, आसमान, चार्ट site और डेटा
+    🎨 रूप-रंग
+    भाषा, font, थीम, background और layout • अभी: Galaxy
+    App के बारे में
+    Version, update देखें, app शेयर करें, data source, disclaimer, गोपनीयता नीति और शर्तें
+  entries seen (15): शुरुआती गाइड · अकाउंट · सूचनाएँ · स्कैन · आज के Intraday · Paper Trading · Trade log · Track record · सेक्टर की ताकत · बड़े पैसे की चाल · Footprint और Order Flow · Angel One live data · सेटिंग्स · 🎨 रूप-रंग · App के बारे में
+  parts seen: शुरुआत · Scan और trading · बाज़ार का data · App
+PASS: the Menu has the four parts in order
+PASS: the Menu has the 15 entries in order
+PASS: no old entry is left in the Menu
+PASS: 🎨 रूप-रंग says the theme in use
+  theme now: Galaxy
+--- 🎨 रूप-रंग
+  tapped 🎨 रूप-रंग
+  screenshot look at 18:09:51 IST
+  look:
+    🎨 रूप-रंग
+    App कैसा दिखे: भाषा और font, रंग, background और list का layout
+    भाषा और Font
+    अभी: Hinglish · Phone का font
+    थीम
+    अभी: Galaxy
+    Background
+    अभी: Galaxy
+    Layout
+    अभी: Background वाला
+PASS: 🎨 रूप-रंग opened with its four rows
+PASS: 🎨 रूप-रंग has Background and Layout too
+PASS: 🎨 रूप-रंग has its ← button
+  tapped भाषा और Font
+  screenshot look-text at 18:10:13 IST
+  look-text:
+    भाषा और Font
+    पूरी app किस भाषा में और किस font में दिखे
+    भाषा
+    Hinglish
+    हिन्दी
+    English
+    अनुवाद app में ही बना है, किसी शब्द में ग़लती दिखे तो बताइए। Stocks और कंपनियों के नाम, ख़बरें और नया क्या है जैसे हैं वैसे ही रहते हैं।
+    FONT
+    Phone का font
+    Mukta
+    Hind
+    Poppins
+    Inter
+    Space Grotesk
+    JetBrains Mono
+    Share Scan · ब्रेकआउट स्कैन · ₹1,234.50 ▲ 2.40% · 86.0
+PASS: भाषा और Font opened (भाषा और Font)
+  tapped sheetBack
+PASS: भाषा और Font: ← (arrow) came back to 🎨 रूप-रंग
+  tapped थीम
+  screenshot look-theme at 18:10:38 IST
+  look-theme:
+    थीम चुनें
+    टैप करते ही पूरा app नए रंग में
+    Galaxy
+    बैंगनी आकाशगंगा • default
+    Nebula
+    गुलाबी-जामुनी नेबुला
+    Aurora
+    हरी-नीली northern lights
+    Midnight
+    पूरा काला • AMOLED पर battery बचाए
+    Sunset
+    नारंगी-गुलाबी शाम का आसमान
+    Ocean
+    गहरा नीला समंदर
+    Emerald
+    पन्ना-हरी आकाशगंगा
+    Mars
+    धूल भरा लाल आसमान
+PASS: थीम opened (थीम चुनें)
+  pressed Back
+PASS: थीम: ← (key) came back to 🎨 रूप-रंग
+  tapped Background
+  screenshot look-background at 18:10:59 IST
+  look-background:
+    Background चुनें
+    हर background का अपना layout और animation • रंग वही जो theme के हैं
+    Galaxy
+    आकाशगंगा, टिमटिमाते और टूटते तारे • बड़े cards वाला layout
+    Space Glass
+    तैरती रोशनियाँ, चलती trading grid और chart-line • compact table वाला layout
+PASS: Background opened (Background चुनें)
+  tapped sheetBack
+PASS: Background: ← (arrow) came back to 🎨 रूप-रंग
+  tapped Layout
+  screenshot look-layout at 18:11:23 IST
+  look-layout:
+    Layout चुनें
+    Stocks की list किस रूप में दिखे · background और theme वही रहते हैं
+    Background वाला
+    अभी Galaxy background है: बड़े cards
+    Accordion
+    हर stock एक पतली line · दबाने पर वहीं पूरा detail खुलता है
+    Bento grid
+    दो कतारों में tiles: score dial, 15 दिन की line और भाव
+    Swipe cards
+    आँकड़े छोटे capsules में · बाएँ swipe पर ★ Watchlist और Chart
+PASS: Layout opened (Layout चुनें)
+  pressed Back
+PASS: Layout: ← (key) came back to 🎨 रूप-रंग
+  tapped sheetBack
+PASS: ← on 🎨 रूप-रंग came back to the Menu
+  screenshot menu-again at 18:11:46 IST
+  menu-again:
+    Share Scan
+    Version 1.2.999
+    शुरुआत
+    शुरुआती गाइड
+    App की हर चीज़ आसान भाषा में, कदम-दर-कदम, screenshots के साथ (हिन्दी)
+    अकाउंट
+    लॉगिन नहीं
+    सूचनाएँ
+    Alerts, खबरें और app की गड़बड़ी, सब एक जगह
+    SCAN और TRADING
+    स्कैन
+    NSE, SME, BSE • हर exchange में sectors on/off • live auto-scan
+    आज के Intraday
+    App खुद चुनता है: कौन BUY, कौन SELL
+    Paper Trading
+    नकली पैसे, असली भाव: intraday और delivery की practice
+    Trade log
+    लिए गए trades, नफ़ा-नुकसान, रोज़ की सीमा और 15:15 का square-off
+    Track record
+    हर दिन के STRONG picks बाद में कितने चले, Nifty के मुकाबले
+    बाज़ार का DATA
+    सेक्टर की ताकत
+--- a theme picked from 🎨 रूप-रंग
+  tapped menuButton
+  tapped 🎨 रूप-रंग
+  tapped थीम
+  picking: Nebula
+  tapped Nebula
+  screenshot theme-picked at 18:12:45 IST
+  theme-picked:
+    Share Scan
+    v1.2.999
+    NSE • BSE pre-breakout scanner
+    Breakout स्कैन
+    Support स्कैन
+    Order Block
+    बाज़ार बंद · AUTO हर 30 मिनट
+    स्कैन के लिए तैयार
+    Settings में चुने exchanges (NSE, SME, BSE) के सभी stocks को breakout setup, trend, volume, momentum और liquidity पर rank करके top candidates निकालता है।
+    SCAN
+    —
+    स्कैन हुए
+    —
+    Top score
+    —
+    Volume spikes
+    Top candidates
+    Filters
+    ★ Watchlist
+    सेक्टर
+    Score ↓
+    अभी कोई नतीजा नहीं
+    ऊपर का बटन दबाएँ — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
+  tapped menuButton
+PASS: after the pick, 🎨 रूप-रंग says अभी: Nebula
+  screenshot menu-new-theme at 18:13:07 IST
+  menu-new-theme:
+    Share Scan
+    Version 1.2.999
+    Track record
+    हर दिन के STRONG picks बाद में कितने चले, Nifty के मुकाबले
+    बाज़ार का DATA
+    सेक्टर की ताकत
+    कौन सा sector आज सबसे मज़बूत है • दबाकर उसी के stocks देखें
+    बड़े पैसे की चाल
+    Delivery, bulk/block deals और promoter: चुपचाप खरीद और operator का जाल
+    Footprint और Order Flow
+    Imported executed trades • bid × ask volume, delta, POC और symbol ranking
+    Angel One live data
+    अपनी SmartAPI keys जोड़ें • live भाव, Bid/Ask और footprint
+    APP
+    सेटिंग्स
+    ग्लास मोड, आसमान, चार्ट site और डेटा
+    🎨 रूप-रंग
+    भाषा, font, थीम, background और layout • अभी: Nebula
+    App के बारे में
+    Version, update देखें, app शेयर करें, data source, disclaimer, गोपनीयता नीति और शर्तें
+--- App के बारे में
+  tapped App के बारे में
+  screenshot about at 18:13:16 IST
+  about:
+    Share Scan
+    Version 1.2.999 (build 999)
+    NSE • BSE pre-breakout scanner
+    क्या नया है
+    v1.2.999 · 21 Dec 2026 • आपका version
+    v1.2.170 · 20 Dec 2026
+FINDING: App के बारे में has Update देखें
+FINDING: App के बारे में has App शेयर करें
+  could not find aboutUpdate
+  screenshot about-update (the toast)
+FINDING: Update देखें left App के बारे में open
+  could not find aboutShare
+  screenshot share at 18:13:42 IST
+  share:
+    Share Scan
+    Version 1.2.999 (build 999)
+    NSE • BSE pre-breakout scanner
+    क्या नया है
+    v1.2.999 · 21 Dec 2026 • आपका version
+    v1.2.170 · 20 Dec 2026
+  focus:   mCurrentFocus=Window{caf6489 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+FINDING: App शेयर करें opened no share sheet
+--- crashes
+PASS: no crash
+done at 18:13:52 IST
