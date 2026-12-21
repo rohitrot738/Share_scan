@@ -66,15 +66,19 @@ PY
 up() { adb shell input swipe 540 1900 540 800 700; sleep 2; }
 down() { adb shell input swipe 540 700 540 2000 500; sleep 1; }
 close_warning() { dump; if grep -q 'बंद करें' /tmp/ui.xml; then tap text "बंद करें"; sleep 2; fi; unstall; }
-# Back until the home screen's own Menu button (or the compact header's) shows.
+# Back until no sheet is over the home screen (the app started again if it was left), the list at its top. A sheet's
+# screen dump holds its frame (design_bottom_sheet); the bare home screen's does not.
 home() {
   for k in 1 2 3 4 5; do
-    { center id menuButton > /dev/null || center id compactMenu > /dev/null; } && ! center id sheetTopBar > /dev/null && return 0
+    adb shell dumpsys window | grep -q "mCurrentFocus=.*$PKG/" || { adb shell am start -n "$PKG/.MainActivity" > /dev/null; sleep 4; }
+    dump
+    grep -q ':id/design_bottom_sheet' /tmp/ui.xml || grep -q 'android:id/alertTitle\|:id/buttonPanel' /tmp/ui.xml || break
     adb shell input keyevent 4; sleep 2
   done
+  top
 }
-top() { for k in 1 2 3; do down; done; }
-open_menu() { home; tap id menuButton || tap id compactMenu; sleep 3; }
+top() { for k in 1 2 3 4; do down; done; }
+open_menu() { home; tap id menuButton || tap id compactMenu || tap id menuButton; sleep 3; }
 # A Menu entry: [1] its name, [2] the picture's name, [3] how many swipes further down to picture.
 entry() {
   echo "--- Menu → $1" >> "$LOG"
@@ -94,7 +98,7 @@ look() {
   tap text "रूप-रंग"; sleep 3
   tap text "$1"; sleep 3
   tap text "$2"; sleep 10; unstall; close_warning
-  home; top
+  home
   shot "$3-1"; up; shot "$3-2"
 }
 
@@ -124,20 +128,21 @@ up; shot 05-home-scrolled-more
 # The list's tools row, slid to its end.
 xy=$(center id filterChip) && { read -r fx fy <<< "$xy"; adb shell input swipe 1000 "$fy" 80 "$fy" 500; sleep 1; adb shell input swipe 1000 "$fy" 80 "$fy" 500; sleep 1; }
 shot 06-home-tools-end
+adb shell input swipe 80 "${fy:-1500}" 1000 "${fy:-1500}" 500; sleep 1; adb shell input swipe 80 "${fy:-1500}" 1000 "${fy:-1500}" 500; sleep 1
 top
 xy=$(center id modeBreakout) && { read -r mx my <<< "$xy"; adb shell input swipe 1000 "$my" 80 "$my" 500; sleep 1; }
 shot 07-home-modes-end
 adb shell input swipe 80 "${my:-300}" 1000 "${my:-300}" 500; sleep 1
 
 echo "--- the list's tools" >> "$LOG"
-up; tap id filterChip; sleep 3; shot 10-filters-1; up; shot 10-filters-2; home
-up; tap id sectorChip; sleep 4; shot 11-sector-chip-1; up; shot 11-sector-chip-2; home
-up; tap id searchButton; sleep 2; adb shell input text "TATA"; sleep 3; shot 12-search; adb shell input keyevent 4; sleep 1; home
+tap id filterChip; sleep 3; shot 10-filters-1; up; shot 10-filters-2; home
+tap id sectorChip; sleep 4; shot 11-sector-chip-1; up; shot 11-sector-chip-2; home
+tap id searchButton; sleep 2; adb shell input text "TATA"; sleep 3; shot 12-search; adb shell input keyevent 4; sleep 1; home
 top
 
 echo "--- a stock's sheet" >> "$LOG"
 up
-tap id symbol; sleep 6; unstall
+tap id symbol || tap id price; sleep 6; unstall
 shot 20-detail-1
 for n in 2 3 4 5 6 7 8; do up; shot "20-detail-$n"; done
 for k in 1 2 3 4 5 6 7 8 9 10; do down; done
@@ -149,7 +154,7 @@ tap id detailOpenTrade && { sleep 6; shot 23-trade-1; up; shot 23-trade-2; up; s
 home
 
 echo "--- Paper Trading (home button)" >> "$LOG"
-top; tap id paperButton; sleep 5; shot 30-paper-1; up; shot 30-paper-2
+tap id paperButton; sleep 5; shot 30-paper-1; up; shot 30-paper-2
 tap id paperNewOrder && { sleep 4; shot 31-paper-order-1; up; shot 31-paper-order-2; }
 home
 
@@ -171,14 +176,14 @@ entry "रूप-रंग" 54-look 0
 entry "App के बारे में" 55-about 2
 
 echo "--- Support स्कैन" >> "$LOG"
-home; top; tap id modeSupport; sleep 8; shot 60-support-1; up; shot 60-support-2
+home; tap id modeSupport; sleep 8; shot 60-support-1; up; shot 60-support-2
 top; tap id modeBreakout; sleep 3
 
 echo "--- 🎯 संभावना" >> "$LOG"
-top
+home
 xy=$(center id modeBreakout) && { read -r mx my <<< "$xy"; adb shell input swipe 1000 "$my" 80 "$my" 500; sleep 1; }
 tap id modeSambhavna && { sleep 8; unstall; shot 61-sambhavna-1; up; shot 61-sambhavna-2; up; shot 61-sambhavna-3; }
-home; top; adb shell input swipe 80 "${my:-300}" 1000 "${my:-300}" 500; sleep 1
+home; adb shell input swipe 80 "${my:-300}" 1000 "${my:-300}" 500; sleep 1
 
 echo "--- the other list layouts" >> "$LOG"
 look Layout "Accordion" 70-layout-accordion
