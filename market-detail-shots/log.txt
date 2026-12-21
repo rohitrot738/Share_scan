@@ -1,10 +1,9 @@
 Success
   (ui dump failed)
-  (ui dump failed)
 --- a scan
   (ui dump failed)
-  scan done after ~57s
-  screenshot home at 13:58:28 IST
+  scan done after ~55s
+  screenshot home at 14:15:11 IST
   home:
     Share Scan
     v1.2.999
@@ -12,16 +11,16 @@ Success
     Breakout स्कैन
     Support स्कैन
     Order Block
-    ● LIVE · 13:58 का भाव · AUTO हर 30 मिनट
+    ● LIVE · 14:15 का भाव · AUTO हर 30 मिनट
     Live scan पूरा
-    2621 top candidates • आज 13:58 का scan
+    2639 top candidates • आज 14:15 का scan
     दोबारा स्कैन करें
     Clear scan
     2,668
     स्कैन हुए
-    94.8
+    94.9
     Top score
-    239
+    243
     Volume spikes
     Top candidates
     2,668
@@ -35,48 +34,45 @@ Success
     NSE
     📰 Order
     ✈️🏭🛡️ Azad Engineering · Capital Goods
-    ▲ 5.28% आज · ▲ 6.41% 5D
-    MCap ₹18,494 Cr · Vol 23.5 L · R/S 62
+    ▲ 5.56% आज · ▲ 6.70% 5D
+    MCap ₹18,543 Cr · Vol 23.8 L · R/S 62
     Support ₹2,204.50 · 6 महीने · 4 बार
-    🎯 High-probability breakout • volume 6.99×
-    ₹2,863.60
-    RVOL ≈6.99×
+    🎯 High-probability breakout • volume 6.73×
+    ₹2,871.20
+    RVOL ≈6.73×
     STRONG
-    94.8
+    94.9
     HAL
     NSE
 --- बाज़ार
-  screenshot market-all at 14:01:03 IST
+  screenshot market-all at 14:17:46 IST
   market-all:
     बाज़ार · F&O
     बाज़ार
     Bullish/Bearish
-    14:00:36
+    14:17:18
     खरीदार/बेचने वाले: गिन रहा हूँ…
   density 420, lines 786 430 2389 1001
 --- a lit sector's first name tag
-  card: DEFENCE, +1.24%, 5 ऊपर, 3 नीचे
+  card: DEFENCE, +1.41%, 6 ऊपर, 2 नीचे
   tags: 8
-  tag (1811,468) opened: 0.1s full HAL
+  tag (1810,468) opened: 0.1s full HAL
 PASS: a name tag opened the full sheet
-  screenshot detail-1 at 14:01:22 IST
+  screenshot detail-1 at 14:18:05 IST
   detail-1:
     NSE · EQUITY
     HAL
     Hindustan Aeronautics · Capital Goods
     ₹5,766.50
-    ▲ 3.69% आज · ▲ 5.02% 5D / ● LIVE 14:01:10
+    ▲ 3.69% आज · ▲ 5.08% 5D / ● LIVE 14:17:56
     STRONG
     94.8 / 100
     जानकारी
-    खबरें · 117
+    खबरें · 38
     Order Flow
     क्या बनाती है
-  screenshot detail-2 at 14:01:27 IST
+  screenshot detail-2 at 14:18:10 IST
   detail-2:
-    जानकारी
-    खबरें · 117
-    Order Flow
     क्या बनाती है
     विमान / aviation
     मशीनरी
@@ -84,95 +80,42 @@ PASS: a name tag opened the full sheet
     आज +3.69%
     आज
     3 महीने
-  screenshot detail-3 at 14:01:37 IST
-  detail-3:
+PASS: the chart showed after 1 swipes
+FINDING: the chart opened no trade window
+  screenshot trade-1 at 14:18:24 IST
+  trade-1:
+    क्या बनाती है
     विमान / aviation
     मशीनरी
     चार्ट
     आज +3.70%
     आज
     3 महीने
-  screenshot detail-4 at 14:01:47 IST
-  detail-4:
-    🎯 लक्ष्य, Trade plan, कितने शेयर और order › (या चार्ट पर दबाएँ)
-    Score कैसे बना
-    हर हिस्सा 0 से 100 · वज़न = कुल score में हिस्सा · दबाकर पूरा हिसाब देखें
-  screenshot detail-5 at 14:01:56 IST
-  detail-5:
+  screenshot trade-2 at 14:18:29 IST
+  trade-2:
+    चार्ट
+    आज +3.72%
+    आज
+    3 महीने
+  screenshot trade-3 at 14:18:34 IST
+  trade-3:
     🎯 लक्ष्य, Trade plan, कितने शेयर और order › (या चार्ट पर दबाएँ)
     Score कैसे बना
     हर हिस्सा 0 से 100 · वज़न = कुल score में हिस्सा · दबाकर पूरा हिसाब देखें
     Breakout के क़रीब ▾
     वज़न 35%
     81
-    Trend (रुझान) ▾
-    वज़न 20%
-    95
-    Volume उछाल ▾
-    वज़न 20%
-    96
-  screenshot detail-6 at 14:02:06 IST
-  detail-6:
-    Trend (रुझान) ▾
-    वज़न 20%
-    95
-    Volume उछाल ▾
-    वज़न 20%
-    96
-    Liquidity (तरलता) ▾
-    वज़न 15%
-    99
-    Momentum (तेज़ी) ▾
-    वज़न 10%
-    94
-    Support bonus ▾
-    +5 तक
-    82
-  screenshot detail-7 at 14:02:15 IST
-  detail-7:
-    Momentum (तेज़ी) ▾
-    वज़न 10%
-    94
-    Support bonus ▾
-    +5 तक
-    82
-    R/S · रोहित सिलेक्शन
-    कंपनी के नतीजे, cash flow, कर्ज़, shareholding, insider और bulk deals, valuation और 3 साल का भाव
-    67 / 100
-    मज़बूत
-    Data 100% · नतीजे Sep 2026 तक · 15 Nov को पढ़ा
-    असली कीमत ₹4,865.40 · खरीद भाव ₹3,892.32
-    EV/EBITDA · Margin of safety 20% (large cap)
-    भाव ₹5,766.00, खरीद भाव से 48.1% ऊपर
-  screenshot detail-8 at 14:02:25 IST
-  detail-8:
-    67 / 100
-    मज़बूत
-    Data 100% · नतीजे Sep 2026 तक · 15 Nov को पढ़ा
-    असली कीमत ₹4,865.40 · खरीद भाव ₹3,892.32
-    EV/EBITDA · Margin of safety 20% (large cap)
-    भाव ₹5,766.00, खरीद भाव से 48.1% ऊपर
-    ✅ Buy Zone: भाव 200-दिन EMA ₹4,749.86 के ऊपर, bullish FVG ₹5,306.00 – ₹5,382.00 पर
-    Framework का पूरा हिसाब ▾
-    नतीजों की गुणवत्ता ▾
-    वज़न 18%
-    93
-    बढ़त ▾
-    वज़न 12%
-    59
-PASS: the chart showed after 2 swipes
-PASS: Score कैसे बना showed after 3 swipes
-  screenshot detail-top-again at 14:02:44 IST
-  detail-top-again:
+FINDING: Back from the trade window closed the sheet too
+  screenshot after-trade at 14:18:44 IST
+  after-trade:
     बाज़ार · F&O
     बाज़ार
     Bullish/Bearish
-    14:01:40
-    खरीदार ➜ BANK · METAL · NBFC / बेचने वाले ➜ PHARMA · CONSUMER · CAP GOODS
-  could not find खबरें
-  (windows after Back: 4)
+    14:17:18
+    खरीदार/बेचने वाले: गिन रहा हूँ…
 PASS: no sheet after Back
-  screenshot back-to-market at 14:03:36 IST
+FINDING: not on बाज़ार after Back
+  screenshot back-to-market at 14:18:55 IST
   back-to-market:
     Share Scan
     v1.2.999
@@ -180,16 +123,16 @@ PASS: no sheet after Back
     Breakout स्कैन
     Support स्कैन
     Order Block
-    ● LIVE · 14:03 का भाव · AUTO हर 30 मिनट
+    ● LIVE · 14:18 का भाव · AUTO हर 30 मिनट
     Live scan पूरा
-    2621 top candidates • आज 13:58 का scan
+    2639 top candidates • आज 14:15 का scan
     दोबारा स्कैन करें
     Clear scan
     2,668
     स्कैन हुए
-    94.8
+    94.9
     Top score
-    239
+    243
     Volume spikes
     Top candidates
     2,668
@@ -203,128 +146,130 @@ PASS: no sheet after Back
     NSE
     📰 Order
     ✈️🏭🛡️ Azad Engineering · Capital Goods
-    ▲ 5.29% आज · ▲ 6.41% 5D
-    MCap ₹18,494 Cr · Vol 23.5 L · R/S 62
+    ▲ 5.41% आज · ▲ 6.70% 5D
+    MCap ₹18,543 Cr · Vol 23.8 L · R/S 62
     Support ₹2,204.50 · 6 महीने · 4 बार
-    🎯 High-probability breakout • volume 6.99×
-    ₹2,863.90
-    RVOL ≈6.99×
+    🎯 High-probability breakout • volume 6.73×
+    ₹2,867.10
+    RVOL ≈6.73×
     STRONG
-    94.8
+    94.9
     HAL
     NSE
+  tag again opened: 0.0s other
+  could not find खबरें
 --- a line
 --- Order Block board row (still its chart)
-  screenshot boards at 14:05:16 IST
+  screenshot boards at 14:20:49 IST
   boards:
     Order Block · F&O
     बाज़ार
     Bullish/Bearish
-    14:04:14
+    14:19:48
     ↗ Bullish
     01
     MAZDOCK
-    +2.81%
-    0.88
+    +2.97%
+    0.94
     02
-    CROMPTON
-    +4.37%
-    0.73
+    BDL
+    +2.28%
+    0.76
     03
     GLENMARK
-    +1.85%
-    0.71
+    +1.87%
+    0.72
     04
-    BDL
-    +2.11%
-    0.70
+    CROMPTON
+    +4.19%
+    0.69
     05
-    VMM
-    +3.09%
+    CUMMINSIND
+    +1.95%
     0.61
     06
-    CUMMINSIND
-    +1.94%
-    0.60
+    VMM
+    +2.89%
+    0.57
     07
-    HINDPETRO
-    +0.23%
-    0.52
-    08
     LODHA
-    +1.76%
-    0.48
-    09
-    FORCEMOT
-    +1.80%
+    +1.67%
     0.46
+    08
+    HINDPETRO
+    +0.03%
+    0.43
+    09
+    DATAPATTNS
+    +2.10%
+    0.43
     10
     BPCL
-    +0.19%
-    0.42
+    +0.13%
+    0.40
     11
-    DATAPATTNS
-    +2.02%
+    BEL
+    +1.44%
     ↘ Bearish
     01
     BOSCHLTD
-    -4.44%
-    2.02
+    -4.53%
+    2.06
     02
     LUPIN
-    -5.04%
-    1.96
+    -5.20%
+    2.03
     03
     AMBUJACEM
-    -4.18%
-    1.61
+    -4.44%
+    1.71
     04
-    WAAREEENER
-    -4.86%
-    1.53
-    05
     INDIANB
-    -4.36%
-    1.52
+    -4.76%
+    1.67
+    05
+    WAAREEENER
+    -5.29%
+    1.63
     06
-    KALYANKJIL
-    -5.77%
-    1.46
-    07
     PREMIERENE
-    -4.08%
-    1.44
-    08
-    TORNTPHARM
-    -2.52%
-    1.42
-    09
-    BLUESTARCO
-    -5.00%
-    1.42
-    10
+    -4.49%
+    1.54
+    07
     PNB
-    -4.47%
-    1.41
-    11
+    -4.82%
+    1.53
+    08
+    KALYANKJIL
+    -5.90%
+    1.49
+    09
     ASTRAL
-    -2.55%
-    Choppy: 49 शेयर · F&O: 218 में से 218 के भाव मिले
+    -2.66%
+    1.47
+    10
+    BLUESTARCO
+    -5.09%
+    1.45
+    11
+    CUB
+    -9.20%
+    Choppy: 48 शेयर · F&O: 218 में से 218 के भाव मिले
   board row opened: 0.1s chart MAZDOCK
 PASS: the board row opened its Order Block chart
-  screenshot board-chart at 14:05:29 IST
+  screenshot board-chart at 14:21:03 IST
   board-chart:
     MAZDOCK
-    1903.60
-    +2.90%
+    1902.10
+    +2.82%
     #1 Bullish
-    14:05:17
+    14:20:53
     Entry
     1890.90
     Stop
     1875.28
     Target
-    1905.00
+    1909.60
     R:R
-    1:0.9
+    1:1.2
     यह सलाह नहीं, सिर्फ़ chart का हिसाब है
