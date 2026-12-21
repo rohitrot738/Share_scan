@@ -2,15 +2,42 @@ Success
 density 420
 Physical size: 1080x2400
 --- Space Glass, before a scan
-  could not find menuButton
-  could not find compactMenu
-  could not find menuButton
-  could not find रूप-रंग
-  could not find Background
-  could not find Space Glass
-  g00-empty-1 (22:18:42 IST):
+  tapped menuButton
+  tapped रूप-रंग
+  tapped Background
+  tapped Space Glass
+  g00-empty-1 (23:49:38 IST):
     Share Scan
-    v1.2.999
+    v1.2
+    SCAN शुरू करें ▸
+    #
+    STOCK / COMPANY
+    PRICE / आज
+    5D CHG / RVOL
+    SCORE
+    अभी कोई नतीजा नहीं
+    ऊपर की pill दबाकर स्कैन शुरू करें — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
+    Filters
+    ★ Watchlist
+    Score ↓
+    सेक्टर
+  g00-empty-2 (23:49:44 IST):
+    Share Scan
+    v1.2
+    SCAN शुरू करें ▸
+    #
+    STOCK / COMPANY
+    PRICE / आज
+    5D CHG / RVOL
+    SCORE
+    अभी कोई नतीजा नहीं
+    ऊपर की pill दबाकर स्कैन शुरू करें — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
+    Filters
+    ★ Watchlist
+    Score ↓
+    सेक्टर
+  tapped statusPill
+  g01-panel-empty (23:49:55 IST):
     Breakout
     Support
     Order Block
@@ -20,354 +47,1334 @@ Physical size: 1080x2400
     स्कैन के लिए तैयार
     Settings में चुने exchanges (NSE, SME, BSE) के सभी stocks को breakout setup, trend, volume, momentum और liquidity पर rank करके top candidates निकालता है।
     SCAN
-    Top candidates
-    Filters
-    ★ Watchlist
-    Score ↓
-    सेक्टर
-    अभी कोई नतीजा नहीं
-    ऊपर का बटन दबाएँ — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
-  g00-empty-2 (22:18:49 IST):
-    SCAN
-    Top candidates
-    Filters
-    ★ Watchlist
-    Score ↓
-    सेक्टर
-    अभी कोई नतीजा नहीं
-    ऊपर का बटन दबाएँ — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
-  could not find statusPill
 --- a scan from the panel
-  could not find startButton
-  g02-panel-scanning (22:19:26 IST):
-    SCAN
-    Top candidates
-    Filters
-    ★ Watchlist
-    Score ↓
-    सेक्टर
-    अभी कोई नतीजा नहीं
-    ऊपर का बटन दबाएँ — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
-  g03-panel-done (23:09:42 IST):
-    SCAN
-    Top candidates
-    Filters
-    ★ Watchlist
-    Score ↓
-    सेक्टर
-    अभी कोई नतीजा नहीं
-    ऊपर का बटन दबाएँ — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
-  g04-list-1 (23:09:54 IST):
-    Share Scan
-    v1.2.999
+  tapped startButton
+  (ui dump failed)
+  g02-panel-scanning (23:51:10 IST):
+  (ui dump failed)
+  scan done after ~90s
+  g03-panel-done (23:52:48 IST):
     Breakout
     Support
     Order Block
     बाज़ार
     संभावना
     बाज़ार बंद · AUTO हर 30 मिनट
-    स्कैन के लिए तैयार
-    Settings में चुने exchanges (NSE, SME, BSE) के सभी stocks को breakout setup, trend, volume, momentum और liquidity पर rank करके top candidates निकालता है।
-    SCAN
-    Top candidates
+    स्कैन पूरा
+    2640 top candidates • आज 23:52 का scan
+    2,668
+    स्कैन हुए
+    94.3
+    Top score
+    224
+    Volume spikes
+    दोबारा स्कैन करें
+  g04-list-1 (23:53:05 IST):
+    Share Scan
+    v1.2
+    SCAN 100% • 2,668 STOCKS
+    #
+    STOCK / COMPANY
+    PRICE / आज
+    5D CHG / RVOL
+    SCORE
+    #1
+    AZAD
+    NSE
+    📰
+    ✈️🏭🛡️ Azad Engineering
+    ₹2,864.80 / +5.33%
+    +6.46%
+    RVOL 5.18×
+    94.3
+    #2
+    HAL
+    NSE
+    ✈️🏭 Hindustan Aeronautics
+    ₹5,762.50 / +3.61%
+    +4.95%
+    RVOL 3.87×
+    94.3
+    #3
+    PARAS
+    NSE
+    🛡️🏭 Paras Defence and Space Technologies
+    ₹1,613.40 / +8.47%
+    +8.06%
+    RVOL 2.12×
+    93.7
+    #4
+    METROPOLIS
+    NSE
+    🔬 Metropolis Healthcare
+    ₹662.80 / +4.99%
+    +7.35%
+    RVOL 3.92×
+    92.8
+    #5
+    ENGINERSIN
+    NSE
+    🏭🛢️🔥 Engineers India
+    ₹325.65 / +7.33%
+    +5.89%
+    RVOL 3.45×
+    89.4
+    #6
+    ACUTAAS
+    NSE
+    🧪💊⚗️ Acutaas Chemicals
+    ₹4,356.10 / +2.41%
+    +1.73%
+    RVOL 1.84×
+    89.4
+    #7
+    PRIVISCL
+    NSE
+    🧪🧴 Privi Speciality Chemicals
+    ₹4,181.20 / +4.97%
+    +6.71%
+    RVOL 4.50×
+    89.0
+    #8
+    AETHER
+    NSE
+    🧪 Aether Industries
+    ₹2,030.40 / +0.73%
+    +6.09%
+    RVOL 1.51×
+    89.0
+    #9
+    BLSPOLY
+    NSE
+    🪣🪢 BLS Polymers
+    ₹334.40 / +0.86%
+    +8.93%
+    RVOL 1.06×
+    87.5
+    #10
+    BOROLTD
+    NSE
+    📰
+    🍳🛁🛒 Borosil
+    ₹337.75 / +6.39%
+    +5.99%
+    RVOL 5.92×
+    87.0
+    #11
+    AVALON
+    NSE
+    📺🪢🪣 Avalon Technologies
+    ₹2,279.60 / +2.21%
+    +3.75%
+    RVOL 0.98×
+    86.7
+    #12
+    NITINSPIN
+    NSE
+    🧵 Nitin Spinners
+    ₹777.70 / +4.06%
+    +5.06%
+    RVOL 3.03×
+    86.6
+    #13
+    SHALPAINTS
+    NSE
+    🎨🏗️ Shalimar Paints
+    ₹155.29 / +3.11%
+    +11.62%
+    RVOL 1.49×
+    86.5
+    CYIENT
+    NSE
+    ₹1,464.80 / −0.44%
+    −0.87%
+    86.1
     Filters
     ★ Watchlist
     Score ↓
     सेक्टर
-    अभी कोई नतीजा नहीं
-    ऊपर का बटन दबाएँ — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
-  g04-list-2 (23:10:01 IST):
-    SCAN
-    Top candidates
+  g04-list-2 (23:53:11 IST):
+    Share Scan
+    v1.2
+    SCAN 100% • 2,668 STOCKS
+    #
+    STOCK / COMPANY
+    PRICE / आज
+    5D CHG / RVOL
+    SCORE
+    #6
+    ACUTAAS
+    🧪💊⚗️ Acutaas Chemicals
+    ₹4,356.10 / +2.41%
+    +1.73%
+    RVOL 1.84×
+    89.4
+    #7
+    PRIVISCL
+    NSE
+    🧪🧴 Privi Speciality Chemicals
+    ₹4,181.20 / +4.97%
+    +6.71%
+    RVOL 4.50×
+    89.0
+    #8
+    AETHER
+    NSE
+    🧪 Aether Industries
+    ₹2,030.40 / +0.73%
+    +6.09%
+    RVOL 1.51×
+    89.0
+    #9
+    BLSPOLY
+    NSE
+    🪣🪢 BLS Polymers
+    ₹334.40 / +0.86%
+    +8.93%
+    RVOL 1.06×
+    87.5
+    #10
+    BOROLTD
+    NSE
+    📰
+    🍳🛁🛒 Borosil
+    ₹337.75 / +6.39%
+    +5.99%
+    RVOL 5.92×
+    87.0
+    #11
+    AVALON
+    NSE
+    📺🪢🪣 Avalon Technologies
+    ₹2,279.60 / +2.21%
+    +3.75%
+    RVOL 0.98×
+    86.7
+    #12
+    NITINSPIN
+    NSE
+    🧵 Nitin Spinners
+    ₹777.70 / +4.06%
+    +5.06%
+    RVOL 3.03×
+    86.6
+    #13
+    SHALPAINTS
+    NSE
+    🎨🏗️ Shalimar Paints
+    ₹155.29 / +3.11%
+    +11.62%
+    RVOL 1.49×
+    86.5
+    #14
+    CYIENT
+    NSE
+    Cyient
+    ₹1,464.80 / −0.44%
+    −0.87%
+    RVOL 0.36×
+    86.1
+    #15
+    GLENMARK
+    NSE
+    💊 Glenmark Pharmaceuticals
+    ₹3,290.00 / +1.34%
+    +11.38%
+    RVOL 1.99×
+    85.8
+    #16
+    SASKEN
+    NSE
+    💻📺🌀 Sasken Technologies
+    ₹2,333.60 / +5.74%
+    +9.44%
+    RVOL 2.71×
+    85.7
+    #17
+    ARFIN
+    NSE
+    🪙♻️ Arfin India
+    ₹123.56 / −0.18%
+    +1.41%
+    RVOL 1.02×
+    85.6
+    #18
+    URBANCO
+    NSE
+    🌐🧴 Urban Company
+    ₹204.02 / −1.08%
+    +5.19%
+    RVOL 0.78×
+    85.5
+    #19
+    ANURAS
+    NSE
+    🧪🌱🧴 Anupam Rasayan India
+    ₹1,440.70 / +0.61%
+    +1.27%
+    RVOL 2.76×
+    85.5
     Filters
     ★ Watchlist
     Score ↓
     सेक्टर
-    अभी कोई नतीजा नहीं
-    ऊपर का बटन दबाएँ — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
 --- the floating bar
-  could not find sortChip
-  could not find watchlistChip
-  could not find filterChip
-  g10-filters (23:10:53 IST):
+  tapped sortChip
+  g13-sort-dropdown (23:53:27 IST):
+    Score ↓
+    आज बदलाव
+    RVOL
+    5D बदलाव
+    Price
+    R/S
+  tapped watchlistChip
+  g14-watchlist (23:54:01 IST):
+    ★ Watchlist (0)
+    Watchlist खाली है
+    किसी stock का ☆ दबाएँ (या table में उसकी line दबाकर रखें) — वह यहाँ अपने जोड़ने के भाव के साथ दिखेगा, और उसके breakout, target और stop के alerts आएँगे।
+  tapped filterChip
+  g10-filters (23:54:25 IST):
+    Filters
+    2,640 में से 2,640 stocks match
+    Reset
+    Market cap
+    सभी
+    Price × NSE issued shares (NSE data: 21 Dec 2026)
+    Micro ≤₹500 Cr
+    Small ₹500–5K Cr
+    Mid ₹5K–20K Cr
+    Large ≥₹20K Cr
+    Price
+    सभी
+    Volume (shares)
+    सभी
+    पिछले session में trade हुए shares
+    Turnover (₹ traded)
+    सभी
+    पिछले session में trade हुई कुल रकम
+    RVOL
+    सभी
+    पिछले session का volume ÷ 20 दिन का औसत
+    लागू करें • 2,640 stocks
+  tapped sectorChip
+  g11-sector (23:54:50 IST):
+    सेक्टर की ताकत
+    आखिरी scan के stocks का औसत score, sector के हिसाब से (कम से कम 3 stocks वाले) • दबाकर उसी sector के stocks देखें
+    #1
+    Healthcare
+    56.8
+    175 stocks • 25 STRONG • 5D औसत −0.05% • 50-दिन औसत के ऊपर 56%
+    #2
+    Capital Goods
+    50.4
+    398 stocks • 36 STRONG • 5D औसत −0.71% • 50-दिन औसत के ऊपर 33%
+    #3
+    Automobile and Auto Components
+    49.1
+    127 stocks • 9 STRONG • 5D औसत −2.16% • 50-दिन औसत के ऊपर 39%
+    #4
+    Consumer Services
+    48.0
+    131 stocks • 8 STRONG • 5D औसत −1.20% • 50-दिन औसत के ऊपर 32%
+    #5
+    Telecommunication
+    47.9
+    28 stocks • 0 STRONG • 5D औसत −1.04% • 50-दिन औसत के ऊपर 30%
+    #6
+    Consumer Durables
+    47.7
+  tapped compactSearch
+  g12-search (23:55:19 IST):
     Share Scan
-    v1.2.999
-    Breakout
-    Support
-    Order Block
-    बाज़ार
-    संभावना
-    बाज़ार बंद · AUTO हर 30 मिनट
-    स्कैन के लिए तैयार
-    Settings में चुने exchanges (NSE, SME, BSE) के सभी stocks को breakout setup, trend, volume, momentum और liquidity पर rank करके top candidates निकालता है।
-    SCAN
-    Top candidates
+    v1.2
+    SCAN 100% • 2,668 STOCKS
+    TATA
+    #
+    STOCK / COMPANY
+    PRICE / आज
+    5D CHG / RVOL
+    SCORE
+    #184
+    TATACONSUM
+    NSE
+    🥤🌾🌶️ TATA CONSUMER PRODUCTS
+    ₹1,154.90 / −0.97%
+    +0.96%
+    RVOL 0.45×
+    73.2
+    #621
+    TCS
+    NSE
+    💻 Tata Consultancy Services
+    ₹2,513.70 / −1.04%
+    −3.86%
+    RVOL 0.81×
+    58.7
+    #726
+    TATAPOWER
+    NSE
+    ⚡☀️🔌 Tata Power Company
+    ₹324.40 / +0.45%
+    −1.25%
+    RVOL 0.61×
+    56.4
+    #739
+    TATACAP
+    NSE
+    💰 Tata Capital
+    ₹336.90 / −1.91%
+    −0.24%
+    RVOL 0.65×
+    56.2
+    #855
+    TMCV
+    NSE
+    Tata Motors
+    ₹412.85 / −3.08%
+    −0.04%
+    RVOL 1.01×
+    53.7
+    #939
+    TATACOMM
+    NSE
+    💻 Tata Communications
+    ₹1,753.50 / −2.08%
+    −6.94%
+    RVOL 1.05×
+    52.1
+    #964
+    TATAELXSI
+    NSE
+    📺💻 Tata Elxsi
+    ₹3,800.00 / +1.06%
+    +0.11%
+    RVOL 0.81×
+    51.7
+    #1040
+    TATACHEM
+    NSE
+    🧪🧱 Tata Chemicals
+    ₹651.35 / −3.07%
+    −7.60%
+    RVOL 0.20×
+    50.4
+    #1159
+    TATATECH
+    NSE
+    💻 Tata Technologies
+    ₹663.75 / −1.88%
+    −5.72%
+    RVOL 0.52×
+    48.5
+    #1168
+    TMPV
+    NSE
+    🚗🚙 Tata Motors Passenger Vehicles
+    ₹251.15 / −2.31%
+    −4.43%
+    RVOL 0.86×
+    48.3
+    #1216
+    TATASTEEL
+    NSE
+    🔩⛏️🏭 Tata Steel
+    ₹160.91 / −1.31%
+    −0.06%
+    RVOL 0.36×
+    47.7
+    #1528
+    TATAINVEST
+    NSE
+    📈💰 Tata Investment Corporation
+    ₹592.70 / −1.22%
+    −4.02%
+    RVOL 0.17×
+    43.2
+    #2045
+    TTML
+    NSE
+    ₹29.76 / −2.68%
+    −7.09%
+    35.8
     Filters
     ★ Watchlist
     Score ↓
     सेक्टर
-    अभी कोई नतीजा नहीं
-    ऊपर का बटन दबाएँ — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
-  could not find sectorChip
-  g11-sector (23:11:13 IST):
-    Share Scan
-    v1.2.999
-    Breakout
-    Support
-    Order Block
-    बाज़ार
-    संभावना
-    बाज़ार बंद · AUTO हर 30 मिनट
-    स्कैन के लिए तैयार
-    Settings में चुने exchanges (NSE, SME, BSE) के सभी stocks को breakout setup, trend, volume, momentum और liquidity पर rank करके top candidates निकालता है।
-    SCAN
-    Top candidates
-    Filters
-    ★ Watchlist
-    Score ↓
-    सेक्टर
-    अभी कोई नतीजा नहीं
-    ऊपर का बटन दबाएँ — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
-  could not find compactSearch
-  g12-search (23:11:34 IST):
-    Share Scan
-    v1.2.999
-    Breakout
-    Support
-    Order Block
-    बाज़ार
-    संभावना
-    बाज़ार बंद · AUTO हर 30 मिनट
-    स्कैन के लिए तैयार
-    Settings में चुने exchanges (NSE, SME, BSE) के सभी stocks को breakout setup, trend, volume, momentum और liquidity पर rank करके top candidates निकालता है।
-    SCAN
-    Top candidates
-    Filters
-    ★ Watchlist
-    Score ↓
-    सेक्टर
-    अभी कोई नतीजा नहीं
-    ऊपर का बटन दबाएँ — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
-  could not find searchClose
+  tapped searchClose
 --- a stock's sheet
-  could not find rowSymbol
-  could not find symbol
-  g20-detail-1 (23:12:14 IST):
-    Share Scan
-    v1.2.999
-    Breakout
-    Support
-    Order Block
-    बाज़ार
-    संभावना
-    बाज़ार बंद · AUTO हर 30 मिनट
-    स्कैन के लिए तैयार
-    Settings में चुने exchanges (NSE, SME, BSE) के सभी stocks को breakout setup, trend, volume, momentum और liquidity पर rank करके top candidates निकालता है।
-    SCAN
-    Top candidates
-    Filters
-    ★ Watchlist
-    Score ↓
-    सेक्टर
-    अभी कोई नतीजा नहीं
-    ऊपर का बटन दबाएँ — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
-  g20-detail-2 (23:12:21 IST):
-    SCAN
-    Top candidates
-    Filters
-    ★ Watchlist
-    Score ↓
-    सेक्टर
-    अभी कोई नतीजा नहीं
-    ऊपर का बटन दबाएँ — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
-  g20-detail-3 (23:12:28 IST):
-    SCAN
-    Top candidates
-    Filters
-    ★ Watchlist
-    Score ↓
-    सेक्टर
-    अभी कोई नतीजा नहीं
-    ऊपर का बटन दबाएँ — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
-  could not find compactPaper
+  tapped rowSymbol
+  g20-detail-1 (23:55:56 IST):
+    NSE · EQUITY
+    AZAD
+    Azad Engineering · Capital Goods
+    ₹2,864.80
+    ▲ 5.33% आज · ▲ 6.46% 5D
+    STRONG
+    94.3 / 100
+    जानकारी
+    खबरें · 39
+    Order Flow
+    क्या बनाती है
+    किसी product पर दबाएँ: उसे बनाने वाली companies list में दिखेंगी
+    विमान / aviation
+    मशीनरी
+    Defence
+    तेल / petrol
+    तस्वीरें: company की अपनी website और Wikimedia Commons से • किसी तस्वीर को दबाकर रखें तो उसका श्रेय
+    चार्ट
+    पिछले 60 सत्र · ▲ 5.59%
+    आज
+    3 महीने
+    चार्ट
+    Groww
+    Angel One
+    Zerodha
+  g20-detail-2 (23:56:02 IST):
+    NSE · EQUITY
+    AZAD
+    Azad Engineering · Capital Goods
+    ₹2,864.80
+    ▲ 5.33% आज · ▲ 6.46% 5D
+    STRONG
+    94.3 / 100
+    जानकारी
+    खबरें · 39
+    Order Flow
+    🎯 लक्ष्य, Trade plan, कितने शेयर और order › (या चार्ट पर दबाएँ)
+    Score कैसे बना
+    हर हिस्सा 0 से 100 · वज़न = कुल score में हिस्सा · दबाकर पूरा हिसाब देखें
+    Breakout के क़रीब ▾
+    वज़न 35%
+    89
+    Trend (रुझान) ▾
+    वज़न 20%
+    80
+    Volume उछाल ▾
+    वज़न 20%
+    94
+    Liquidity (तरलता) ▾
+    वज़न 15%
+    95
+    चार्ट
+    Groww
+    Angel One
+    Zerodha
+  g20-detail-3 (23:56:09 IST):
+    NSE · EQUITY
+    AZAD
+    Azad Engineering · Capital Goods
+    ₹2,864.80
+    ▲ 5.33% आज · ▲ 6.46% 5D
+    STRONG
+    94.3 / 100
+    जानकारी
+    खबरें · 39
+    Order Flow
+    वज़न 35%
+    Trend (रुझान) ▾
+    वज़न 20%
+    80
+    Volume उछाल ▾
+    वज़न 20%
+    94
+    Liquidity (तरलता) ▾
+    वज़न 15%
+    95
+    Momentum (तेज़ी) ▾
+    वज़न 10%
+    97
+    Support bonus ▾
+    +5 तक
+    92
+    R/S · रोहित सिलेक्शन
+    कंपनी के नतीजे, cash flow, कर्ज़, shareholding, insider और bulk deals, valuation और 3 साल का भाव
+    61 / 100
+    सावधानी
+    Data 100% · नतीजे Sep 2026 तक · 8 Nov को पढ़ा
+    असली कीमत ₹1,982.24 · खरीद भाव ₹1,288.46
+    EV/EBITDA · Margin of safety 35% (small cap)
+    चार्ट
+    Groww
+    Angel One
+    Zerodha
+  tapped compactPaper
+  g30-paper-1 (23:56:37 IST):
+    📝 Paper Trading
+    नकली पैसे, असली भाव: intraday और delivery की practice। कोई असली order नहीं जाता।
+    Account की कुल value
+    ₹10,00,000.00
+    ₹0 (+0.00%) · शुरुआत ₹10,00,000.00
+    Free नकद: ₹10,00,000.00
+    Order या शेयर होने पर भाव अपने-आप ताज़ा होते हैं
+    + नया order
+    ↻ ताज़ा करें
+    Intraday
+    Delivery
+    Orders
+    हिसाब
+    खुले intraday trades
+    अभी कुछ खुला नहीं
+  g30-paper-2 (23:56:43 IST):
+    📝 Paper Trading
+    नकली पैसे, असली भाव: intraday और delivery की practice। कोई असली order नहीं जाता।
+    Account की कुल value
+    ₹10,00,000.00
+    ₹0 (+0.00%) · शुरुआत ₹10,00,000.00
+    Free नकद: ₹10,00,000.00
+    Order या शेयर होने पर भाव अपने-आप ताज़ा होते हैं
+    + नया order
+    ↻ ताज़ा करें
+    Intraday
+    Delivery
+    Orders
+    हिसाब
+    खुले intraday trades
+    अभी कुछ खुला नहीं
 --- Menu
   could not find menuButton
-  could not find compactMenu
-  could not find menuButton
-  g40-menu-1 (23:13:15 IST):
+  tapped compactMenu
+  g40-menu-1 (23:57:20 IST):
     Share Scan
-    v1.2.999
-    Breakout
-    Support
-    Order Block
-    बाज़ार
-    संभावना
-    बाज़ार बंद · AUTO हर 30 मिनट
-    स्कैन के लिए तैयार
-    Settings में चुने exchanges (NSE, SME, BSE) के सभी stocks को breakout setup, trend, volume, momentum और liquidity पर rank करके top candidates निकालता है।
-    SCAN
-    Top candidates
-    Filters
-    ★ Watchlist
-    Score ↓
-    सेक्टर
-    अभी कोई नतीजा नहीं
-    ऊपर का बटन दबाएँ — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
-  g40-menu-2 (23:13:22 IST):
-    SCAN
-    Top candidates
-    Filters
-    ★ Watchlist
-    Score ↓
-    सेक्टर
-    अभी कोई नतीजा नहीं
-    ऊपर का बटन दबाएँ — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
+    Version 1.2.999
+    शुरुआत
+    शुरुआती गाइड
+    App की हर चीज़ आसान भाषा में, कदम-दर-कदम, screenshots के साथ (हिन्दी)
+    अकाउंट
+    लॉगिन नहीं
+    सूचनाएँ
+    1 नई सूचनाएँ • दबाकर देखें
+    Scan और trading
+    स्कैन
+    NSE, SME, BSE • हर exchange में sectors on/off • live auto-scan
+    आज के Intraday
+    App खुद चुनता है: कौन BUY, कौन SELL
+    Paper Trading
+    नकली पैसे, असली भाव: intraday और delivery की practice
+    Trade log
+    लिए गए trades, नफ़ा-नुकसान, रोज़ की सीमा और 15:15 का square-off
+    Track record
+    हर दिन के STRONG picks बाद में कितने चले, Nifty के मुकाबले
+  g40-menu-2 (23:57:27 IST):
+    Share Scan
+    Version 1.2.999
+    आज के Intraday
+    App खुद चुनता है: कौन BUY, कौन SELL
+    Paper Trading
+    नकली पैसे, असली भाव: intraday और delivery की practice
+    Trade log
+    लिए गए trades, नफ़ा-नुकसान, रोज़ की सीमा और 15:15 का square-off
+    Track record
+    हर दिन के STRONG picks बाद में कितने चले, Nifty के मुकाबले
+    बाज़ार का data
+    सेक्टर की ताकत
+    कौन सा sector आज सबसे मज़बूत है • दबाकर उसी के stocks देखें
+    बड़े पैसे की चाल
+    Delivery, bulk/block deals और promoter: चुपचाप खरीद और operator का जाल
+    Footprint और Order Flow
+    Imported executed trades • bid × ask volume, delta, POC और symbol ranking
+    Angel One live data
+    अपनी SmartAPI keys जोड़ें • live भाव, Bid/Ask और footprint
 --- Menu → अकाउंट
   could not find menuButton
-  could not find compactMenu
-  could not find menuButton
-  could not find अकाउंट
+  tapped compactMenu
+  tapped अकाउंट
+  g42-account-1 (23:58:17 IST):
+    अकाउंट
+    लॉगिन जल्द आ रहा है
+    लॉगिन अभी सेट नहीं है
+    इस version में लॉगिन अभी चालू नहीं किया गया है। बाकी पूरा app — स्कैन, watchlist, filters और थीम — बिना लॉगिन के पहले जैसा चलता है।
+  g42-account-2 (23:58:23 IST):
+    अकाउंट
+    लॉगिन जल्द आ रहा है
+    लॉगिन अभी सेट नहीं है
+    इस version में लॉगिन अभी चालू नहीं किया गया है। बाकी पूरा app — स्कैन, watchlist, filters और थीम — बिना लॉगिन के पहले जैसा चलता है।
 --- Menu → सूचनाएँ
   could not find menuButton
-  could not find compactMenu
-  could not find menuButton
-  could not find सूचनाएँ
+  tapped compactMenu
+  tapped सूचनाएँ
+  g44-inbox-1 (23:59:17 IST):
+    🔔 सूचनाएँ
+    App ने जो भी बताया, पिछले 30 दिन का: phone से notification हट जाए तब भी यहाँ रहता है। किसी पर दबाएँ तो वही शेयर या हिस्सा खुलेगा।
+    🎯 कल के लिए 6 शेयर
+    ● नई · आज 23:48 / आज 1%: SPAL, INA, SUBEXLTD · 4 हफ़्ते 5%: ELECTHERM, WAAREEINDO, INDOTECH
+    सब हटाएँ
 --- Menu → स्कैन
   could not find menuButton
-  could not find compactMenu
-  could not find menuButton
-  could not find स्कैन
+  tapped compactMenu
+  tapped स्कैन
+  g45-scan-1 (00:00:12 IST):
+    स्कैन
+    कब scan हो और किन stocks का • बदलाव अगले scan से लागू
+    लाइव बाज़ार
+    बाज़ार खुला रहते auto-scan
+    सोम–शुक्र 9:15 से 3:30 तक हर चुने समय पर पूरा scan, app बंद हो तब भी • RVOL में आज का volume पूरे दिन के अनुमान से गिना जाता है • mobile data ज़्यादा लग सकता है
+    हर 15 मिनट
+    हर 30 मिनट
+    हर 1 घंटा
+    नए STRONG stocks और breakout की notification
+    Auto-scan में कोई stock नया STRONG बने या breakout trigger पार करे (आपके filters के अंदर)
+    🚀 उछाल शुरू की सूचना
+    सुबह 9:45 से 12:45 तक, कोई share 2–8% ऊपर हो और पहले उसके जैसे shares अक्सर उसी दिन 8% तक गए हों (सिर्फ़ जब तालिका अपनी जाँच में पास हो)
+    Watchlist alerts
+    ★ वाले stocks का breakout, हर target और stop-loss — detail sheet के trade plan से
+    Watchlist की ख़बरें
+    सुबह 8 से 9:15 के बीच ★ वाले stocks की रात भर की ख़बरें एक notification में, और दिन में (सुबह 7 से रात 10) नतीजे, order, dividend जैसी बड़ी घोषणा आते ही notific
+    बड़े पैसे की चाल के alerts
+    Watchlist के शेयर में चुपचाप खरीद, churn, deals या promoters की खरीद-बिक्री दिखे तो alert; साथ में शाम (या अगली सुबह) पूरे market का सार
+    🎯 संभावना की सूचना
+    हर कारोबारी शाम लगभग 8 बजे: अगले दिन के लिए चुने गए shares (जिस शाम कोई न हो, उस शाम सूचना नहीं)
+  g45-scan-2 (00:00:18 IST):
+    स्कैन
+    सुबह 9:45 से 12:45 तक, कोई share 2–8% ऊपर हो और पहले उसके जैसे shares अक्सर उसी दिन 8% तक गए हों (सिर्फ़ जब तालिका अपनी जाँच में पास हो)
+    Watchlist alerts
+    ★ वाले stocks का breakout, हर target और stop-loss — detail sheet के trade plan से
+    Watchlist की ख़बरें
+    सुबह 8 से 9:15 के बीच ★ वाले stocks की रात भर की ख़बरें एक notification में, और दिन में (सुबह 7 से रात 10) नतीजे, order, dividend जैसी बड़ी घोषणा आते ही notific
+    बड़े पैसे की चाल के alerts
+    Watchlist के शेयर में चुपचाप खरीद, churn, deals या promoters की खरीद-बिक्री दिखे तो alert; साथ में शाम (या अगली सुबह) पूरे market का सार
+    🎯 संभावना की सूचना
+    हर कारोबारी शाम लगभग 8 बजे: अगले दिन के लिए चुने गए shares (जिस शाम कोई न हो, उस शाम सूचना नहीं)
+    Background में चलने दें
+    ⚠ अभी Android battery बचाने के लिए auto-scan और alerts को देर से चला सकता है या रोक सकता है। यहाँ दबाकर “Allow / अनुमति दें” चुनें। Xiaomi, Redmi, Vivo, Oppo, R
+    Exchanges और sectors
+    हर exchange को on/off करें, और Sectors चुनें से उसके sectors — scan सिर्फ़ चालू sectors के stocks का होगा
+    NSE stocks स्कैन करें
+    NSE main board के ~2,600 stocks • बंद करने पर सिर्फ़ SME और/या BSE स्कैन होंगे
+    सभी 22 sectors • 2,658 stocks
+    Sectors चुनें
 --- Menu → आज के Intraday
   could not find menuButton
-  could not find compactMenu
-  could not find menuButton
-  could not find आज के Intraday
+  tapped compactMenu
+  tapped आज के Intraday
+  g46-intraday-1 (00:01:19 IST):
+    आज के Intraday picks
+    Scan के सबसे ज़्यादा trade हुए 120 stocks में से: 9:15–9:30 के range से ऊपर (VWAP के ऊपर) निकले तो BUY, नीचे (VWAP के नीचे) गिरे तो SELL। Stop range के बीच, tar
+    120 में से 114 stocks जाँचे…
+  g46-intraday-2 (00:01:25 IST):
+    आज के Intraday picks
+    बाज़ार 9:15 पर खुलता है; picks 9:30 के बाद बनेंगे
+    BUY (0)
+    अभी कोई नहीं
+    SELL (0)
+    अभी कोई नहीं
+    आज के बाकी calls (111): अब लेने लायक नहीं, वजह हर एक पर लिखी है
+    MARUTI • BUY ₹13,639.00 (15:35)
+    Stop ₹13,561.00 • Target ₹13,756.00, ₹13,795.00 • अभी ₹13,639.00 / 14:45 के बाद आया: आज नई entry नहीं
+    INDIGO • BUY ₹5,542.50 (15:20)
+    Stop ₹5,500.50 • Target ₹5,605.50, ₹5,626.50 • अभी ₹5,545.00 / 14:45 के बाद आया: आज नई entry नहीं
+    MEESHO • BUY ₹270.85 (15:05)
+    Stop ₹264.82 • Target ₹279.89, ₹282.90 • अभी ₹270.60 / 14:45 के बाद आया: आज नई entry नहीं
+    NH • BUY ₹1,971.30 (15:00)
+    Stop ₹1,909.30 • Target ₹2,064.30, ₹2,095.30 • अभी ₹1,977.50 / 14:45 के बाद आया: आज नई entry नहीं
 --- Menu → Track record
   could not find menuButton
-  could not find compactMenu
-  could not find menuButton
-  could not find Track record
+  tapped compactMenu
+  tapped Track record
+  g48-track-1 (00:02:20 IST):
+    Track record
+    हर दिन के बंद भाव पर top 10 STRONG picks, और उसके बाद का हाल
+    1 दिन बाद
+    +0.23%
+    जीत 47% • Nifty −0.03% • 120 picks
+    5 दिन बाद
+    +1.17%
+    जीत 52% • Nifty −0.31% • 80 picks
+    10 दिन बाद
+    +4.07%
+    जीत 66% • Nifty −0.41% • 30 picks
+    सोम, 21 दिस॰
+    Stock · score
+    1D
+    5D
+    10D
+    AZAD · 94.3
+    —
+    —
+    —
+    HAL · 94.3
+    —
+    —
+    —
+    PARAS · 93.7
+    —
+    —
+    —
+    METROPOLIS · 92.8
+    —
+    —
+    —
+    ENGINERSIN · 89.4
+    —
+    —
+    —
+    ACUTAAS · 89.4
+    —
+    —
+    —
+    PRIVISCL · 89.0
+    —
+    —
+    —
+    AETHER · 89.0
+    —
+    —
+    —
+    BLSPOLY · 87.5
+    —
+    —
+    —
+    BOROLTD · 87.0
+    —
+    —
+    —
+    शुक्र, 18 दिस॰
+    Stock · score
+    1D
+    5D
+    10D
+    URBANCO · 97.0
+    −1.08%
+    —
+    —
+    ACE · 94.4
+    −4.54%
+    —
+    —
+    PARAGMILK · 93.9
+    −3.55%
+    —
+    —
+    SHAILY · 93.3
+    +1.36%
+    —
+    —
+    BSE · 92.7
+    −0.67%
+    —
+    —
+    AETHER · 92.1
+    +0.73%
+    —
+    —
+    GROWW · 91.7
+    −2.09%
+    —
+    —
+  g48-track-2 (00:02:26 IST):
+    Track record
+    AETHER · 89.0
+    —
+    —
+    —
+    BLSPOLY · 87.5
+    —
+    —
+    —
+    BOROLTD · 87.0
+    —
+    —
+    —
+    शुक्र, 18 दिस॰
+    Stock · score
+    1D
+    5D
+    10D
+    URBANCO · 97.0
+    −1.08%
+    —
+    —
+    ACE · 94.4
+    −4.54%
+    —
+    —
+    PARAGMILK · 93.9
+    −3.55%
+    —
+    —
+    SHAILY · 93.3
+    +1.36%
+    —
+    —
+    BSE · 92.7
+    −0.67%
+    —
+    —
+    AETHER · 92.1
+    +0.73%
+    —
+    —
+    GROWW · 91.7
+    −2.09%
+    —
+    —
+    INDOMIM · 91.2
+    −2.50%
+    —
+    —
+    GRAPHITE · 91.1
+    −5.28%
+    —
+    —
+    AEGISLOG · 89.6
+    +0.71%
+    —
+    —
+    गुरु, 17 दिस॰
+    Stock · score
+    1D
+    5D
+    10D
+    INDOMIM · 93.0
+    +3.81%
+    —
+    —
+    ATHERENERG · 91.8
+    +1.15%
+    —
+    —
+    HONASA · 91.8
+    +2.41%
+    —
+    —
+    SEDEMAC · 91.3
+    +1.49%
+    —
+    —
+    INOXINDIA · 90.4
+    −0.41%
+    —
+    —
+    LUPIN · 89.5
+    +3.76%
+    —
+    —
+    AETHER · 89.5
+    +1.09%
+    —
+    —
+    ZYDUSLIFE · 88.2
+    +0.43%
+    —
+    —
+    GREAVESCOT · 88.2
+    −0.17%
+    —
+    —
+    RATNAVEER · 88.1
+    −0.21%
+    —
+    —
 --- Menu → Angel One live data
   could not find menuButton
-  could not find compactMenu
-  could not find menuButton
-  could not find Angel One live data
+  tapped compactMenu
+  tapped Angel One live data
+  g52-angel-1 (00:03:25 IST):
+    Angel One live data
+    अपनी Angel One SmartAPI keys एक बार डालें। बाज़ार के समय बाज़ार और Order Block screen के भाव हर 5 सेकंड, और जो शेयर खोलें उसका live भाव, Bid/Ask और Order Flow t
+    अभी कोई keys नहीं जुड़ीं।
+    API Key
+    Client ID
+    PIN (4 अंक)
+    TOTP key (QR के नीचे लिखे अक्षर)
+    जोड़ें
+    Keys सिर्फ़ इसी phone पर, ताले में (Android Keystore) रहती हैं; backup या किसी server पर नहीं जातीं। App सिर्फ़ भाव पढ़ता है, कभी order नहीं डालता। TOTP key किस
+  g52-angel-2 (00:03:31 IST):
+    Angel One live data
+    अपनी Angel One SmartAPI keys एक बार डालें। बाज़ार के समय बाज़ार और Order Block screen के भाव हर 5 सेकंड, और जो शेयर खोलें उसका live भाव, Bid/Ask और Order Flow t
+    अभी कोई keys नहीं जुड़ीं।
+    API Key
+    Client ID
+    PIN (4 अंक)
+    TOTP key (QR के नीचे लिखे अक्षर)
+    जोड़ें
+    Keys सिर्फ़ इसी phone पर, ताले में (Android Keystore) रहती हैं; backup या किसी server पर नहीं जातीं। App सिर्फ़ भाव पढ़ता है, कभी order नहीं डालता। TOTP key किस
 --- Menu → सेटिंग्स
   could not find menuButton
-  could not find compactMenu
-  could not find menuButton
-  could not find सेटिंग्स
+  tapped compactMenu
+  tapped सेटिंग्स
+  g53-settings-1 (00:04:36 IST):
+    सेटिंग्स
+    बदलाव तुरंत लागू होते हैं
+    App
+    स्कैन के दौरान स्क्रीन ऑन रखें
+    बंद करें तो स्क्रीन बंद हो जाने पर भी स्कैन background में notification के साथ चलता रहेगा
+    आसमान का animation
+    तारे, टूटते तारे और चमक चलें; बंद करने पर आसमान रुका रहेगा (battery बचेगी)
+    Cards पर products के icon
+    Company के नाम के आगे उसके मुख्य products के icon, जैसे 🛞 🚗
+    ग्लास मोड
+    ग्लास इफ़ेक्ट
+    बंद करने पर बोर्ड, कार्ड, बटन और sheets सादे और ठोस • कोई कांच, चमक या धुंधलापन नहीं
+    स्कैन बोर्ड, कार्ड, sheets, chips और switches का कांच • चुनते ही पूरा app उसी में
+    धुंधला
+    पारदर्शी
+    गहरा
+    रंगीन
+    इंद्रधनुषी
+    ठोस
+    अभी: हल्का धुंधला कांच, पीछे आसमान झलके • default
+    चार्ट
+    Share के पन्ने का पहला बटन (चार्ट) कहाँ खुले: chart की site या trading app
+    TradingView
+    Chartink
+    Google Finance
+  g53-settings-2 (00:04:42 IST):
+    सेटिंग्स
+    ग्लास इफ़ेक्ट
+    बंद करने पर बोर्ड, कार्ड, बटन और sheets सादे और ठोस • कोई कांच, चमक या धुंधलापन नहीं
+    स्कैन बोर्ड, कार्ड, sheets, chips और switches का कांच • चुनते ही पूरा app उसी में
+    धुंधला
+    पारदर्शी
+    गहरा
+    रंगीन
+    इंद्रधनुषी
+    ठोस
+    अभी: हल्का धुंधला कांच, पीछे आसमान झलके • default
+    चार्ट
+    Share के पन्ने का पहला बटन (चार्ट) कहाँ खुले: chart की site या trading app
+    TradingView
+    Chartink
+    Google Finance
+    Screener.in
+    Groww
+    Angel One
+    Zerodha
+    डेटा
+    Watchlist साफ़ करें (0)
+    सभी Filters reset करें
+    NEW / ▲▼ rank history साफ़ करें
 --- Menu → रूप-रंग
   could not find menuButton
-  could not find compactMenu
-  could not find menuButton
-  could not find रूप-रंग
+  tapped compactMenu
+  tapped रूप-रंग
+  g54-look-1 (00:05:46 IST):
+    रूप-रंग
+    App कैसा दिखे: भाषा और font, रंग, background और list का layout
+    अ Aa
+    भाषा और Font
+    अभी: Hinglish · Phone का font
+    थीम
+    अभी: Galaxy
+    Background
+    अभी: Space Glass
+    Layout
+    अभी: Background वाला
+    कुछ भी बदलें तो screen एक पल में नए रूप में बनती है; चल रहा scan और उसकी list वैसी ही रहती है।
 --- Menu → App के बारे में
   could not find menuButton
-  could not find compactMenu
-  could not find menuButton
-  could not find App के बारे में
+  tapped compactMenu
+  tapped App के बारे में
+  g55-about-1 (00:06:50 IST):
+    Share Scan
+    Version 1.2.999 (build 999)
+    NSE • BSE pre-breakout scanner
+    Update देखें
+    App शेयर करें
+    क्या नया है
+    v1.2.999 · 21 Dec 2026 • आपका version
+  g55-about-2 (00:06:56 IST):
 --- Support and संभावना from the panel
-  could not find statusPill
-  g60-support-list (23:21:37 IST):
-    Share Scan
-    v1.2.999
+  tapped statusPill
+  tapped modeSupport
+  g60-panel-support (00:07:45 IST):
     Breakout
     Support
     Order Block
     बाज़ार
     संभावना
-    बाज़ार बंद · AUTO हर 30 मिनट
-    स्कैन के लिए तैयार
-    Settings में चुने exchanges (NSE, SME, BSE) के सभी stocks को breakout setup, trend, volume, momentum और liquidity पर rank करके top candidates निकालता है।
-    SCAN
-    Top candidates
+    बाज़ार 9:15 पर खुलेगा · AUTO हर 30 मिनट
+    Support स्कैन पूरा
+    504 stocks 6 महीने से support पर टिके • सोम 21 दिस॰ 23:52 का scan
+    2,668
+    स्कैन हुए
+    504
+    6M support
+    142
+    5% के अंदर
+    दोबारा Support स्कैन करें
+  g60-support-list (00:08:02 IST):
+    Share Scan
+    v1.2
+    SUPPORT 100% • 2,668 STOCKS
+    #
+    STOCK / COMPANY
+    PRICE / आज
+    5D CHG / RVOL
+    SCORE
+    #982
+    GARFIBRES
+    NSE
+    🧵🪣🍗 Garware Technical Fibres
+    ₹693.70 / −1.27%
+    −0.82%
+    RVOL 0.59×
+    51.5
+    #1589
+    3PLAND
+    NSE
+    3P Land Holdings
+    ₹29.49 / +0.89%
+    −1.70%
+    RVOL 0.18×
+    42.3
+    #1714
+    INNOVACAP
+    NSE
+    💊 Innova Captab
+    ₹914.60 / −2.18%
+    −4.63%
+    RVOL 0.44×
+    40.4
+    #1734
+    SRHHYPOLTD
+    NSE
+    🧪 Sree Rayalaseema Hi-Strength Hypo
+    ₹471.30 / −2.45%
+    −3.43%
+    RVOL 1.48×
+    40.1
+    #2331
+    GILLANDERS
+    NSE
+    ☕🧵🔩 Gillanders Arbuthnot & Company
+    ₹86.13 / −1.49%
+    −3.50%
+    RVOL 0.26×
+    30.1
+    #1036
+    MUKANDLTD
+    NSE
+    🔩🏭 Mukand
+    ₹129.75 / +0.34%
+    −1.44%
+    RVOL 1.29×
+    50.5
+    #1395
+    SHIVATEX
+    NSE
+    🧵 Shiva Texyarn
+    ₹144.04 / −1.41%
+    −3.72%
+    RVOL 4.07×
+    45.0
+    #2054
+    TGBHOTELS
+    NSE
+    🏨🍽️ TGB Banquets And Hotels
+    ₹8.31 / +0.00%
+    −4.81%
+    RVOL 0.96×
+    35.7
+    #1375
+    MUNJALAU
+    NSE
+    ⚙️🛢️ Munjal Auto Industries
+    ₹92.97 / −1.33%
+    −0.34%
+    RVOL 0.25×
+    45.2
+    #1561
+    MARALOVER
+    NSE
+    🧵👕 Maral Overseas
+    ₹53.08 / −1.54%
+    −2.25%
+    RVOL 0.24×
+    42.7
+    #499
+    VINCOFE
+    NSE
+    ☕🥤 Vintage Coffee And Beverages
+    ₹148.58 / −0.24%
+    −5.44%
+    RVOL 3.32×
+    62.2
+    #2008
+    GATECH
+    NSE
+    📈 GACM Technologies
+    ₹0.48 / −2.04%
+    −2.04%
+    RVOL 0.40×
+    36.3
+    #1808
+    ATL
+    NSE
+    📦🚛⚓ Allcargo Terminals
+    ₹23.19 / −2.44%
+    −4.88%
+    RVOL 0.80×
+    39.1
+    JHS
+    NSE
+    ₹7.30 / −4.07%
+    −5.68%
+    37.1
     Filters
-    ★ Watchlist
-    Score ↓
+    कोई भी दूरी
+    Support ↓
     सेक्टर
-    अभी कोई नतीजा नहीं
-    ऊपर का बटन दबाएँ — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
-  could not find supportReachChip
-  could not find statusPill
-  could not find statusPill
+  tapped supportReachChip
+  g62-reach-dropdown (00:08:11 IST):
+    कोई भी दूरी
+    5% तक पास
+    10% तक पास
+    20% तक पास
+  tapped statusPill
+  tapped modeBreakout
+  tapped statusPill
+  tapped modeSambhavna
+  g61-sambhavna-1 (00:09:13 IST):
+    🎯 संभावना
+    21 Dec के close से, अगले कारोबारी दिन के लिए · 19:04 बने
+    5 दिन में 8%
+    अगले दिन खुलते ही खरीदें; 5 कारोबारी दिनों में खुलने के भाव से 8% ऊपर बेचें, न पहुँचे तो 5वें दिन बेच दें।
+    जाँच: पिछले 2 साल के 4 दौर, जो सीखने ने पहले कभी नहीं देखे थे। 39 नाम में से 69% लक्ष्य तक पहुँचे, 18% नुकसान में बंद हुए। कोई भी share चुनते तो 20% पहुँचते। एक
+    आज कोई पक्का share नहीं
+    आज शाम किसी share की संभावना इस tab के नियम की हद तक नहीं पहुँची। जगह भरने के लिए कमज़ोर नाम नहीं दिए जाते।
+    पिछले 30 दिन का हिसाब अभी बन रहा है: पहले नामों के दिन पूरे होते ही यहाँ दिखेगा।
+    ये नाम पिछले 5 साल के भाव से सीखी संभावना हैं, गारंटी नहीं। जाँच में पास tab के भी लगभग हर 5 में से 1 नाम नुकसान में बंद हुआ, और ⚠ वाले tab में इससे कहीं ज़्याद
+  tapped targetPick
+  g63-sambhavna-pick (00:09:22 IST):
+    ⚠ कल 8% उछाल
+    ⚠ कल 5% उछाल
+    5 दिन में 8%
+    आज 1%
+    4 हफ़्ते 5%
+    ⚠ 6 महीने 20%
+    🔍 उछाल की जाँच
+    ⚠ 🚀 उछाल शुरू
+  g61-sambhavna-2 (00:09:30 IST):
+    🎯 संभावना
+    21 Dec के close से, अगले कारोबारी दिन के लिए · 19:04 बने
+    5 दिन में 8%
+    अगले दिन खुलते ही खरीदें; 5 कारोबारी दिनों में खुलने के भाव से 8% ऊपर बेचें, न पहुँचे तो 5वें दिन बेच दें।
+    जाँच: पिछले 2 साल के 4 दौर, जो सीखने ने पहले कभी नहीं देखे थे। 39 नाम में से 69% लक्ष्य तक पहुँचे, 18% नुकसान में बंद हुए। कोई भी share चुनते तो 20% पहुँचते। एक
+    आज कोई पक्का share नहीं
+    आज शाम किसी share की संभावना इस tab के नियम की हद तक नहीं पहुँची। जगह भरने के लिए कमज़ोर नाम नहीं दिए जाते।
+    पिछले 30 दिन का हिसाब अभी बन रहा है: पहले नामों के दिन पूरे होते ही यहाँ दिखेगा।
+    ये नाम पिछले 5 साल के भाव से सीखी संभावना हैं, गारंटी नहीं। जाँच में पास tab के भी लगभग हर 5 में से 1 नाम नुकसान में बंद हुआ, और ⚠ वाले tab में इससे कहीं ज़्याद
 --- sideways, Space Glass
-  g70-land-home (23:22:30 IST):
+  g70-land-home (00:10:05 IST):
     Share Scan
-    v1.2.999
+    v1.2
+    SCAN 100% • 2,668 STOCKS
+    #
+    STOCK / COMPANY
+    PRICE / आज
+    5D CHG / RVOL
+    SCORE
+    #1
+    AZAD
+    NSE
+    📰
+    ✈️🏭🛡️ Azad Engineering
+    ₹2,864.80 / +5.33%
+    +6.46%
+    RVOL 5.18×
+    94.3
+    #2
+    HAL
+    NSE
+    ✈️🏭 Hindustan Aeronautics
+    ₹5,762.50 / +3.61%
+    +4.95%
+    RVOL 3.87×
+    94.3
+    #3
+    PARAS
+    NSE
+    🛡️🏭 Paras Defence and Space Technologies
+    ₹1,613.40 / +8.47%
+    +8.06%
+    RVOL 2.12×
+    93.7
+    #4
+    METROPOLIS
+    NSE
+    🔬 Metropolis Healthcare
+    ₹662.80 / +4.99%
+    +7.35%
+    RVOL 3.92×
+    92.8
+    #5
+    ENGINERSIN
+    NSE
+    🏭🛢️🔥 Engineers India
+    ₹325.65 / +7.33%
+    +5.89%
+    RVOL 3.45×
+    89.4
+    Filters
+    ★ Watchlist
+    Score ↓
+    सेक्टर
+    शेयर
+  tapped statusPill
+  g71-land-panel (00:10:15 IST):
     Breakout
     Support
     Order Block
     बाज़ार
     संभावना
-    बाज़ार बंद · AUTO हर 30 मिनट
-    स्कैन के लिए तैयार
-    Settings में चुने exchanges (NSE, SME, BSE) के सभी stocks को breakout setup, trend, volume, momentum और liquidity पर rank करके top candidates निकालता है।
-    SCAN
-    Top candidates
-    Filters
-    ★ Watchlist
-    Score ↓
-    सेक्टर
-  could not find statusPill
-  could not find rowSymbol
-  could not find symbol
-  g72-land-detail-1 (23:23:03 IST):
-    Share Scan
-    v1.2.999
-    Breakout
-    Support
-    Order Block
-    बाज़ार
-    संभावना
-    बाज़ार बंद · AUTO हर 30 मिनट
-    स्कैन के लिए तैयार
-    Settings में चुने exchanges (NSE, SME, BSE) के सभी stocks को breakout setup, trend, volume, momentum और liquidity पर rank करके top candidates निकालता है।
-    SCAN
-    Top candidates
-    Filters
-    ★ Watchlist
-    Score ↓
-    सेक्टर
-  g72-land-detail-2 (23:23:09 IST):
-    स्कैन के लिए तैयार
-    Settings में चुने exchanges (NSE, SME, BSE) के सभी stocks को breakout setup, trend, volume, momentum और liquidity पर rank करके top candidates निकालता है।
-    SCAN
-    Top candidates
-    Filters
-    ★ Watchlist
-    Score ↓
-    सेक्टर
-    अभी कोई नतीजा नहीं
+    बाज़ार 9:15 पर खुलेगा · AUTO हर 30 मिनट
+    स्कैन पूरा
+    2640 top candidates • सोम 21 दिस॰ 23:52 का scan
+    2,668
+    स्कैन हुए
+    94.3
+    Top score
+    224
+    Volume spikes
+    दोबारा स्कैन करें
+  tapped rowSymbol
+  g72-land-detail-1 (00:10:44 IST):
+    NSE · EQUITY
+    AZAD
+    Azad Engineering · Capital Goods
+    ₹2,864.80
+    ▲ 5.33% आज · ▲ 6.46% 5D
+    STRONG
+    94.3 / 100
+    जानकारी
+    खबरें · 39
+    Order Flow
+    क्या बनाती है
+    किसी product पर दबाएँ: उसे बनाने वाली companies list में दिखेंगी
+    विमान / aviation
+    मशीनरी
+    Defence
+    तेल / petrol
+  g72-land-detail-2 (00:10:50 IST):
+    विमान / aviation
+    मशीनरी
+    Defence
+    तेल / petrol
+    तस्वीरें: company की अपनी website और Wikimedia Commons से • किसी तस्वीर को दबाकर रखें तो उसका श्रेय
+    चार्ट
+    पिछले 60 सत्र · ▲ 5.59%
+    आज
+    3 महीने
   could not find menuButton
-  could not find compactMenu
-  could not find menuButton
-  g73-land-menu (23:23:44 IST):
+  tapped compactMenu
+  g73-land-menu (00:11:27 IST):
     Share Scan
-    v1.2.999
-    Breakout
-    Support
-    Order Block
-    बाज़ार
-    संभावना
-    बाज़ार बंद · AUTO हर 30 मिनट
-    स्कैन के लिए तैयार
-    Settings में चुने exchanges (NSE, SME, BSE) के सभी stocks को breakout setup, trend, volume, momentum और liquidity पर rank करके top candidates निकालता है।
-    SCAN
-    Top candidates
-    Filters
-    ★ Watchlist
-    Score ↓
-    सेक्टर
+    Version 1.2.999
+    शुरुआत
+    शुरुआती गाइड
+    App की हर चीज़ आसान भाषा में, कदम-दर-कदम, screenshots के साथ (हिन्दी)
+    अकाउंट
+    लॉगिन नहीं
+    सूचनाएँ
+    Alerts, खबरें और app की गड़बड़ी, सब एक जगह
   could not find सेटिंग्स
 --- Galaxy: sideways, then English and Hindi
   could not find menuButton
-  could not find compactMenu
-  could not find menuButton
-  could not find रूप-रंग
-  could not find Background
-  could not find Galaxy
-  g80-galaxy-1 (23:25:59 IST):
+  tapped compactMenu
+  tapped रूप-रंग
+  tapped Background
+  tapped Galaxy
+  g80-galaxy-1 (00:13:33 IST):
     Share Scan
     v1.2.999
     Breakout
@@ -375,27 +1382,108 @@ Physical size: 1080x2400
     Order Block
     बाज़ार
     संभावना
-    बाज़ार बंद · AUTO हर 30 मिनट
-    स्कैन के लिए तैयार
-    Settings में चुने exchanges (NSE, SME, BSE) के सभी stocks को breakout setup, trend, volume, momentum और liquidity पर rank करके top candidates निकालता है।
-    SCAN
+    बाज़ार 9:15 पर खुलेगा · AUTO हर 30 मिनट
+    स्कैन पूरा
+    2640 top candidates • सोम 21 दिस॰ 23:52 का scan
+    2,668
+    स्कैन हुए
+    94.3
+    Top score
+    224
+    Volume spikes
+    दोबारा स्कैन करें
     Top candidates
+    2,668
+    टैप करें → details
     Filters
     ★ Watchlist
     Score ↓
     सेक्टर
-    अभी कोई नतीजा नहीं
-    ऊपर का बटन दबाएँ — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
-  g80-galaxy-2 (23:26:06 IST):
-    SCAN
+    1
+    AZAD
+    NSE
+    📰 Order
+    ✈️🏭🛡️ Azad Engineering · Capital Goods
+    ▲ 5.33% आज · ▲ 6.46% 5D
+    MCap ₹18,501 Cr · Vol 26 L · R/S 61
+    Support ₹2,204.50 · 6 महीने · 4 बार
+    🎯 High-probability breakout • volume 5.18×
+    ₹2,864.80
+    RVOL 5.18×
+    STRONG
+    94.3
+    2
+    HAL
+    NSE
+    ✈️🏭 Hindustan Aeronautics · Capital Goods
+    ▲ 3.61% आज · ▲ 4.95% 5D
+    MCap ₹3.9 लाख Cr · Vol 40.6 L · R/S 65
+    Support ₹4,269.90 · 6+ महीने · 2 बार
+    🎯 High-probability breakout • volume 3.87×
+    ₹5,762.50
+    RVOL 3.87×
+    STRONG
+    94.3
+    PARAS
+    NSE
+  g80-galaxy-2 (00:13:40 IST):
+    दोबारा स्कैन करें
     Top candidates
+    2,668
+    टैप करें → details
     Filters
     ★ Watchlist
     Score ↓
     सेक्टर
-    अभी कोई नतीजा नहीं
-    ऊपर का बटन दबाएँ — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
-  g81-land-galaxy (23:26:24 IST):
+    1
+    AZAD
+    NSE
+    📰 Order
+    ✈️🏭🛡️ Azad Engineering · Capital Goods
+    ▲ 5.33% आज · ▲ 6.46% 5D
+    MCap ₹18,501 Cr · Vol 26 L · R/S 61
+    Support ₹2,204.50 · 6 महीने · 4 बार
+    🎯 High-probability breakout • volume 5.18×
+    ₹2,864.80
+    RVOL 5.18×
+    STRONG
+    94.3
+    2
+    HAL
+    NSE
+    ✈️🏭 Hindustan Aeronautics · Capital Goods
+    ▲ 3.61% आज · ▲ 4.95% 5D
+    MCap ₹3.9 लाख Cr · Vol 40.6 L · R/S 65
+    Support ₹4,269.90 · 6+ महीने · 2 बार
+    🎯 High-probability breakout • volume 3.87×
+    ₹5,762.50
+    RVOL 3.87×
+    STRONG
+    94.3
+    3
+    PARAS
+    NSE
+    🛡️🏭 Paras Defence and Space Technologies · Capital Goods
+    ▲ 8.47% आज · ▲ 8.06% 5D
+    MCap ₹13,002 Cr · Vol 52.6 L · R/S 66
+    Support ₹1,133.20 · 6 महीने · 4 बार
+    ₹1,613.40
+    RVOL 2.12×
+    STRONG
+    93.7
+    4
+    METROPOLIS
+    NSE
+    🔬 Metropolis Healthcare · Healthcare
+    ▲ 4.99% आज · ▲ 7.35% 5D
+    MCap ₹13,746 Cr · Vol 13.7 L · R/S 68
+    Support ₹517.00 · 6+ महीने · 2 बार
+    🎯 High-probability breakout • volume 3.92×
+    ₹662.80
+    RVOL 3.92×
+    STRONG
+    92.8
+  g81-land-galaxy (00:13:59 IST):
     Share Scan
     v1.2.999
     Breakout
@@ -403,47 +1491,81 @@ Physical size: 1080x2400
     Order Block
     बाज़ार
     संभावना
-    बाज़ार बंद · AUTO हर 30 मिनट
-    स्कैन के लिए तैयार
-    Settings में चुने exchanges (NSE, SME, BSE) के सभी stocks को breakout setup, trend, volume, momentum और liquidity पर rank करके top candidates निकालता है।
-    SCAN
+    बाज़ार 9:15 पर खुलेगा · AUTO हर 30 मिनट
+    स्कैन पूरा
+    2640 top candidates • सोम 21 दिस॰ 23:52 का scan
+    2,668
+    स्कैन हुए
+    94.3
+    Top score
+    224
+    Volume spikes
+    दोबारा स्कैन करें
     Top candidates
+    2,668
+    टैप करें → details
     Filters
     ★ Watchlist
     Score ↓
     सेक्टर
-  g81-land-galaxy-list (23:26:30 IST):
-    Settings में चुने exchanges (NSE, SME, BSE) के सभी stocks को breakout setup, trend, volume, momentum और liquidity पर rank करके top candidates निकालता है।
-    SCAN
+  g81-land-galaxy-list (00:14:06 IST):
+    2,668
+    स्कैन हुए
+    94.3
+    Top score
+    224
+    Volume spikes
+    दोबारा स्कैन करें
     Top candidates
+    2,668
+    टैप करें → details
     Filters
     ★ Watchlist
     Score ↓
     सेक्टर
-    अभी कोई नतीजा नहीं
-    ऊपर का बटन दबाएँ — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
-  could not find symbol
-  could not find price
-  g82-land-galaxy-detail-1 (23:26:51 IST):
-    Settings में चुने exchanges (NSE, SME, BSE) के सभी stocks को breakout setup, trend, volume, momentum और liquidity पर rank करके top candidates निकालता है।
-    SCAN
-    Top candidates
-    Filters
-    ★ Watchlist
-    Score ↓
-    सेक्टर
-    अभी कोई नतीजा नहीं
-    ऊपर का बटन दबाएँ — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
-  g82-land-galaxy-detail-2 (23:26:58 IST):
-    SCAN
-    Top candidates
-    Filters
-    ★ Watchlist
-    Score ↓
-    सेक्टर
-    अभी कोई नतीजा नहीं
-    ऊपर का बटन दबाएँ — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
-  g83-en-home (23:27:40 IST):
+    1
+    AZAD
+    NSE
+    📰 Order
+    ✈️🏭🛡️ Azad Engineering · Capital Goods
+    ▲ 5.33% आज · ▲ 6.46% 5D
+    MCap ₹18,501 Cr · Vol 26 L · R/S 61
+    Support ₹2,204.50 · 6 महीने · 4 बार
+    🎯 High-probability breakout • volume 5.18×
+    ₹2,864.80
+    RVOL 5.18×
+    STRONG
+    94.3
+  tapped symbol
+  g82-land-galaxy-detail-1 (00:14:21 IST):
+    NSE · EQUITY
+    AZAD
+    Azad Engineering · Capital Goods
+    ₹2,864.80
+    ▲ 5.33% आज · ▲ 6.46% 5D
+    STRONG
+    94.3 / 100
+    जानकारी
+    खबरें · 39
+    Order Flow
+    क्या बनाती है
+    किसी product पर दबाएँ: उसे बनाने वाली companies list में दिखेंगी
+    विमान / aviation
+    मशीनरी
+    Defence
+    तेल / petrol
+  g82-land-galaxy-detail-2 (00:14:27 IST):
+    किसी product पर दबाएँ: उसे बनाने वाली companies list में दिखेंगी
+    विमान / aviation
+    मशीनरी
+    Defence
+    तेल / petrol
+    तस्वीरें: company की अपनी website और Wikimedia Commons से • किसी तस्वीर को दबाकर रखें तो उसका श्रेय
+    चार्ट
+    पिछले 60 सत्र · ▲ 5.59%
+    आज
+    3 महीने
+  g83-en-home (00:15:15 IST):
     Share Scan
     v1.2.999
     Breakout
@@ -451,30 +1573,86 @@ Physical size: 1080x2400
     Order Block
     Market
     Likely risers
-    Market closed · AUTO every 30 min
-    Ready to scan
-    Ranks every stock on the exchanges picked in Settings (NSE, SME, BSE) on breakout setup, trend, volume, momentum and liquidity, and picks out the top candidates
-    SCAN
+    Market opens at 9:15 · AUTO every 30 min
+    Scan complete
+    2640 top candidates • scan of Mon 21 Dec 23:52
+    2,668
+    Scanned
+    94.3
+    Top score
+    224
+    Volume spikes
+    Scan again
     Top candidates
+    2,668
+    Tap → details
     Filters
     ★ Watchlist
     Score ↓
     Sectors
-    No results yet
-    Tap the button above — once the scan finishes, the top candidates show here by score.
-  could not find sortChip
-  could not find symbol
-  could not find price
-  g85-en-detail (23:28:15 IST):
-    SCAN
-    Top candidates
-    Filters
-    ★ Watchlist
+    1
+    AZAD
+    NSE
+    📰 Order
+    ✈️🏭🛡️ Azad Engineering · Capital Goods
+    ▲ 5.33% today · ▲ 6.46% 5D
+    MCap ₹18,501 Cr · Vol 26 L · R/S 61
+    Support ₹2,204.50 · 6 months · 4 times
+    🎯 High-probability breakout • volume 5.18×
+    ₹2,864.80
+    RVOL 5.18×
+    STRONG
+    94.3
+    2
+    HAL
+    NSE
+    ✈️🏭 Hindustan Aeronautics · Capital Goods
+    ▲ 3.61% today · ▲ 4.95% 5D
+    MCap ₹3.9 lakh Cr · Vol 40.6 L · R/S 65
+    Support ₹4,269.90 · 6+ months · 2 times
+    🎯 High-probability breakout • volume 3.87×
+    ₹5,762.50
+    RVOL 3.87×
+    STRONG
+    94.3
+    PARAS
+    NSE
+  tapped sortChip
+  g84-en-sort (00:15:25 IST):
     Score ↓
-    Sectors
-    No results yet
-    Tap the button above — once the scan finishes, the top candidates show here by score.
-  g86-hi-home (23:28:51 IST):
+    Today
+    RVOL
+    5D change
+    Price
+    R/S
+  tapped symbol
+  g85-en-detail (00:15:53 IST):
+    NSE · EQUITY
+    AZAD
+    Azad Engineering · Capital Goods
+    ₹2,864.80
+    ▲ 5.33% today · ▲ 6.46% 5D
+    STRONG
+    94.3 / 100
+    Overview
+    News · 39
+    Order Flow
+    What it makes
+    Tap a product to list the companies that make it
+    Aircraft / aviation
+    Machinery
+    Defence
+    Oil / petrol
+    Pictures: from the company's own website and Wikimedia Commons • long-press a photo for its credit
+    Chart
+    Last 60 sessions · ▲ 5.59%
+    Today
+    3 months
+    Chart
+    Groww
+    Angel One
+    Zerodha
+  g86-hi-home (00:16:34 IST):
     Share Scan
     v1.2.999
     ब्रेकआउट
@@ -482,27 +1660,81 @@ Physical size: 1080x2400
     Order Block
     बाज़ार
     संभावना
-    बाज़ार बंद · ऑटो हर 30 मिनट
-    स्कैन के लिए तैयार
-    सेटिंग्स में चुने एक्सचेंज (NSE, SME, BSE) के सभी शेयरों को ब्रेकआउट सेटअप, ट्रेंड, वॉल्यूम, गति और तरलता पर क्रम देकर सबसे अच्छे उम्मीदवार निकालता है।
-    स्कैन
+    बाज़ार 9:15 पर खुलेगा · ऑटो हर 30 मिनट
+    स्कैन पूरा
+    2640 सबसे अच्छे उम्मीदवार • सोम 21 दिस॰ 23:52 का स्कैन
+    2,668
+    स्कैन हुए
+    94.3
+    सबसे ऊँचा स्कोर
+    224
+    वॉल्यूम उछाल
+    दोबारा स्कैन करें
     सबसे अच्छे उम्मीदवार
+    2,668
+    टैप करें → विवरण
     फ़िल्टर
     ★ वॉचलिस्ट
     स्कोर ↓
     सेक्टर
-    अभी कोई नतीजा नहीं
-    ऊपर का बटन दबाएँ — स्कैन पूरा होते ही सबसे अच्छे उम्मीदवार स्कोर के हिसाब से यहाँ दिखेंगे।
-  could not find sortChip
-  could not find symbol
-  could not find price
-  g88-hi-detail (23:29:26 IST):
-    स्कैन
-    सबसे अच्छे उम्मीदवार
-    फ़िल्टर
-    ★ वॉचलिस्ट
+    1
+    AZAD
+    NSE
+    📰 ऑर्डर
+    ✈️🏭🛡️ Azad Engineering · Capital Goods
+    ▲ 5.33% आज · ▲ 6.46% 5D
+    MCap ₹18,501 Cr · वॉल्यूम 26 L · R/S 61
+    सपोर्ट ₹2,204.50 · 6 महीने · 4 बार
+    🎯 ऊँची संभावना वाला ब्रेकआउट • वॉल्यूम 5.18×
+    ₹2,864.80
+    RVOL 5.18×
+    STRONG
+    94.3
+    2
+    HAL
+    NSE
+    ✈️🏭 Hindustan Aeronautics · Capital Goods
+    ▲ 3.61% आज · ▲ 4.95% 5D
+    MCap ₹3.9 लाख Cr · वॉल्यूम 40.6 L · R/S 65
+    सपोर्ट ₹4,269.90 · 6+ महीने · 2 बार
+    🎯 ऊँची संभावना वाला ब्रेकआउट • वॉल्यूम 3.87×
+    ₹5,762.50
+    RVOL 3.87×
+    STRONG
+    94.3
+  tapped sortChip
+  g87-hi-sort (00:16:44 IST):
     स्कोर ↓
-    सेक्टर
-    अभी कोई नतीजा नहीं
-    ऊपर का बटन दबाएँ — स्कैन पूरा होते ही सबसे अच्छे उम्मीदवार स्कोर के हिसाब से यहाँ दिखेंगे।
-done at 23:29:53 IST
+    आज बदलाव
+    RVOL
+    5D बदलाव
+    भाव
+    R/S
+  tapped symbol
+  g88-hi-detail (00:17:12 IST):
+    NSE · इक्विटी
+    AZAD
+    Azad Engineering · Capital Goods
+    ₹2,864.80
+    ▲ 5.33% आज · ▲ 6.46% 5D
+    STRONG
+    94.3 / 100
+    जानकारी
+    ख़बरें · 39
+    ऑर्डर फ्लो
+    क्या बनाती है
+    किसी उत्पाद पर दबाएँ: उसे बनाने वाली कंपनियाँ सूची में दिखेंगी
+    विमान / विमानन
+    मशीनरी
+    रक्षा
+    तेल / पेट्रोल
+    तस्वीरें: कंपनी की अपनी वेबसाइट और Wikimedia Commons से • किसी तस्वीर को दबाकर रखें तो उसका श्रेय
+    चार्ट
+    पिछले 60 सत्र · ▲ 5.59%
+    आज
+    3 महीने
+    चार्ट
+    Groww
+    Angel One
+    Zerodha
+done at 00:17:48 IST
