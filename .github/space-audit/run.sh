@@ -134,7 +134,15 @@ shot 07-home-top
 # The sort as one drop-down, and the Watchlist page with one stock starred.
 tap id sortChip && { sleep 2; shot 13-sort-dropdown; adb shell input keyevent 4; sleep 1; }
 home; up
-tap id star && sleep 2
+dump; stars=$(python3 - <<'PY'
+import re
+xml = open('/tmp/ui.xml', encoding='utf-8').read()
+for n in [m.group(0) for m in re.finditer(r'<node [^>]*>', xml) if ':id/star"' in m.group(0)][:3]:
+    x1, y1, x2, y2 = map(int, re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', n).groups())
+    print('%d,%d' % ((x1 + x2) // 2, (y1 + y2) // 2))
+PY
+)
+for xy in $stars; do adb shell input tap "${xy%,*}" "${xy#*,}"; sleep 2; done
 top; tap id watchlistChip && { sleep 4; shot 14-watchlist; }
 home
 
@@ -195,6 +203,7 @@ look Layout "Bento grid" 71-layout-bento
 look Layout "Swipe cards" 72-layout-swipe
 look Layout "Background वाला" 73-layout-auto
 look Background "Space Glass" 74-compact
+top; tap id statusPill && { sleep 3; shot 76-compact-panel; adb shell input keyevent 4; sleep 2; }
 look Background "Galaxy" 75-galaxy-again
 
 echo "--- Order Block" >> "$LOG"
@@ -225,7 +234,8 @@ for n in re.finditer(r'<node [^>]*>', xml):
 PY
 )
 [ -n "$card" ] && { adb shell input tap $card; sleep 3; shot 91-market-lit; }
-xy=$(center id lines) && { read -r lx ly <<< "$xy"; adb shell input tap "$lx" "$ly"; sleep 5; shot 92-market-tap; }
+xy=$(center id lines) && { read -r lx ly <<< "$xy"; adb shell input tap "$lx" "$ly"; sleep 5; shot 92-market-tap
+  tap id header && { sleep 6; shot 93-market-detail; up; shot 93-market-detail-2; adb shell input keyevent 4; sleep 2; }; }
 adb shell input keyevent 4; sleep 2
 
 adb logcat -d -b crash | tail -60 > "$OUT/crash.txt"
