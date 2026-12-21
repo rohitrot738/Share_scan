@@ -33,7 +33,7 @@ for n in re.finditer(r'<node [^>]*>', xml):
     t = re.search(r' text="([^"]*)"', node)
     text = html.unescape(t.group(1)) if t else ''
     ok = (mode == 'id' and rid and rid.group(1) == want) or (mode == 'text' and text.upper() == want.upper()) \
-        or (mode == 'starts' and text.startswith(want))
+        or (mode == 'starts' and text.startswith(want)) \
         or (mode == 'has' and want in text)
     if ok:
         x1, y1, x2, y2 = map(int, re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', node).groups())
