@@ -42,12 +42,23 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
           script: bash .github/space-audit/run.sh
+      # Not when cancelled: a cancelled run's half set once replaced a whole one. The folder is laid over the branch as
+      # it is now, so the other shots run's commits never conflict with it.
       - name: Commit them to the branch
-        if: always()
+        if: ${{ !cancelled() }}
         run: |
+          [ -d space-audit-shots ] || exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add space-audit-shots
-          git commit -m "Add space audit shots" || exit 0
-          git pull --rebase -X theirs origin "${GITHUB_REF_NAME}"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          cp -r space-audit-shots "$RUNNER_TEMP/shots"
+          for try in 1 2 3; do
+            git fetch -q origin "${GITHUB_REF_NAME}"
+            git checkout -q -f -B shots FETCH_HEAD
+            rm -rf space-audit-shots
+            cp -r "$RUNNER_TEMP/shots" space-audit-shots
+            git add -A space-audit-shots
+            git commit -q -m "Add space audit shots" || exit 0
+            git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 10
+          done
+          exit 1
