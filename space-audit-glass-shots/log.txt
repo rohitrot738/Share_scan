@@ -6,7 +6,7 @@ Physical size: 1080x2400
   tapped रूप-रंग
   tapped Background
   tapped Space Glass
-  g00-empty-1 (23:49:38 IST):
+  g00-empty-1 (00:39:32 IST):
     Share Scan
     v1.2
     SCAN शुरू करें ▸
@@ -21,7 +21,7 @@ Physical size: 1080x2400
     ★ Watchlist
     Score ↓
     सेक्टर
-  g00-empty-2 (23:49:44 IST):
+  g00-empty-2 (00:39:38 IST):
     Share Scan
     v1.2
     SCAN शुरू करें ▸
@@ -37,39 +37,40 @@ Physical size: 1080x2400
     Score ↓
     सेक्टर
   tapped statusPill
-  g01-panel-empty (23:49:55 IST):
+  g01-panel-empty (00:39:49 IST):
     Breakout
     Support
     Order Block
     बाज़ार
     संभावना
-    बाज़ार बंद · AUTO हर 30 मिनट
+    बाज़ार 9:15 पर खुलेगा · AUTO हर 30 मिनट
     स्कैन के लिए तैयार
     Settings में चुने exchanges (NSE, SME, BSE) के सभी stocks को breakout setup, trend, volume, momentum और liquidity पर rank करके top candidates निकालता है।
     SCAN
 --- a scan from the panel
   tapped startButton
   (ui dump failed)
-  g02-panel-scanning (23:51:10 IST):
+  g02-panel-scanning (00:41:03 IST):
   (ui dump failed)
-  scan done after ~90s
-  g03-panel-done (23:52:48 IST):
+  (ui dump failed)
+  scan done after ~123s
+  g03-panel-done (00:43:15 IST):
     Breakout
     Support
     Order Block
     बाज़ार
     संभावना
-    बाज़ार बंद · AUTO हर 30 मिनट
+    बाज़ार 9:15 पर खुलेगा · AUTO हर 30 मिनट
     स्कैन पूरा
-    2640 top candidates • आज 23:52 का scan
+    2622 top candidates • आज 00:42 का scan
     2,668
     स्कैन हुए
-    94.3
+    97.0
     Top score
-    224
+    295
     Volume spikes
     दोबारा स्कैन करें
-  g04-list-1 (23:53:05 IST):
+  g04-list-1 (00:43:32 IST):
     Share Scan
     v1.2
     SCAN 100% • 2,668 STOCKS
@@ -79,121 +80,121 @@ Physical size: 1080x2400
     5D CHG / RVOL
     SCORE
     #1
-    AZAD
+    URBANCO
+    NSE
+    🌐🧴 Urban Company
+    ₹206.25 / +7.79%
+    +8.65%
+    RVOL 2.44×
+    97.0
+    #2
+    ACE
+    NSE
+    🏭📶🏗️ Action Construction Equipment
+    ₹1,380.90 / +2.85%
+    +3.89%
+    RVOL 2.85×
+    94.4
+    #3
+    PARAGMILK
+    NSE
+    🥛🌐 Parag Milk Foods
+    ₹393.00 / +9.32%
+    +4.60%
+    RVOL 6.18×
+    93.9
+    #4
+    SHAILY
     NSE
     📰
-    ✈️🏭🛡️ Azad Engineering
-    ₹2,864.80 / +5.33%
-    +6.46%
-    RVOL 5.18×
-    94.3
-    #2
-    HAL
-    NSE
-    ✈️🏭 Hindustan Aeronautics
-    ₹5,762.50 / +3.61%
-    +4.95%
-    RVOL 3.87×
-    94.3
-    #3
-    PARAS
-    NSE
-    🛡️🏭 Paras Defence and Space Technologies
-    ₹1,613.40 / +8.47%
-    +8.06%
-    RVOL 2.12×
-    93.7
-    #4
-    METROPOLIS
-    NSE
-    🔬 Metropolis Healthcare
-    ₹662.80 / +4.99%
-    +7.35%
-    RVOL 3.92×
-    92.8
+    🪣🛋️🧺 Shaily Engineering Plastics
+    ₹3,799.50 / +6.91%
+    +7.76%
+    RVOL 3.04×
+    93.3
     #5
-    ENGINERSIN
+    BSE
     NSE
-    🏭🛢️🔥 Engineers India
-    ₹325.65 / +7.33%
-    +5.89%
-    RVOL 3.45×
-    89.4
+    📈 BSE
+    ₹4,317.10 / +9.21%
+    +5.68%
+    RVOL 4.71×
+    92.7
     #6
-    ACUTAAS
-    NSE
-    🧪💊⚗️ Acutaas Chemicals
-    ₹4,356.10 / +2.41%
-    +1.73%
-    RVOL 1.84×
-    89.4
-    #7
-    PRIVISCL
-    NSE
-    🧪🧴 Privi Speciality Chemicals
-    ₹4,181.20 / +4.97%
-    +6.71%
-    RVOL 4.50×
-    89.0
-    #8
     AETHER
     NSE
     🧪 Aether Industries
-    ₹2,030.40 / +0.73%
-    +6.09%
-    RVOL 1.51×
-    89.0
-    #9
-    BLSPOLY
+    ₹2,015.60 / +1.09%
+    +4.66%
+    RVOL 1.62×
+    92.1
+    #7
+    GROWW
     NSE
-    🪣🪢 BLS Polymers
-    ₹334.40 / +0.86%
-    +8.93%
-    RVOL 1.06×
-    87.5
+    💳 Billionbrains Garage Ventures
+    ₹246.12 / +4.28%
+    +4.24%
+    RVOL 2.03×
+    91.7
+    #8
+    INDOMIM
+    NSE
+    INDO-MIM
+    ₹1,609.40 / +3.81%
+    +11.78%
+    RVOL 2.87×
+    91.2
+    #9
+    GRAPHITE
+    NSE
+    Graphite India
+    ₹868.35 / +8.26%
+    +6.34%
+    RVOL 10.24×
+    91.1
     #10
-    BOROLTD
+    AEGISLOG
+    NSE
+    🚛🧪🛢️ Aegis Logistics
+    ₹1,468.60 / +5.18%
+    +5.04%
+    RVOL 1.58×
+    89.6
+    #11
+    SCPL
+    NSE
+    🥛🍪🧺 Sheetal Cool Products
+    ₹789.85 / +5.12%
+    +6.61%
+    RVOL 3.91×
+    88.6
+    #12
+    SBIFUNDS
+    NSE
+    📈 SBI Funds Management
+    ₹548.90 / +3.11%
+    +6.37%
+    RVOL 11.43×
+    88.5
+    #13
+    KALYANKJIL
+    NSE
+    💍🛒 Kalyan Jewellers India
+    ₹725.80 / +2.66%
+    +5.28%
+    RVOL 1.27×
+    88.4
+    RATNAVEER
     NSE
     📰
-    🍳🛁🛒 Borosil
-    ₹337.75 / +6.39%
-    +5.99%
-    RVOL 5.92×
-    87.0
-    #11
-    AVALON
-    NSE
-    📺🪢🪣 Avalon Technologies
-    ₹2,279.60 / +2.21%
-    +3.75%
-    RVOL 0.98×
-    86.7
-    #12
-    NITINSPIN
-    NSE
-    🧵 Nitin Spinners
-    ₹777.70 / +4.06%
-    +5.06%
-    RVOL 3.03×
-    86.6
-    #13
-    SHALPAINTS
-    NSE
-    🎨🏗️ Shalimar Paints
-    ₹155.29 / +3.11%
-    +11.62%
-    RVOL 1.49×
-    86.5
-    CYIENT
-    NSE
-    ₹1,464.80 / −0.44%
-    −0.87%
-    86.1
+    ₹513.20 / −0.21%
+    +8.00%
+    88.0
     Filters
     ★ Watchlist
     Score ↓
     सेक्टर
-  g04-list-2 (23:53:11 IST):
+  g04-list-2 (00:43:38 IST):
     Share Scan
     v1.2
     SCAN 100% • 2,668 STOCKS
@@ -202,125 +203,121 @@ Physical size: 1080x2400
     PRICE / आज
     5D CHG / RVOL
     SCORE
-    #6
-    ACUTAAS
-    🧪💊⚗️ Acutaas Chemicals
-    ₹4,356.10 / +2.41%
-    +1.73%
-    RVOL 1.84×
-    89.4
-    #7
-    PRIVISCL
-    NSE
-    🧪🧴 Privi Speciality Chemicals
-    ₹4,181.20 / +4.97%
-    +6.71%
-    RVOL 4.50×
-    89.0
+    💳 Billionbrains Garage Ventures
+    RVOL 2.03×
     #8
-    AETHER
+    INDOMIM
     NSE
-    🧪 Aether Industries
-    ₹2,030.40 / +0.73%
-    +6.09%
-    RVOL 1.51×
-    89.0
+    INDO-MIM
+    ₹1,609.40 / +3.81%
+    +11.78%
+    RVOL 2.87×
+    91.2
     #9
-    BLSPOLY
+    GRAPHITE
     NSE
-    🪣🪢 BLS Polymers
-    ₹334.40 / +0.86%
-    +8.93%
-    RVOL 1.06×
-    87.5
+    Graphite India
+    ₹868.35 / +8.26%
+    +6.34%
+    RVOL 10.24×
+    91.1
     #10
-    BOROLTD
+    AEGISLOG
+    NSE
+    🚛🧪🛢️ Aegis Logistics
+    ₹1,468.60 / +5.18%
+    +5.04%
+    RVOL 1.58×
+    89.6
+    #11
+    SCPL
+    NSE
+    🥛🍪🧺 Sheetal Cool Products
+    ₹789.85 / +5.12%
+    +6.61%
+    RVOL 3.91×
+    88.6
+    #12
+    SBIFUNDS
+    NSE
+    📈 SBI Funds Management
+    ₹548.90 / +3.11%
+    +6.37%
+    RVOL 11.43×
+    88.5
+    #13
+    KALYANKJIL
+    NSE
+    💍🛒 Kalyan Jewellers India
+    ₹725.80 / +2.66%
+    +5.28%
+    RVOL 1.27×
+    88.4
+    #14
+    RATNAVEER
     NSE
     📰
-    🍳🛁🛒 Borosil
-    ₹337.75 / +6.39%
-    +5.99%
-    RVOL 5.92×
-    87.0
-    #11
+    🔩 Ratnaveer Precision Engineering
+    ₹513.20 / −0.21%
+    +8.00%
+    RVOL 0.80×
+    88.0
+    #15
+    INDUSINDBK
+    NSE
+    🏦💰 IndusInd Bank
+    ₹1,015.45 / +3.02%
+    +4.18%
+    RVOL 1.64×
+    87.6
+    #16
+    CIPLA
+    NSE
+    💊⚗️ Cipla
+    ₹1,589.50 / +4.54%
+    +6.25%
+    RVOL 2.44×
+    87.3
+    #17
     AVALON
     NSE
     📺🪢🪣 Avalon Technologies
-    ₹2,279.60 / +2.21%
-    +3.75%
-    RVOL 0.98×
-    86.7
-    #12
-    NITINSPIN
-    NSE
-    🧵 Nitin Spinners
-    ₹777.70 / +4.06%
-    +5.06%
-    RVOL 3.03×
-    86.6
-    #13
-    SHALPAINTS
-    NSE
-    🎨🏗️ Shalimar Paints
-    ₹155.29 / +3.11%
-    +11.62%
-    RVOL 1.49×
-    86.5
-    #14
-    CYIENT
-    NSE
-    Cyient
-    ₹1,464.80 / −0.44%
-    −0.87%
-    RVOL 0.36×
-    86.1
-    #15
-    GLENMARK
-    NSE
-    💊 Glenmark Pharmaceuticals
-    ₹3,290.00 / +1.34%
-    +11.38%
-    RVOL 1.99×
-    85.8
-    #16
-    SASKEN
-    NSE
-    💻📺🌀 Sasken Technologies
-    ₹2,333.60 / +5.74%
-    +9.44%
-    RVOL 2.71×
-    85.7
-    #17
-    ARFIN
-    NSE
-    🪙♻️ Arfin India
-    ₹123.56 / −0.18%
-    +1.41%
-    RVOL 1.02×
-    85.6
+    ₹2,230.30 / +3.48%
+    +5.18%
+    RVOL 1.04×
+    87.2
     #18
-    URBANCO
+    POLICYBZR
     NSE
-    🌐🧴 Urban Company
-    ₹204.02 / −1.08%
-    +5.19%
-    RVOL 0.78×
-    85.5
+    💳☂️💰 PB Fintech
+    ₹1,236.00 / +2.49%
+    +0.35%
+    RVOL 1.88×
+    87.1
     #19
-    ANURAS
+    BOSCHLTD
     NSE
-    🧪🌱🧴 Anupam Rasayan India
-    ₹1,440.70 / +0.61%
-    +1.27%
-    RVOL 2.76×
-    85.5
+    🧺🏭🏍️ Bosch
+    ₹59,100.00 / +1.98%
+    +3.87%
+    RVOL 1.43×
+    87.0
+    #20
+    TECHNOCRAF
+    NSE
+    🏗️ Technocraft Ventures
+    ₹584.80 / +1.79%
+    +3.93%
+    RVOL 1.32×
+    86.9
+    GRANULES
     Filters
     ★ Watchlist
     Score ↓
     सेक्टर
 --- the floating bar
   tapped sortChip
-  g13-sort-dropdown (23:53:27 IST):
+  g13-sort-dropdown (00:43:55 IST):
     Score ↓
     आज बदलाव
     RVOL
@@ -328,14 +325,14 @@ Physical size: 1080x2400
     Price
     R/S
   tapped watchlistChip
-  g14-watchlist (23:54:01 IST):
+  g14-watchlist (00:44:30 IST):
     ★ Watchlist (0)
     Watchlist खाली है
     किसी stock का ☆ दबाएँ (या table में उसकी line दबाकर रखें) — वह यहाँ अपने जोड़ने के भाव के साथ दिखेगा, और उसके breakout, target और stop के alerts आएँगे।
   tapped filterChip
-  g10-filters (23:54:25 IST):
+  g10-filters (00:44:55 IST):
     Filters
-    2,640 में से 2,640 stocks match
+    2,622 में से 2,622 stocks match
     Reset
     Market cap
     सभी
@@ -355,36 +352,36 @@ Physical size: 1080x2400
     RVOL
     सभी
     पिछले session का volume ÷ 20 दिन का औसत
-    लागू करें • 2,640 stocks
+    लागू करें • 2,622 stocks
   tapped sectorChip
-  g11-sector (23:54:50 IST):
+  g11-sector (00:45:20 IST):
     सेक्टर की ताकत
     आखिरी scan के stocks का औसत score, sector के हिसाब से (कम से कम 3 stocks वाले) • दबाकर उसी sector के stocks देखें
     #1
     Healthcare
-    56.8
-    175 stocks • 25 STRONG • 5D औसत −0.05% • 50-दिन औसत के ऊपर 56%
+    60.7
+    174 stocks • 47 STRONG • 5D औसत +1.38% • 50-दिन औसत के ऊपर 62%
     #2
-    Capital Goods
-    50.4
-    398 stocks • 36 STRONG • 5D औसत −0.71% • 50-दिन औसत के ऊपर 33%
+    Diversified
+    52.9
+    6 stocks • 0 STRONG • 5D औसत −0.23% • 50-दिन औसत के ऊपर 50%
     #3
     Automobile and Auto Components
-    49.1
-    127 stocks • 9 STRONG • 5D औसत −2.16% • 50-दिन औसत के ऊपर 39%
+    52.1
+    127 stocks • 12 STRONG • 5D औसत −1.27% • 50-दिन औसत के ऊपर 44%
     #4
-    Consumer Services
-    48.0
-    131 stocks • 8 STRONG • 5D औसत −1.20% • 50-दिन औसत के ऊपर 32%
+    Capital Goods
+    51.6
+    391 stocks • 36 STRONG • 5D औसत −0.65% • 50-दिन औसत के ऊपर 33%
     #5
-    Telecommunication
-    47.9
-    28 stocks • 0 STRONG • 5D औसत −1.04% • 50-दिन औसत के ऊपर 30%
+    Financial Services
+    50.2
+    289 stocks • 23 STRONG • 5D औसत −1.00% • 50-दिन औसत के ऊपर 36%
     #6
-    Consumer Durables
-    47.7
+    Consumer Services
+    50.0
   tapped compactSearch
-  g12-search (23:55:19 IST):
+  g12-search (00:45:51 IST):
     Share Scan
     v1.2
     SCAN 100% • 2,668 STOCKS
@@ -394,108 +391,108 @@ Physical size: 1080x2400
     PRICE / आज
     5D CHG / RVOL
     SCORE
-    #184
+    #96
     TATACONSUM
     NSE
     🥤🌾🌶️ TATA CONSUMER PRODUCTS
-    ₹1,154.90 / −0.97%
-    +0.96%
-    RVOL 0.45×
-    73.2
-    #621
-    TCS
-    NSE
-    💻 Tata Consultancy Services
-    ₹2,513.70 / −1.04%
-    −3.86%
-    RVOL 0.81×
-    58.7
-    #726
-    TATAPOWER
-    NSE
-    ⚡☀️🔌 Tata Power Company
-    ₹324.40 / +0.45%
-    −1.25%
-    RVOL 0.61×
-    56.4
-    #739
+    ₹1,166.20 / +1.50%
+    +1.75%
+    RVOL 0.86×
+    81.0
+    #128
     TATACAP
     NSE
     💰 Tata Capital
-    ₹336.90 / −1.91%
-    −0.24%
-    RVOL 0.65×
-    56.2
-    #855
+    ₹343.45 / +0.88%
+    +1.58%
+    RVOL 7.37×
+    79.0
+    #493
+    TCS
+    NSE
+    💻 Tata Consultancy Services
+    ₹2,540.00 / +1.80%
+    −4.03%
+    RVOL 1.11×
+    64.1
+    #573
     TMCV
     NSE
     Tata Motors
-    ₹412.85 / −3.08%
-    −0.04%
-    RVOL 1.01×
-    53.7
-    #939
+    ₹425.95 / +1.50%
+    −0.11%
+    RVOL 0.96×
+    62.4
+    #619
     TATACOMM
     NSE
     💻 Tata Communications
-    ₹1,753.50 / −2.08%
-    −6.94%
-    RVOL 1.05×
-    52.1
-    #964
-    TATAELXSI
+    ₹1,790.80 / −0.80%
+    +3.25%
+    RVOL 0.92×
+    61.2
+    #754
+    TATAPOWER
     NSE
-    📺💻 Tata Elxsi
-    ₹3,800.00 / +1.06%
-    +0.11%
-    RVOL 0.81×
-    51.7
-    #1040
-    TATACHEM
-    NSE
-    🧪🧱 Tata Chemicals
-    ₹651.35 / −3.07%
-    −7.60%
-    RVOL 0.20×
-    50.4
-    #1159
+    ⚡☀️🔌 Tata Power Company
+    ₹322.95 / −1.24%
+    −1.63%
+    RVOL 0.93×
+    57.8
+    #788
     TATATECH
     NSE
     💻 Tata Technologies
-    ₹663.75 / −1.88%
-    −5.72%
-    RVOL 0.52×
-    48.5
-    #1168
+    ₹676.45 / −1.35%
+    −1.81%
+    RVOL 0.51×
+    57.2
+    #824
+    TATACHEM
+    NSE
+    🧪🧱 Tata Chemicals
+    ₹671.95 / +1.64%
+    −4.81%
+    RVOL 0.16×
+    56.6
+    #855
     TMPV
     NSE
     🚗🚙 Tata Motors Passenger Vehicles
-    ₹251.15 / −2.31%
-    −4.43%
-    RVOL 0.86×
-    48.3
-    #1216
+    ₹257.10 / +1.22%
+    −3.58%
+    RVOL 1.16×
+    55.9
+    #1018
+    TATAELXSI
+    NSE
+    📺💻 Tata Elxsi
+    ₹3,760.00 / −1.01%
+    −3.96%
+    RVOL 1.95×
+    52.9
+    #1035
     TATASTEEL
     NSE
     🔩⛏️🏭 Tata Steel
-    ₹160.91 / −1.31%
-    −0.06%
-    RVOL 0.36×
-    47.7
-    #1528
+    ₹163.04 / +0.57%
+    +1.08%
+    RVOL 0.65×
+    52.6
+    #1334
     TATAINVEST
     NSE
     📈💰 Tata Investment Corporation
-    ₹592.70 / −1.22%
-    −4.02%
-    RVOL 0.17×
-    43.2
-    #2045
+    ₹600.00 / +0.81%
+    −4.44%
+    RVOL 0.28×
+    47.8
+    #2034
     TTML
     NSE
-    ₹29.76 / −2.68%
-    −7.09%
-    35.8
+    ₹30.58 / −0.84%
+    −4.97%
+    38.0
     Filters
     ★ Watchlist
     Score ↓
@@ -503,102 +500,99 @@ Physical size: 1080x2400
   tapped searchClose
 --- a stock's sheet
   tapped rowSymbol
-  g20-detail-1 (23:55:56 IST):
+  g20-detail-1 (00:46:29 IST):
     NSE · EQUITY
-    AZAD
-    Azad Engineering · Capital Goods
-    ₹2,864.80
-    ▲ 5.33% आज · ▲ 6.46% 5D
+    URBANCO
+    Urban Company · Consumer Services
+    ₹206.25
+    ▲ 7.79% आज · ▲ 8.65% 5D
     STRONG
-    94.3 / 100
+    97.0 / 100
     जानकारी
-    खबरें · 39
+    खबरें · 14
     Order Flow
     क्या बनाती है
     किसी product पर दबाएँ: उसे बनाने वाली companies list में दिखेंगी
-    विमान / aviation
-    मशीनरी
-    Defence
-    तेल / petrol
-    तस्वीरें: company की अपनी website और Wikimedia Commons से • किसी तस्वीर को दबाकर रखें तो उसका श्रेय
+    Internet / online
+    साबुन / personal care
     चार्ट
-    पिछले 60 सत्र · ▲ 5.59%
+    पिछले 60 सत्र · ▲ 18.39%
     आज
     3 महीने
     चार्ट
     Groww
     Angel One
     Zerodha
-  g20-detail-2 (23:56:02 IST):
+  g20-detail-2 (00:46:36 IST):
     NSE · EQUITY
-    AZAD
-    Azad Engineering · Capital Goods
-    ₹2,864.80
-    ▲ 5.33% आज · ▲ 6.46% 5D
+    URBANCO
+    Urban Company · Consumer Services
+    ₹206.25
+    ▲ 7.79% आज · ▲ 8.65% 5D
     STRONG
-    94.3 / 100
+    97.0 / 100
     जानकारी
-    खबरें · 39
+    खबरें · 14
     Order Flow
     🎯 लक्ष्य, Trade plan, कितने शेयर और order › (या चार्ट पर दबाएँ)
     Score कैसे बना
     हर हिस्सा 0 से 100 · वज़न = कुल score में हिस्सा · दबाकर पूरा हिसाब देखें
     Breakout के क़रीब ▾
     वज़न 35%
-    89
+    92
     Trend (रुझान) ▾
     वज़न 20%
-    80
+    91
     Volume उछाल ▾
     वज़न 20%
-    94
+    87
     Liquidity (तरलता) ▾
     वज़न 15%
-    95
+    97
     चार्ट
     Groww
     Angel One
     Zerodha
-  g20-detail-3 (23:56:09 IST):
+  g20-detail-3 (00:46:42 IST):
     NSE · EQUITY
-    AZAD
-    Azad Engineering · Capital Goods
-    ₹2,864.80
-    ▲ 5.33% आज · ▲ 6.46% 5D
+    URBANCO
+    Urban Company · Consumer Services
+    ₹206.25
+    ▲ 7.79% आज · ▲ 8.65% 5D
     STRONG
-    94.3 / 100
+    97.0 / 100
     जानकारी
-    खबरें · 39
+    खबरें · 14
     Order Flow
-    वज़न 35%
     Trend (रुझान) ▾
     वज़न 20%
-    80
+    91
     Volume उछाल ▾
     वज़न 20%
-    94
+    87
     Liquidity (तरलता) ▾
     वज़न 15%
-    95
+    97
     Momentum (तेज़ी) ▾
     वज़न 10%
     97
     Support bonus ▾
     +5 तक
-    92
+    100
     R/S · रोहित सिलेक्शन
     कंपनी के नतीजे, cash flow, कर्ज़, shareholding, insider और bulk deals, valuation और 3 साल का भाव
-    61 / 100
+    45 / 100
     सावधानी
-    Data 100% · नतीजे Sep 2026 तक · 8 Nov को पढ़ा
-    असली कीमत ₹1,982.24 · खरीद भाव ₹1,288.46
-    EV/EBITDA · Margin of safety 35% (small cap)
+    Data 88% · नतीजे Sep 2026 तक · 30 Oct को पढ़ा / इनका data नहीं मिला, इसलिए score में बीच के 50 अंक गिने: Valuation
+    Sector P/E–P/B का हिसाब · Margin of safety 35% (small cap)
+    ⚠ High Risk: ब्याज का cover सिर्फ़ −30.67 गुना (2.5 से कम)
+    इन वजहों से framework अभी खरीद रोकता है
     चार्ट
     Groww
     Angel One
     Zerodha
   tapped compactPaper
-  g30-paper-1 (23:56:37 IST):
+  g30-paper-1 (00:47:11 IST):
     📝 Paper Trading
     नकली पैसे, असली भाव: intraday और delivery की practice। कोई असली order नहीं जाता।
     Account की कुल value
@@ -614,7 +608,7 @@ Physical size: 1080x2400
     हिसाब
     खुले intraday trades
     अभी कुछ खुला नहीं
-  g30-paper-2 (23:56:43 IST):
+  g30-paper-2 (00:47:17 IST):
     📝 Paper Trading
     नकली पैसे, असली भाव: intraday और delivery की practice। कोई असली order नहीं जाता।
     Account की कुल value
@@ -633,7 +627,7 @@ Physical size: 1080x2400
 --- Menu
   could not find menuButton
   tapped compactMenu
-  g40-menu-1 (23:57:20 IST):
+  g40-menu-1 (00:47:55 IST):
     Share Scan
     Version 1.2.999
     शुरुआत
@@ -654,7 +648,7 @@ Physical size: 1080x2400
     लिए गए trades, नफ़ा-नुकसान, रोज़ की सीमा और 15:15 का square-off
     Track record
     हर दिन के STRONG picks बाद में कितने चले, Nifty के मुकाबले
-  g40-menu-2 (23:57:27 IST):
+  g40-menu-2 (00:48:02 IST):
     Share Scan
     Version 1.2.999
     आज के Intraday
@@ -678,12 +672,12 @@ Physical size: 1080x2400
   could not find menuButton
   tapped compactMenu
   tapped अकाउंट
-  g42-account-1 (23:58:17 IST):
+  g42-account-1 (00:48:53 IST):
     अकाउंट
     लॉगिन जल्द आ रहा है
     लॉगिन अभी सेट नहीं है
     इस version में लॉगिन अभी चालू नहीं किया गया है। बाकी पूरा app — स्कैन, watchlist, filters और थीम — बिना लॉगिन के पहले जैसा चलता है।
-  g42-account-2 (23:58:23 IST):
+  g42-account-2 (00:49:00 IST):
     अकाउंट
     लॉगिन जल्द आ रहा है
     लॉगिन अभी सेट नहीं है
@@ -692,17 +686,17 @@ Physical size: 1080x2400
   could not find menuButton
   tapped compactMenu
   tapped सूचनाएँ
-  g44-inbox-1 (23:59:17 IST):
+  g44-inbox-1 (00:49:55 IST):
     🔔 सूचनाएँ
     App ने जो भी बताया, पिछले 30 दिन का: phone से notification हट जाए तब भी यहाँ रहता है। किसी पर दबाएँ तो वही शेयर या हिस्सा खुलेगा।
-    🎯 कल के लिए 6 शेयर
-    ● नई · आज 23:48 / आज 1%: SPAL, INA, SUBEXLTD · 4 हफ़्ते 5%: ELECTHERM, WAAREEINDO, INDOTECH
+    🎯 21 Dec के बाद वाले दिन के लिए 6 शेयर
+    ● नई · आज 00:38 / आज 1%: SPAL, INA, SUBEXLTD · 4 हफ़्ते 5%: ELECTHERM, WAAREEINDO, INDOTECH
     सब हटाएँ
 --- Menu → स्कैन
   could not find menuButton
   tapped compactMenu
   tapped स्कैन
-  g45-scan-1 (00:00:12 IST):
+  g45-scan-1 (00:50:51 IST):
     स्कैन
     कब scan हो और किन stocks का • बदलाव अगले scan से लागू
     लाइव बाज़ार
@@ -723,7 +717,7 @@ Physical size: 1080x2400
     Watchlist के शेयर में चुपचाप खरीद, churn, deals या promoters की खरीद-बिक्री दिखे तो alert; साथ में शाम (या अगली सुबह) पूरे market का सार
     🎯 संभावना की सूचना
     हर कारोबारी शाम लगभग 8 बजे: अगले दिन के लिए चुने गए shares (जिस शाम कोई न हो, उस शाम सूचना नहीं)
-  g45-scan-2 (00:00:18 IST):
+  g45-scan-2 (00:50:57 IST):
     स्कैन
     सुबह 9:45 से 12:45 तक, कोई share 2–8% ऊपर हो और पहले उसके जैसे shares अक्सर उसी दिन 8% तक गए हों (सिर्फ़ जब तालिका अपनी जाँच में पास हो)
     Watchlist alerts
@@ -746,177 +740,136 @@ Physical size: 1080x2400
   could not find menuButton
   tapped compactMenu
   tapped आज के Intraday
-  g46-intraday-1 (00:01:19 IST):
+  g46-intraday-1 (00:51:55 IST):
     आज के Intraday picks
     Scan के सबसे ज़्यादा trade हुए 120 stocks में से: 9:15–9:30 के range से ऊपर (VWAP के ऊपर) निकले तो BUY, नीचे (VWAP के नीचे) गिरे तो SELL। Stop range के बीच, tar
-    120 में से 114 stocks जाँचे…
-  g46-intraday-2 (00:01:25 IST):
+    120 में से 90 stocks जाँचे…
+  g46-intraday-2 (00:52:06 IST):
     आज के Intraday picks
+    Scan के सबसे ज़्यादा trade हुए 120 stocks में से: 9:15–9:30 के range से ऊपर (VWAP के ऊपर) निकले तो BUY, नीचे (VWAP के नीचे) गिरे तो SELL। Stop range के बीच, tar
     बाज़ार 9:15 पर खुलता है; picks 9:30 के बाद बनेंगे
     BUY (0)
     अभी कोई नहीं
     SELL (0)
     अभी कोई नहीं
-    आज के बाकी calls (111): अब लेने लायक नहीं, वजह हर एक पर लिखी है
+    आज के बाकी calls (106): अब लेने लायक नहीं, वजह हर एक पर लिखी है
     MARUTI • BUY ₹13,639.00 (15:35)
     Stop ₹13,561.00 • Target ₹13,756.00, ₹13,795.00 • अभी ₹13,639.00 / 14:45 के बाद आया: आज नई entry नहीं
     INDIGO • BUY ₹5,542.50 (15:20)
     Stop ₹5,500.50 • Target ₹5,605.50, ₹5,626.50 • अभी ₹5,545.00 / 14:45 के बाद आया: आज नई entry नहीं
     MEESHO • BUY ₹270.85 (15:05)
     Stop ₹264.82 • Target ₹279.89, ₹282.90 • अभी ₹270.60 / 14:45 के बाद आया: आज नई entry नहीं
-    NH • BUY ₹1,971.30 (15:00)
-    Stop ₹1,909.30 • Target ₹2,064.30, ₹2,095.30 • अभी ₹1,977.50 / 14:45 के बाद आया: आज नई entry नहीं
+    ICICIBANK • SELL ₹1,624.80 (14:50)
 --- Menu → Track record
   could not find menuButton
   tapped compactMenu
   tapped Track record
-  g48-track-1 (00:02:20 IST):
+  g48-track-1 (00:53:02 IST):
     Track record
     हर दिन के बंद भाव पर top 10 STRONG picks, और उसके बाद का हाल
     1 दिन बाद
-    +0.23%
-    जीत 47% • Nifty −0.03% • 120 picks
+    +0.25%
+    जीत 47% • Nifty +0.02% • 120 picks
     5 दिन बाद
-    +1.17%
-    जीत 52% • Nifty −0.31% • 80 picks
+    +0.76%
+    जीत 51% • Nifty +0.01% • 80 picks
     10 दिन बाद
-    +4.07%
-    जीत 66% • Nifty −0.41% • 30 picks
-    सोम, 21 दिस॰
-    Stock · score
-    1D
-    5D
-    10D
-    AZAD · 94.3
-    —
-    —
-    —
-    HAL · 94.3
-    —
-    —
-    —
-    PARAS · 93.7
-    —
-    —
-    —
-    METROPOLIS · 92.8
-    —
-    —
-    —
-    ENGINERSIN · 89.4
-    —
-    —
-    —
-    ACUTAAS · 89.4
-    —
-    —
-    —
-    PRIVISCL · 89.0
-    —
-    —
-    —
-    AETHER · 89.0
-    —
-    —
-    —
-    BLSPOLY · 87.5
-    —
-    —
-    —
-    BOROLTD · 87.0
-    —
-    —
-    —
+    +4.43%
+    जीत 66% • Nifty +0.05% • 30 picks
     शुक्र, 18 दिस॰
     Stock · score
     1D
     5D
     10D
     URBANCO · 97.0
-    −1.08%
+    —
     —
     —
     ACE · 94.4
-    −4.54%
+    —
     —
     —
     PARAGMILK · 93.9
-    −3.55%
+    —
     —
     —
     SHAILY · 93.3
-    +1.36%
+    —
     —
     —
     BSE · 92.7
-    −0.67%
+    —
     —
     —
     AETHER · 92.1
-    +0.73%
+    —
     —
     —
     GROWW · 91.7
-    −2.09%
     —
-    —
-  g48-track-2 (00:02:26 IST):
-    Track record
-    AETHER · 89.0
-    —
-    —
-    —
-    BLSPOLY · 87.5
-    —
-    —
-    —
-    BOROLTD · 87.0
-    —
-    —
-    —
-    शुक्र, 18 दिस॰
-    Stock · score
-    1D
-    5D
-    10D
-    URBANCO · 97.0
-    −1.08%
-    —
-    —
-    ACE · 94.4
-    −4.54%
-    —
-    —
-    PARAGMILK · 93.9
-    −3.55%
-    —
-    —
-    SHAILY · 93.3
-    +1.36%
-    —
-    —
-    BSE · 92.7
-    −0.67%
-    —
-    —
-    AETHER · 92.1
-    +0.73%
-    —
-    —
-    GROWW · 91.7
-    −2.09%
     —
     —
     INDOMIM · 91.2
-    −2.50%
+    —
     —
     —
     GRAPHITE · 91.1
-    −5.28%
+    —
     —
     —
     AEGISLOG · 89.6
-    +0.71%
+    —
+    —
+    —
+    गुरु, 17 दिस॰
+    Stock · score
+    1D
+    5D
+    10D
+    INDOMIM · 93.0
+    +3.81%
+    —
+    —
+    ATHERENERG · 91.8
+    +1.15%
+    —
+    —
+    HONASA · 91.8
+    +2.41%
+    —
+    —
+    SEDEMAC · 91.3
+    +1.49%
+    —
+    —
+    INOXINDIA · 90.4
+    −0.41%
+    —
+    —
+    LUPIN · 89.5
+    +3.76%
+    —
+    —
+    AETHER · 89.5
+    +1.09%
+    —
+    —
+  g48-track-2 (00:53:08 IST):
+    Track record
+    GROWW · 91.7
+    —
+    —
+    —
+    INDOMIM · 91.2
+    —
+    —
+    —
+    GRAPHITE · 91.1
+    —
+    —
+    —
+    AEGISLOG · 89.6
+    —
     —
     —
     गुरु, 17 दिस॰
@@ -964,11 +917,52 @@ Physical size: 1080x2400
     −0.21%
     —
     —
+    बुध, 16 दिस॰
+    Stock · score
+    1D
+    5D
+    10D
+    HUBTOWN · 93.5
+    +8.30%
+    —
+    —
+    RUBICON · 93.3
+    +1.28%
+    —
+    —
+    TORNTPHARM · 88.4
+    −0.15%
+    —
+    —
+    GLENMARK · 87.7
+    +5.31%
+    —
+    —
+    LUPIN · 86.7
+    +2.38%
+    —
+    —
+    PVRINOX · 86.4
+    +1.06%
+    —
+    —
+    DATAPATTNS · 86.3
+    +0.38%
+    —
+    —
+    THELEELA · 85.9
+    +1.82%
+    —
+    —
+    BLS · 85.7
+    +12.94%
+    —
+    —
 --- Menu → Angel One live data
   could not find menuButton
   tapped compactMenu
   tapped Angel One live data
-  g52-angel-1 (00:03:25 IST):
+  g52-angel-1 (00:54:09 IST):
     Angel One live data
     अपनी Angel One SmartAPI keys एक बार डालें। बाज़ार के समय बाज़ार और Order Block screen के भाव हर 5 सेकंड, और जो शेयर खोलें उसका live भाव, Bid/Ask और Order Flow t
     अभी कोई keys नहीं जुड़ीं।
@@ -978,7 +972,7 @@ Physical size: 1080x2400
     TOTP key (QR के नीचे लिखे अक्षर)
     जोड़ें
     Keys सिर्फ़ इसी phone पर, ताले में (Android Keystore) रहती हैं; backup या किसी server पर नहीं जातीं। App सिर्फ़ भाव पढ़ता है, कभी order नहीं डालता। TOTP key किस
-  g52-angel-2 (00:03:31 IST):
+  g52-angel-2 (00:54:15 IST):
     Angel One live data
     अपनी Angel One SmartAPI keys एक बार डालें। बाज़ार के समय बाज़ार और Order Block screen के भाव हर 5 सेकंड, और जो शेयर खोलें उसका live भाव, Bid/Ask और Order Flow t
     अभी कोई keys नहीं जुड़ीं।
@@ -992,7 +986,7 @@ Physical size: 1080x2400
   could not find menuButton
   tapped compactMenu
   tapped सेटिंग्स
-  g53-settings-1 (00:04:36 IST):
+  g53-settings-1 (00:55:20 IST):
     सेटिंग्स
     बदलाव तुरंत लागू होते हैं
     App
@@ -1018,7 +1012,7 @@ Physical size: 1080x2400
     TradingView
     Chartink
     Google Finance
-  g53-settings-2 (00:04:42 IST):
+  g53-settings-2 (00:55:27 IST):
     सेटिंग्स
     ग्लास इफ़ेक्ट
     बंद करने पर बोर्ड, कार्ड, बटन और sheets सादे और ठोस • कोई कांच, चमक या धुंधलापन नहीं
@@ -1047,7 +1041,7 @@ Physical size: 1080x2400
   could not find menuButton
   tapped compactMenu
   tapped रूप-रंग
-  g54-look-1 (00:05:46 IST):
+  g54-look-1 (00:56:32 IST):
     रूप-रंग
     App कैसा दिखे: भाषा और font, रंग, background और list का layout
     अ Aa
@@ -1064,7 +1058,7 @@ Physical size: 1080x2400
   could not find menuButton
   tapped compactMenu
   tapped App के बारे में
-  g55-about-1 (00:06:50 IST):
+  g55-about-1 (00:57:37 IST):
     Share Scan
     Version 1.2.999 (build 999)
     NSE • BSE pre-breakout scanner
@@ -1072,11 +1066,11 @@ Physical size: 1080x2400
     App शेयर करें
     क्या नया है
     v1.2.999 · 21 Dec 2026 • आपका version
-  g55-about-2 (00:06:56 IST):
+  g55-about-2 (00:57:44 IST):
 --- Support and संभावना from the panel
   tapped statusPill
   tapped modeSupport
-  g60-panel-support (00:07:45 IST):
+  g60-panel-support (00:58:34 IST):
     Breakout
     Support
     Order Block
@@ -1084,15 +1078,15 @@ Physical size: 1080x2400
     संभावना
     बाज़ार 9:15 पर खुलेगा · AUTO हर 30 मिनट
     Support स्कैन पूरा
-    504 stocks 6 महीने से support पर टिके • सोम 21 दिस॰ 23:52 का scan
+    511 stocks 6 महीने से support पर टिके • आज 00:42 का scan
     2,668
     स्कैन हुए
-    504
+    511
     6M support
-    142
+    117
     5% के अंदर
     दोबारा Support स्कैन करें
-  g60-support-list (00:08:02 IST):
+  g60-support-list (00:58:50 IST):
     Share Scan
     v1.2
     SUPPORT 100% • 2,668 STOCKS
@@ -1101,121 +1095,122 @@ Physical size: 1080x2400
     PRICE / आज
     5D CHG / RVOL
     SCORE
-    #982
-    GARFIBRES
-    NSE
-    🧵🪣🍗 Garware Technical Fibres
-    ₹693.70 / −1.27%
-    −0.82%
-    RVOL 0.59×
-    51.5
-    #1589
+    #1665
     3PLAND
     NSE
     3P Land Holdings
-    ₹29.49 / +0.89%
-    −1.70%
-    RVOL 0.18×
-    42.3
-    #1714
-    INNOVACAP
-    NSE
-    💊 Innova Captab
-    ₹914.60 / −2.18%
-    −4.63%
-    RVOL 0.44×
-    40.4
-    #1734
-    SRHHYPOLTD
-    NSE
-    🧪 Sree Rayalaseema Hi-Strength Hypo
-    ₹471.30 / −2.45%
-    −3.43%
-    RVOL 1.48×
-    40.1
-    #2331
-    GILLANDERS
-    NSE
-    ☕🧵🔩 Gillanders Arbuthnot & Company
-    ₹86.13 / −1.49%
-    −3.50%
-    RVOL 0.26×
-    30.1
-    #1036
+    ₹29.23 / −0.92%
+    −2.70%
+    RVOL 0.84×
+    43.4
+    #1196
     MUKANDLTD
     NSE
     🔩🏭 Mukand
-    ₹129.75 / +0.34%
-    −1.44%
-    RVOL 1.29×
-    50.5
-    #1395
-    SHIVATEX
+    ₹129.31 / −0.55%
+    −3.14%
+    RVOL 1.28×
+    50.0
+    #1969
+    HYUNDAI
     NSE
-    🧵 Shiva Texyarn
-    ₹144.04 / −1.41%
-    −3.72%
-    RVOL 4.07×
-    45.0
-    #2054
+    🚗🚙🔌 Hyundai Motor India
+    ₹1,876.00 / −1.26%
+    −3.40%
+    RVOL 0.75×
+    39.2
+    #841
+    GARFIBRES
+    NSE
+    🧵🪣🍗 Garware Technical Fibres
+    ₹702.60 / −1.36%
+    +0.67%
+    RVOL 0.71×
+    56.2
+    #1901
     TGBHOTELS
     NSE
     🏨🍽️ TGB Banquets And Hotels
-    ₹8.31 / +0.00%
-    −4.81%
-    RVOL 0.96×
-    35.7
-    #1375
-    MUNJALAU
+    ₹8.31 / −2.00%
+    −6.52%
+    RVOL 1.88×
+    40.3
+    #1532
+    HNDFDS
     NSE
-    ⚙️🛢️ Munjal Auto Industries
-    ₹92.97 / −1.33%
-    −0.34%
-    RVOL 0.25×
-    45.2
-    #1561
-    MARALOVER
+    🧺🧴🥤 Hindustan Foods
+    ₹539.85 / −1.14%
+    −2.85%
+    RVOL 0.72×
+    45.1
+    #1818
+    FAIRCHEMOR
     NSE
-    🧵👕 Maral Overseas
-    ₹53.08 / −1.54%
-    −2.25%
-    RVOL 0.24×
-    42.7
-    #499
+    🧪🌿 Fairchem Organics
+    ₹611.45 / −1.49%
+    −4.74%
+    RVOL 0.99×
+    41.3
+    #1663
+    INNOVACAP
+    NSE
+    💊 Innova Captab
+    ₹934.95 / +0.47%
+    −1.77%
+    RVOL 0.43×
+    43.4
+    #1047
     VINCOFE
     NSE
     ☕🥤 Vintage Coffee And Beverages
-    ₹148.58 / −0.24%
-    −5.44%
-    RVOL 3.32×
-    62.2
-    #2008
-    GATECH
+    ₹148.94 / −1.29%
+    −5.15%
+    RVOL 0.62×
+    52.4
+    #1898
+    GILLANDERS
+    NSE
+    ☕🧵🔩 Gillanders Arbuthnot & Company
+    ₹87.43 / −1.78%
+    −1.83%
+    RVOL 1.35×
+    40.3
+    #2073
+    GATECHDVR
     NSE
     📈 GACM Technologies
-    ₹0.48 / −2.04%
-    −2.04%
-    RVOL 0.40×
-    36.3
-    #1808
-    ATL
+    ₹0.41 / +0.00%
+    +0.00%
+    RVOL 0.92×
+    37.2
+    #1130
+    NITIRAJ
     NSE
-    📦🚛⚓ Allcargo Terminals
-    ₹23.19 / −2.44%
-    −4.88%
-    RVOL 0.80×
-    39.1
-    JHS
+    📺🏭 Nitiraj Engineers
+    ₹180.69 / −2.48%
+    −0.17%
+    RVOL 0.83×
+    51.2
+    #1368
+    MANBA
     NSE
-    ₹7.30 / −4.07%
-    −5.68%
-    37.1
+    📰
+    💰 Manba Finance
+    ₹128.95 / −2.15%
+    −0.84%
+    RVOL 1.24×
+    47.3
+    ANUHPHR
+    NSE
+    ₹77.88 / −0.76%
+    −0.89%
+    47.6
     Filters
     कोई भी दूरी
     Support ↓
     सेक्टर
   tapped supportReachChip
-  g62-reach-dropdown (00:08:11 IST):
+  g62-reach-dropdown (00:59:00 IST):
     कोई भी दूरी
     5% तक पास
     10% तक पास
@@ -1224,7 +1219,7 @@ Physical size: 1080x2400
   tapped modeBreakout
   tapped statusPill
   tapped modeSambhavna
-  g61-sambhavna-1 (00:09:13 IST):
+  g61-sambhavna-1 (01:00:04 IST):
     🎯 संभावना
     21 Dec के close से, अगले कारोबारी दिन के लिए · 19:04 बने
     5 दिन में 8%
@@ -1235,7 +1230,7 @@ Physical size: 1080x2400
     पिछले 30 दिन का हिसाब अभी बन रहा है: पहले नामों के दिन पूरे होते ही यहाँ दिखेगा।
     ये नाम पिछले 5 साल के भाव से सीखी संभावना हैं, गारंटी नहीं। जाँच में पास tab के भी लगभग हर 5 में से 1 नाम नुकसान में बंद हुआ, और ⚠ वाले tab में इससे कहीं ज़्याद
   tapped targetPick
-  g63-sambhavna-pick (00:09:22 IST):
+  g63-sambhavna-pick (01:00:13 IST):
     ⚠ कल 8% उछाल
     ⚠ कल 5% उछाल
     5 दिन में 8%
@@ -1244,7 +1239,7 @@ Physical size: 1080x2400
     ⚠ 6 महीने 20%
     🔍 उछाल की जाँच
     ⚠ 🚀 उछाल शुरू
-  g61-sambhavna-2 (00:09:30 IST):
+  g61-sambhavna-2 (01:00:21 IST):
     🎯 संभावना
     21 Dec के close से, अगले कारोबारी दिन के लिए · 19:04 बने
     5 दिन में 8%
@@ -1255,7 +1250,7 @@ Physical size: 1080x2400
     पिछले 30 दिन का हिसाब अभी बन रहा है: पहले नामों के दिन पूरे होते ही यहाँ दिखेगा।
     ये नाम पिछले 5 साल के भाव से सीखी संभावना हैं, गारंटी नहीं। जाँच में पास tab के भी लगभग हर 5 में से 1 नाम नुकसान में बंद हुआ, और ⚠ वाले tab में इससे कहीं ज़्याद
 --- sideways, Space Glass
-  g70-land-home (00:10:05 IST):
+  g70-land-home (01:00:57 IST):
     Share Scan
     v1.2
     SCAN 100% • 2,668 STOCKS
@@ -1265,53 +1260,53 @@ Physical size: 1080x2400
     5D CHG / RVOL
     SCORE
     #1
-    AZAD
+    URBANCO
+    NSE
+    🌐🧴 Urban Company
+    ₹206.25 / +7.79%
+    +8.65%
+    RVOL 2.44×
+    97.0
+    #2
+    ACE
+    NSE
+    🏭📶🏗️ Action Construction Equipment
+    ₹1,380.90 / +2.85%
+    +3.89%
+    RVOL 2.85×
+    94.4
+    #3
+    PARAGMILK
+    NSE
+    🥛🌐 Parag Milk Foods
+    ₹393.00 / +9.32%
+    +4.60%
+    RVOL 6.18×
+    93.9
+    #4
+    SHAILY
     NSE
     📰
-    ✈️🏭🛡️ Azad Engineering
-    ₹2,864.80 / +5.33%
-    +6.46%
-    RVOL 5.18×
-    94.3
-    #2
-    HAL
-    NSE
-    ✈️🏭 Hindustan Aeronautics
-    ₹5,762.50 / +3.61%
-    +4.95%
-    RVOL 3.87×
-    94.3
-    #3
-    PARAS
-    NSE
-    🛡️🏭 Paras Defence and Space Technologies
-    ₹1,613.40 / +8.47%
-    +8.06%
-    RVOL 2.12×
-    93.7
-    #4
-    METROPOLIS
-    NSE
-    🔬 Metropolis Healthcare
-    ₹662.80 / +4.99%
-    +7.35%
-    RVOL 3.92×
-    92.8
+    🪣🛋️🧺 Shaily Engineering Plastics
+    ₹3,799.50 / +6.91%
+    +7.76%
+    RVOL 3.04×
+    93.3
     #5
-    ENGINERSIN
+    BSE
     NSE
-    🏭🛢️🔥 Engineers India
-    ₹325.65 / +7.33%
-    +5.89%
-    RVOL 3.45×
-    89.4
+    📈 BSE
+    ₹4,317.10 / +9.21%
+    +5.68%
+    RVOL 4.71×
+    92.7
     Filters
     ★ Watchlist
     Score ↓
     सेक्टर
     शेयर
   tapped statusPill
-  g71-land-panel (00:10:15 IST):
+  g71-land-panel (01:01:07 IST):
     Breakout
     Support
     Order Block
@@ -1319,45 +1314,41 @@ Physical size: 1080x2400
     संभावना
     बाज़ार 9:15 पर खुलेगा · AUTO हर 30 मिनट
     स्कैन पूरा
-    2640 top candidates • सोम 21 दिस॰ 23:52 का scan
+    2622 top candidates • आज 00:42 का scan
     2,668
     स्कैन हुए
-    94.3
+    97.0
     Top score
-    224
+    295
     Volume spikes
     दोबारा स्कैन करें
   tapped rowSymbol
-  g72-land-detail-1 (00:10:44 IST):
+  g72-land-detail-1 (01:01:36 IST):
     NSE · EQUITY
-    AZAD
-    Azad Engineering · Capital Goods
-    ₹2,864.80
-    ▲ 5.33% आज · ▲ 6.46% 5D
+    URBANCO
+    Urban Company · Consumer Services
+    ₹206.25
+    ▲ 7.79% आज · ▲ 8.65% 5D
     STRONG
-    94.3 / 100
+    97.0 / 100
     जानकारी
-    खबरें · 39
+    खबरें · 14
     Order Flow
     क्या बनाती है
     किसी product पर दबाएँ: उसे बनाने वाली companies list में दिखेंगी
-    विमान / aviation
-    मशीनरी
-    Defence
-    तेल / petrol
-  g72-land-detail-2 (00:10:50 IST):
-    विमान / aviation
-    मशीनरी
-    Defence
-    तेल / petrol
-    तस्वीरें: company की अपनी website और Wikimedia Commons से • किसी तस्वीर को दबाकर रखें तो उसका श्रेय
+    Internet / online
+    साबुन / personal care
+  g72-land-detail-2 (01:01:43 IST):
+    किसी product पर दबाएँ: उसे बनाने वाली companies list में दिखेंगी
+    Internet / online
+    साबुन / personal care
     चार्ट
-    पिछले 60 सत्र · ▲ 5.59%
+    पिछले 60 सत्र · ▲ 18.39%
     आज
     3 महीने
   could not find menuButton
   tapped compactMenu
-  g73-land-menu (00:11:27 IST):
+  g73-land-menu (01:02:20 IST):
     Share Scan
     Version 1.2.999
     शुरुआत
@@ -1374,7 +1365,7 @@ Physical size: 1080x2400
   tapped रूप-रंग
   tapped Background
   tapped Galaxy
-  g80-galaxy-1 (00:13:33 IST):
+  g80-galaxy-1 (01:04:28 IST):
     Share Scan
     v1.2.999
     Breakout
@@ -1384,12 +1375,12 @@ Physical size: 1080x2400
     संभावना
     बाज़ार 9:15 पर खुलेगा · AUTO हर 30 मिनट
     स्कैन पूरा
-    2640 top candidates • सोम 21 दिस॰ 23:52 का scan
+    2622 top candidates • आज 00:42 का scan
     2,668
     स्कैन हुए
-    94.3
+    97.0
     Top score
-    224
+    295
     Volume spikes
     दोबारा स्कैन करें
     Top candidates
@@ -1400,33 +1391,32 @@ Physical size: 1080x2400
     Score ↓
     सेक्टर
     1
-    AZAD
+    URBANCO
     NSE
-    📰 Order
-    ✈️🏭🛡️ Azad Engineering · Capital Goods
-    ▲ 5.33% आज · ▲ 6.46% 5D
-    MCap ₹18,501 Cr · Vol 26 L · R/S 61
-    Support ₹2,204.50 · 6 महीने · 4 बार
-    🎯 High-probability breakout • volume 5.18×
-    ₹2,864.80
-    RVOL 5.18×
+    🌐🧴 Urban Company · Consumer Services
+    ▲ 7.79% आज · ▲ 8.65% 5D
+    MCap ₹35,113 Cr · Vol 3.1 Cr · R/S 45
+    Support ₹126.51 · 6+ महीने · 5 बार
+    🎯 High-probability breakout • volume 2.44×
+    ₹206.25
+    RVOL 2.44×
     STRONG
-    94.3
+    97.0
     2
-    HAL
+    ACE
     NSE
-    ✈️🏭 Hindustan Aeronautics · Capital Goods
-    ▲ 3.61% आज · ▲ 4.95% 5D
-    MCap ₹3.9 लाख Cr · Vol 40.6 L · R/S 65
-    Support ₹4,269.90 · 6+ महीने · 2 बार
-    🎯 High-probability breakout • volume 3.87×
-    ₹5,762.50
-    RVOL 3.87×
+    🏭📶🏗️ Action Construction Equipment · Capital Goods
+    ▲ 2.85% आज · ▲ 3.89% 5D
+    MCap ₹16,444 Cr · Vol 12.3 L · R/S 67
+    Support ₹957.80 · 6+ महीने · 5 बार
+    🎯 High-probability breakout • volume 2.85×
+    ₹1,380.90
+    RVOL 2.85×
     STRONG
-    94.3
-    PARAS
+    94.4
+    PARAGMILK
     NSE
-  g80-galaxy-2 (00:13:40 IST):
+  g80-galaxy-2 (01:04:36 IST):
     दोबारा स्कैन करें
     Top candidates
     2,668
@@ -1436,54 +1426,54 @@ Physical size: 1080x2400
     Score ↓
     सेक्टर
     1
-    AZAD
-    NSE
-    📰 Order
-    ✈️🏭🛡️ Azad Engineering · Capital Goods
-    ▲ 5.33% आज · ▲ 6.46% 5D
-    MCap ₹18,501 Cr · Vol 26 L · R/S 61
-    Support ₹2,204.50 · 6 महीने · 4 बार
-    🎯 High-probability breakout • volume 5.18×
-    ₹2,864.80
-    RVOL 5.18×
+    🌐🧴 Urban Company · Consumer Services
+    ▲ 7.79% आज · ▲ 8.65% 5D
+    MCap ₹35,113 Cr · Vol 3.1 Cr · R/S 45
+    Support ₹126.51 · 6+ महीने · 5 बार
+    🎯 High-probability breakout • volume 2.44×
+    ₹206.25
+    RVOL 2.44×
     STRONG
-    94.3
+    97.0
     2
-    HAL
+    ACE
     NSE
-    ✈️🏭 Hindustan Aeronautics · Capital Goods
-    ▲ 3.61% आज · ▲ 4.95% 5D
-    MCap ₹3.9 लाख Cr · Vol 40.6 L · R/S 65
-    Support ₹4,269.90 · 6+ महीने · 2 बार
-    🎯 High-probability breakout • volume 3.87×
-    ₹5,762.50
-    RVOL 3.87×
+    🏭📶🏗️ Action Construction Equipment · Capital Goods
+    ▲ 2.85% आज · ▲ 3.89% 5D
+    MCap ₹16,444 Cr · Vol 12.3 L · R/S 67
+    Support ₹957.80 · 6+ महीने · 5 बार
+    🎯 High-probability breakout • volume 2.85×
+    ₹1,380.90
+    RVOL 2.85×
     STRONG
-    94.3
+    94.4
     3
-    PARAS
+    PARAGMILK
     NSE
-    🛡️🏭 Paras Defence and Space Technologies · Capital Goods
-    ▲ 8.47% आज · ▲ 8.06% 5D
-    MCap ₹13,002 Cr · Vol 52.6 L · R/S 66
-    Support ₹1,133.20 · 6 महीने · 4 बार
-    ₹1,613.40
-    RVOL 2.12×
+    🥛🌐 Parag Milk Foods · Fast Moving Consumer Goods
+    ▲ 9.32% आज · ▲ 4.60% 5D
+    MCap ₹4,936 Cr · Vol 1.5 Cr · R/S 61
+    Support ₹205.00 · 5 महीने · 2 बार
+    ₹393.00
+    RVOL 6.18×
     STRONG
-    93.7
+    93.9
     4
-    METROPOLIS
+    SHAILY
     NSE
-    🔬 Metropolis Healthcare · Healthcare
-    ▲ 4.99% आज · ▲ 7.35% 5D
-    MCap ₹13,746 Cr · Vol 13.7 L · R/S 68
-    Support ₹517.00 · 6+ महीने · 2 बार
-    🎯 High-probability breakout • volume 3.92×
-    ₹662.80
-    RVOL 3.92×
+    📰 नतीजे
+    🪣🛋️🧺 Shaily Engineering Plastics · Consumer Durables
+    ▲ 6.91% आज · ▲ 7.76% 5D
+    MCap ₹17,476 Cr · Vol 7.3 L · R/S 70
+    Support ₹2,666.30 · 6+ महीने · 3 बार
+    🎯 High-probability breakout • volume 3.04×
+    ₹3,799.50
+    RVOL 3.04×
     STRONG
-    92.8
-  g81-land-galaxy (00:13:59 IST):
+    93.3
+    BSE
+    NSE
+  g81-land-galaxy (01:04:55 IST):
     Share Scan
     v1.2.999
     Breakout
@@ -1493,12 +1483,12 @@ Physical size: 1080x2400
     संभावना
     बाज़ार 9:15 पर खुलेगा · AUTO हर 30 मिनट
     स्कैन पूरा
-    2640 top candidates • सोम 21 दिस॰ 23:52 का scan
+    2622 top candidates • आज 00:42 का scan
     2,668
     स्कैन हुए
-    94.3
+    97.0
     Top score
-    224
+    295
     Volume spikes
     दोबारा स्कैन करें
     Top candidates
@@ -1508,12 +1498,14 @@ Physical size: 1080x2400
     ★ Watchlist
     Score ↓
     सेक्टर
-  g81-land-galaxy-list (00:14:06 IST):
+  g81-land-galaxy-list (01:05:02 IST):
+    स्कैन पूरा
+    2622 top candidates • आज 00:42 का scan
     2,668
     स्कैन हुए
-    94.3
+    97.0
     Top score
-    224
+    295
     Volume spikes
     दोबारा स्कैन करें
     Top candidates
@@ -1524,48 +1516,41 @@ Physical size: 1080x2400
     Score ↓
     सेक्टर
     1
-    AZAD
+    URBANCO
     NSE
-    📰 Order
-    ✈️🏭🛡️ Azad Engineering · Capital Goods
-    ▲ 5.33% आज · ▲ 6.46% 5D
-    MCap ₹18,501 Cr · Vol 26 L · R/S 61
-    Support ₹2,204.50 · 6 महीने · 4 बार
-    🎯 High-probability breakout • volume 5.18×
-    ₹2,864.80
-    RVOL 5.18×
-    STRONG
-    94.3
+    🌐🧴 Urban Company · Consumer Services
+    ▲ 7.79% आज · ▲ 8.65% 5D
+    MCap ₹35,113 Cr · Vol 3.1 Cr · R/S 45
+    Support ₹126.51 · 6+ महीने · 5 बार
+    🎯 High-probability breakout • volume 2.44×
+    ₹206.25
+    RVOL 2.44×
   tapped symbol
-  g82-land-galaxy-detail-1 (00:14:21 IST):
+  g82-land-galaxy-detail-1 (01:05:18 IST):
     NSE · EQUITY
-    AZAD
-    Azad Engineering · Capital Goods
-    ₹2,864.80
-    ▲ 5.33% आज · ▲ 6.46% 5D
+    URBANCO
+    Urban Company · Consumer Services
+    ₹206.25
+    ▲ 7.79% आज · ▲ 8.65% 5D
     STRONG
-    94.3 / 100
+    97.0 / 100
     जानकारी
-    खबरें · 39
+    खबरें · 14
     Order Flow
     क्या बनाती है
     किसी product पर दबाएँ: उसे बनाने वाली companies list में दिखेंगी
-    विमान / aviation
-    मशीनरी
-    Defence
-    तेल / petrol
-  g82-land-galaxy-detail-2 (00:14:27 IST):
+    Internet / online
+    साबुन / personal care
+  g82-land-galaxy-detail-2 (01:05:25 IST):
+    क्या बनाती है
     किसी product पर दबाएँ: उसे बनाने वाली companies list में दिखेंगी
-    विमान / aviation
-    मशीनरी
-    Defence
-    तेल / petrol
-    तस्वीरें: company की अपनी website और Wikimedia Commons से • किसी तस्वीर को दबाकर रखें तो उसका श्रेय
+    Internet / online
+    साबुन / personal care
     चार्ट
-    पिछले 60 सत्र · ▲ 5.59%
+    पिछले 60 सत्र · ▲ 18.39%
     आज
     3 महीने
-  g83-en-home (00:15:15 IST):
+  g83-en-home (01:06:13 IST):
     Share Scan
     v1.2.999
     Breakout
@@ -1575,12 +1560,12 @@ Physical size: 1080x2400
     Likely risers
     Market opens at 9:15 · AUTO every 30 min
     Scan complete
-    2640 top candidates • scan of Mon 21 Dec 23:52
+    2622 top candidates • scan of Today 00:42
     2,668
     Scanned
-    94.3
+    97.0
     Top score
-    224
+    295
     Volume spikes
     Scan again
     Top candidates
@@ -1591,34 +1576,33 @@ Physical size: 1080x2400
     Score ↓
     Sectors
     1
-    AZAD
+    URBANCO
     NSE
-    📰 Order
-    ✈️🏭🛡️ Azad Engineering · Capital Goods
-    ▲ 5.33% today · ▲ 6.46% 5D
-    MCap ₹18,501 Cr · Vol 26 L · R/S 61
-    Support ₹2,204.50 · 6 months · 4 times
-    🎯 High-probability breakout • volume 5.18×
-    ₹2,864.80
-    RVOL 5.18×
+    🌐🧴 Urban Company · Consumer Services
+    ▲ 7.79% today · ▲ 8.65% 5D
+    MCap ₹35,113 Cr · Vol 3.1 Cr · R/S 45
+    Support ₹126.51 · 6+ months · 5 times
+    🎯 High-probability breakout • volume 2.44×
+    ₹206.25
+    RVOL 2.44×
     STRONG
-    94.3
+    97.0
     2
-    HAL
+    ACE
     NSE
-    ✈️🏭 Hindustan Aeronautics · Capital Goods
-    ▲ 3.61% today · ▲ 4.95% 5D
-    MCap ₹3.9 lakh Cr · Vol 40.6 L · R/S 65
-    Support ₹4,269.90 · 6+ months · 2 times
-    🎯 High-probability breakout • volume 3.87×
-    ₹5,762.50
-    RVOL 3.87×
+    🏭📶🏗️ Action Construction Equipment · Capital Goods
+    ▲ 2.85% today · ▲ 3.89% 5D
+    MCap ₹16,444 Cr · Vol 12.3 L · R/S 67
+    Support ₹957.80 · 6+ months · 5 times
+    🎯 High-probability breakout • volume 2.85×
+    ₹1,380.90
+    RVOL 2.85×
     STRONG
-    94.3
-    PARAS
+    94.4
+    PARAGMILK
     NSE
   tapped sortChip
-  g84-en-sort (00:15:25 IST):
+  g84-en-sort (01:06:24 IST):
     Score ↓
     Today
     RVOL
@@ -1626,33 +1610,30 @@ Physical size: 1080x2400
     Price
     R/S
   tapped symbol
-  g85-en-detail (00:15:53 IST):
+  g85-en-detail (01:06:52 IST):
     NSE · EQUITY
-    AZAD
-    Azad Engineering · Capital Goods
-    ₹2,864.80
-    ▲ 5.33% today · ▲ 6.46% 5D
+    URBANCO
+    Urban Company · Consumer Services
+    ₹206.25
+    ▲ 7.79% today · ▲ 8.65% 5D
     STRONG
-    94.3 / 100
+    97.0 / 100
     Overview
-    News · 39
+    News · 14
     Order Flow
     What it makes
     Tap a product to list the companies that make it
-    Aircraft / aviation
-    Machinery
-    Defence
-    Oil / petrol
-    Pictures: from the company's own website and Wikimedia Commons • long-press a photo for its credit
+    Internet / online
+    Soaps / personal care
     Chart
-    Last 60 sessions · ▲ 5.59%
+    Last 60 sessions · ▲ 18.39%
     Today
     3 months
     Chart
     Groww
     Angel One
     Zerodha
-  g86-hi-home (00:16:34 IST):
+  g86-hi-home (01:07:34 IST):
     Share Scan
     v1.2.999
     ब्रेकआउट
@@ -1662,12 +1643,12 @@ Physical size: 1080x2400
     संभावना
     बाज़ार 9:15 पर खुलेगा · ऑटो हर 30 मिनट
     स्कैन पूरा
-    2640 सबसे अच्छे उम्मीदवार • सोम 21 दिस॰ 23:52 का स्कैन
+    2622 सबसे अच्छे उम्मीदवार • आज 00:42 का स्कैन
     2,668
     स्कैन हुए
-    94.3
+    97.0
     सबसे ऊँचा स्कोर
-    224
+    295
     वॉल्यूम उछाल
     दोबारा स्कैन करें
     सबसे अच्छे उम्मीदवार
@@ -1678,32 +1659,32 @@ Physical size: 1080x2400
     स्कोर ↓
     सेक्टर
     1
-    AZAD
+    URBANCO
     NSE
-    📰 ऑर्डर
-    ✈️🏭🛡️ Azad Engineering · Capital Goods
-    ▲ 5.33% आज · ▲ 6.46% 5D
-    MCap ₹18,501 Cr · वॉल्यूम 26 L · R/S 61
-    सपोर्ट ₹2,204.50 · 6 महीने · 4 बार
-    🎯 ऊँची संभावना वाला ब्रेकआउट • वॉल्यूम 5.18×
-    ₹2,864.80
-    RVOL 5.18×
+    🌐🧴 Urban Company · Consumer Services
+    ▲ 7.79% आज · ▲ 8.65% 5D
+    MCap ₹35,113 Cr · वॉल्यूम 3.1 Cr · R/S 45
+    सपोर्ट ₹126.51 · 6+ महीने · 5 बार
+    🎯 ऊँची संभावना वाला ब्रेकआउट • वॉल्यूम 2.44×
+    ₹206.25
+    RVOL 2.44×
     STRONG
-    94.3
+    97.0
     2
-    HAL
+    ACE
     NSE
-    ✈️🏭 Hindustan Aeronautics · Capital Goods
-    ▲ 3.61% आज · ▲ 4.95% 5D
-    MCap ₹3.9 लाख Cr · वॉल्यूम 40.6 L · R/S 65
-    सपोर्ट ₹4,269.90 · 6+ महीने · 2 बार
-    🎯 ऊँची संभावना वाला ब्रेकआउट • वॉल्यूम 3.87×
-    ₹5,762.50
-    RVOL 3.87×
+    🏭📶🏗️ Action Construction Equipment · Capital Goods
+    ▲ 2.85% आज · ▲ 3.89% 5D
+    MCap ₹16,444 Cr · वॉल्यूम 12.3 L · R/S 67
+    सपोर्ट ₹957.80 · 6+ महीने · 5 बार
+    🎯 ऊँची संभावना वाला ब्रेकआउट • वॉल्यूम 2.85×
+    ₹1,380.90
+    RVOL 2.85×
     STRONG
-    94.3
+    94.4
+    PARAGMILK
   tapped sortChip
-  g87-hi-sort (00:16:44 IST):
+  g87-hi-sort (01:07:45 IST):
     स्कोर ↓
     आज बदलाव
     RVOL
@@ -1711,30 +1692,30 @@ Physical size: 1080x2400
     भाव
     R/S
   tapped symbol
-  g88-hi-detail (00:17:12 IST):
+  g88-hi-detail (01:08:14 IST):
     NSE · इक्विटी
-    AZAD
-    Azad Engineering · Capital Goods
-    ₹2,864.80
-    ▲ 5.33% आज · ▲ 6.46% 5D
+    ACE
+    Action Construction Equipment · Capital Goods
+    ₹1,380.90
+    ▲ 2.85% आज · ▲ 3.89% 5D
     STRONG
-    94.3 / 100
+    94.4 / 100
     जानकारी
-    ख़बरें · 39
+    ख़बरें · 183
     ऑर्डर फ्लो
     क्या बनाती है
     किसी उत्पाद पर दबाएँ: उसे बनाने वाली कंपनियाँ सूची में दिखेंगी
-    विमान / विमानन
     मशीनरी
-    रक्षा
-    तेल / पेट्रोल
+    दूरसंचार
+    निर्माण / इंफ़्रा
+    ट्रैक्टर
     तस्वीरें: कंपनी की अपनी वेबसाइट और Wikimedia Commons से • किसी तस्वीर को दबाकर रखें तो उसका श्रेय
     चार्ट
-    पिछले 60 सत्र · ▲ 5.59%
+    पिछले 60 सत्र · ▲ 11.19%
     आज
     3 महीने
     चार्ट
     Groww
     Angel One
     Zerodha
-done at 00:17:48 IST
+done at 01:08:52 IST
