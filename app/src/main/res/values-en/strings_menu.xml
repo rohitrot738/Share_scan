@@ -8,13 +8,18 @@
     <string name="menu_theme">Theme</string>
     <string name="menu_theme_body">Now: %1$s</string>
     <string name="menu_update">Check for updates</string>
-    <string name="menu_update_body">Now v%1$s • look for a new version on GitHub</string>
-    <string name="menu_help">How the score is made</string>
-    <string name="menu_help_body">Understand breakout, trend, volume, badges and the trade plan</string>
     <string name="menu_share">Share the app</string>
-    <string name="menu_share_body">Send friends the download link</string>
     <string name="menu_about">About the app</string>
-    <string name="menu_about_body">Version, data sources, disclaimer, privacy policy and terms</string>
+    <string name="menu_about_body">Version, check for updates, share the app, data sources, disclaimer, privacy policy and terms</string>
+    <string name="menu_group_start">Start</string>
+    <string name="menu_group_trading">Scan and trading</string>
+    <string name="menu_group_market">Market data</string>
+    <string name="menu_group_app">App</string>
+    <string name="menu_look">Appearance</string>
+    <string name="menu_look_body">Language, font, theme, background and layout • Now: %1$s</string>
+    <string name="look_title">Appearance</string>
+    <string name="look_subtitle">How the app looks: language and font, colours, background and the list\'s layout</string>
+    <string name="look_hint">Change anything and the screen redraws in its new look in a moment; a running scan and its list stay as they are.</string>
     <string name="update_checking">Checking for updates…</string>
     <string name="update_found">A new version is out — install it to keep using the app</string>
     <string name="update_latest">You\'re on the latest version (%1$s)</string>
@@ -71,32 +76,12 @@
     <string name="theme_midnight">Midnight</string>
     <string name="theme_midnight_body">All black • saves battery on AMOLED</string>
     <string name="theme_selected">Selected</string>
-    <string name="help_title">How the score is made</string>
-    <string name="help_subtitle">A 0–100 pre-breakout score for every stock • in a stock\'s detail, tap each part of \"How the score is made\" for its full working</string>
-    <string name="help_part_breakout">Breakout setup • 35%</string>
-    <string name="help_part_breakout_body">How near the price is to its 20-day high, how tight and quiet the last 10 sessions\' base is, and where the close sits in the base. Distance is measured in the stock\'s own average daily range (ATR), so small and large stocks weigh the same.</string>
-    <string name="help_part_trend">Trend • 20%</string>
-    <string name="help_part_trend_body">Price above rising 20- and 50-day averages (DMA), and the 20 DMA above the 50 DMA.</string>
-    <string name="help_part_volume">Volume • 20%</string>
-    <string name="help_part_volume_body">Today\'s relative volume (RVOL) and how dry volume was in the 5 sessions before — quiet first, then a burst.</string>
-    <string name="help_part_liquidity">Liquidity • 15%</string>
-    <string name="help_part_liquidity_body">How many rupees traded on average each day over the last 20 sessions — more turnover, easier entry and exit.</string>
-    <string name="help_part_momentum">Momentum • 10%</string>
-    <string name="help_part_momentum_body">The 5- and 20-day return. Trend already counts this, so it weighs less.</string>
-    <string name="help_tiers_title">Tier</string>
-    <string name="help_tiers_body">STRONG = %1$s+ (about the market\'s top 7–8%%) • WATCH = %2$s+ • below that WEAK.</string>
-    <string name="help_rvol_title">RVOL</string>
-    <string name="help_rvol_body">Today\'s volume ÷ the last 20 sessions\' average. At %1$s× or more the card shows a volume spike.</string>
-    <string name="help_plan_title">Trade plan</string>
-    <string name="help_plan_body">Entry = the 20-day high + 0.1 ATR (confirming the breakout). Stop = the 10-day low, kept between 1 and 2 ATR. Targets = 1.5, 2.5 and 4 times the risk (1.5R / 2.5R / 4R). Each target shows about how many days: targets as many ATRs from the entry, when they were hit in NSE\'s past data, were usually hit within that many trading days of the entry — an estimate, not a guarantee. The quick target (0.75R) is hit more often before Target 1, and the wide stop (1.5R) protects it more but the loss is bigger. Breakouts hold better when breakout-day volume is 2× the average or more; with yesterday\'s score STRONG on top, \"🎯 High-probability\". The percentages are from the last year of NSE data, not a guarantee.</string>
-    <string name="help_badges_title">Badges</string>
     <string name="market_nse">NSE</string>
     <string name="market_sme">SME</string>
     <string name="market_bse">BSE</string>
     <string name="market_nse_description">Listed on NSE</string>
     <string name="market_sme_description">Listed on NSE SME (Emerge)</string>
     <string name="market_bse_description">Listed on BSE</string>
-    <string name="help_badges_body">NEW = new in the top list since the last scan • ▲ / ▼ = how far the rank rose/fell since the last scan • ★ = your watchlist.</string>
     <string name="help_disclaimer">This app is for information and learning only, not investment advice. Do your own research and manage your risk before every trade.</string>
     <string name="about_version">Version %1$s (build %2$d)</string>
     <string name="about_data_title">Data</string>

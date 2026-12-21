@@ -74,16 +74,6 @@
     <string name="sector_rank">#%1$d</string>
     <string name="sector_detail">%1$d stocks • %2$d STRONG • 5D average %3$s • above the 50-day average %4$s</string>
     <string name="sector_applied">Only %1$s\'s stocks</string>
-    <string name="help_live_title">Live market and auto-scan</string>
-    <string name="help_live_body">While the market is open (Mon–Fri 9:15–3:30) the app runs a full scan by itself at the chosen interval, even with the app closed. During the day today\'s volume is incomplete, so RVOL counts it as an estimate of the whole day — taking into account that mornings trade more (the ≈ mark on the card). New STRONG stocks and breakouts come as notifications. Android may run it late or stop it to save battery — allow it with \"Let it run in the background\" in Menu → Scan.</string>
-    <string name="help_alerts_title">Watchlist alerts</string>
-    <string name="help_alerts_body">Every ★ stock\'s trade plan is watched. When the price crosses the breakout trigger you get a notification, and that plan is then fixed: a notification at every target and when the stop-loss breaks. If a stock is already above its trigger when first watched, the alert comes only when it falls back and breaks out again.</string>
-    <string name="help_record_title">Track record</string>
-    <string name="help_record_body">Menu → Track record shows each day\'s top 10 STRONG picks and their return 1, 5 and 10 days later, beside the Nifty 50 — so you can see how well the score works.</string>
-    <string name="help_sector_title">Sectors</string>
-    <string name="help_sector_body">Each stock\'s sector comes from NSE\'s/BSE\'s classification (Capital Goods, Healthcare, Financial Services…). In Menu → Scan turn sectors on or off for NSE, SME and BSE each — the scan covers only the stocks of the sectors that are on. Stocks with no known sector (mostly SME) are under \"Other\". See the sectors\' strength from the \"Sectors\" chip and tap one to filter the list to it.</string>
-    <string name="help_cloud_title">Login and watchlist</string>
-    <string name="help_cloud_body">Logged in through Menu → Account, the ★ Watchlist is kept in your account in the cloud: log in to the same account on another phone and the same stocks show, and starring or unstarring on one phone changes the other too. Without a login the watchlist stays on this phone only.</string>
     <string name="menu_scan">Scan</string>
     <string name="menu_scan_body">NSE, SME, BSE • sectors on/off in each exchange • live auto-scan</string>
     <string name="scan_title">Scan</string>

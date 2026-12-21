@@ -3,12 +3,16 @@ package com.rohit.share_scan
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.Outline
+import android.graphics.Typeface
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.LayerDrawable
+import android.util.TypedValue
+import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewOutlineProvider
+import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.annotation.ColorInt
@@ -20,8 +24,10 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
+import androidx.core.content.res.ResourcesCompat
 import androidx.core.graphics.ColorUtils
 import androidx.activity.addCallback
+import androidx.core.view.ViewCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.bottomsheet.BottomSheetBehavior
@@ -29,11 +35,11 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.chip.Chip
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.rohit.share_scan.databinding.ItemHelpBinding
 import com.rohit.share_scan.databinding.ItemMenuBinding
+import com.rohit.share_scan.databinding.ItemMenuGroupBinding
 import com.rohit.share_scan.databinding.ItemThemeBinding
 import com.rohit.share_scan.databinding.SheetAboutBinding
-import com.rohit.share_scan.databinding.SheetHelpBinding
+import com.rohit.share_scan.databinding.SheetLookBinding
 import com.rohit.share_scan.databinding.SheetMenuBinding
 import com.rohit.share_scan.databinding.SheetSettingsBinding
 import com.rohit.share_scan.databinding.SheetThemeBinding
@@ -180,14 +186,16 @@ val ChartSite.label: Int
     }
 
 /**
- * Shared shape of the menu's sheets: content-height, fully expanded, no half-open state. Its [bar]'s ✕ closes it; a
- * sheet opened from the menu gets [onBack], which ← and the system back button run to return to the menu.
+ * Shared shape of the app's sheets: fully expanded, no half-open state, and all at one height (nine tenths of the
+ * screen), so going from the Menu to a sheet and back never jumps between a tall page and a half one; a sheet's content
+ * scrolls below its top bar. Its [bar]'s ✕ closes it; a sheet opened from the menu gets [onBack], which ← and the
+ * system back button run to return to the menu. [fullHeight] false sizes the sheet to its content instead.
  */
 internal fun AppCompatActivity.showSheet(
     root: android.view.View,
     bar: SheetTopBarBinding,
     onBack: (() -> Unit)? = null,
-    fullHeight: Boolean = false,
+    fullHeight: Boolean = true,
 ): BottomSheetDialog {
     val dialog = BottomSheetDialog(this)
     if (fullHeight) {
@@ -213,30 +221,30 @@ internal fun AppCompatActivity.showSheet(
     return dialog
 }
 
-/** What the header's menu button offers; each entry hands control back to [MainActivity]. */
+/**
+ * What the header's menu button offers, in four parts (शुरुआत, Scan और trading, बाज़ार का data, App), each under its
+ * heading; each entry hands control back to [MainActivity]. The look's four sheets sit behind one entry ([LookSheet]),
+ * and the update check and sharing in App के बारे में ([AboutSheet]), so the list stays short.
+ */
 class MenuSheet(
     private val activity: AppCompatActivity,
     private val version: String,
     private val settings: AppSettings,
     private val onPick: (Entry) -> Unit,
 ) {
-    enum class Entry { GUIDE, ACCOUNT, USAGE, NOTIFICATIONS, SCAN, PAPER, INTRADAY, ORDER_FLOW, ANGEL_ONE, BIG_MONEY, TRADE_LOG, TRACK_RECORD, SECTORS, SETTINGS, TEXT, THEME, BACKGROUND, LAYOUT, UPDATE, HELP, SHARE, ABOUT }
+    enum class Entry { GUIDE, ACCOUNT, USAGE, NOTIFICATIONS, SCAN, INTRADAY, PAPER, TRADE_LOG, TRACK_RECORD, SECTORS, BIG_MONEY, ORDER_FLOW, ANGEL_ONE, SETTINGS, LOOK, ABOUT }
 
     fun show(): BottomSheetDialog {
         val ui = SheetMenuBinding.inflate(activity.layoutInflater)
         ui.menuVersion.text = activity.getString(R.string.menu_version, version)
         lateinit var dialog: BottomSheetDialog
-        fun add(entry: Entry, @DrawableRes icon: Int, @StringRes title: Int, body: String): ItemMenuBinding {
-            val row = ItemMenuBinding.inflate(activity.layoutInflater, ui.menuItems, true)
-            row.menuIcon.setImageResource(icon)
-            row.menuTitle.setText(title)
-            row.menuBody.text = body
-            row.root.setOnClickListener {
+        fun group(@StringRes title: Int) = activity.menuGroup(ui.menuItems, title)
+        fun add(entry: Entry, @DrawableRes icon: Int, @StringRes title: Int, body: String): ItemMenuBinding =
+            activity.menuRow(ui.menuItems, icon, title, body) {
                 dialog.dismiss()
                 onPick(entry)
             }
-            return row
-        }
+        group(R.string.menu_group_start)
         add(Entry.GUIDE, R.drawable.ic_guide, R.string.menu_guide, activity.getString(R.string.menu_guide_body))
         val account = AccountManager.summary(activity) ?: activity.getString(R.string.menu_account_signed_out)
         add(Entry.ACCOUNT, R.drawable.ic_account, R.string.menu_account, account)
@@ -254,9 +262,15 @@ class MenuSheet(
                 inbox.menuBody.setTextColor(ContextCompat.getColor(activity, R.color.bull))
             }
         }
+        group(R.string.menu_group_trading)
         add(Entry.SCAN, R.drawable.ic_radar, R.string.menu_scan, activity.getString(R.string.menu_scan_body))
-        add(Entry.PAPER, R.drawable.ic_paper_trade, R.string.menu_paper, activity.getString(R.string.menu_paper_body))
         add(Entry.INTRADAY, R.drawable.ic_trending_up, R.string.menu_intraday, activity.getString(R.string.menu_intraday_body))
+        add(Entry.PAPER, R.drawable.ic_paper_trade, R.string.menu_paper, activity.getString(R.string.menu_paper_body))
+        add(Entry.TRADE_LOG, R.drawable.ic_edit, R.string.menu_trade_log, activity.getString(R.string.menu_trade_log_body))
+        add(Entry.TRACK_RECORD, R.drawable.ic_history, R.string.menu_track_record, activity.getString(R.string.menu_track_record_body))
+        group(R.string.menu_group_market)
+        add(Entry.SECTORS, R.drawable.ic_sector, R.string.menu_sectors, activity.getString(R.string.menu_sectors_body))
+        add(Entry.BIG_MONEY, R.drawable.ic_big_money, R.string.menu_big_money, activity.getString(R.string.menu_big_money_body))
         add(Entry.ORDER_FLOW, R.drawable.ic_trending_up, R.string.menu_orderflow, activity.getString(R.string.menu_orderflow_body))
         // Everyone adds their own Angel One keys; nobody's keys or data reach another phone.
         val angel = if (AngelVault.isSaved(activity)) {
@@ -265,37 +279,125 @@ class MenuSheet(
             activity.getString(R.string.menu_angel_body)
         }
         add(Entry.ANGEL_ONE, R.drawable.ic_link, R.string.menu_angel, angel)
-        add(Entry.BIG_MONEY, R.drawable.ic_big_money, R.string.menu_big_money, activity.getString(R.string.menu_big_money_body))
-        add(Entry.TRADE_LOG, R.drawable.ic_edit, R.string.menu_trade_log, activity.getString(R.string.menu_trade_log_body))
-        add(Entry.TRACK_RECORD, R.drawable.ic_history, R.string.menu_track_record, activity.getString(R.string.menu_track_record_body))
-        add(Entry.SECTORS, R.drawable.ic_sector, R.string.menu_sectors, activity.getString(R.string.menu_sectors_body))
+        group(R.string.menu_group_app)
         add(Entry.SETTINGS, R.drawable.ic_settings, R.string.menu_settings, activity.getString(R.string.menu_settings_body))
-        add(
-            Entry.TEXT,
-            R.drawable.ic_translate,
-            R.string.menu_text,
-            activity.getString(R.string.menu_text_body, Languages.current(activity).nativeName, settings.font.label(activity)),
-        )
-        add(Entry.THEME, R.drawable.ic_palette, R.string.menu_theme, activity.getString(R.string.menu_theme_body, activity.getString(settings.theme.title)))
-        add(
-            Entry.BACKGROUND,
-            R.drawable.ic_wallpaper,
-            R.string.menu_background,
-            activity.getString(R.string.menu_theme_body, activity.getString(settings.background.title)),
-        )
-        add(
-            Entry.LAYOUT,
-            R.drawable.ic_view_agenda,
-            R.string.menu_layout,
-            activity.getString(R.string.menu_theme_body, activity.getString(settings.listLayout.title)),
-        )
-        add(Entry.UPDATE, R.drawable.ic_system_update, R.string.menu_update, activity.getString(R.string.menu_update_body, version))
-        add(Entry.HELP, R.drawable.ic_help, R.string.menu_help, activity.getString(R.string.menu_help_body))
-        add(Entry.SHARE, R.drawable.ic_share, R.string.menu_share, activity.getString(R.string.menu_share_body))
+        add(Entry.LOOK, R.drawable.ic_palette, R.string.menu_look, activity.getString(R.string.menu_look_body, activity.getString(settings.theme.title)))
         add(Entry.ABOUT, R.drawable.ic_info, R.string.menu_about, activity.getString(R.string.menu_about_body))
         dialog = activity.showSheet(ui.root, ui.sheetTopBar)
         return dialog
     }
+}
+
+/**
+ * Menu → रूप-रंग: how the app looks, as four picture cards two by two, each a still of what is picked now, drawn as the
+ * sheet it opens draws it: भाषा और Font (a sample in the font, [TextSheet]), थीम (its hero card, [ThemeSheet]),
+ * Background (its sky in the theme's colours, [BackgroundSheet]) and Layout (its sketch, [LayoutSheet]). Each opens its
+ * own sheet, whose ← comes back here; this one's ← goes back to the Menu.
+ */
+class LookSheet(
+    private val activity: AppCompatActivity,
+    private val settings: AppSettings,
+    private val onPick: (Look) -> Unit,
+    private val onBack: () -> Unit,
+) {
+    enum class Look { TEXT, THEME, BACKGROUND, LAYOUT }
+
+    fun show(): BottomSheetDialog {
+        val ui = SheetLookBinding.inflate(activity.layoutInflater)
+        lateinit var dialog: BottomSheetDialog
+        val res = activity.resources
+        // The layout sketches' own height, so none of the four pictures is stretched.
+        val height = res.getDimensionPixelSize(R.dimen.layout_preview_height)
+        val corner = res.getDimension(R.dimen.background_preview_corner)
+        val theme = settings.theme
+        val accent = ContextCompat.getColor(activity, theme.preview.third)
+        var row: LinearLayout? = null
+        fun add(look: Look, @StringRes title: Int, body: String, picture: ItemThemeBinding.() -> Unit) {
+            val line = row?.takeIf { it.childCount < 2 } ?: LinearLayout(activity).also {
+                it.orientation = LinearLayout.HORIZONTAL
+                ui.lookItems.addView(it)
+                row = it
+            }
+            val card = ItemThemeBinding.inflate(activity.layoutInflater, line, true)
+            card.themePreview.layoutParams.height = height
+            card.themePreview.outlineProvider = object : ViewOutlineProvider() {
+                override fun getOutline(view: View, outline: Outline) = outline.setRoundRect(0, 0, view.width, view.height, corner)
+            }
+            card.themePreview.clipToOutline = true
+            card.themeLogo.isVisible = false
+            card.themeCheck.isVisible = false
+            card.picture()
+            card.themeAccent.backgroundTintList = ColorStateList.valueOf(accent)
+            card.themeName.setText(title)
+            card.themeBody.text = body
+            card.root.contentDescription = activity.getString(title) + ", " + body
+            card.root.setOnClickListener {
+                dialog.dismiss()
+                onPick(look)
+            }
+        }
+        add(
+            Look.TEXT,
+            R.string.menu_text,
+            activity.getString(R.string.menu_text_body, Languages.current(activity).nativeName, settings.font.label(activity)),
+        ) {
+            themePreview.background = GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(accent.withAlpha(0.28f), accent.withAlpha(0.08f)))
+            themePreview.addView(
+                TextView(activity).apply {
+                    setText(R.string.look_font_sample)
+                    gravity = Gravity.CENTER
+                    setTextColor(ContextCompat.getColor(activity, R.color.text_primary))
+                    setTextSize(TypedValue.COMPLEX_UNIT_SP, 38f)
+                    settings.font.family?.let { id -> runCatching { ResourcesCompat.getFont(activity, id) }.getOrNull() }?.let { typeface = it }
+                    setTypeface(typeface, Typeface.BOLD)
+                    importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+                },
+                0,
+                FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT),
+            )
+        }
+        add(Look.THEME, R.string.menu_theme, activity.getString(R.string.menu_theme_body, activity.getString(theme.title))) {
+            val (hero, logo, _) = theme.preview
+            themePreview.setBackgroundResource(hero)
+            themeLogo.setBackgroundResource(logo)
+            themeLogo.isVisible = true
+        }
+        add(Look.BACKGROUND, R.string.menu_background, activity.getString(R.string.menu_theme_body, activity.getString(settings.background.title))) {
+            themePreview.background = BackgroundPreview(activity, theme, height).of(settings.background)
+        }
+        add(Look.LAYOUT, R.string.menu_layout, activity.getString(R.string.menu_theme_body, activity.getString(settings.listLayout.title))) {
+            themePreview.background = AppCompatResources.getDrawable(activity, settings.listLayout.preview)
+        }
+        dialog = activity.showSheet(ui.root, ui.sheetTopBar, onBack)
+        return dialog
+    }
+}
+
+/** A part's heading in a menu list ([MenuSheet]), read out as a heading; the first one sits close under the top. */
+private fun AppCompatActivity.menuGroup(list: LinearLayout, @StringRes title: Int) {
+    val heading = ItemMenuGroupBinding.inflate(layoutInflater, list, false).root
+    heading.setText(title)
+    ViewCompat.setAccessibilityHeading(heading, true)
+    if (list.childCount == 0) {
+        (heading.layoutParams as ViewGroup.MarginLayoutParams).topMargin = (4 * resources.displayMetrics.density).roundToInt()
+    }
+    list.addView(heading)
+}
+
+/** One row of a menu list: its icon, title and the line under it; [onTap] runs on a tap. */
+private fun AppCompatActivity.menuRow(
+    list: LinearLayout,
+    @DrawableRes icon: Int,
+    @StringRes title: Int,
+    body: String,
+    onTap: () -> Unit,
+): ItemMenuBinding {
+    val row = ItemMenuBinding.inflate(layoutInflater, list, true)
+    row.menuIcon.setImageResource(icon)
+    row.menuTitle.setText(title)
+    row.menuBody.text = body
+    row.root.setOnClickListener { onTap() }
+    return row
 }
 
 /** Settings that apply as soon as they change; the data actions ask first. */
@@ -467,6 +569,7 @@ class BackgroundSheet(
     private val onBack: () -> Unit,
 ) {
     private val previewHeight = activity.resources.getDimensionPixelSize(R.dimen.background_preview_height)
+    private val previews = BackgroundPreview(activity, theme, previewHeight)
 
     fun show(): BottomSheetDialog {
         val ui = SheetThemeBinding.inflate(activity.layoutInflater)
@@ -479,7 +582,7 @@ class BackgroundSheet(
         ui.themeGrid.addView(row)
         BackgroundChoice.entries.forEach { choice ->
             val card = ItemThemeBinding.inflate(activity.layoutInflater, row, true)
-            card.themePreview.background = preview(choice)
+            card.themePreview.background = previews.of(choice)
             card.themePreview.layoutParams.height = previewHeight
             card.themePreview.outlineProvider = object : ViewOutlineProvider() {
                 override fun getOutline(view: View, outline: Outline) = outline.setRoundRect(0, 0, view.width, view.height, corner)
@@ -505,11 +608,20 @@ class BackgroundSheet(
         return dialog
     }
 
-    /**
-     * A still picture of the background in the theme's colours, made of plain gradients and a vector: the sky views
-     * themselves, even held still, took the test emulator down inside the sheet.
-     */
-    private fun preview(choice: BackgroundChoice): Drawable = when (choice) {
+    private fun color(@ColorRes id: Int) = ContextCompat.getColor(activity, id)
+}
+
+/**
+ * A still picture of a background in the theme's colours, [height] tall, made of plain gradients and a vector: the sky
+ * views themselves, even held still, took the test emulator down inside the sheet. [BackgroundSheet] shows one for each
+ * background, and [LookSheet] the one in use.
+ */
+internal class BackgroundPreview(
+    private val activity: AppCompatActivity,
+    private val theme: ThemeChoice,
+    private val height: Int,
+) {
+    fun of(choice: BackgroundChoice): Drawable = when (choice) {
         BackgroundChoice.GALAXY -> galaxyPreview()
         BackgroundChoice.SPACE_GLASS -> spaceGlassPreview()
     }
@@ -559,15 +671,13 @@ class BackgroundSheet(
         gradientType = GradientDrawable.RADIAL_GRADIENT
         colors = intArrayOf(color, ColorUtils.setAlphaComponent(color, Color.alpha(color) * 2 / 5), ColorUtils.setAlphaComponent(color, 0))
         setGradientCenter(x, y)
-        gradientRadius = radius * previewHeight
+        gradientRadius = radius * height
     }
 
     /** A sky colour (0..1 RGB) as a colour int with [alpha]. */
     @ColorInt
     private fun FloatArray.color(alpha: Int = 0xFF): Int =
         Color.argb(alpha, (this[0] * 255).roundToInt(), (this[1] * 255).roundToInt(), (this[2] * 255).roundToInt())
-
-    private fun color(@ColorRes id: Int) = ContextCompat.getColor(activity, id)
 }
 
 /**
@@ -628,79 +738,15 @@ class LayoutSheet(
     }
 }
 
-/** How the score, tiers, badges and trade plan work, in the same words the cards and detail sheet use. */
-class HelpSheet(private val activity: AppCompatActivity, private val onBack: () -> Unit) {
-    fun show(): BottomSheetDialog {
-        val ui = SheetHelpBinding.inflate(activity.layoutInflater)
-        fun add(title: String, body: String, weight: Int = 0) {
-            val card = ItemHelpBinding.inflate(activity.layoutInflater, ui.helpSections, true)
-            card.helpTitle.text = title
-            card.helpBody.text = body
-            card.helpWeight.isVisible = weight > 0
-            card.helpWeight.progress = weight
-        }
-        val parts = listOf(
-            Triple(R.string.help_part_breakout, R.string.help_part_breakout_body, ScoreKeys.BREAKOUT),
-            Triple(R.string.help_part_trend, R.string.help_part_trend_body, ScoreKeys.TREND),
-            Triple(R.string.help_part_volume, R.string.help_part_volume_body, ScoreKeys.VOLUME),
-            Triple(R.string.help_part_liquidity, R.string.help_part_liquidity_body, ScoreKeys.LIQUIDITY),
-            Triple(R.string.help_part_momentum, R.string.help_part_momentum_body, ScoreKeys.MOMENTUM),
-        )
-        parts.forEach { (title, body, key) ->
-            val weight = ((BreakoutSignals.WEIGHTS[key] ?: 0.0) * 100).roundToInt()
-            add(activity.getString(title), activity.getString(body), weight)
-        }
-        add(
-            activity.getString(R.string.help_part_support, (BreakoutSignals.SUPPORT_BONUS * 100).roundToInt()),
-            activity.getString(
-                R.string.help_part_support_body,
-                SupportFloors.LONG_AGE / SupportFloors.SESSIONS_PER_MONTH,
-            ),
-        )
-        add(
-            activity.getString(R.string.help_tiers_title),
-            activity.getString(
-                R.string.help_tiers_body,
-                StockFormat.STRONG_SCORE.toInt().toString(),
-                StockFormat.WATCH_SCORE.toInt().toString(),
-            ),
-        )
-        add(
-            activity.getString(R.string.help_rvol_title),
-            activity.getString(R.string.help_rvol_body, StockFormat.SPIKE_RVOL.toInt().toString()),
-        )
-        add(activity.getString(R.string.help_plan_title), activity.getString(R.string.help_plan_body))
-        add(activity.getString(R.string.help_indicators_title), activity.getString(R.string.help_indicators_body))
-        add(activity.getString(R.string.help_cr360_title), activity.getString(R.string.help_cr360_body))
-        add(activity.getString(R.string.help_framework_title), activity.getString(R.string.help_framework_body))
-        add(activity.getString(R.string.help_badges_title), activity.getString(R.string.help_badges_body))
-        add(activity.getString(R.string.help_live_title), activity.getString(R.string.help_live_body))
-        add(activity.getString(R.string.help_background_title), activity.getString(R.string.help_background_body))
-        add(activity.getString(R.string.help_news_title), activity.getString(R.string.help_news_body))
-        add(activity.getString(R.string.help_alerts_title), activity.getString(R.string.help_alerts_body))
-        add(activity.getString(R.string.help_record_title), activity.getString(R.string.help_record_body))
-        add(activity.getString(R.string.help_sector_title), activity.getString(R.string.help_sector_body))
-        add(activity.getString(R.string.help_products_title), activity.getString(R.string.help_products_body))
-        add(activity.getString(R.string.help_intraday_title), activity.getString(R.string.help_intraday_body))
-        add(activity.getString(R.string.help_big_money_title), activity.getString(R.string.help_big_money_body))
-        add(activity.getString(R.string.help_trade_title), activity.getString(R.string.help_trade_body))
-        add(activity.getString(R.string.help_paper_title), activity.getString(R.string.help_paper_body))
-        add(activity.getString(R.string.help_long_title), activity.getString(R.string.help_long_body))
-        add(activity.getString(R.string.help_cloud_title), activity.getString(R.string.help_cloud_body))
-        add(activity.getString(R.string.help_compact_title), activity.getString(R.string.help_compact_body))
-        add(activity.getString(R.string.help_sky_title), activity.getString(R.string.help_sky_body))
-        add(activity.getString(R.string.help_layout_title), activity.getString(R.string.help_layout_body))
-        add(activity.getString(R.string.help_watchlist_title), activity.getString(R.string.help_watchlist_body))
-        add(activity.getString(R.string.about_disclaimer_title), activity.getString(R.string.help_disclaimer))
-        return activity.showSheet(ui.root, ui.sheetTopBar, onBack, fullHeight = true)
-    }
-}
-
-/** Version, data sources, disclaimer and links, the privacy policy and the terms among them ([onPage] opens one). */
+/**
+ * Version, data sources, disclaimer and links, the privacy policy and the terms among them ([onPage] opens one), and the
+ * buttons that look for a new version ([onUpdate]) and share the app ([onShare]).
+ */
 class AboutSheet(
     private val activity: AppCompatActivity,
     private val version: String,
     private val build: Long,
+    private val onUpdate: () -> Unit,
     private val onShare: () -> Unit,
     private val onReleases: () -> Unit,
     private val onPage: (String) -> Unit,
@@ -718,6 +764,7 @@ class AboutSheet(
             }
             CopyCheck.Result.DEBUG -> ui.aboutGenuine.isVisible = false
         }
+        ui.aboutUpdate.setOnClickListener { onUpdate() }
         ui.aboutShare.setOnClickListener { onShare() }
         ui.aboutReleases.setOnClickListener { onReleases() }
         ui.aboutPrivacy.setOnClickListener { onPage(GuideSheet.PRIVACY) }

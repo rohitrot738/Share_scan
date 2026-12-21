@@ -46,6 +46,4 @@
     <string name="intraday_row_buy">%1$s • BUY ₹%2$s (%3$s)</string>
     <string name="intraday_row_sell">%1$s • SELL ₹%2$s (%3$s)</string>
     <string name="intraday_row">Stop ₹%1$s • Target ₹%2$s, ₹%3$s • अभी ₹%4$s</string>
-    <string name="help_intraday_title">लक्ष्य और आज के Intraday</string>
-    <string name="help_intraday_body">हर stock के detail में सबसे ऊपर \"लक्ष्य\" तीन तरह के होते हैं। Intraday (आज ही, MIS): आज के 5-minute candles से; 9:15–9:30 के range के ऊपर VWAP के ऊपर close हो तो BUY, नीचे VWAP के नीचे close हो तो SELL; stop range के बीच, target 1:1.5 और 1:2; 14:45 के बाद नई entry नहीं, 15:15 तक square-off। Short-term (2 दिन से 4 हफ्ते, delivery): trade plan का entry, stop और पहले दो target, कितने दिन में। Long-term (1 से 5 साल): R/S framework की buy price और fair value, और company के अपने usual P/E का भाव। Menu → \"आज के Intraday\" में app scan के सबसे ज़्यादा trade हुए stocks में से खुद चुनता है कि आज कौन BUY और कौन SELL, जो अभी भी लिए जा सकते हैं, entry के सबसे पास वाले पहले; किसी पर दबाएँ तो उसका detail खुलता है। ये सिर्फ़ भाव से बने अनुमान हैं, निवेश की सलाह नहीं।</string>
 </resources>

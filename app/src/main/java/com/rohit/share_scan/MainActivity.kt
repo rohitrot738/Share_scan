@@ -1464,22 +1464,33 @@ class MainActivity : AppCompatActivity() {
             MenuSheet.Entry.SETTINGS -> showMenuSheet {
                 SettingsSheet(this, settings, scan.uiState.value.watchlist.size, settingsActions, ::openMenu).show()
             }
-            MenuSheet.Entry.THEME -> showMenuSheet { ThemeSheet(this, settings.theme, ::applyTheme, ::openMenu).show() }
-            MenuSheet.Entry.BACKGROUND -> showMenuSheet {
-                BackgroundSheet(this, settings.theme, settings.background, ::applyBackground, ::openMenu).show()
-            }
-            MenuSheet.Entry.TEXT -> showMenuSheet { TextSheet(this, settings, ::applyFont, ::openMenu).show() }
-            MenuSheet.Entry.LAYOUT -> showMenuSheet {
-                LayoutSheet(this, settings.theme, settings.background, settings.listLayout, ::applyLayout, ::openMenu).show()
-            }
-            MenuSheet.Entry.UPDATE -> {
-                if (updates.canCheck) Toast.makeText(this, R.string.update_checking, Toast.LENGTH_SHORT).show()
-                updates.checkNow()
-            }
-            MenuSheet.Entry.HELP -> showMenuSheet { HelpSheet(this, ::openMenu).show() }
-            MenuSheet.Entry.SHARE -> shareApp()
+            MenuSheet.Entry.LOOK -> openLook()
             MenuSheet.Entry.ABOUT -> openAbout()
         }
+    }
+
+    /** Menu → 🎨 रूप-रंग; each of its sheets comes back to it. */
+    private fun openLook() {
+        showMenuSheet { LookSheet(this, settings, ::onLookPick, ::openMenu).show() }
+    }
+
+    private fun onLookPick(look: LookSheet.Look) {
+        when (look) {
+            LookSheet.Look.TEXT -> showMenuSheet { TextSheet(this, settings, ::applyFont, ::openLook).show() }
+            LookSheet.Look.THEME -> showMenuSheet { ThemeSheet(this, settings.theme, ::applyTheme, ::openLook).show() }
+            LookSheet.Look.BACKGROUND -> showMenuSheet {
+                BackgroundSheet(this, settings.theme, settings.background, ::applyBackground, ::openLook).show()
+            }
+            LookSheet.Look.LAYOUT -> showMenuSheet {
+                LayoutSheet(this, settings.theme, settings.background, settings.listLayout, ::applyLayout, ::openLook).show()
+            }
+        }
+    }
+
+    /** App के बारे में → Update देखें: looks for a newer release now; a debug build says it gets none. */
+    private fun checkForUpdate() {
+        if (updates.canCheck) Toast.makeText(this, R.string.update_checking, Toast.LENGTH_SHORT).show()
+        updates.checkNow()
     }
 
     /**
@@ -1516,7 +1527,7 @@ class MainActivity : AppCompatActivity() {
     private fun openAbout() {
         showMenuSheet {
             AboutSheet(
-                this, updates.installedName, updates.installedCode, ::shareApp, ::openReleases,
+                this, updates.installedName, updates.installedCode, ::checkForUpdate, ::shareApp, ::openReleases,
                 { page -> showMenuSheet { GuideSheet(this, ::openAbout, page).show() } },
                 ::openMenu,
             ).show()
