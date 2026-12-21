@@ -19,7 +19,9 @@ import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.lifecycle.withStarted
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.rohit.share_scan.databinding.ActivityMarketBinding
 import com.rohit.share_scan.databinding.ViewObSwitchBinding
 import kotlinx.coroutines.Dispatchers
@@ -37,7 +39,8 @@ import kotlin.math.roundToInt
  * in landscape ([MarketSnapshot] from the shared [OrderBlockFeed]). Reads every share's day once, then a round a minute
  * while the screen is started in market hours: the dots glide, each line gains its point, buyers and sellers are
  * counted, and the views loop. With the market closed the last session is drawn once and nothing moves. A tap on a
- * sector card lights that sector across the screen; a second tap clears it.
+ * sector card lights that sector across the screen; a second tap clears it. A tap on a share's line, bar or name opens
+ * its full sheet, the one the home list opens ([openDetail]).
  */
 class MarketActivity : AppCompatActivity() {
     private lateinit var ui: ActivityMarketBinding
@@ -46,8 +49,8 @@ class MarketActivity : AppCompatActivity() {
     private val sectors = SectorCardAdapter(::toggle)
     private var highlight: String? = null
 
-    /** The market as last shown, for a tapped share's price and move. */
-    private var market = MarketSnapshot.EMPTY
+    /** The tapped share's sheet while it is open. */
+    private var detail: BottomSheetDialog? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge(SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(Color.TRANSPARENT))
@@ -70,13 +73,19 @@ class MarketActivity : AppCompatActivity() {
         }
         ui.sectors.layoutManager = LinearLayoutManager(this)
         ui.sectors.adapter = sectors
-        ui.lines.onPick = ::openChart
+        ui.lines.onPick = ::openDetail
         ui.flow.text = getString(R.string.ob_starting)
         highlight = savedInstanceState?.getString(KEY_HIGHLIGHT)
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) { follow() }
         }
+    }
+
+    override fun onDestroy() {
+        detail?.dismiss()
+        detail = null
+        super.onDestroy()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -145,7 +154,6 @@ class MarketActivity : AppCompatActivity() {
 
     /** [angel]: the prices came from Angel One's feed, so the time says so. */
     private fun show(market: MarketSnapshot, open: Boolean, angel: Boolean = false, status: Boolean = true) {
-        this.market = market
         if (highlight != null && market.sectors.none { it.name == highlight }) highlight = null
         ui.strip.setSnapshot(market)
         ui.lines.setSnapshot(market)
@@ -197,15 +205,41 @@ class MarketActivity : AppCompatActivity() {
     }
 
     /**
-     * The tapped share's Order Block chart ([OrderBlockChartSheet]), with its rank when it is on a board; from what the
-     * screen already holds, so no request is made before the sheet's own.
+     * The tapped share's full sheet ([StockDetailSheet]), the one its row in the home list opens: the chart and trade
+     * plan, the score, R/S, बड़े पैसे, संभावना, news and products. Everything comes from the files the phone already
+     * keeps, read off the main thread, so no request is made before the sheet's own. A share the scan holds without a
+     * chart gets its short sheet instead ([UnchartedShareSheet]).
      */
-    private fun openChart(symbol: String) {
+    private fun openDetail(symbol: String) {
         if (!lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) return
-        val share = market.shares.firstOrNull { it.symbol == symbol } ?: return
         val stock = feed.stockOf(symbol) ?: return
-        val pick = OrderBlockBoard.pick(feed.boardNow(), symbol, share.price, share.change)
-        OrderBlockChartSheet.show(this, stock, pick.entry, pick.rank)
+        val app = applicationContext
+        lifecycleScope.launch {
+            val kept = withContext(Dispatchers.IO) { DetailFiles.read(app, symbol) }
+            lifecycle.withStarted {
+                val settings = AppSettings(this@MarketActivity)
+                detail?.dismiss()
+                detail = if (!stock.charted) {
+                    UnchartedShareSheet(this@MarketActivity, kept.bigMoney, stock, settings.chartSite).show()
+                    null
+                } else {
+                    StockDetailSheet(
+                        this@MarketActivity,
+                        stock,
+                        settings.chartSite,
+                        starred = symbol in kept.watchlist,
+                        alerts = settings.watchAlerts,
+                        alert = ScanEngine.watchStates(this@MarketActivity)[symbol],
+                        cr360 = kept.cr360.of(symbol),
+                        bigMoney = kept.bigMoney,
+                        sambhavna = kept.sambhavna,
+                        setups = kept.setups,
+                        products = kept.products,
+                        photos = kept.photos,
+                    ).show()
+                }
+            }
+        }
     }
 
     private fun toggle(sector: String) {
@@ -230,6 +264,34 @@ class MarketActivity : AppCompatActivity() {
 
         private val CLOCK: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss", Locale.US)
         private val DAY: DateTimeFormatter = DateTimeFormatter.ofPattern("d MMM", Locale.ENGLISH)
+    }
+}
+
+/** What a tapped share's sheet shows besides the scan's row, from the files kept on the phone. */
+private class DetailFiles(
+    val watchlist: Set<String>,
+    val cr360: Cr360Book,
+    val bigMoney: BigMoneyBook,
+    val sambhavna: SambhavnaBook,
+    val setups: SetupBook,
+    val products: List<String>,
+    val photos: ProductPhotos.Company?,
+) {
+    companion object {
+        /** Off the main thread: the first read of each file holds every company. */
+        fun read(context: Context, symbol: String): DetailFiles {
+            val cr360 = Cr360Repository.book(context)
+            return DetailFiles(
+                watchlist = context.getSharedPreferences(Prefs.FILE, Context.MODE_PRIVATE)
+                    .getStringSet(Prefs.WATCHLIST, null).orEmpty().toSet(),
+                cr360 = cr360,
+                bigMoney = BigMoneyRepository.book(context),
+                sambhavna = SambhavnaRepository.book(context),
+                setups = SetupRepository.book(context),
+                products = ProductRepository.book(context).of(symbol, cr360),
+                photos = ProductRepository.photos(context).of(symbol),
+            )
+        }
     }
 }
 
