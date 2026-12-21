@@ -1,0 +1,323 @@
+Success
+  (ui dump failed)
+--- a scan
+  (ui dump failed)
+  (ui dump failed)
+  scan done after ~66s
+  screenshot home at 13:40:43 IST
+  home:
+    Share Scan
+    v1.2.999
+    NSE • BSE pre-breakout scanner
+    Breakout स्कैन
+    Support स्कैन
+    Order Block
+    ● LIVE · 13:40 का भाव · AUTO हर 30 मिनट
+    Live scan पूरा
+    2639 top candidates • आज 13:40 का scan
+    दोबारा स्कैन करें
+    Clear scan
+    2,668
+    स्कैन हुए
+    94.8
+    Top score
+    244
+    Volume spikes
+    Top candidates
+    2,668
+    टैप करें → details
+    Filters
+    ★ Watchlist
+    सेक्टर
+    Score ↓
+    1
+    HAL
+    NSE
+    ✈️🏭 Hindustan Aeronautics · Capital Goods
+    ▲ 3.71% आज · ▲ 5.05% 5D
+    MCap ₹3.9 लाख Cr · Vol 35.9 L · R/S 67
+    Support ₹4,269.90 · 6+ महीने · 2 बार
+    🎯 High-probability breakout • volume 5.36×
+    ₹5,768.00
+    RVOL ≈5.36×
+    STRONG
+    94.8
+    AZAD
+    NSE
+    📰 Order
+--- बाज़ार
+  screenshot market-all at 13:43:17 IST
+  market-all:
+    बाज़ार · F&O
+    बाज़ार
+    Bullish/Bearish
+    13:42:51
+    खरीदार ➜ CAP MARKETS · BANK · PSU BANK / बेचने वाले ➜ TELECOM · METAL · INFRA
+  density 420, lines 786 430 2389 1001
+--- a lit sector's first name tag
+  card: DEFENCE, +1.29%, 5 ऊपर, 3 नीचे, खरीदारी
+  tags: 8
+  tag (1810,468) opened: 0.1s full HAL
+PASS: a name tag opened the full sheet
+  screenshot detail-1 at 13:43:36 IST
+  detail-1:
+    NSE · EQUITY
+    HAL
+    Hindustan Aeronautics · Capital Goods
+    ₹5,769.00
+    ▲ 3.73% आज · ▲ 5.05% 5D / ● LIVE 13:43:28
+    STRONG
+    94.8 / 100
+    जानकारी
+    खबरें · 44
+    Order Flow
+    ये सिर्फ़ price-volume पर आधारित अनुमान हैं — निवेश सलाह नहीं।
+    Groww
+    Angel One
+    Zerodha
+    TradingView पर चार्ट
+  screenshot detail-2 at 13:43:41 IST
+  detail-2:
+    NSE · EQUITY
+    HAL
+    Hindustan Aeronautics · Capital Goods
+    ₹5,769.00
+    ▲ 3.73% आज · ▲ 5.05% 5D / ● LIVE 13:43:28
+    STRONG
+    94.8 / 100
+    जानकारी
+    खबरें · 44
+    Order Flow
+    ये सिर्फ़ price-volume पर आधारित अनुमान हैं — निवेश सलाह नहीं।
+    Groww
+    Angel One
+    Zerodha
+    TradingView पर चार्ट
+  screenshot detail-3 at 13:43:46 IST
+  detail-3:
+    NSE · EQUITY
+    HAL
+    Hindustan Aeronautics · Capital Goods
+    ₹5,770.00
+    ▲ 3.75% आज · ▲ 5.05% 5D / ● LIVE 13:43:39
+    STRONG
+    94.8 / 100
+    जानकारी
+    खबरें · 44
+    Order Flow
+    ये सिर्फ़ price-volume पर आधारित अनुमान हैं — निवेश सलाह नहीं।
+    Groww
+    Angel One
+    Zerodha
+    TradingView पर चार्ट
+  screenshot detail-4 at 13:43:51 IST
+  detail-4:
+    NSE · EQUITY
+    HAL
+    Hindustan Aeronautics · Capital Goods
+    ₹5,770.00
+    ▲ 3.75% आज · ▲ 5.05% 5D / ● LIVE 13:43:39
+    STRONG
+    94.8 / 100
+    जानकारी
+    खबरें · 44
+    Order Flow
+    ये सिर्फ़ price-volume पर आधारित अनुमान हैं — निवेश सलाह नहीं।
+    Groww
+    Angel One
+    Zerodha
+    TradingView पर चार्ट
+  screenshot detail-5 at 13:43:56 IST
+  detail-5:
+    NSE · EQUITY
+    HAL
+    Hindustan Aeronautics · Capital Goods
+    ₹5,770.00
+    ▲ 3.75% आज · ▲ 5.05% 5D / ● LIVE 13:43:39
+    STRONG
+    94.8 / 100
+    जानकारी
+    खबरें · 44
+    Order Flow
+    ये सिर्फ़ price-volume पर आधारित अनुमान हैं — निवेश सलाह नहीं।
+    Groww
+    Angel One
+    Zerodha
+    TradingView पर चार्ट
+  screenshot detail-6 at 13:44:01 IST
+  detail-6:
+    NSE · EQUITY
+    HAL
+    Hindustan Aeronautics · Capital Goods
+    ₹5,770.00
+    ▲ 3.75% आज · ▲ 5.05% 5D / ● LIVE 13:43:56
+    STRONG
+    94.8 / 100
+    जानकारी
+    खबरें · 44
+    Order Flow
+    ये सिर्फ़ price-volume पर आधारित अनुमान हैं — निवेश सलाह नहीं।
+    Groww
+    Angel One
+    Zerodha
+    TradingView पर चार्ट
+  tapped खबरें
+  screenshot detail-news at 13:44:13 IST
+  detail-news:
+    NSE · EQUITY
+    HAL
+    Hindustan Aeronautics · Capital Goods
+    ₹5,770.00
+    ▲ 3.75% आज · ▲ 5.05% 5D / ● LIVE 13:43:56
+    STRONG
+    94.8 / 100
+    जानकारी
+    खबरें · 44
+    Order Flow
+    ये सिर्फ़ price-volume पर आधारित अनुमान हैं — निवेश सलाह नहीं।
+    Groww
+    Angel One
+    Zerodha
+    TradingView पर चार्ट
+FINDING: a sheet still open after Back
+  screenshot back-to-market at 13:44:19 IST
+  back-to-market:
+    बाज़ार · F&O
+    बाज़ार
+    Bullish/Bearish
+    13:42:51
+    खरीदार ➜ CAP MARKETS · BANK · PSU BANK / बेचने वाले ➜ TELECOM · METAL · INFRA
+--- a line
+  line at 1747 604 opened: 0.1s full ABB
+PASS: a line opened the full sheet
+  screenshot detail-line at 13:44:31 IST
+  detail-line:
+    NSE · EQUITY
+    ABB
+    ABB India · Capital Goods
+    ₹7,537.50
+    ▲ 0.40% आज · ▲ 1.68% 5D / ● LIVE 13:44:22
+    WATCH
+    70.2 / 100
+    जानकारी
+    खबरें · 27
+    Order Flow
+    ये सिर्फ़ price-volume पर आधारित अनुमान हैं — निवेश सलाह नहीं।
+    Groww
+    Angel One
+    Zerodha
+    TradingView पर चार्ट
+--- Order Block board row (still its chart)
+  screenshot boards at 13:46:09 IST
+  boards:
+    Order Block · F&O
+    बाज़ार
+    Bullish/Bearish
+    13:45:07
+    ↗ Bullish
+    01
+    MAZDOCK
+    +2.83%
+    0.89
+    02
+    GLENMARK
+    +2.05%
+    0.77
+    03
+    CROMPTON
+    +4.25%
+    0.70
+    04
+    BDL
+    +2.09%
+    0.69
+    05
+    CUMMINSIND
+    +2.01%
+    0.63
+    06
+    VMM
+    +2.81%
+    0.55
+    07
+    HDFCAMC
+    +1.04%
+    0.45
+    08
+    LODHA
+    +1.62%
+    0.44
+    09
+    HINDPETRO
+    +0.00%
+    0.42
+    10
+    DATAPATTNS
+    +1.98%
+    0.40
+    11
+    BEL
+    +1.46%
+    ↘ Bearish
+    01
+    BOSCHLTD
+    -4.76%
+    2.15
+    02
+    LUPIN
+    -5.02%
+    1.95
+    03
+    AMBUJACEM
+    -4.05%
+    1.58
+    04
+    INDIANB
+    -4.41%
+    1.55
+    05
+    BLUESTARCO
+    -5.33%
+    1.53
+    06
+    WAAREEENER
+    -4.73%
+    1.49
+    07
+    KALYANKJIL
+    -5.82%
+    1.47
+    08
+    ULTRACEMCO
+    -3.37%
+    1.44
+    09
+    CUB
+    -9.26%
+    1.44
+    10
+    ASTRAL
+    -2.55%
+    1.41
+    11
+    PNB
+    -4.41%
+    Choppy: 47 शेयर · F&O: 218 में से 218 के भाव मिले
+  board row opened: 0.1s chart MAZDOCK
+PASS: the board row opened its Order Block chart
+  screenshot board-chart at 13:46:22 IST
+  board-chart:
+    MAZDOCK
+    1901.40
+    +2.78%
+    #1 Bullish
+    13:46:09
+    Entry
+    1890.90
+    Stop
+    1875.28
+    Target
+    1909.60
+    R:R
+    1:1.2
+    यह सलाह नहीं, सिर्फ़ chart का हिसाब है
