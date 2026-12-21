@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A part's heading in the Menu (MenuSheet): शुरुआत, Scan और trading, बाज़ार का data, App. -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/SettingsSection"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="12dp" />

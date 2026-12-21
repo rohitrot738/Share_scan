@@ -41,6 +41,4 @@
     <string name="notify_news_read">Full story</string>
     <string name="notify_news_digest">🗞 Morning news • %1$d stocks</string>
     <string name="notify_news_digest_line">%1$s · %2$s: %3$s</string>
-    <string name="help_news_title">News</string>
-    <string name="help_news_body">Each stock\'s detail has its own \"News\" tab: NSE\'s announcements of the last 30 days (BSE\'s for a stock listed only on BSE) and the last week\'s newspaper stories (from Google News, in English and Hindi), newest first. At least 10 items show: for a stock with little news, announcements and stories go back up to 1 year. A dot on the tab means fresh news. Each item names its kind (results, order, dividend, expansion, legal…), and \"Pre-market\" (came after the last close; the next session opens on it) or \"Live\" (came during today\'s market). Tap to open the full story or the announcement\'s PDF. 📰 on the list means the stock had an exchange announcement in the last 24 hours; tapping it opens the stock straight on the \"News\" tab, as the news notifications do. With \"Watchlist news\" on in Menu → Scan, the ★ stocks\' morning news and the day\'s big announcements come as notifications. The app doesn\'t say whether news is good or bad — read it and decide yourself.</string>
 </resources>

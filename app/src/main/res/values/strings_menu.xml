@@ -10,13 +10,18 @@
     <string name="menu_theme">थीम</string>
     <string name="menu_theme_body">अभी: %1$s</string>
     <string name="menu_update">Update देखें</string>
-    <string name="menu_update_body">अभी v%1$s • GitHub पर नया version खोजें</string>
-    <string name="menu_help">Score कैसे बनता है</string>
-    <string name="menu_help_body">Breakout, trend, volume, badges और trade plan समझें</string>
     <string name="menu_share">App शेयर करें</string>
-    <string name="menu_share_body">दोस्तों को download link भेजें</string>
     <string name="menu_about">App के बारे में</string>
-    <string name="menu_about_body">Version, data source, disclaimer, गोपनीयता नीति और शर्तें</string>
+    <string name="menu_about_body">Version, update देखें, app शेयर करें, data source, disclaimer, गोपनीयता नीति और शर्तें</string>
+    <!-- The Menu's four parts (MenuSheet), and its 🎨 रूप-रंग entry (LookSheet). -->
+    <string name="menu_group_start">शुरुआत</string>
+    <string name="menu_group_trading">Scan और trading</string>
+    <string name="menu_group_market">बाज़ार का data</string>
+    <string name="menu_group_app">App</string>
+    <string name="menu_look">🎨 रूप-रंग</string>
+    <string name="menu_look_body">भाषा, font, थीम, background और layout • अभी: %1$s</string>
+    <string name="look_title">🎨 रूप-रंग</string>
+    <string name="look_subtitle">App कैसा दिखे: भाषा और font, रंग, background और list का layout</string>
 
     <!-- Manual update check -->
     <string name="update_checking">Update check हो रहा है…</string>
@@ -84,33 +89,13 @@
     <string name="theme_midnight_body">पूरा काला • AMOLED पर battery बचाए</string>
     <string name="theme_selected">चुना हुआ</string>
 
-    <!-- Score guide -->
-    <string name="help_title">Score कैसे बनता है</string>
-    <string name="help_subtitle">हर stock को 0–100 का pre-breakout score • stock के detail में "Score कैसे बना" का हर हिस्सा दबाकर उसका पूरा हिसाब देखें</string>
-    <string name="help_part_breakout">Breakout setup • 35%</string>
-    <string name="help_part_breakout_body">Price 20 दिन के high के कितना पास है, पिछले 10 sessions का base कितना tight और शांत है, और close base में कहाँ है। दूरी stock की अपनी औसत daily range (ATR) में नापी जाती है, इसलिए छोटे और बड़े stocks बराबर तौले जाते हैं।</string>
-    <string name="help_part_trend">Trend • 20%</string>
-    <string name="help_part_trend_body">Price बढ़ते 20 और 50 दिन के औसत (DMA) के ऊपर हो, और 20 DMA, 50 DMA के ऊपर।</string>
-    <string name="help_part_volume">Volume • 20%</string>
-    <string name="help_part_volume_body">आज का relative volume (RVOL) और उससे पहले के 5 sessions में volume कितना सूखा था — पहले शांति, फिर तेज़ी।</string>
-    <string name="help_part_liquidity">Liquidity • 15%</string>
-    <string name="help_part_liquidity_body">पिछले 20 sessions में रोज़ औसतन कितने रुपये का कारोबार हुआ — ज़्यादा turnover, आसान entry/exit।</string>
-    <string name="help_part_momentum">Momentum • 10%</string>
-    <string name="help_part_momentum_body">5 और 20 दिन का return। Trend पहले ही इसे गिनता है, इसलिए इसका वज़न कम है।</string>
-    <string name="help_tiers_title">Tier</string>
-    <string name="help_tiers_body">STRONG = %1$s+ (बाज़ार के लगभग top 7–8%%) • WATCH = %2$s+ • उसके नीचे WEAK।</string>
-    <string name="help_rvol_title">RVOL</string>
-    <string name="help_rvol_body">आज का volume ÷ पिछले 20 sessions का औसत। %1$s× या ज़्यादा पर card पर volume spike दिखता है।</string>
-    <string name="help_plan_title">Trade plan</string>
-    <string name="help_plan_body">Entry = 20 दिन का high + 0.1 ATR (breakout की पुष्टि)। Stop = 10 दिन का low, जिसे 1–2 ATR के बीच रखा जाता है। Targets = risk का 1.5, 2.5 और 4 गुना (1.5R / 2.5R / 4R)। हर target के साथ लगभग कितने दिन: target entry से जितने ATR दूर है, उतने दूर के target NSE के पिछले data में जब लगे तो आम तौर पर entry के बाद इतने कारोबारी दिनों में लगे — अनुमान है, गारंटी नहीं। जल्दी target (0.75R) Target 1 से पहले ज़्यादा बार लगता है, चौड़ा stop (1.5R) उसे और बचाता है पर हार बड़ी होती है। Breakout वाले दिन volume औसत का 2× या ज़्यादा हो तो breakout ज़्यादा टिके; ऊपर से कल score STRONG हो तो \"🎯 High-probability\"। प्रतिशत पिछले एक साल के NSE data के हैं, गारंटी नहीं।</string>
-    <string name="help_badges_title">Badges</string>
+    <!-- Exchanges; and the disclaimer, in App के बारे में -->
     <string name="market_nse">NSE</string>
     <string name="market_sme">SME</string>
     <string name="market_bse">BSE</string>
     <string name="market_nse_description">NSE पर listed</string>
     <string name="market_sme_description">NSE SME (Emerge) पर listed</string>
     <string name="market_bse_description">BSE पर listed</string>
-    <string name="help_badges_body">NEW = पिछले स्कैन के बाद top list में नया • ▲ / ▼ = पिछले स्कैन से rank कितना ऊपर/नीचे • ★ = आपकी watchlist।</string>
     <string name="help_disclaimer">यह app सिर्फ़ जानकारी और सीखने के लिए है, निवेश सलाह नहीं। हर trade से पहले खुद research करें और risk संभालें।</string>
 
     <!-- About -->
