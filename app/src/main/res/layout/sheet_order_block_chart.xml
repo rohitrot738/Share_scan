@@ -19,10 +19,16 @@
             android:layout_marginBottom="12dp"
             android:background="@drawable/bg_terminal_handle" />
 
+        <!-- The share's name line: a tap opens its full sheet (ShareSheet). -->
         <LinearLayout
+            android:id="@+id/header"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
             android:gravity="center_vertical"
+            android:minHeight="44dp"
             android:orientation="horizontal"
             android:paddingHorizontal="4dp">
 

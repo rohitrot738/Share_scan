@@ -144,6 +144,7 @@ class StockDetailSheet internal constructor(
         OpenApps.bind(activity, stock, chartSite, ui.detailOpenChart, ui.detailOpenGroww, ui.detailOpenAngelOne, ui.detailOpenZerodha)
 
         val height = (activity.resources.displayMetrics.heightPixels * 0.9f).toInt()
+        if (SheetFit.scrollsWhole(height / activity.resources.displayMetrics.density)) scrollAsOne()
         dialog.setContentView(ui.root, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, height))
         if (activity.wearsFlat) ui.root.keepFlat()
         dialog.behavior.state = BottomSheetBehavior.STATE_EXPANDED
@@ -151,6 +152,22 @@ class StockDetailSheet internal constructor(
         watchLive()
         dialog.show()
         return dialog
+    }
+
+    /**
+     * On a short sheet ([SheetFit]): the parts that stay put above the tab's page (header, Bid/Ask, score, tabs) and
+     * below it (the note and the app buttons) move into the page's scroll, in the same order, so the page is not
+     * squeezed to nothing and everything is reached by scrolling. The drag handle stays on top.
+     */
+    private fun scrollAsOne() {
+        val root = ui.root
+        val page = ui.detailScroll.getChildAt(0) as ViewGroup
+        val at = root.indexOfChild(ui.detailScroll)
+        val above = (1 until at).map(root::getChildAt)
+        val below = (at + 1 until root.childCount).map(root::getChildAt)
+        (above + below).forEach(root::removeView)
+        above.forEachIndexed { i, view -> page.addView(view, i) }
+        below.forEach(page::addView)
     }
 
     /** The latest session from Yahoo ([IntradayRepository.session]): the live price and today's minutes; null until read. */
