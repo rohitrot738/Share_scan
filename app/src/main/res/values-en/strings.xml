@@ -39,6 +39,7 @@
     <string name="sort_high_first">high to low</string>
     <string name="sort_low_first">low to high</string>
     <string name="sort_named">%1$s: %2$s</string>
+    <string name="sort_pick_described">Pick the order, now %1$s</string>
     <string name="empty_title">No results yet</string>
     <string name="empty_body">Tap the button above — once the scan finishes, the top candidates show here by score.</string>
     <string name="empty_scanning_title">Scanning the market</string>

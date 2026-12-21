@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="mode_breakout">Breakout scan</string>
-    <string name="mode_support">Support scan</string>
+    <string name="mode_breakout">Breakout</string>
+    <string name="mode_support">Support</string>
     <string name="support_ready_title">Support scan</string>
     <string name="support_ready_body">Stocks that haven\'t closed under a price for 6 months, though they kept coming down to it</string>
     <string name="support_done_title">Support scan done</string>

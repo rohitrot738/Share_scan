@@ -2,8 +2,8 @@
 <resources>
     <!-- Support floor: a price a stock has not closed below for long, though it came down to it again and again. -->
     <!-- The two scans the home screen switches between. -->
-    <string name="mode_breakout">Breakout स्कैन</string>
-    <string name="mode_support">Support स्कैन</string>
+    <string name="mode_breakout">Breakout</string>
+    <string name="mode_support">Support</string>
 
     <!-- Support scan: hero, stats, reach chips, empty states. -->
     <string name="support_ready_title">Support स्कैन</string>

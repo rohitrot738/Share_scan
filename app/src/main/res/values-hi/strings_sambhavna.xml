@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- The main screen's chip and the sheet (SambhavnaSheet) -->
-    <string name="mode_sambhavna">🎯 संभावना</string>
+    <string name="mode_sambhavna">संभावना</string>
     <string name="sambhavna_title">🎯 संभावना</string>
     <string name="sambhavna_subtitle_tomorrow">कल के लिए · शाम %1$s बने</string>
     <string name="sambhavna_subtitle">%1$s के बंद भाव से, अगले कारोबारी दिन के लिए · %2$s बने</string>

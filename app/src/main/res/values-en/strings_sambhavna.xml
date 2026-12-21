@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- The main screen's chip and the sheet (SambhavnaSheet) -->
-    <string name="mode_sambhavna">🎯 Likely risers</string>
+    <string name="mode_sambhavna">Likely risers</string>
     <string name="sambhavna_title">🎯 Likely risers</string>
     <string name="sambhavna_subtitle_tomorrow">For tomorrow · made at %1$s this evening</string>
     <string name="sambhavna_subtitle">From the %1$s close, for the next trading day · made at %2$s</string>
