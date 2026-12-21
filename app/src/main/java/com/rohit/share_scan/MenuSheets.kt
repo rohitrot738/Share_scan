@@ -231,9 +231,9 @@ class MenuSheet(
         val ui = SheetMenuBinding.inflate(activity.layoutInflater)
         ui.menuVersion.text = activity.getString(R.string.menu_version, version)
         lateinit var dialog: BottomSheetDialog
-        fun group(@StringRes title: Int) = menuGroup(ui.menuItems, title)
+        fun group(@StringRes title: Int) = activity.menuGroup(ui.menuItems, title)
         fun add(entry: Entry, @DrawableRes icon: Int, @StringRes title: Int, body: String): ItemMenuBinding =
-            menuRow(ui.menuItems, icon, title, body) {
+            activity.menuRow(ui.menuItems, icon, title, body) {
                 dialog.dismiss()
                 onPick(entry)
             }
@@ -298,7 +298,7 @@ class LookSheet(
         val ui = SheetLookBinding.inflate(activity.layoutInflater)
         lateinit var dialog: BottomSheetDialog
         fun add(look: Look, @DrawableRes icon: Int, @StringRes title: Int, body: String) =
-            menuRow(ui.lookItems, icon, title, body) {
+            activity.menuRow(ui.lookItems, icon, title, body) {
                 dialog.dismiss()
                 onPick(look)
             }

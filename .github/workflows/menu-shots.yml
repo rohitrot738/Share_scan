@@ -3,7 +3,7 @@ name: Menu shots
 on:
   push:
     branches: ['claude/menu-groups-*']
-    paths: ['.github/menu-shots/**']
+    paths: ['.github/menu-shots/**', '.github/workflows/menu-shots.yml', 'app/src/main/**']
 permissions:
   contents: write
 concurrency:
