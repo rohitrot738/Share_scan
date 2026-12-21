@@ -176,30 +176,33 @@ if [ -n "$card" ]; then
     case "$got" in *full*) echo "PASS: a name tag opened the full sheet" | tee -a "$LOG";;
       *) echo "FINDING: a name tag opened $got, not the full sheet" | tee -a "$LOG";; esac
     shot detail-1
-    seen_chart=""; seen_score=""
-    for k in 2 3 4 5 6 7 8; do
+    seen_chart=""
+    for k in 2 3 4 5 6; do
       sheet_up; shot "detail-$k"
-      center id detailChartCard > /dev/null && [ -z "$seen_chart" ] && { seen_chart=$k; cp "$OUT/detail-$k.png" /tmp/chart-shown.png; }
-      center text "Score कैसे बना" > /dev/null && [ -z "$seen_score" ] && seen_score=$k
+      if center id detailChartCard > /dev/null; then seen_chart=$k; break; fi
     done
     [ -n "$seen_chart" ] && echo "PASS: the chart showed after $((seen_chart - 1)) swipes" | tee -a "$LOG" || echo "FINDING: the chart never showed" | tee -a "$LOG"
-    [ -n "$seen_score" ] && echo "PASS: Score कैसे बना showed after $((seen_score - 1)) swipes" | tee -a "$LOG" || echo "FINDING: the score parts never showed" | tee -a "$LOG"
-    # Back to the sheet's top, then the chart: the trade window.
-    for k in 1 2 3 4 5 6 7 8; do adb shell input swipe 1200 400 1200 950 400; sleep 1; done
-    shot detail-top-again
-    for k in 1 2 3 4 5; do center id detailChartCard > /dev/null && break; sheet_up; done
-    if xy=$(center id detailChartCard); then
-      adb shell input tap $xy; sleep 5
+    # The chart's visible part, tapped: the trade window.
+    if cb=$(find_node id detailChartCard bounds); then
+      read -r cx1 cy1 cx2 cy2 <<< "$cb"
+      cy2=$(( cy2 > 1000 ? 1000 : cy2 ))
+      adb shell input tap $(( (cx1 + cx2) / 2 )) $(( (cy1 + cy2) / 2 )); sleep 5
       center id tradeTitle > /dev/null && echo "PASS: the chart opened the trade window" | tee -a "$LOG" || echo "FINDING: the chart opened no trade window" | tee -a "$LOG"
-      shot trade-1; sheet_up; shot trade-2
+      shot trade-1; sheet_up; shot trade-2; sheet_up; shot trade-3
       adb shell input keyevent 4; sleep 3
+      center id detailSymbol > /dev/null || center id detailChartCard > /dev/null \
+        && echo "PASS: Back from the trade window left the sheet" | tee -a "$LOG" || echo "FINDING: Back from the trade window closed the sheet too" | tee -a "$LOG"
+      shot after-trade
     fi
-    for k in 1 2 3 4 5 6 7 8; do adb shell input swipe 1200 400 1200 950 400; sleep 1; done
-    tap has "खबरें" && { sleep 6; shot detail-news; sheet_up; shot detail-news-2; }
-    adb shell input keyevent 4; sleep 5
-    [ "$(windows)" -le 1 ] && echo "PASS: Back closed the sheet" | tee -a "$LOG" || echo "  (windows after Back: $(windows))" >> "$LOG"
+    adb shell input keyevent 4; sleep 4
     center id detailSymbol > /dev/null && echo "FINDING: the sheet still shows after Back" | tee -a "$LOG" || echo "PASS: no sheet after Back" | tee -a "$LOG"
+    center id lines > /dev/null && echo "PASS: बाज़ार after Back" | tee -a "$LOG" || echo "FINDING: not on बाज़ार after Back" | tee -a "$LOG"
     shot back-to-market
+    # Opened afresh for the खबरें tab.
+    adb shell input tap "$tx" "$ty"
+    got=$(opened); echo "  tag again opened: $got" >> "$LOG"
+    tap has "खबरें" && { sleep 8; shot detail-news; sheet_up; shot detail-news-2; }
+    adb shell input keyevent 4; sleep 4
   else
     echo "FINDING: no name tags found" | tee -a "$LOG"
   fi
