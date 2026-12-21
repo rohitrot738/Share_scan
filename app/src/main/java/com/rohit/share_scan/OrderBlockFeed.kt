@@ -45,6 +45,8 @@ class OrderBlockFeed(context: Context) {
     private val app = context.applicationContext
     @Volatile private var stocks: Map<String, ScanResult> = emptyMap()
 
+    /** The boards from the last round ([rank]); null before any. Read on the main thread by बाज़ार's tap ([boardNow]). */
+    @Volatile private var board: OrderBlockBoard.Board? = null
     private val openings = ConcurrentHashMap<String, OrderBlockMerge.Opening>()
     private val ranges = HashMap<String, OrderBlockMerge.DayRange>()
     private val quotes = HashMap<String, LiveQuote>()
@@ -120,6 +122,7 @@ class OrderBlockFeed(context: Context) {
             quotes.clear()
             lines.clear()
             linesTriedAt = 0L
+            board = null
             flow.clear()
             nifty = null
             yahooAt = 0L
@@ -243,11 +246,15 @@ class OrderBlockFeed(context: Context) {
         }
         val asOf = quotes.values.maxOfOrNull { it.at } ?: openings.values.maxOfOrNull { it.candle.at * 1000L } ?: 0L
         val board = OrderBlockBoard.rank(rows)
+        this.board = board.takeIf { it.bullish.isNotEmpty() || it.bearish.isNotEmpty() }
         return State.Ready(board, asOf, stocks.size, openings.size, stocks, angel)
     }
 
-    /** [symbol]'s scan row, for its sheet; null when it is not among the F&O shares. Any thread. */
+    /** [symbol]'s scan row, for its chart; null when it is not among the F&O shares. Any thread. */
     fun stockOf(symbol: String): ScanResult? = stocks[symbol]
+
+    /** The boards as last ranked, for a share's rank on its chart; null before the boards were read. Any thread. */
+    fun boardNow(): OrderBlockBoard.Board? = board
 
     private fun openingOf(session: IntradayRepository.Session): OrderBlockMerge.Opening? {
         val candle = session.candles.lastOrNull() ?: return null

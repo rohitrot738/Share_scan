@@ -6,6 +6,8 @@ import android.graphics.drawable.GradientDrawable
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
+import androidx.core.view.ViewCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -29,7 +31,8 @@ import java.util.Locale
  * While the sheet is shown and the screen started, the session is read every 15 s in market hours (once with the market
  * closed); a new price moves the chart's dot and forming candle and flashes the header price green (up) or red (down)
  * for 0.9 s. With Angel One keys on the phone, the share's live Bid/Ask shows above the chart ([AngelWatch]). Closing
- * the sheet stops the reads, the feed and every move.
+ * the sheet stops the reads, the feed and every move. A tap on the share's name line opens its full sheet over the chart
+ * ([ShareSheet]); Back comes back to the chart.
  */
 object OrderBlockChartSheet {
     /** How often the chart reads the session in market hours; the LIVE bar fills over it. */
@@ -38,8 +41,11 @@ object OrderBlockChartSheet {
 
     private val CLOCK: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss", Locale.US)
 
-    /** Opens [stock]'s chart for its [entry], [rank] on its board (1 first). */
-    fun show(activity: AppCompatActivity, stock: ScanResult, entry: OrderBlockBoard.Entry, rank: Int) {
+    /**
+     * Opens [stock]'s chart for its [entry]: [rank] on its board (1 first), or null for a share opened from बाज़ार that is
+     * on neither board, whose chip then shows today's direction.
+     */
+    fun show(activity: AppCompatActivity, stock: ScanResult, entry: OrderBlockBoard.Entry, rank: Int?) {
         val dialog = BottomSheetDialog(activity, R.style.ThemeOverlay_ShareScan_TerminalSheet)
         val ui = SheetOrderBlockChartBinding.inflate(activity.layoutInflater)
         dialog.setContentView(ui.root)
@@ -54,7 +60,23 @@ object OrderBlockChartSheet {
         val density = activity.resources.displayMetrics.density
 
         ui.symbol.text = entry.symbol
-        ui.rank.text = activity.getString(if (bullish) R.string.ob_rank_bull else R.string.ob_rank_bear, rank)
+        var full: BottomSheetDialog? = null
+        var opening = false
+        ui.header.setOnClickListener {
+            if (opening || full?.isShowing == true) return@setOnClickListener
+            opening = true
+            ShareSheet.open(activity, stock) { sheet ->
+                full = sheet
+                opening = false
+            }
+        }
+        ViewCompat.replaceAccessibilityAction(ui.header, AccessibilityActionCompat.ACTION_CLICK, activity.getString(R.string.ob_open_detail), null)
+        ui.rank.text = when {
+            rank != null -> activity.getString(if (bullish) R.string.ob_rank_bull else R.string.ob_rank_bear, rank)
+            entry.change > 0.0 -> activity.getString(R.string.ob_today_up)
+            entry.change < 0.0 -> activity.getString(R.string.ob_today_down)
+            else -> activity.getString(R.string.ob_today_flat)
+        }
         ui.rank.setTextColor(side)
         ui.rank.background = GradientDrawable().apply {
             cornerRadius = 10 * density

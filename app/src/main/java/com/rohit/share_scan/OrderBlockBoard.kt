@@ -37,6 +37,28 @@ object OrderBlockBoard {
     /** The strongest of each side, strongest first, with how many were choppy and how many had no ATR. */
     data class Board(val bullish: List<Entry>, val bearish: List<Entry>, val choppy: Int, val missing: Int)
 
+    /** A share to chart: its [entry], and its [rank] on its board (1 first), null when it is on neither board. */
+    data class Pick(val entry: Entry, val rank: Int?)
+
+    /**
+     * [symbol] at [price] and [change] today, for its chart opened from बाज़ार: on a board, that board's side and rank;
+     * off both, the side of today's move and no rank.
+     */
+    fun pick(board: Board?, symbol: String, price: Double, change: Double): Pick {
+        board?.bullish?.indexOfFirst { it.symbol == symbol }?.takeIf { it >= 0 }?.let { i ->
+            return Pick(board.bullish[i].copy(price = price, change = change), i + 1)
+        }
+        board?.bearish?.indexOfFirst { it.symbol == symbol }?.takeIf { it >= 0 }?.let { i ->
+            return Pick(board.bearish[i].copy(price = price, change = change), i + 1)
+        }
+        val side = when {
+            change > 0.0 -> Side.BULLISH
+            change < 0.0 -> Side.BEARISH
+            else -> Side.CHOPPY
+        }
+        return Pick(Entry(symbol, side, 0.0, change, price), null)
+    }
+
     fun side(open: Double, high: Double, low: Double, price: Double): Side {
         val up = high - open
         val down = open - low

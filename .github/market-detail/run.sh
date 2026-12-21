@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Temporary: बाज़ार in market hours on an emulator; a lit sector's name tag and a line tapped, each opening the share's
-# full sheet; the Order Block board's row still opening its chart. Removed before merging.
+# Temporary: on an emulator, a share tapped on बाज़ार (a lit sector's name tag, a line) and a board row each open the
+# Order Block chart, and a tap on the chart's name line opens the share's full sheet over it. Removed before merging.
 set -uo pipefail
 PKG=com.rohit.share_scan
 OUT=market-detail-shots
@@ -161,6 +161,30 @@ DPI=$(adb shell wm density | grep -o '[0-9]\+' | tail -1)
 LB=$(find_node id lines bounds)
 echo "  density $DPI, lines $LB" >> "$LOG"
 
+# Waits up to 15 s for a node by id; true once it shows.
+wait_id() { for k in $(seq 1 10); do center id "$1" > /dev/null && return 0; sleep 1; done; return 1; }
+# On an open Order Block chart: its name line tapped, the full sheet over it. [1] names the place for the log.
+name_opens_full() {
+  if ! center id header > /dev/null; then echo "FINDING: $1: no name line on the chart" | tee -a "$LOG"; return 1; fi
+  local sym; sym=$(textof symbol)
+  tap id header
+  if wait_id detailSymbol; then
+    local full; full=$(textof detailSymbol)
+    [ "$full" = "$sym" ] && echo "PASS: $1: the chart's name ($sym) opened its full sheet" | tee -a "$LOG" \
+      || echo "FINDING: $1: the chart's name ($sym) opened $full's sheet" | tee -a "$LOG"
+    return 0
+  fi
+  echo "FINDING: $1: the chart's name opened no full sheet" | tee -a "$LOG"; return 1
+}
+# Back from the full sheet: the chart again, then Back again: [2] (an id) on the screen under it.
+back_twice() {
+  adb shell input keyevent 4; sleep 3
+  { ! center id detailSymbol > /dev/null && center id entryValue > /dev/null; } \
+    && echo "PASS: $1: Back from the full sheet left the chart" | tee -a "$LOG" || echo "FINDING: $1: Back from the full sheet did not leave the chart" | tee -a "$LOG"
+  adb shell input keyevent 4; sleep 3
+  center id "$2" > /dev/null && echo "PASS: $1: Back again left the screen under it" | tee -a "$LOG" || echo "FINDING: $1: Back again did not reach the screen" | tee -a "$LOG"
+}
+
 echo "--- a lit sector's first name tag" >> "$LOG"
 card=$(find_node card x desc) || card=""
 if [ -n "$card" ]; then
@@ -173,45 +197,46 @@ if [ -n "$card" ]; then
   if [ -n "${tx:-}" ]; then
     adb shell input tap "$tx" "$ty"
     got=$(opened); echo "  tag ($tx,$ty) opened: $got" >> "$LOG"
-    case "$got" in *full*) echo "PASS: a name tag opened the full sheet" | tee -a "$LOG";;
-      *) echo "FINDING: a name tag opened $got, not the full sheet" | tee -a "$LOG";; esac
-    shot detail-1
-    seen_chart=""
-    for k in 2 3 4 5 6; do
-      sheet_up; shot "detail-$k"
-      if center id detailChartCard > /dev/null; then seen_chart=$k; break; fi
-    done
-    [ -n "$seen_chart" ] && echo "PASS: the chart showed after $((seen_chart - 1)) swipes" | tee -a "$LOG" || echo "FINDING: the chart never showed" | tee -a "$LOG"
-    # The plan button, once it is fully on the screen: the trade window.
-    txy=""
-    for k in 1 2 3 4 5 6; do
-      if xy2=$(center id detailOpenTrade); then
-        read -r bx by <<< "$xy2"
-        [ "$by" -ge 150 ] && [ "$by" -le 950 ] && { txy="$bx $by"; break; }
+    case "$got" in *chart*) echo "PASS: a name tag opened the Order Block chart" | tee -a "$LOG";;
+      *) echo "FINDING: a name tag opened $got, not the Order Block chart" | tee -a "$LOG";; esac
+    shot ob-chart
+    if name_opens_full "बाज़ार tag"; then
+      shot detail-1
+      seen_chart=""
+      for k in 2 3 4 5 6; do
+        sheet_up; shot "detail-$k"
+        if center id detailChartCard > /dev/null; then seen_chart=$k; break; fi
+      done
+      [ -n "$seen_chart" ] && echo "PASS: the chart showed after $((seen_chart - 1)) swipes" | tee -a "$LOG" || echo "FINDING: the chart never showed" | tee -a "$LOG"
+      txy=""
+      for k in 1 2 3 4 5 6; do
+        if xy2=$(center id detailOpenTrade); then
+          read -r bx by <<< "$xy2"
+          [ "$by" -ge 150 ] && [ "$by" -le 950 ] && { txy="$bx $by"; break; }
+        fi
+        sheet_up
+      done
+      shot plan-button
+      if [ -n "$txy" ]; then
+        adb shell input tap $txy; sleep 5
+        center id tradeTitle > /dev/null && echo "PASS: the plan button opened the trade window" | tee -a "$LOG" || echo "FINDING: the plan button opened no trade window" | tee -a "$LOG"
+        shot trade-1
+        adb shell input keyevent 4; sleep 3
+        { center id detailSymbol > /dev/null || center id detailOpenTrade > /dev/null || center text "Score कैसे बना" > /dev/null; } \
+          && echo "PASS: Back from the trade window left the sheet" | tee -a "$LOG" || echo "FINDING: Back from the trade window closed the sheet too" | tee -a "$LOG"
+      else
+        echo "FINDING: the plan button never came fully on the screen" | tee -a "$LOG"
       fi
-      sheet_up
-    done
-    shot plan-button
-    if [ -n "$txy" ]; then
-      adb shell input tap $txy; sleep 5
-      center id tradeTitle > /dev/null && echo "PASS: the plan button opened the trade window" | tee -a "$LOG" || echo "FINDING: the plan button opened no trade window" | tee -a "$LOG"
-      shot trade-1; sheet_up; shot trade-2; sheet_up; shot trade-3
-      adb shell input keyevent 4; sleep 3
-      { center id detailSymbol > /dev/null || center id detailOpenTrade > /dev/null || center text "Score कैसे बना" > /dev/null; } \
-        && echo "PASS: Back from the trade window left the sheet" | tee -a "$LOG" || echo "FINDING: Back from the trade window closed the sheet too" | tee -a "$LOG"
-      shot after-trade
-    else
-      echo "FINDING: the plan button never came fully on the screen" | tee -a "$LOG"
+      back_twice "बाज़ार tag" lines
+      shot back-to-market
     fi
-    adb shell input keyevent 4; sleep 4
-    center id detailSymbol > /dev/null && echo "FINDING: the sheet still shows after Back" | tee -a "$LOG" || echo "PASS: no sheet after Back" | tee -a "$LOG"
-    center id lines > /dev/null && echo "PASS: बाज़ार after Back" | tee -a "$LOG" || echo "FINDING: not on बाज़ार after Back" | tee -a "$LOG"
-    shot back-to-market
     # Opened afresh for the खबरें tab.
     adb shell input tap "$tx" "$ty"
     got=$(opened); echo "  tag again opened: $got" >> "$LOG"
-    tap has "खबरें" && { sleep 8; shot detail-news; sheet_up; shot detail-news-2; }
-    adb shell input keyevent 4; sleep 4
+    if name_opens_full "बाज़ार tag again"; then
+      tap has "खबरें" && { sleep 8; shot detail-news; }
+      back_twice "खबरें" lines
+    fi
   else
     echo "FINDING: no name tags found" | tee -a "$LOG"
   fi
@@ -228,13 +253,15 @@ for frac in 0.6 0.4 0.75; do
   adb shell input tap $pt
   got=$(opened); echo "  line at $pt opened: $got" >> "$LOG"
   case "$got" in
-    *full*) echo "PASS: a line opened the full sheet" | tee -a "$LOG"; shot detail-line; adb shell input keyevent 4; sleep 3; break;;
+    *chart*) echo "PASS: a line opened the Order Block chart" | tee -a "$LOG"; shot line-chart
+      name_opens_full "line" && { shot detail-line; back_twice "line" lines; } || { adb shell input keyevent 4; sleep 3; }
+      break;;
     none) ;;
     *) echo "FINDING: a line opened $got" | tee -a "$LOG"; adb shell input keyevent 4; sleep 3; break;;
   esac
 done
 
-echo "--- Order Block board row (still its chart)" >> "$LOG"
+echo "--- Order Block board row" >> "$LOG"
 adb shell am start -n "$PKG/.OrderBlockActivity" > /dev/null
 sleep 90; unstall
 shot boards
@@ -246,7 +273,11 @@ if [ -n "$row" ]; then
   case "$got" in *chart*) echo "PASS: the board row opened its Order Block chart" | tee -a "$LOG";;
     *) echo "FINDING: the board row opened $got" | tee -a "$LOG";; esac
   shot board-chart
-  adb shell input keyevent 4; sleep 2
+  if name_opens_full "board row"; then
+    sleep 3; shot board-detail
+    adb shell input swipe 540 1900 540 900 600; sleep 2; shot board-detail-2
+    back_twice "board row" bullishList
+  fi
 else
   echo "  no board rows (boards empty?)" >> "$LOG"
 fi

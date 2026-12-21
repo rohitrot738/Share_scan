@@ -1,4 +1,4 @@
-# Temporary: बाज़ार's tap opening the full sheet, on an emulator in market hours. Removed before merging.
+# Temporary: the Order Block chart's name opening the full sheet, on an emulator. Removed before merging.
 name: Market detail shots
 on:
   push:
