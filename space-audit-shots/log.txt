@@ -1,23 +1,18 @@
 Success
 density 420
 Physical size: 1080x2400
-  01-home-empty (20:23:31 IST):
+  01-home-empty (21:20:12 IST):
     Share Scan
     v1.2.999
-    NSE • BSE pre-breakout scanner
-    Breakout स्कैन
-    Support स्कैन
+    Breakout
+    Support
     Order Block
+    बाज़ार
+    संभावना
     बाज़ार बंद · AUTO हर 30 मिनट
     स्कैन के लिए तैयार
     Settings में चुने exchanges (NSE, SME, BSE) के सभी stocks को breakout setup, trend, volume, momentum और liquidity पर rank करके top candidates निकालता है।
     SCAN
-    —
-    स्कैन हुए
-    —
-    Top score
-    —
-    Volume spikes
     Top candidates
     Filters
     ★ Watchlist
@@ -28,27 +23,29 @@ Physical size: 1080x2400
 --- a scan
   tapped startButton
   (ui dump failed)
-  02-home-scanning (20:24:51 IST):
+  02-home-scanning (21:21:34 IST):
   (ui dump failed)
-  scan done after ~74s
-  03-home-list (20:26:13 IST):
+  (ui dump failed)
+  (ui dump failed)
+  scan done after ~184s
+  03-home-list (21:24:47 IST):
     Share Scan
     v1.2.999
-    NSE • BSE pre-breakout scanner
-    Breakout स्कैन
-    Support स्कैन
+    Breakout
+    Support
     Order Block
+    बाज़ार
+    संभावना
     बाज़ार बंद · AUTO हर 30 मिनट
     स्कैन पूरा
-    2622 top candidates • आज 20:25 का scan
-    दोबारा स्कैन करें
-    Clear scan
+    2640 top candidates • आज 21:24 का scan
     2,668
     स्कैन हुए
     94.3
     Top score
-    221
+    224
     Volume spikes
+    दोबारा स्कैन करें
     Top candidates
     2,668
     टैप करें → details
@@ -69,17 +66,22 @@ Physical size: 1080x2400
     RVOL 5.18×
     STRONG
     94.3
+    2
     HAL
     NSE
-  04-home-scrolled (20:26:21 IST):
-    दोबारा स्कैन करें
-    Clear scan
-    2,668
-    स्कैन हुए
+    ✈️🏭 Hindustan Aeronautics · Capital Goods
+    ▲ 3.61% आज · ▲ 4.95% 5D
+    MCap ₹3.9 लाख Cr · Vol 40.6 L · R/S 67
+    Support ₹4,269.90 · 6+ महीने · 2 बार
+    🎯 High-probability breakout • volume 3.87×
+    ₹5,762.50
+    RVOL 3.87×
+    STRONG
     94.3
-    Top score
-    221
-    Volume spikes
+    PARAS
+    NSE
+  04-home-scrolled (21:24:55 IST):
+    दोबारा स्कैन करें
     Top candidates
     2,668
     टैप करें → details
@@ -123,13 +125,22 @@ Physical size: 1080x2400
     RVOL 2.12×
     STRONG
     93.7
-  05-home-scrolled-more (20:26:28 IST):
-    2,668
-    स्कैन हुए
-    94.3
-    Top score
-    221
-    Volume spikes
+    4
+    METROPOLIS
+    NSE
+    🔬 Metropolis Healthcare · Healthcare
+    ▲ 4.99% आज · ▲ 7.35% 5D
+    MCap ₹13,746 Cr · Vol 13.7 L · R/S 69
+    Support ₹517.00 · 6+ महीने · 2 बार
+    🎯 High-probability breakout • volume 3.92×
+    ₹662.80
+    RVOL 3.92×
+    STRONG
+    92.8
+    ENGINERSIN
+    NSE
+  05-home-scrolled-more (21:25:03 IST):
+    दोबारा स्कैन करें
     Top candidates
     2,668
     टैप करें → details
@@ -138,14 +149,9 @@ Physical size: 1080x2400
     सेक्टर
     Score ↓
     2
-    HAL
-    NSE
-    ✈️🏭 Hindustan Aeronautics · Capital Goods
-    ▲ 3.61% आज · ▲ 4.95% 5D
     MCap ₹3.9 लाख Cr · Vol 40.6 L · R/S 67
     Support ₹4,269.90 · 6+ महीने · 2 बार
     🎯 High-probability breakout • volume 3.87×
-    ₹5,762.50
     RVOL 3.87×
     STRONG
     94.3
@@ -183,113 +189,173 @@ Physical size: 1080x2400
     RVOL 3.45×
     STRONG
     89.4
-  06-home-tools-end (20:26:38 IST):
+    6
+    ACUTAAS
+    NSE
+    🧪💊⚗️ Acutaas Chemicals · Healthcare
+    ▲ 2.41% आज · ▲ 1.73% 5D
+    MCap ₹35,664 Cr · Vol 7.5 L · R/S 70
+    ₹4,356.10
+    RVOL 1.84×
+  06-home-tools-end (21:25:13 IST):
+    दोबारा स्कैन करें
+    Top candidates
+    2,668
+    टैप करें → details
+    Filters
+    ★ Watchlist
+    सेक्टर
+    Score ↓
+    2
+    MCap ₹3.9 लाख Cr · Vol 40.6 L · R/S 67
+    Support ₹4,269.90 · 6+ महीने · 2 बार
+    🎯 High-probability breakout • volume 3.87×
+    RVOL 3.87×
+    STRONG
+    94.3
+    3
+    PARAS
+    NSE
+    🛡️🏭 Paras Defence and Space Technologies · Capital Goods
+    ▲ 8.47% आज · ▲ 8.06% 5D
+    MCap ₹13,002 Cr · Vol 52.6 L · R/S 67
+    Support ₹1,133.20 · 6 महीने · 4 बार
+    ₹1,613.40
+    RVOL 2.12×
+    STRONG
+    93.7
+    4
+    METROPOLIS
+    NSE
+    🔬 Metropolis Healthcare · Healthcare
+    ▲ 4.99% आज · ▲ 7.35% 5D
+    MCap ₹13,746 Cr · Vol 13.7 L · R/S 69
+    Support ₹517.00 · 6+ महीने · 2 बार
+    🎯 High-probability breakout • volume 3.92×
+    ₹662.80
+    RVOL 3.92×
+    STRONG
+    92.8
+    5
+    ENGINERSIN
+    NSE
+    🏭🛢️🔥 Engineers India · Construction
+    ▲ 7.33% आज · ▲ 5.89% 5D
+    MCap ₹18,303 Cr · Vol 1 Cr · R/S 70
+    Support ₹233.05 · 4 महीने · 4 बार
+    ₹325.65
+    RVOL 3.45×
+    STRONG
+    89.4
+    6
+    ACUTAAS
+    NSE
+    🧪💊⚗️ Acutaas Chemicals · Healthcare
+    ▲ 2.41% आज · ▲ 1.73% 5D
+    MCap ₹35,664 Cr · Vol 7.5 L · R/S 70
+    ₹4,356.10
+    RVOL 1.84×
+  07-home-top (21:25:27 IST):
+    Share Scan
+    v1.2.999
+    Breakout
+    Support
+    Order Block
+    बाज़ार
+    संभावना
+    बाज़ार बंद · AUTO हर 30 मिनट
+    स्कैन पूरा
+    2640 top candidates • आज 21:24 का scan
     2,668
     स्कैन हुए
     94.3
     Top score
-    221
+    224
     Volume spikes
+    दोबारा स्कैन करें
     Top candidates
     2,668
     टैप करें → details
+    Filters
+    ★ Watchlist
+    सेक्टर
+    Score ↓
+    1
+    AZAD
+    NSE
+    📰 Order
+    ✈️🏭🛡️ Azad Engineering · Capital Goods
+    ▲ 5.33% आज · ▲ 6.46% 5D
+    MCap ₹18,501 Cr · Vol 26 L · R/S 62
+    Support ₹2,204.50 · 6 महीने · 4 बार
+    🎯 High-probability breakout • volume 5.18×
+    ₹2,864.80
+    RVOL 5.18×
+    STRONG
+    94.3
+    2
+    HAL
+    NSE
+    ✈️🏭 Hindustan Aeronautics · Capital Goods
+    ▲ 3.61% आज · ▲ 4.95% 5D
+    MCap ₹3.9 लाख Cr · Vol 40.6 L · R/S 67
+    Support ₹4,269.90 · 6+ महीने · 2 बार
+    🎯 High-probability breakout • volume 3.87×
+    ₹5,762.50
+    RVOL 3.87×
+    STRONG
+    94.3
+    PARAS
+    NSE
+  tapped sortChip
+  13-sort-dropdown (21:25:39 IST):
+    Score ↓
     आज बदलाव
     RVOL
     5D बदलाव
     Price
     R/S
-    2
-    HAL
-    NSE
-    ✈️🏭 Hindustan Aeronautics · Capital Goods
-    ▲ 3.61% आज · ▲ 4.95% 5D
-    MCap ₹3.9 लाख Cr · Vol 40.6 L · R/S 67
-    Support ₹4,269.90 · 6+ महीने · 2 बार
-    🎯 High-probability breakout • volume 3.87×
-    ₹5,762.50
-    RVOL 3.87×
-    STRONG
-    94.3
-    3
-    PARAS
-    NSE
-    🛡️🏭 Paras Defence and Space Technologies · Capital Goods
-    ▲ 8.47% आज · ▲ 8.06% 5D
-    MCap ₹13,002 Cr · Vol 52.6 L · R/S 67
-    Support ₹1,133.20 · 6 महीने · 4 बार
-    ₹1,613.40
-    RVOL 2.12×
-    STRONG
-    93.7
-    4
-    METROPOLIS
-    NSE
-    🔬 Metropolis Healthcare · Healthcare
-    ▲ 4.99% आज · ▲ 7.35% 5D
-    MCap ₹13,746 Cr · Vol 13.7 L · R/S 69
-    Support ₹517.00 · 6+ महीने · 2 बार
-    🎯 High-probability breakout • volume 3.92×
-    ₹662.80
-    RVOL 3.92×
-    STRONG
-    92.8
-    5
-    ENGINERSIN
-    NSE
-    🏭🛢️🔥 Engineers India · Construction
-    ▲ 7.33% आज · ▲ 5.89% 5D
-    MCap ₹18,303 Cr · Vol 1 Cr · R/S 70
-    Support ₹233.05 · 4 महीने · 4 बार
-    ₹325.65
-    RVOL 3.45×
-    STRONG
-    89.4
-  07-home-modes-end (20:26:56 IST):
-    Share Scan
-    v1.2.999
-    NSE • BSE pre-breakout scanner
-    Support स्कैन
-    Order Block
-    बाज़ार
-    🎯 संभावना
-    बाज़ार बंद · AUTO हर 30 मिनट
-    स्कैन पूरा
-    2622 top candidates • आज 20:25 का scan
-    दोबारा स्कैन करें
-    Clear scan
-    2,668
-    स्कैन हुए
-    94.3
-    Top score
-    221
-    Volume spikes
-    Top candidates
-    2,668
-    टैप करें → details
-    Filters
-    ★ Watchlist
-    सेक्टर
-    Score ↓
-    1
+  tapped watchlistChip
+  14-watchlist (21:26:18 IST):
+    ★ Watchlist (3)
+    जोड़ने के बाद से फ़ायदा या नुकसान और हर stock का alert · बाएँ swipe करके हटाएँ, दबाकर रखें तो जोड़ने का भाव बदलें
+    जोड़ने के बाद से औसत return
+    0.00%
+    3 stocks · हर stock बराबर गिना · दाम आज 21:24 के
+    पिछले 20 दिन
+    ▲ 0 फ़ायदे में
+    ▼ 0 नुकसान में
+    🔔 0 alerts चालू
+    Return ↓
+    नए पहले
+    Target के पास
     AZAD
     NSE
-    📰 Order
-    ✈️🏭🛡️ Azad Engineering · Capital Goods
-    ▲ 5.33% आज · ▲ 6.46% 5D
-    MCap ₹18,501 Cr · Vol 26 L · R/S 62
-    Support ₹2,204.50 · 6 महीने · 4 बार
-    🎯 High-probability breakout • volume 5.18×
+    Azad Engineering
     ₹2,864.80
-    RVOL 5.18×
-    STRONG
-    94.3
+    +5.33% आज · +6.46% 5D
+    0.00%
+    ₹2,864.80 पर जोड़ा · आज
+    SL ₹2,681.10
+    Target 1 · ₹3,140.35
+    ⏳ अगले स्कैन से alert
+    Score 94.3
     HAL
     NSE
+    Hindustan Aeronautics
+    ₹5,762.50
+    +3.61% आज · +4.95% 5D
+    0.00%
+    ₹5,762.50 पर जोड़ा · आज
+    SL ₹5,467.21
+    Target 1 · ₹6,205.43
+    ⏳ अगले स्कैन से alert
+    Score 94.3
 --- the list's tools
   tapped filterChip
-  10-filters-1 (20:27:08 IST):
+  10-filters-1 (21:26:42 IST):
     Filters
-    2,622 में से 2,622 stocks match
+    2,640 में से 2,640 stocks match
     Reset
     Market cap
     सभी
@@ -308,11 +374,13 @@ Physical size: 1080x2400
     पिछले session में trade हुई कुल रकम
     RVOL
     सभी
-    लागू करें • 2,622 stocks
-  10-filters-2 (20:27:15 IST):
+    पिछले session का volume ÷ 20 दिन का औसत
+    लागू करें • 2,640 stocks
+  10-filters-2 (21:26:49 IST):
     Filters
-    2,622 में से 2,622 stocks match
+    2,640 में से 2,640 stocks match
     Reset
+    पिछले session में trade हुए shares
     Turnover (₹ traded)
     सभी
     पिछले session में trade हुई कुल रकम
@@ -326,46 +394,49 @@ Physical size: 1080x2400
     20D high से दूरी
     सभी
     20 दिन के high (resistance) से price कितना नीचे है • minus = high के ऊपर breakout
-    लागू करें • 2,622 stocks
+    लागू करें • 2,640 stocks
   tapped sectorChip
-  11-sector-chip-1 (20:27:39 IST):
+  11-sector-chip-1 (21:27:13 IST):
     सेक्टर की ताकत
     आखिरी scan के stocks का औसत score, sector के हिसाब से (कम से कम 3 stocks वाले) • दबाकर उसी sector के stocks देखें
     #1
     Healthcare
-    56.7
-    174 stocks • 24 STRONG • 5D औसत −0.15% • 50-दिन औसत के ऊपर 56%
+    56.8
+    175 stocks • 25 STRONG • 5D औसत −0.05% • 50-दिन औसत के ऊपर 56%
     #2
     Capital Goods
-    50.1
-    391 stocks • 33 STRONG • 5D औसत −0.79% • 50-दिन औसत के ऊपर 33%
+    50.4
+    398 stocks • 36 STRONG • 5D औसत −0.71% • 50-दिन औसत के ऊपर 33%
     #3
     Automobile and Auto Components
     49.1
     127 stocks • 9 STRONG • 5D औसत −2.16% • 50-दिन औसत के ऊपर 39%
     #4
     Consumer Services
-    48.1
-    129 stocks • 8 STRONG • 5D औसत −1.13% • 50-दिन औसत के ऊपर 32%
+    48.0
+    131 stocks • 8 STRONG • 5D औसत −1.20% • 50-दिन औसत के ऊपर 32%
     #5
     Telecommunication
     47.9
-    27 stocks • 0 STRONG • 5D औसत −1.17% • 50-दिन औसत के ऊपर 32%
-  11-sector-chip-2 (20:27:45 IST):
-    सेक्टर की ताकत
-    आखिरी scan के stocks का औसत score, sector के हिसाब से (कम से कम 3 stocks वाले) • दबाकर उसी sector के stocks देखें
-    #4
-    Consumer Services
-    48.1
-    129 stocks • 8 STRONG • 5D औसत −1.13% • 50-दिन औसत के ऊपर 32%
-    #5
-    Telecommunication
-    47.9
-    27 stocks • 0 STRONG • 5D औसत −1.17% • 50-दिन औसत के ऊपर 32%
+    28 stocks • 0 STRONG • 5D औसत −1.04% • 50-दिन औसत के ऊपर 30%
     #6
     Consumer Durables
-    47.8
-    144 stocks • 8 STRONG • 5D औसत −0.65% • 50-दिन औसत के ऊपर 31%
+    47.7
+  11-sector-chip-2 (21:27:20 IST):
+    सेक्टर की ताकत
+    127 stocks • 9 STRONG • 5D औसत −2.16% • 50-दिन औसत के ऊपर 39%
+    #4
+    Consumer Services
+    48.0
+    131 stocks • 8 STRONG • 5D औसत −1.20% • 50-दिन औसत के ऊपर 32%
+    #5
+    Telecommunication
+    47.9
+    28 stocks • 0 STRONG • 5D औसत −1.04% • 50-दिन औसत के ऊपर 30%
+    #6
+    Consumer Durables
+    47.7
+    145 stocks • 8 STRONG • 5D औसत −0.68% • 50-दिन औसत के ऊपर 30%
     #7
     Diversified
     47.7
@@ -374,23 +445,21 @@ Physical size: 1080x2400
     Oil Gas & Consumable Fuels
     47.1
     45 stocks • 2 STRONG • 5D औसत −1.99% • 50-दिन औसत के ऊपर 26%
+    #9
+    Fast Moving Consumer Goods
+    46.9
   tapped searchButton
-  12-search (20:28:14 IST):
-    2,668
-    स्कैन हुए
-    94.3
-    Top score
-    221
-    Volume spikes
+  12-search (21:27:51 IST):
+    दोबारा स्कैन करें
     Top candidates
     13
     टैप करें → details
     TATA
     Filters
-    ★ Watchlist
+    ★ Watchlist (3)
     सेक्टर
     Score ↓
-    180
+    184
     TATACONSUM
     NSE
     🥤🌾🌶️ TATA CONSUMER PRODUCTS · Fast Moving Consumer Goods
@@ -400,7 +469,7 @@ Physical size: 1080x2400
     RVOL 0.45×
     WATCH
     73.2
-    616
+    621
     TCS
     NSE
     💻 Tata Consultancy Services · Information Technology
@@ -411,7 +480,7 @@ Physical size: 1080x2400
     RVOL 0.81×
     WEAK
     58.7
-    721
+    726
     TATAPOWER
     NSE
     ⚡☀️🔌 Tata Power Company · Power
@@ -421,7 +490,7 @@ Physical size: 1080x2400
     RVOL 0.61×
     WEAK
     56.4
-    734
+    739
     TATACAP
     NSE
     💰 Tata Capital · Financial Services
@@ -431,14 +500,14 @@ Physical size: 1080x2400
     RVOL 0.65×
     WEAK
     56.2
-    846
+    855
     TMCV
     NSE
     Tata Motors · Capital Goods
     ₹412.85
 --- a stock's sheet
   tapped symbol
-  20-detail-1 (20:28:49 IST):
+  20-detail-1 (21:28:27 IST):
     NSE · EQUITY
     TATACONSUM
     TATA CONSUMER PRODUCTS · Fast Moving Consumer Goods
@@ -460,12 +529,11 @@ Physical size: 1080x2400
     पिछले 60 सत्र · ▲ 16.15%
     आज
     3 महीने
-    ये सिर्फ़ price-volume पर आधारित अनुमान हैं — निवेश सलाह नहीं।
+    चार्ट
     Groww
     Angel One
     Zerodha
-    TradingView पर चार्ट
-  20-detail-2 (20:28:55 IST):
+  20-detail-2 (21:28:34 IST):
     NSE · EQUITY
     TATACONSUM
     TATA CONSUMER PRODUCTS · Fast Moving Consumer Goods
@@ -482,12 +550,17 @@ Physical size: 1080x2400
     Breakout के क़रीब ▾
     वज़न 35%
     79
-    ये सिर्फ़ price-volume पर आधारित अनुमान हैं — निवेश सलाह नहीं।
+    Trend (रुझान) ▾
+    वज़न 20%
+    75
+    Volume उछाल ▾
+    वज़न 20%
+    42
+    चार्ट
     Groww
     Angel One
     Zerodha
-    TradingView पर चार्ट
-  20-detail-3 (20:29:02 IST):
+  20-detail-3 (21:28:40 IST):
     NSE · EQUITY
     TATACONSUM
     TATA CONSUMER PRODUCTS · Fast Moving Consumer Goods
@@ -498,6 +571,9 @@ Physical size: 1080x2400
     जानकारी
     खबरें · 193
     Order Flow
+    Breakout के क़रीब ▾
+    वज़न 35%
+    79
     Trend (रुझान) ▾
     वज़न 20%
     75
@@ -515,12 +591,14 @@ Physical size: 1080x2400
     51
     R/S · रोहित सिलेक्शन
     कंपनी के नतीजे, cash flow, कर्ज़, shareholding, insider और bulk deals, valuation और 3 साल का भाव
-    ये सिर्फ़ price-volume पर आधारित अनुमान हैं — निवेश सलाह नहीं।
+    74 / 100
+    मज़बूत
+    Data 100% · नतीजे Sep 2026 तक · 30 Oct को पढ़ा
+    चार्ट
     Groww
     Angel One
     Zerodha
-    TradingView पर चार्ट
-  20-detail-4 (20:29:08 IST):
+  20-detail-4 (21:28:47 IST):
     NSE · EQUITY
     TATACONSUM
     TATA CONSUMER PRODUCTS · Fast Moving Consumer Goods
@@ -531,6 +609,8 @@ Physical size: 1080x2400
     जानकारी
     खबरें · 193
     Order Flow
+    R/S · रोहित सिलेक्शन
+    कंपनी के नतीजे, cash flow, कर्ज़, shareholding, insider और bulk deals, valuation और 3 साल का भाव
     74 / 100
     मज़बूत
     Data 100% · नतीजे Sep 2026 तक · 30 Oct को पढ़ा
@@ -548,12 +628,14 @@ Physical size: 1080x2400
     Cash flow ▾
     वज़न 10%
     89
-    ये सिर्फ़ price-volume पर आधारित अनुमान हैं — निवेश सलाह नहीं।
+    कर्ज़ / balance sheet ▾
+    वज़न 10%
+    82
+    चार्ट
     Groww
     Angel One
     Zerodha
-    TradingView पर चार्ट
-  20-detail-5 (20:29:15 IST):
+  20-detail-5 (21:28:53 IST):
     NSE · EQUITY
     TATACONSUM
     TATA CONSUMER PRODUCTS · Fast Moving Consumer Goods
@@ -564,6 +646,9 @@ Physical size: 1080x2400
     जानकारी
     खबरें · 193
     Order Flow
+    Cash flow ▾
+    वज़न 10%
+    89
     कर्ज़ / balance sheet ▾
     वज़न 10%
     82
@@ -585,12 +670,13 @@ Physical size: 1080x2400
     जोखिम और R:R ▾
     वज़न 5%
     73
-    ये सिर्फ़ price-volume पर आधारित अनुमान हैं — निवेश सलाह नहीं।
+    • 14 में से 14 quarters में मुनाफ़ा
+    • बिक्री +42% · मुनाफ़ा +40% (14 quarters में)
+    चार्ट
     Groww
     Angel One
     Zerodha
-    TradingView पर चार्ट
-  20-detail-6 (20:29:21 IST):
+  20-detail-6 (21:29:00 IST):
     NSE · EQUITY
     TATACONSUM
     TATA CONSUMER PRODUCTS · Fast Moving Consumer Goods
@@ -601,6 +687,12 @@ Physical size: 1080x2400
     जानकारी
     खबरें · 193
     Order Flow
+    स्थिरता ▾
+    वज़न 5%
+    74
+    जोखिम और R:R ▾
+    वज़न 5%
+    73
     • 14 में से 14 quarters में मुनाफ़ा
     • बिक्री +42% · मुनाफ़ा +40% (14 quarters में)
     • Net margin 8.3% · कर्ज़/Equity 0.11
@@ -613,12 +705,15 @@ Physical size: 1080x2400
     💰 बड़े पैसे की चाल
     Score 4/100
     21 Dec शाम के NSE data से
-    ये सिर्फ़ price-volume पर आधारित अनुमान हैं — निवेश सलाह नहीं।
+    आज कोई signal नहीं
+    Delivery spike ▾
+    / 30
+    2
+    चार्ट
     Groww
     Angel One
     Zerodha
-    TradingView पर चार्ट
-  20-detail-7 (20:29:27 IST):
+  20-detail-7 (21:29:06 IST):
     NSE · EQUITY
     TATACONSUM
     TATA CONSUMER PRODUCTS · Fast Moving Consumer Goods
@@ -629,6 +724,8 @@ Physical size: 1080x2400
     जानकारी
     खबरें · 193
     Order Flow
+    21 Dec शाम के NSE data से
+    आज कोई signal नहीं
     Delivery spike ▾
     / 30
     2
@@ -648,12 +745,11 @@ Physical size: 1080x2400
     / 50
     0
     पिछले 20 सत्र: delivery % (bars) और volume (रेखा)
-    ये सिर्फ़ price-volume पर आधारित अनुमान हैं — निवेश सलाह नहीं।
+    चार्ट
     Groww
     Angel One
     Zerodha
-    TradingView पर चार्ट
-  20-detail-8 (20:29:34 IST):
+  20-detail-8 (21:29:13 IST):
     NSE · EQUITY
     TATACONSUM
     TATA CONSUMER PRODUCTS · Fast Moving Consumer Goods
@@ -664,6 +760,7 @@ Physical size: 1080x2400
     जानकारी
     खबरें · 193
     Order Flow
+    पिछले 20 सत्र: delivery % (bars) और volume (रेखा)
     Deals (30 सत्र): कोई bulk/block deal नहीं
     Promoters (90 दिन): market में कोई खरीद-बिक्री नहीं
     यह खरीदने-बेचने की सलाह नहीं है। Track record बीते साल का है; आगे भी वैसा ही हो, ज़रूरी नहीं। अपना stop-loss ज़रूर रखें।
@@ -671,36 +768,42 @@ Physical size: 1080x2400
     8 में से 5 ✓: ठीक-ठाक
     R/S इतिहास ▾
     मुख्य आँकड़े ▾
+    Menu → Angel One में keys जोड़ें तो live Bid/Ask
     ये सिर्फ़ price-volume पर आधारित अनुमान हैं — निवेश सलाह नहीं।
+    चार्ट
     Groww
     Angel One
     Zerodha
-    TradingView पर चार्ट
   could not find खबरें
   could not find Order Flow
   could not find जानकारी
   could not find detailOpenTrade
 --- Paper Trading (home button)
   could not find paperButton
-  30-paper-1 (20:31:11 IST):
-    2,668
+  30-paper-1 (21:30:53 IST):
     स्कैन हुए
-    94.3
     Top score
-    221
     Volume spikes
+    दोबारा स्कैन करें
     Top candidates
     13
     टैप करें → details
     TATA
     Filters
-    ★ Watchlist
+    ★ Watchlist (3)
     सेक्टर
     Score ↓
+    184
+    TATACONSUM
+    NSE
+    🥤🌾🌶️ TATA CONSUMER PRODUCTS · Fast Moving Consumer Goods
+    ▼ 0.97% आज · ▲ 0.96% 5D
     MCap ₹1.1 लाख Cr · Vol 6.2 L · R/S 74
+    ₹1,154.90
+    RVOL 0.45×
     WATCH
     73.2
-    616
+    621
     TCS
     NSE
     💻 Tata Consultancy Services · Information Technology
@@ -711,7 +814,7 @@ Physical size: 1080x2400
     RVOL 0.81×
     WEAK
     58.7
-    721
+    726
     TATAPOWER
     NSE
     ⚡☀️🔌 Tata Power Company · Power
@@ -721,7 +824,7 @@ Physical size: 1080x2400
     RVOL 0.61×
     WEAK
     56.4
-    734
+    739
     TATACAP
     NSE
     💰 Tata Capital · Financial Services
@@ -731,32 +834,26 @@ Physical size: 1080x2400
     RVOL 0.65×
     WEAK
     56.2
-    846
-    TMCV
-    NSE
-    Tata Motors · Capital Goods
-    ▼ 3.08% आज · ▼ 0.04% 5D
-    MCap ₹1.5 लाख Cr · Vol 73.4 L · R/S 73
-    ₹412.85
-    RVOL 1.01×
-    WEAK
-    53.7
-  30-paper-2 (20:31:18 IST):
-    2,668
-    स्कैन हुए
-    94.3
-    Top score
-    221
-    Volume spikes
+  30-paper-2 (21:31:01 IST):
+    दोबारा स्कैन करें
     Top candidates
     13
     टैप करें → details
     TATA
     Filters
-    ★ Watchlist
+    ★ Watchlist (3)
     सेक्टर
     Score ↓
-    721
+    621
+    ▼ 1.04% आज · ▼ 3.86% 5D
+    MCap ₹9.1 लाख Cr · Vol 32.9 L · R/S 65
+    Support ₹2,002.50 · 6 महीने · 3 बार
+    RVOL 0.81×
+    WEAK
+    58.7
+    726
+    TATAPOWER
+    NSE
     ⚡☀️🔌 Tata Power Company · Power
     ▲ 0.45% आज · ▼ 1.25% 5D
     MCap ₹1 लाख Cr · Vol 36 L · R/S 63
@@ -764,7 +861,7 @@ Physical size: 1080x2400
     RVOL 0.61×
     WEAK
     56.4
-    734
+    739
     TATACAP
     NSE
     💰 Tata Capital · Financial Services
@@ -774,7 +871,7 @@ Physical size: 1080x2400
     RVOL 0.65×
     WEAK
     56.2
-    846
+    855
     TMCV
     NSE
     Tata Motors · Capital Goods
@@ -784,7 +881,7 @@ Physical size: 1080x2400
     RVOL 1.01×
     WEAK
     53.7
-    929
+    939
     TATACOMM
     NSE
     💻 Tata Communications · Telecommunication
@@ -793,19 +890,9 @@ Physical size: 1080x2400
     Support ₹1,617.50 · 4 महीने · 5 बार
     ₹1,753.50
     RVOL 1.05×
-    WEAK
-    52.1
-    954
-    TATAELXSI
-    NSE
-    📺💻 Tata Elxsi · Information Technology
-    ▲ 1.06% आज · ▲ 0.11% 5D
-    MCap ₹23,676 Cr · Vol 6.4 L · R/S 61
-    ₹3,800.00
-    RVOL 0.81×
   could not find paperNewOrder
   tapped menuButton
-  40-menu-1 (20:31:50 IST):
+  40-menu-1 (21:31:34 IST):
     Share Scan
     Version 1.2.999
     शुरुआत
@@ -826,9 +913,11 @@ Physical size: 1080x2400
     लिए गए trades, नफ़ा-नुकसान, रोज़ की सीमा और 15:15 का square-off
     Track record
     हर दिन के STRONG picks बाद में कितने चले, Nifty के मुकाबले
-  40-menu-2 (20:31:56 IST):
+  40-menu-2 (21:31:40 IST):
     Share Scan
     Version 1.2.999
+    आज के Intraday
+    App खुद चुनता है: कौन BUY, कौन SELL
     Paper Trading
     नकली पैसे, असली भाव: intraday और delivery की practice
     Trade log
@@ -844,9 +933,7 @@ Physical size: 1080x2400
     Imported executed trades • bid × ask volume, delta, POC और symbol ranking
     Angel One live data
     अपनी SmartAPI keys जोड़ें • live भाव, Bid/Ask और footprint
-    App
-    सेटिंग्स
-  40-menu-3 (20:32:03 IST):
+  40-menu-3 (21:31:47 IST):
     Share Scan
     Version 1.2.999
     बाज़ार का data
@@ -868,7 +955,7 @@ Physical size: 1080x2400
 --- Menu → शुरुआती गाइड
   tapped menuButton
   tapped शुरुआती गाइड
-  41-guide-1 (20:32:49 IST):
+  41-guide-1 (21:32:35 IST):
     Share Scan की पूरी गाइड
     R
     Share Scan गाइड
@@ -1049,12 +1136,12 @@ Physical size: 1080x2400
     Space Glass
     SCAN
     दबाएँ।
-    Panel में दो तरह के scan हैं, और साथ में Order Block और बाज़ार screens के chips:
+    Scan बोर्ड के ठीक ऊपर (Space Glass में panel में) एक कतार में पाँच बराबर tiles हैं, हर एक पर ऊपर अपना छोटा निशान और नीचे नाम। पाँचों हमेशा screen पर रहते हैं, क
     •
-    Breakout स्कैन
+    Breakout
     : वे stocks जो अपने हाल के ऊँचे भाव के पास हैं और ऊपर निकलने की तैयारी में दिखते हैं। ज़्यादातर यही इस्तेमाल होता है।
     •
-    Support स्कैन
+    Support
     •
     Order Block
     : यह scan नहीं, F&O शेयरों के Bullish और Bearish boards की अलग screen खोलता है (भाग 17)। Boards के लिए पहले ऊपर का कोई scan होना चाहिए।
@@ -1062,15 +1149,24 @@ Physical size: 1080x2400
     बाज़ार
     : यह भी scan नहीं, F&O के सारे शेयरों को एक आड़ी screen पर दिखाता है: कौन ऊपर, कौन नीचे, कौन-सा sector आगे और पैसा किधर जा रहा है (भाग 18)। इसके लिए भी पहले एक 
     •
-    🎯 संभावना
-    : यह भी scan नहीं। हर कारोबारी शाम app पूरे बाज़ार के भाव से सीखकर अगले दिन के लिए कुछ शेयरों के नाम देता है, जिनके किसी तय लक्ष्य (जैसे 4 हफ़्ते में 5%) तक पहु
+    संभावना
+    (🎯 वाले निशान का tile): यह भी scan नहीं। हर कारोबारी शाम app पूरे बाज़ार के भाव से सीखकर अगले दिन के लिए कुछ शेयरों के नाम देता है, जिनके किसी तय लक्ष्य (जैसे 4
     Scan में आम तौर पर 2 से 5 मिनट लगते हैं (BSE भी चालू हो तो ज़्यादा)। App से बाहर जाएँ या screen बंद करें, तब भी scan चलता रहता है: notification में progress और 
-    आख़िरी scan phone में सहेजा रहता है, इसलिए app दोबारा खोलने पर list तुरंत दिखती है। Clear scan से उसे मिटा सकते हैं।
+    उदाहरण: 21 Dec 2026 (सोमवार) शाम का scan
+    2,668
+    स्कैन हुए ·
+    94.3
+    Top score ·
+    224
+    Volume spikes। मतलब 2,668 शेयर जाँचे गए, सबसे ऊपर वाले (AZAD) का score 94.3 है, और 224 शेयरों में आज volume बहुत ऊँचा रहा। ये 224 सबसे पहले देखने लायक हैं, पर स
+    आख़िरी scan phone में सहेजा रहता है, इसलिए app दोबारा खोलने पर list तुरंत दिखती है। उसे मिटाना हो तो SCAN बटन के दाएँ वाला छोटा 🗑 बटन दबाएँ (scan पूरा होने के ब
+    ध्यान दें
+    Breakout और Support के tile दबाने से नया scan नहीं चलता: एक ही scan की दो list हैं, tile बस बदलता है कि कौन-सी दिखे। 🗑 से मिटाया scan वापस नहीं आता; नई list के 
     बाज़ार के समय अपने-आप scan
     Menu
     →
     स्कैन
-    हरी pill दबाने पर खुला scan panel: Breakout स्कैन, Support स्कैन और SCAN बटन
+    हरी pill दबाने पर खुला scan panel: ऊपर पाँच tiles (Breakout, Support, Order Block, बाज़ार, संभावना), फिर scan बोर्ड, उसमें तीन गिनती की line और SCAN के बगल में 
     Space Glass में pill दबाने पर scan panel
     3
     Stocks की list पढ़ना
@@ -1135,15 +1231,11 @@ Physical size: 1080x2400
     Filters
     ,
     ★ Watchlist
-    , sort (
-    Score
     ,
-    आज बदलाव
-    ,
-    RVOL
-    , 5D, Price, R/S),
     सेक्टर
-    और top 10 शेयर करना। Bar को दाएँ-बाएँ खिसकाएँ।
+    , क्रम का एक बटन (जैसे
+    Score ↓ ▾
+    , भाग 5) और top 10 शेयर करना। पहले क्रम के सात अलग chips थे; अब एक ही बटन है, इसलिए सब कुछ एक नज़र में।
     •
     🔍 खोज
     : symbol या company का नाम लिखें, जैसे TCS या Reliance।
@@ -1228,8 +1320,33 @@ Physical size: 1080x2400
     शुरुआत के लिए एक आसान filter
     Turnover कम से कम ₹5 Cr, RVOL 1.5× या ज़्यादा, और Score 70+। इससे बहुत कम कारोबार वाले और कमज़ोर setups हट जाते हैं।
     Sort
-    Score, आज बदलाव, RVOL, 5D बदलाव, Price, R/S या Support पर list लगाएँ। उसी chip को दोबारा दबाने पर क्रम उल्टा (↓ / ↑)।
+    List किस क्रम में लगी है, यह एक बटन बताता है: Galaxy में list के ऊपर, Space Glass में नीचे की तैरती bar में, जैसे Score ↓ ▾। ↓ का मतलब सबसे ज़्यादा वाला सबसे ऊप
+    1.
+    क्रम वाला बटन दबाएँ। उसके नीचे एक छोटी list खुलती है:
+    Score
+    ,
+    आज बदलाव
+    ,
+    RVOL
+    ,
+    5D बदलाव
+    ,
+    Price
+    ,
+    R/S
+    (Support चुना हो तो
+    Support
+    भी, यानी फ़र्श से दूरी)। अभी वाले के आगे ✓ और उसकी दिशा।
+    2.
+    कोई दूसरा चुनें: list उस पर लग जाती है, सबसे ज़्यादा वाला ऊपर, और बटन पर नया नाम आ जाता है, जैसे
+    RVOL ↓ ▾
+    ।
+    3.
+    Support चुना हो तो क्रम वाले बटन से पहले एक और बटन दिखता है, जैसे कोई भी दूरी ▾। उसे दबाकर चुनें कि फ़र्श से कितनी दूरी तक के शेयर दिखें: कोई भी दूरी, 5% तक पास
     आज के top gainers और losers
+    क्रम वाला बटन दबाकर
+    आज बदलाव
+    चुनें: सबसे ऊपर आज सबसे ज़्यादा चढ़े शेयर (जैसे +8.4%, +6.1%…)। बटन फिर दबाकर वही
     आज बदलाव
     ध्यान दें
     आज बहुत चढ़ा शेयर हमेशा अच्छा मौका नहीं: अक्सर अगले दिन मुनाफ़ा-वसूली में गिरता है। RVOL (volume) और score भी देखें, और पीछा न करें। पुराने scan में आज का बदलाव
@@ -1271,15 +1388,20 @@ Physical size: 1080x2400
     •
     ब्रांड
     •
-    नीचे
+    सबसे नीचे
+    एक ही line में चार बटन
+    :
+    चार्ट
+    बड़ा chart खोलता है (अपने-आप TradingView पर; Settings में दूसरी site या trading app चुन सकते हैं), और
     Groww
     ,
     Angel One
     ,
     Zerodha
-    : symbol copy होता है और वह app खुलता है, वहाँ search में paste करें।
-    TradingView पर चार्ट
-    बड़ा chart खोलता है (Settings में दूसरी site चुन सकते हैं)।
+    दबाने पर symbol copy होता है और वह app खुलता है, वहाँ search में paste करें। Settings में chart के लिए कोई trading app चुना हो, तो उस app का अलग बटन नहीं दिखता,
+    चार्ट
+    ही उसे खोलता है।
+    •
     खबरें tab
     •
     सबसे ऊपर
@@ -1661,7 +1783,6 @@ Physical size: 1080x2400
     पोर्टफोलियो बाँटें
     : रकम डालें, app उसे watchlist के stocks में बाँटता है। कम उतार-चढ़ाव वाले stock को ज़्यादा हिस्सा, साथ में शेयर और tax (1 साल से कम = short-term 20%, ज़्यादा =
     •
-    बाएँ swipe करके हटाएँ, दबाकर रखें तो अपना खरीद भाव डालें, ↻ से भाव ताज़ा।
     Watchlist हर phone पर
     App login के साथ चलता है, इसलिए watchlist cloud पर भी रहती है: नए phone में उसी account से login करें, वही stocks मिलेंगे।
     Watchlist page: औसत return, pills, sort और stocks की पट्टियाँ
@@ -1856,13 +1977,13 @@ Physical size: 1080x2400
     शेयर का detail, live भाव और आज का चार्ट
     17
     📊 Order Block screen
-    Main screen पर Breakout स्कैन और Support स्कैन के बगल वाला तीसरा chip Order Block: F&O के लगभग 200 शेयरों में से आज किसने open से एक ही तरफ़ सबसे ज़ोर की चाल पक
+    Main screen पर पाँच tiles में तीसरा, Breakout और Support के बाद वाला Order Block: F&O के लगभग 200 शेयरों में से आज किसने open से एक ही तरफ़ सबसे ज़ोर की चाल पकड
     कैसे खोलें
     1.
     2.
-    Galaxy रूप में chips की कतार में, Space Glass में ऊपर की हरी pill से खुलने वाले panel में
+    Galaxy रूप में scan बोर्ड के ऊपर पाँच tiles की कतार में, Space Glass में ऊपर की हरी pill से खुलने वाले panel में
     Order Block
-    दबाएँ। एक अलग, गहरे रंग की screen खुलती है। Back दबाकर लौटें तो Breakout या Support, जो चुना था, वही चुना मिलता है। बाज़ार screen (भाग 18) के ऊपर वाले switch मे
+    tile दबाएँ। एक अलग, गहरे रंग की screen खुलती है। Back दबाकर लौटें तो Breakout या Support, जो चुना था, वही चुना मिलता है। बाज़ार screen (भाग 18) के ऊपर वाले swit
     Bullish/Bearish
     दबाकर भी यही screen खुलती है।
     3.
@@ -1987,17 +2108,17 @@ Physical size: 1080x2400
     Row दबाने पर chart वाली sheet
     18
     🌐 बाज़ार: पूरा F&O बाज़ार एक नज़र में
-    Main screen का चौथा chip बाज़ार: F&O के लगभग 200 शेयर एक आड़ी (landscape) screen पर। कितने ऊपर, कितने नीचे, कौन-सा sector आगे, कौन पीछे, और पिछले 15 मिनट में पै
+    Main screen के पाँच tiles में चौथा, बाज़ार: F&O के लगभग 200 शेयर एक आड़ी (landscape) screen पर। कितने ऊपर, कितने नीचे, कौन-सा sector आगे, कौन पीछे, और पिछले 15 
     बाज़ार screen (आड़ी): ऊपर बिंदुओं वाली पट्टी, उसमें LAGGING SECTOR और LEADING SECTOR, दाएँ BULLISH 85 और BEARISH 133; नीचे बाईं पतली हरी-लाल पट्टी, sectors के ड
     बाज़ार screen (4 Dec 2026 का session)
     कैसे खोलें
     1.
     2.
-    तीन रास्ते: (1) main screen पर chips की कतार में
+    तीन रास्ते: (1) main screen पर पाँच tiles में
     Order Block
     के बाद वाला
     बाज़ार
-    (छोटी screen पर यह कतार के दाएँ किनारे के बाहर छिपा रहता है: कतार को उँगली से बाईं ओर खिसकाएँ; Space Glass में ऊपर की हरी pill से खुलने वाले panel में); (2) Ord
+    tile (पाँचों हमेशा दिखते हैं; Space Glass में ऊपर की हरी pill से खुलने वाले panel में); (2) Order Block screen पर ऊपर के switch में
     बाज़ार
     ; (3) Order Block screen पर boards के ऊपर वाली छोटी पट्टी को दबाएँ।
     3.
@@ -2113,7 +2234,7 @@ Physical size: 1080x2400
     खरीदार और बेचने वाले की गिनती एक अंदाज़ा है, असली buy और sell orders नहीं: app सिर्फ़ हर मिनट का भाव और volume देखता है, और मान लेता है कि भाव ऊपर गया तो ख़रीदन
     19
     🎯 संभावना: अगले दिन किन शेयरों के चढ़ने के आसार
-    Main screen पर chips की कतार में बाज़ार के बाद वाला 🎯 संभावना: हर कारोबारी शाम app पूरे बाज़ार के पिछले लगभग 5 साल के भाव से सीखता है कि चढ़ने से पहले शेयर कैसे
+    Main screen के पाँच tiles में आख़िरी, 🎯 वाले निशान का संभावना: हर कारोबारी शाम app पूरे बाज़ार के पिछले लगभग 5 साल के भाव से सीखता है कि चढ़ने से पहले शेयर कैसे
     यह कैसे बनता है
     हर कारोबारी शाम बाज़ार बंद होने के बाद (लगभग 6:40 बजे) GitHub पर app का एक job चलता है। वह हर उस शेयर के पिछले लगभग 5 साल के रोज़ के भाव पढ़ता है जिसमें रोज़ औस
     जाँच: नाम तभी, जब पहले काम किया हो
@@ -2316,11 +2437,9 @@ Physical size: 1080x2400
     स्कैन
     कदम-दर-कदम
     1.
-    शाम 8 बजे के बाद main screen पर chips की कतार में
-    बाज़ार
-    के बाद वाला
-    🎯 संभावना
-    दबाएँ (छोटी screen पर कतार को उँगली से बाईं ओर खिसकाएँ; Space Glass में हरी pill वाले panel में)। या शाम की notification दबाएँ। इसके लिए scan ज़रूरी नहीं।
+    शाम 8 बजे के बाद main screen पर पाँच tiles में आख़िरी,
+    संभावना
+    tile दबाएँ (Space Glass में हरी pill वाले panel में)। या शाम की notification दबाएँ। इसके लिए scan ज़रूरी नहीं।
     2.
     3.
     4.
@@ -2349,8 +2468,8 @@ Physical size: 1080x2400
     सावधानी
     ये पिछले भाव से सीखी संभावना हैं, गारंटी नहीं: पास हुए tab में भी जाँच में हर 5 में से लगभग 1 नाम नुकसान में बंद हुआ, और ⚠ वाले tab में आधे के आसपास।
     : जो 1% तक नहीं पहुँचते, उनमें औसतन लगभग 4.5% का नुकसान हुआ, इसलिए 9 Dec 2026 की जाँच में एक सौदे का औसत नतीजा लगभग शून्य रहा; brokerage और टैक्स के बाद यह घाटा
-    Main screen पर chips की कतार: Order Block, बाज़ार और उसके बाद 🎯 संभावना
-    बाज़ार के बाद 🎯 संभावना का chip
+    Main screen पर पाँच tiles: Breakout, Support, Order Block, बाज़ार और आख़िर में संभावना
+    पाँच tiles में आख़िरी: संभावना
     🎯 संभावना sheet: ऊपर पाँच tab, कल 8% उछाल, 5 दिन में 8% और 6 महीने 20% पर ⚠; खुला tab आज 1%, उसमें TCC, SINGERIND और ARTEMISMED, हर एक पर चांस 82%
     ⚠ कल 8% उछाल वाला tab: ऊपर लाल चेतावनी कि 252 में से सिर्फ़ 26% पहुँचे और 54% नुकसान में, नीचे TCC का पीला card, चांस 26%
     ⚠ वाला tab: लाल चेतावनी और कम चांस
@@ -2370,7 +2489,7 @@ Physical size: 1080x2400
     सुबह चलते-चलते पकड़ना
     : जो शेयर चढ़ना शुरू कर चुका है, उसे पुराने ऐसे मौक़ों से मिलाकर बताना कि आगे 8% तक जाने के कितने आसार हैं।
     कहाँ मिलेंगे
-    Main screen पर 🎯 संभावना chip दबाएँ (भाग 19)। ऊपर tabs की कतार में छह लक्ष्यों के बाद 🔍 उछाल की जाँच और 🚀 उछाल शुरू। 🚀 के आगे ⚠ लगा हो, तो सुबह की तालिका अपनी ज
+    Main screen पर संभावना tile दबाएँ (भाग 19)। ऊपर tabs की कतार में छह लक्ष्यों के बाद 🔍 उछाल की जाँच और 🚀 उछाल शुरू। 🚀 के आगे ⚠ लगा हो, तो सुबह की तालिका अपनी जाँ
     🔍 उछाल की जाँच: tab में ऊपर से नीचे
     •
     पहली line
@@ -2563,7 +2682,7 @@ Physical size: 1080x2400
     बाज़ार
     या
     Order Block
-    chip दबाएँ। पहला round पहले जैसा Yahoo से बनता है; कुछ सेकंड में Angel One जुड़ता है और F&O के सारे (लगभग 218) शेयर उससे माँगे जाते हैं।
+    tile दबाएँ। पहला round पहले जैसा Yahoo से बनता है; कुछ सेकंड में Angel One जुड़ता है और F&O के सारे (लगभग 218) शेयर उससे माँगे जाते हैं।
     2.
     Angel One का पहला भाव आते ही अगला round बनता है। ऊपर का समय अब
     3.
@@ -2610,6 +2729,9 @@ Physical size: 1080x2400
     Menu की हर चीज़
     ऊपर दाएँ ≡ बटन।
     Menu चार हिस्सों में है, हर हिस्से का नाम ऊपर छोटे रंगीन अक्षरों में: शुरुआत, Scan और trading, बाज़ार का data और App। कुल 15 entries।
+    हर पन्ने के ऊपर की पट्टी
+    पन्ना क्या करता है, यह बताने वाली छोटी line नाम के नीचे अटकी नहीं रहती: वह page के साथ ऊपर खिसक जाती है, ताकि नीचे की list या cards को पूरी screen मिले। Phone आ
+    उदाहरण: आज के Intraday
     शुरुआत
     •
     शुरुआती गाइड
@@ -2975,6 +3097,10 @@ Physical size: 1080x2400
     वह नाम जिससे company अपना सामान बेचती है, जैसे ITC का Aashirvaad आटा। एक company के कई brands हो सकते हैं।
     Market cap
     Company की कुल बाज़ार value = भाव × कुल शेयर।
+    Tile
+    बराबर आकार का बड़ा बटन, ऊपर छोटा निशान और नीचे नाम। Main screen पर scan बोर्ड के ऊपर पाँच tiles हैं: Breakout, Support, Order Block, बाज़ार, संभावना।
+    Drop-down (▾)
+    ऐसा बटन जिसे दबाने पर उसके नीचे चुनने की छोटी list खुलती है। जैसे list का क्रम वाला बटन Score ↓ ▾, या Support scan की दूरी वाला कोई भी दूरी ▾।
     Win rate, Profit factor
     जीते trades का %; कुल जीत ÷ कुल हार (1 से ऊपर = फ़ायदे में)।
     Drawdown
@@ -3119,11 +3245,19 @@ Physical size: 1080x2400
     Chart वाली sheet में सबसे ऊपर शेयर का नाम दबाएँ। उसकी पूरी जानकारी वाली sheet (भाग 6) chart के ऊपर खुलती है; Back दबाने पर फिर वही chart। यह board की row से खुल
     Order Block chart का Entry/Stop और पूरी जानकारी वाले trade plan के अंक अलग क्यों?
     दोनों अलग हिसाब हैं। Order Block वाला आज की 5-minute candles के zone से बनता है (आज के दिन का trade); पूरी जानकारी वाला scan से, पिछले 60 sessions के chart से (
+    Score, RVOL, आज बदलाव वाले sort के chips कहाँ गए?
+    सातों अब एक बटन में हैं: list के ऊपर (Space Glass में नीचे की bar में) Score ↓ ▾ जैसा बटन दबाएँ, list खुलेगी, उसमें से चुनें। वही दोबारा चुनें तो क्रम उल्टा (भा
+    Clear scan वाला बड़ा बटन कहाँ गया?
+    अब वह SCAN बटन के दाएँ एक छोटा 🗑 बटन है, उसी line में। Scan पूरा होने के बाद ही दिखता है, और दबाने पर app पहले पूछता है (भाग 2)।
+    Order Block और बाज़ार के chips ढूँढने के लिए कतार खिसकानी पड़ती थी। अब?
+    अब scan बोर्ड के ऊपर पाँच बराबर tiles हैं: Breakout, Support, Order Block, बाज़ार और संभावना। पाँचों हमेशा screen पर, कुछ खिसकाना नहीं (भाग 2)।
+    पन्ने का बड़ा नाम और उसके नीचे की समझाने वाली line कहाँ गई?
+    नाम अब ऊपर की पट्टी में ← और ✕ के बीच है, और समझाने वाली line page के सबसे ऊपर, पहली चीज़ के ठीक पहले; page ऊपर खिसकाएँ तो वह भी खिसक जाती है ताकि list को पूरी 
     STRONG stock ख़रीदें तो फ़ायदा पक्का?
     नहीं। Score सिर्फ़ बताता है कि setup अच्छा दिखता है। हर trade में stop-loss रखें, 1% से ज़्यादा जोखिम न लें, और पहले Paper Trading से परखें।
     Share Scan एक pre-breakout scanner है (NSE • BSE)। Data: NSE और BSE की lists, Yahoo Finance के भाव, Screener.in और NSE की company जानकारी; data कुछ देर पुराना ह
     ऊपर जाएँ ↑
-  41-guide-2 (20:32:56 IST):
+  41-guide-2 (21:32:43 IST):
     Share Scan की पूरी गाइड
     R
     Share Scan गाइड
@@ -3304,12 +3438,12 @@ Physical size: 1080x2400
     Space Glass
     SCAN
     दबाएँ।
-    Panel में दो तरह के scan हैं, और साथ में Order Block और बाज़ार screens के chips:
+    Scan बोर्ड के ठीक ऊपर (Space Glass में panel में) एक कतार में पाँच बराबर tiles हैं, हर एक पर ऊपर अपना छोटा निशान और नीचे नाम। पाँचों हमेशा screen पर रहते हैं, क
     •
-    Breakout स्कैन
+    Breakout
     : वे stocks जो अपने हाल के ऊँचे भाव के पास हैं और ऊपर निकलने की तैयारी में दिखते हैं। ज़्यादातर यही इस्तेमाल होता है।
     •
-    Support स्कैन
+    Support
     •
     Order Block
     : यह scan नहीं, F&O शेयरों के Bullish और Bearish boards की अलग screen खोलता है (भाग 17)। Boards के लिए पहले ऊपर का कोई scan होना चाहिए।
@@ -3317,15 +3451,24 @@ Physical size: 1080x2400
     बाज़ार
     : यह भी scan नहीं, F&O के सारे शेयरों को एक आड़ी screen पर दिखाता है: कौन ऊपर, कौन नीचे, कौन-सा sector आगे और पैसा किधर जा रहा है (भाग 18)। इसके लिए भी पहले एक 
     •
-    🎯 संभावना
-    : यह भी scan नहीं। हर कारोबारी शाम app पूरे बाज़ार के भाव से सीखकर अगले दिन के लिए कुछ शेयरों के नाम देता है, जिनके किसी तय लक्ष्य (जैसे 4 हफ़्ते में 5%) तक पहु
+    संभावना
+    (🎯 वाले निशान का tile): यह भी scan नहीं। हर कारोबारी शाम app पूरे बाज़ार के भाव से सीखकर अगले दिन के लिए कुछ शेयरों के नाम देता है, जिनके किसी तय लक्ष्य (जैसे 4
     Scan में आम तौर पर 2 से 5 मिनट लगते हैं (BSE भी चालू हो तो ज़्यादा)। App से बाहर जाएँ या screen बंद करें, तब भी scan चलता रहता है: notification में progress और 
-    आख़िरी scan phone में सहेजा रहता है, इसलिए app दोबारा खोलने पर list तुरंत दिखती है। Clear scan से उसे मिटा सकते हैं।
+    उदाहरण: 21 Dec 2026 (सोमवार) शाम का scan
+    2,668
+    स्कैन हुए ·
+    94.3
+    Top score ·
+    224
+    Volume spikes। मतलब 2,668 शेयर जाँचे गए, सबसे ऊपर वाले (AZAD) का score 94.3 है, और 224 शेयरों में आज volume बहुत ऊँचा रहा। ये 224 सबसे पहले देखने लायक हैं, पर स
+    आख़िरी scan phone में सहेजा रहता है, इसलिए app दोबारा खोलने पर list तुरंत दिखती है। उसे मिटाना हो तो SCAN बटन के दाएँ वाला छोटा 🗑 बटन दबाएँ (scan पूरा होने के ब
+    ध्यान दें
+    Breakout और Support के tile दबाने से नया scan नहीं चलता: एक ही scan की दो list हैं, tile बस बदलता है कि कौन-सी दिखे। 🗑 से मिटाया scan वापस नहीं आता; नई list के 
     बाज़ार के समय अपने-आप scan
     Menu
     →
     स्कैन
-    हरी pill दबाने पर खुला scan panel: Breakout स्कैन, Support स्कैन और SCAN बटन
+    हरी pill दबाने पर खुला scan panel: ऊपर पाँच tiles (Breakout, Support, Order Block, बाज़ार, संभावना), फिर scan बोर्ड, उसमें तीन गिनती की line और SCAN के बगल में 
     Space Glass में pill दबाने पर scan panel
     3
     Stocks की list पढ़ना
@@ -3390,15 +3533,11 @@ Physical size: 1080x2400
     Filters
     ,
     ★ Watchlist
-    , sort (
-    Score
     ,
-    आज बदलाव
-    ,
-    RVOL
-    , 5D, Price, R/S),
     सेक्टर
-    और top 10 शेयर करना। Bar को दाएँ-बाएँ खिसकाएँ।
+    , क्रम का एक बटन (जैसे
+    Score ↓ ▾
+    , भाग 5) और top 10 शेयर करना। पहले क्रम के सात अलग chips थे; अब एक ही बटन है, इसलिए सब कुछ एक नज़र में।
     •
     🔍 खोज
     : symbol या company का नाम लिखें, जैसे TCS या Reliance।
@@ -3483,8 +3622,33 @@ Physical size: 1080x2400
     शुरुआत के लिए एक आसान filter
     Turnover कम से कम ₹5 Cr, RVOL 1.5× या ज़्यादा, और Score 70+। इससे बहुत कम कारोबार वाले और कमज़ोर setups हट जाते हैं।
     Sort
-    Score, आज बदलाव, RVOL, 5D बदलाव, Price, R/S या Support पर list लगाएँ। उसी chip को दोबारा दबाने पर क्रम उल्टा (↓ / ↑)।
+    List किस क्रम में लगी है, यह एक बटन बताता है: Galaxy में list के ऊपर, Space Glass में नीचे की तैरती bar में, जैसे Score ↓ ▾। ↓ का मतलब सबसे ज़्यादा वाला सबसे ऊप
+    1.
+    क्रम वाला बटन दबाएँ। उसके नीचे एक छोटी list खुलती है:
+    Score
+    ,
+    आज बदलाव
+    ,
+    RVOL
+    ,
+    5D बदलाव
+    ,
+    Price
+    ,
+    R/S
+    (Support चुना हो तो
+    Support
+    भी, यानी फ़र्श से दूरी)। अभी वाले के आगे ✓ और उसकी दिशा।
+    2.
+    कोई दूसरा चुनें: list उस पर लग जाती है, सबसे ज़्यादा वाला ऊपर, और बटन पर नया नाम आ जाता है, जैसे
+    RVOL ↓ ▾
+    ।
+    3.
+    Support चुना हो तो क्रम वाले बटन से पहले एक और बटन दिखता है, जैसे कोई भी दूरी ▾। उसे दबाकर चुनें कि फ़र्श से कितनी दूरी तक के शेयर दिखें: कोई भी दूरी, 5% तक पास
     आज के top gainers और losers
+    क्रम वाला बटन दबाकर
+    आज बदलाव
+    चुनें: सबसे ऊपर आज सबसे ज़्यादा चढ़े शेयर (जैसे +8.4%, +6.1%…)। बटन फिर दबाकर वही
     आज बदलाव
     ध्यान दें
     आज बहुत चढ़ा शेयर हमेशा अच्छा मौका नहीं: अक्सर अगले दिन मुनाफ़ा-वसूली में गिरता है। RVOL (volume) और score भी देखें, और पीछा न करें। पुराने scan में आज का बदलाव
@@ -3526,15 +3690,20 @@ Physical size: 1080x2400
     •
     ब्रांड
     •
-    नीचे
+    सबसे नीचे
+    एक ही line में चार बटन
+    :
+    चार्ट
+    बड़ा chart खोलता है (अपने-आप TradingView पर; Settings में दूसरी site या trading app चुन सकते हैं), और
     Groww
     ,
     Angel One
     ,
     Zerodha
-    : symbol copy होता है और वह app खुलता है, वहाँ search में paste करें।
-    TradingView पर चार्ट
-    बड़ा chart खोलता है (Settings में दूसरी site चुन सकते हैं)।
+    दबाने पर symbol copy होता है और वह app खुलता है, वहाँ search में paste करें। Settings में chart के लिए कोई trading app चुना हो, तो उस app का अलग बटन नहीं दिखता,
+    चार्ट
+    ही उसे खोलता है।
+    •
     खबरें tab
     •
     सबसे ऊपर
@@ -3916,7 +4085,6 @@ Physical size: 1080x2400
     पोर्टफोलियो बाँटें
     : रकम डालें, app उसे watchlist के stocks में बाँटता है। कम उतार-चढ़ाव वाले stock को ज़्यादा हिस्सा, साथ में शेयर और tax (1 साल से कम = short-term 20%, ज़्यादा =
     •
-    बाएँ swipe करके हटाएँ, दबाकर रखें तो अपना खरीद भाव डालें, ↻ से भाव ताज़ा।
     Watchlist हर phone पर
     App login के साथ चलता है, इसलिए watchlist cloud पर भी रहती है: नए phone में उसी account से login करें, वही stocks मिलेंगे।
     Watchlist page: औसत return, pills, sort और stocks की पट्टियाँ
@@ -4111,13 +4279,13 @@ Physical size: 1080x2400
     शेयर का detail, live भाव और आज का चार्ट
     17
     📊 Order Block screen
-    Main screen पर Breakout स्कैन और Support स्कैन के बगल वाला तीसरा chip Order Block: F&O के लगभग 200 शेयरों में से आज किसने open से एक ही तरफ़ सबसे ज़ोर की चाल पक
+    Main screen पर पाँच tiles में तीसरा, Breakout और Support के बाद वाला Order Block: F&O के लगभग 200 शेयरों में से आज किसने open से एक ही तरफ़ सबसे ज़ोर की चाल पकड
     कैसे खोलें
     1.
     2.
-    Galaxy रूप में chips की कतार में, Space Glass में ऊपर की हरी pill से खुलने वाले panel में
+    Galaxy रूप में scan बोर्ड के ऊपर पाँच tiles की कतार में, Space Glass में ऊपर की हरी pill से खुलने वाले panel में
     Order Block
-    दबाएँ। एक अलग, गहरे रंग की screen खुलती है। Back दबाकर लौटें तो Breakout या Support, जो चुना था, वही चुना मिलता है। बाज़ार screen (भाग 18) के ऊपर वाले switch मे
+    tile दबाएँ। एक अलग, गहरे रंग की screen खुलती है। Back दबाकर लौटें तो Breakout या Support, जो चुना था, वही चुना मिलता है। बाज़ार screen (भाग 18) के ऊपर वाले swit
     Bullish/Bearish
     दबाकर भी यही screen खुलती है।
     3.
@@ -4242,17 +4410,17 @@ Physical size: 1080x2400
     Row दबाने पर chart वाली sheet
     18
     🌐 बाज़ार: पूरा F&O बाज़ार एक नज़र में
-    Main screen का चौथा chip बाज़ार: F&O के लगभग 200 शेयर एक आड़ी (landscape) screen पर। कितने ऊपर, कितने नीचे, कौन-सा sector आगे, कौन पीछे, और पिछले 15 मिनट में पै
+    Main screen के पाँच tiles में चौथा, बाज़ार: F&O के लगभग 200 शेयर एक आड़ी (landscape) screen पर। कितने ऊपर, कितने नीचे, कौन-सा sector आगे, कौन पीछे, और पिछले 15 
     बाज़ार screen (आड़ी): ऊपर बिंदुओं वाली पट्टी, उसमें LAGGING SECTOR और LEADING SECTOR, दाएँ BULLISH 85 और BEARISH 133; नीचे बाईं पतली हरी-लाल पट्टी, sectors के ड
     बाज़ार screen (4 Dec 2026 का session)
     कैसे खोलें
     1.
     2.
-    तीन रास्ते: (1) main screen पर chips की कतार में
+    तीन रास्ते: (1) main screen पर पाँच tiles में
     Order Block
     के बाद वाला
     बाज़ार
-    (छोटी screen पर यह कतार के दाएँ किनारे के बाहर छिपा रहता है: कतार को उँगली से बाईं ओर खिसकाएँ; Space Glass में ऊपर की हरी pill से खुलने वाले panel में); (2) Ord
+    tile (पाँचों हमेशा दिखते हैं; Space Glass में ऊपर की हरी pill से खुलने वाले panel में); (2) Order Block screen पर ऊपर के switch में
     बाज़ार
     ; (3) Order Block screen पर boards के ऊपर वाली छोटी पट्टी को दबाएँ।
     3.
@@ -4368,7 +4536,7 @@ Physical size: 1080x2400
     खरीदार और बेचने वाले की गिनती एक अंदाज़ा है, असली buy और sell orders नहीं: app सिर्फ़ हर मिनट का भाव और volume देखता है, और मान लेता है कि भाव ऊपर गया तो ख़रीदन
     19
     🎯 संभावना: अगले दिन किन शेयरों के चढ़ने के आसार
-    Main screen पर chips की कतार में बाज़ार के बाद वाला 🎯 संभावना: हर कारोबारी शाम app पूरे बाज़ार के पिछले लगभग 5 साल के भाव से सीखता है कि चढ़ने से पहले शेयर कैसे
+    Main screen के पाँच tiles में आख़िरी, 🎯 वाले निशान का संभावना: हर कारोबारी शाम app पूरे बाज़ार के पिछले लगभग 5 साल के भाव से सीखता है कि चढ़ने से पहले शेयर कैसे
     यह कैसे बनता है
     हर कारोबारी शाम बाज़ार बंद होने के बाद (लगभग 6:40 बजे) GitHub पर app का एक job चलता है। वह हर उस शेयर के पिछले लगभग 5 साल के रोज़ के भाव पढ़ता है जिसमें रोज़ औस
     जाँच: नाम तभी, जब पहले काम किया हो
@@ -4571,11 +4739,9 @@ Physical size: 1080x2400
     स्कैन
     कदम-दर-कदम
     1.
-    शाम 8 बजे के बाद main screen पर chips की कतार में
-    बाज़ार
-    के बाद वाला
-    🎯 संभावना
-    दबाएँ (छोटी screen पर कतार को उँगली से बाईं ओर खिसकाएँ; Space Glass में हरी pill वाले panel में)। या शाम की notification दबाएँ। इसके लिए scan ज़रूरी नहीं।
+    शाम 8 बजे के बाद main screen पर पाँच tiles में आख़िरी,
+    संभावना
+    tile दबाएँ (Space Glass में हरी pill वाले panel में)। या शाम की notification दबाएँ। इसके लिए scan ज़रूरी नहीं।
     2.
     3.
     4.
@@ -4604,8 +4770,8 @@ Physical size: 1080x2400
     सावधानी
     ये पिछले भाव से सीखी संभावना हैं, गारंटी नहीं: पास हुए tab में भी जाँच में हर 5 में से लगभग 1 नाम नुकसान में बंद हुआ, और ⚠ वाले tab में आधे के आसपास।
     : जो 1% तक नहीं पहुँचते, उनमें औसतन लगभग 4.5% का नुकसान हुआ, इसलिए 9 Dec 2026 की जाँच में एक सौदे का औसत नतीजा लगभग शून्य रहा; brokerage और टैक्स के बाद यह घाटा
-    Main screen पर chips की कतार: Order Block, बाज़ार और उसके बाद 🎯 संभावना
-    बाज़ार के बाद 🎯 संभावना का chip
+    Main screen पर पाँच tiles: Breakout, Support, Order Block, बाज़ार और आख़िर में संभावना
+    पाँच tiles में आख़िरी: संभावना
     🎯 संभावना sheet: ऊपर पाँच tab, कल 8% उछाल, 5 दिन में 8% और 6 महीने 20% पर ⚠; खुला tab आज 1%, उसमें TCC, SINGERIND और ARTEMISMED, हर एक पर चांस 82%
     ⚠ कल 8% उछाल वाला tab: ऊपर लाल चेतावनी कि 252 में से सिर्फ़ 26% पहुँचे और 54% नुकसान में, नीचे TCC का पीला card, चांस 26%
     ⚠ वाला tab: लाल चेतावनी और कम चांस
@@ -4625,7 +4791,7 @@ Physical size: 1080x2400
     सुबह चलते-चलते पकड़ना
     : जो शेयर चढ़ना शुरू कर चुका है, उसे पुराने ऐसे मौक़ों से मिलाकर बताना कि आगे 8% तक जाने के कितने आसार हैं।
     कहाँ मिलेंगे
-    Main screen पर 🎯 संभावना chip दबाएँ (भाग 19)। ऊपर tabs की कतार में छह लक्ष्यों के बाद 🔍 उछाल की जाँच और 🚀 उछाल शुरू। 🚀 के आगे ⚠ लगा हो, तो सुबह की तालिका अपनी ज
+    Main screen पर संभावना tile दबाएँ (भाग 19)। ऊपर tabs की कतार में छह लक्ष्यों के बाद 🔍 उछाल की जाँच और 🚀 उछाल शुरू। 🚀 के आगे ⚠ लगा हो, तो सुबह की तालिका अपनी जाँ
     🔍 उछाल की जाँच: tab में ऊपर से नीचे
     •
     पहली line
@@ -4818,7 +4984,7 @@ Physical size: 1080x2400
     बाज़ार
     या
     Order Block
-    chip दबाएँ। पहला round पहले जैसा Yahoo से बनता है; कुछ सेकंड में Angel One जुड़ता है और F&O के सारे (लगभग 218) शेयर उससे माँगे जाते हैं।
+    tile दबाएँ। पहला round पहले जैसा Yahoo से बनता है; कुछ सेकंड में Angel One जुड़ता है और F&O के सारे (लगभग 218) शेयर उससे माँगे जाते हैं।
     2.
     Angel One का पहला भाव आते ही अगला round बनता है। ऊपर का समय अब
     3.
@@ -4865,6 +5031,9 @@ Physical size: 1080x2400
     Menu की हर चीज़
     ऊपर दाएँ ≡ बटन।
     Menu चार हिस्सों में है, हर हिस्से का नाम ऊपर छोटे रंगीन अक्षरों में: शुरुआत, Scan और trading, बाज़ार का data और App। कुल 15 entries।
+    हर पन्ने के ऊपर की पट्टी
+    पन्ना क्या करता है, यह बताने वाली छोटी line नाम के नीचे अटकी नहीं रहती: वह page के साथ ऊपर खिसक जाती है, ताकि नीचे की list या cards को पूरी screen मिले। Phone आ
+    उदाहरण: आज के Intraday
     शुरुआत
     •
     शुरुआती गाइड
@@ -5230,6 +5399,10 @@ Physical size: 1080x2400
     वह नाम जिससे company अपना सामान बेचती है, जैसे ITC का Aashirvaad आटा। एक company के कई brands हो सकते हैं।
     Market cap
     Company की कुल बाज़ार value = भाव × कुल शेयर।
+    Tile
+    बराबर आकार का बड़ा बटन, ऊपर छोटा निशान और नीचे नाम। Main screen पर scan बोर्ड के ऊपर पाँच tiles हैं: Breakout, Support, Order Block, बाज़ार, संभावना।
+    Drop-down (▾)
+    ऐसा बटन जिसे दबाने पर उसके नीचे चुनने की छोटी list खुलती है। जैसे list का क्रम वाला बटन Score ↓ ▾, या Support scan की दूरी वाला कोई भी दूरी ▾।
     Win rate, Profit factor
     जीते trades का %; कुल जीत ÷ कुल हार (1 से ऊपर = फ़ायदे में)।
     Drawdown
@@ -5374,6 +5547,14 @@ Physical size: 1080x2400
     Chart वाली sheet में सबसे ऊपर शेयर का नाम दबाएँ। उसकी पूरी जानकारी वाली sheet (भाग 6) chart के ऊपर खुलती है; Back दबाने पर फिर वही chart। यह board की row से खुल
     Order Block chart का Entry/Stop और पूरी जानकारी वाले trade plan के अंक अलग क्यों?
     दोनों अलग हिसाब हैं। Order Block वाला आज की 5-minute candles के zone से बनता है (आज के दिन का trade); पूरी जानकारी वाला scan से, पिछले 60 sessions के chart से (
+    Score, RVOL, आज बदलाव वाले sort के chips कहाँ गए?
+    सातों अब एक बटन में हैं: list के ऊपर (Space Glass में नीचे की bar में) Score ↓ ▾ जैसा बटन दबाएँ, list खुलेगी, उसमें से चुनें। वही दोबारा चुनें तो क्रम उल्टा (भा
+    Clear scan वाला बड़ा बटन कहाँ गया?
+    अब वह SCAN बटन के दाएँ एक छोटा 🗑 बटन है, उसी line में। Scan पूरा होने के बाद ही दिखता है, और दबाने पर app पहले पूछता है (भाग 2)।
+    Order Block और बाज़ार के chips ढूँढने के लिए कतार खिसकानी पड़ती थी। अब?
+    अब scan बोर्ड के ऊपर पाँच बराबर tiles हैं: Breakout, Support, Order Block, बाज़ार और संभावना। पाँचों हमेशा screen पर, कुछ खिसकाना नहीं (भाग 2)।
+    पन्ने का बड़ा नाम और उसके नीचे की समझाने वाली line कहाँ गई?
+    नाम अब ऊपर की पट्टी में ← और ✕ के बीच है, और समझाने वाली line page के सबसे ऊपर, पहली चीज़ के ठीक पहले; page ऊपर खिसकाएँ तो वह भी खिसक जाती है ताकि list को पूरी 
     STRONG stock ख़रीदें तो फ़ायदा पक्का?
     नहीं। Score सिर्फ़ बताता है कि setup अच्छा दिखता है। हर trade में stop-loss रखें, 1% से ज़्यादा जोखिम न लें, और पहले Paper Trading से परखें।
     Share Scan एक pre-breakout scanner है (NSE • BSE)। Data: NSE और BSE की lists, Yahoo Finance के भाव, Screener.in और NSE की company जानकारी; data कुछ देर पुराना ह
@@ -5381,17 +5562,17 @@ Physical size: 1080x2400
 --- Menu → अकाउंट
   tapped menuButton
   tapped अकाउंट
-  42-account-1 (20:33:46 IST):
+  42-account-1 (21:33:34 IST):
     अकाउंट
     लॉगिन जल्द आ रहा है
     लॉगिन अभी सेट नहीं है
     इस version में लॉगिन अभी चालू नहीं किया गया है। बाकी पूरा app — स्कैन, watchlist, filters और थीम — बिना लॉगिन के पहले जैसा चलता है।
-  42-account-2 (20:33:52 IST):
+  42-account-2 (21:33:40 IST):
     अकाउंट
     लॉगिन जल्द आ रहा है
     लॉगिन अभी सेट नहीं है
     इस version में लॉगिन अभी चालू नहीं किया गया है। बाकी पूरा app — स्कैन, watchlist, filters और थीम — बिना लॉगिन के पहले जैसा चलता है।
-  42-account-3 (20:33:58 IST):
+  42-account-3 (21:33:47 IST):
     अकाउंट
     लॉगिन जल्द आ रहा है
     लॉगिन अभी सेट नहीं है
@@ -5402,26 +5583,30 @@ Physical size: 1080x2400
 --- Menu → सूचनाएँ
   tapped menuButton
   tapped सूचनाएँ
-  44-inbox-1 (20:35:34 IST):
+  44-inbox-1 (21:35:26 IST):
     🔔 सूचनाएँ
     App ने जो भी बताया, पिछले 30 दिन का: phone से notification हट जाए तब भी यहाँ रहता है। किसी पर दबाएँ तो वही शेयर या हिस्सा खुलेगा।
+    📰 AZAD: Order
+    ● नई · आज 21:34 / Bagging/Receiving of orders/contracts
     🎯 कल के लिए 6 शेयर
-    ● नई · आज 20:23 / आज 1%: SPAL, INA, SUBEXLTD · 4 हफ़्ते 5%: ELECTHERM, WAAREEINDO, INDOTECH
+    ● नई · आज 21:19 / आज 1%: SPAL, INA, SUBEXLTD · 4 हफ़्ते 5%: ELECTHERM, WAAREEINDO, INDOTECH
     💰 21 Dec शाम: 9 शेयरों में चुपचाप खरीद
-    ● नई · आज 20:23 / सबसे ज़्यादा: SYSTMTXC, FEDDERSHOL, YATRA · Menu → बड़े पैसे की चाल
+    ● नई · आज 21:19 / सबसे ज़्यादा: SYSTMTXC, FEDDERSHOL, YATRA · Menu → बड़े पैसे की चाल
     सब हटाएँ
-  44-inbox-2 (20:35:40 IST):
+  44-inbox-2 (21:35:32 IST):
     🔔 सूचनाएँ
     App ने जो भी बताया, पिछले 30 दिन का: phone से notification हट जाए तब भी यहाँ रहता है। किसी पर दबाएँ तो वही शेयर या हिस्सा खुलेगा।
+    📰 AZAD: Order
+    ● नई · आज 21:34 / Bagging/Receiving of orders/contracts
     🎯 कल के लिए 6 शेयर
-    ● नई · आज 20:23 / आज 1%: SPAL, INA, SUBEXLTD · 4 हफ़्ते 5%: ELECTHERM, WAAREEINDO, INDOTECH
+    ● नई · आज 21:19 / आज 1%: SPAL, INA, SUBEXLTD · 4 हफ़्ते 5%: ELECTHERM, WAAREEINDO, INDOTECH
     💰 21 Dec शाम: 9 शेयरों में चुपचाप खरीद
-    ● नई · आज 20:23 / सबसे ज़्यादा: SYSTMTXC, FEDDERSHOL, YATRA · Menu → बड़े पैसे की चाल
+    ● नई · आज 21:19 / सबसे ज़्यादा: SYSTMTXC, FEDDERSHOL, YATRA · Menu → बड़े पैसे की चाल
     सब हटाएँ
 --- Menu → स्कैन
   tapped menuButton
   tapped स्कैन
-  45-scan-1 (20:36:28 IST):
+  45-scan-1 (21:36:22 IST):
     स्कैन
     कब scan हो और किन stocks का • बदलाव अगले scan से लागू
     लाइव बाज़ार
@@ -5441,9 +5626,10 @@ Physical size: 1080x2400
     बड़े पैसे की चाल के alerts
     Watchlist के शेयर में चुपचाप खरीद, churn, deals या promoters की खरीद-बिक्री दिखे तो alert; साथ में शाम (या अगली सुबह) पूरे market का सार
     🎯 संभावना की सूचना
-  45-scan-2 (20:36:35 IST):
+    हर कारोबारी शाम लगभग 8 बजे: अगले दिन के लिए चुने गए shares (जिस शाम कोई न हो, उस शाम सूचना नहीं)
+  45-scan-2 (21:36:29 IST):
     स्कैन
-    कब scan हो और किन stocks का • बदलाव अगले scan से लागू
+    सुबह 9:45 से 12:45 तक, कोई share 2–8% ऊपर हो और पहले उसके जैसे shares अक्सर उसी दिन 8% तक गए हों (सिर्फ़ जब तालिका अपनी जाँच में पास हो)
     Watchlist alerts
     ★ वाले stocks का breakout, हर target और stop-loss — detail sheet के trade plan से
     Watchlist की ख़बरें
@@ -5454,17 +5640,18 @@ Physical size: 1080x2400
     हर कारोबारी शाम लगभग 8 बजे: अगले दिन के लिए चुने गए shares (जिस शाम कोई न हो, उस शाम सूचना नहीं)
     Background में चलने दें
     ⚠ अभी Android battery बचाने के लिए auto-scan और alerts को देर से चला सकता है या रोक सकता है। यहाँ दबाकर “Allow / अनुमति दें” चुनें। Xiaomi, Redmi, Vivo, Oppo, R
-    EXCHANGES और SECTORS
+    Exchanges और sectors
     हर exchange को on/off करें, और Sectors चुनें से उसके sectors — scan सिर्फ़ चालू sectors के stocks का होगा
     NSE stocks स्कैन करें
     NSE main board के ~2,600 stocks • बंद करने पर सिर्फ़ SME और/या BSE स्कैन होंगे
     सभी 22 sectors • 2,658 stocks
     Sectors चुनें
-  45-scan-3 (20:36:41 IST):
+  45-scan-3 (21:36:35 IST):
     स्कैन
-    कब scan हो और किन stocks का • बदलाव अगले scan से लागू
+    हर कारोबारी शाम लगभग 8 बजे: अगले दिन के लिए चुने गए shares (जिस शाम कोई न हो, उस शाम सूचना नहीं)
+    Background में चलने दें
     ⚠ अभी Android battery बचाने के लिए auto-scan और alerts को देर से चला सकता है या रोक सकता है। यहाँ दबाकर “Allow / अनुमति दें” चुनें। Xiaomi, Redmi, Vivo, Oppo, R
-    EXCHANGES और SECTORS
+    Exchanges और sectors
     हर exchange को on/off करें, और Sectors चुनें से उसके sectors — scan सिर्फ़ चालू sectors के stocks का होगा
     NSE stocks स्कैन करें
     NSE main board के ~2,600 stocks • बंद करने पर सिर्फ़ SME और/या BSE स्कैन होंगे
@@ -5481,11 +5668,11 @@ Physical size: 1080x2400
 --- Menu → आज के Intraday
   tapped menuButton
   tapped आज के Intraday
-  46-intraday-1 (20:37:33 IST):
+  46-intraday-1 (21:37:29 IST):
     आज के Intraday picks
     Scan के सबसे ज़्यादा trade हुए 120 stocks में से: 9:15–9:30 के range से ऊपर (VWAP के ऊपर) निकले तो BUY, नीचे (VWAP के नीचे) गिरे तो SELL। Stop range के बीच, tar
-    120 में से 96 stocks जाँचे…
-  46-intraday-2 (20:37:39 IST):
+    120 में से 102 stocks जाँचे…
+  46-intraday-2 (21:37:35 IST):
     आज के Intraday picks
     Scan के सबसे ज़्यादा trade हुए 120 stocks में से: 9:15–9:30 के range से ऊपर (VWAP के ऊपर) निकले तो BUY, नीचे (VWAP के नीचे) गिरे तो SELL। Stop range के बीच, tar
     14:45 के बाद नई entry नहीं; 15:15 तक सब square-off करें
@@ -5500,9 +5687,12 @@ Physical size: 1080x2400
     Stop ₹5,500.50 • Target ₹5,605.50, ₹5,626.50 • अभी ₹5,545.00 / 14:45 के बाद आया: आज नई entry नहीं
     MEESHO • BUY ₹270.85 (15:05)
     Stop ₹264.82 • Target ₹279.89, ₹282.90 • अभी ₹270.60 / 14:45 के बाद आया: आज नई entry नहीं
-  46-intraday-3 (20:37:46 IST):
+    NH • BUY ₹1,971.30 (15:00)
+  46-intraday-3 (21:37:42 IST):
     आज के Intraday picks
-    Scan के सबसे ज़्यादा trade हुए 120 stocks में से: 9:15–9:30 के range से ऊपर (VWAP के ऊपर) निकले तो BUY, नीचे (VWAP के नीचे) गिरे तो SELL। Stop range के बीच, tar
+    Stop ₹13,561.00 • Target ₹13,756.00, ₹13,795.00 • अभी ₹13,639.00 / 14:45 के बाद आया: आज नई entry नहीं
+    INDIGO • BUY ₹5,542.50 (15:20)
+    Stop ₹5,500.50 • Target ₹5,605.50, ₹5,626.50 • अभी ₹5,545.00 / 14:45 के बाद आया: आज नई entry नहीं
     MEESHO • BUY ₹270.85 (15:05)
     Stop ₹264.82 • Target ₹279.89, ₹282.90 • अभी ₹270.60 / 14:45 के बाद आया: आज नई entry नहीं
     NH • BUY ₹1,971.30 (15:00)
@@ -5513,19 +5703,17 @@ Physical size: 1080x2400
     Stop ₹89.63 • Target ₹85.66, ₹84.86 • अभी ₹87.84 / 14:45 के बाद नई entry नहीं; 15:15 तक सब square-off करें
     M&M • BUY ₹3,482.90 (13:40)
     Stop ₹3,470.70 • Target ₹3,501.20, ₹3,507.30 • अभी ₹3,484.60 / अब तक: Stop लग चुका
-    SBIN • SELL ₹1,091.40 (13:25)
-    Stop ₹1,099.30 • Target ₹1,079.55, ₹1,075.60 • अभी ₹1,083.00 / अब तक: Target 1 लग चुका
 --- Menu → Trade log
   tapped menuButton
   tapped Trade log
-  47-tradelog-1 (20:38:34 IST):
+  47-tradelog-1 (21:38:32 IST):
     Trade log
     आपके लिए गए trades, उनका नफ़ा-नुकसान और आज का risk guard
     आज
     पूँजी डाली नहीं • हर trade का जोखिम 1% • रोज़ ज़्यादा से ज़्यादा 3 trades • रोज़ का ज़्यादा से ज़्यादा नुकसान 2% / आज के trades: 0 / 3 • आज का नतीजा: ₹0 / 14:45
     पूँजी और नियम बदलें
     अभी कोई trade नहीं
-  47-tradelog-2 (20:38:40 IST):
+  47-tradelog-2 (21:38:38 IST):
     Trade log
     आपके लिए गए trades, उनका नफ़ा-नुकसान और आज का risk guard
     आज
@@ -5535,11 +5723,11 @@ Physical size: 1080x2400
 --- Menu → Track record
   tapped menuButton
   tapped Track record
-  48-track-1 (20:39:29 IST):
+  48-track-1 (21:39:28 IST):
     Track record
     हर दिन के बंद भाव पर top 10 STRONG picks, और उसके बाद का हाल
     1 दिन बाद
-    +0.24%
+    +0.23%
     जीत 47% • Nifty −0.03% • 120 picks
     5 दिन बाद
     +1.17%
@@ -5621,9 +5809,24 @@ Physical size: 1080x2400
     +0.73%
     —
     —
-  48-track-2 (20:39:35 IST):
+    GROWW · 91.7
+    −2.09%
+    —
+    —
+  48-track-2 (21:39:34 IST):
     Track record
-    हर दिन के बंद भाव पर top 10 STRONG picks, और उसके बाद का हाल
+    ACUTAAS · 89.4
+    —
+    —
+    —
+    PRIVISCL · 89.0
+    —
+    —
+    —
+    AETHER · 89.0
+    —
+    —
+    —
     BLSPOLY · 87.5
     —
     —
@@ -5714,13 +5917,20 @@ Physical size: 1080x2400
     +0.43%
     —
     —
-    GREAVESCOT · 88.2
-    −0.17%
-    —
-    —
-  48-track-3 (20:39:41 IST):
+  48-track-3 (21:39:41 IST):
     Track record
-    हर दिन के बंद भाव पर top 10 STRONG picks, और उसके बाद का हाल
+    INDOMIM · 91.2
+    −2.50%
+    —
+    —
+    GRAPHITE · 91.1
+    −5.28%
+    —
+    —
+    AEGISLOG · 89.6
+    +0.71%
+    —
+    —
     गुरु, 17 दिस॰
     Stock · score
     1D
@@ -5787,6 +5997,10 @@ Physical size: 1080x2400
     +5.31%
     —
     —
+    AONESTEELS · 87.7
+    −1.35%
+    —
+    —
     LUPIN · 86.7
     +2.38%
     —
@@ -5807,51 +6021,50 @@ Physical size: 1080x2400
     +12.94%
     —
     —
-    CYIENT · 85.6
-    −0.56%
-    —
-    —
 --- Menu → सेक्टर की ताकत
   tapped menuButton
   tapped सेक्टर की ताकत
-  49-sectors-1 (20:40:35 IST):
+  49-sectors-1 (21:40:35 IST):
     सेक्टर की ताकत
     आखिरी scan के stocks का औसत score, sector के हिसाब से (कम से कम 3 stocks वाले) • दबाकर उसी sector के stocks देखें
     #1
     Healthcare
-    56.7
-    174 stocks • 24 STRONG • 5D औसत −0.15% • 50-दिन औसत के ऊपर 56%
+    56.8
+    175 stocks • 25 STRONG • 5D औसत −0.05% • 50-दिन औसत के ऊपर 56%
     #2
     Capital Goods
-    50.1
-    391 stocks • 33 STRONG • 5D औसत −0.79% • 50-दिन औसत के ऊपर 33%
+    50.4
+    398 stocks • 36 STRONG • 5D औसत −0.71% • 50-दिन औसत के ऊपर 33%
     #3
     Automobile and Auto Components
     49.1
     127 stocks • 9 STRONG • 5D औसत −2.16% • 50-दिन औसत के ऊपर 39%
     #4
     Consumer Services
-    48.1
-    129 stocks • 8 STRONG • 5D औसत −1.13% • 50-दिन औसत के ऊपर 32%
+    48.0
+    131 stocks • 8 STRONG • 5D औसत −1.20% • 50-दिन औसत के ऊपर 32%
     #5
     Telecommunication
     47.9
-    27 stocks • 0 STRONG • 5D औसत −1.17% • 50-दिन औसत के ऊपर 32%
-  49-sectors-2 (20:40:41 IST):
-    सेक्टर की ताकत
-    आखिरी scan के stocks का औसत score, sector के हिसाब से (कम से कम 3 stocks वाले) • दबाकर उसी sector के stocks देखें
-    #4
-    Consumer Services
-    48.1
-    129 stocks • 8 STRONG • 5D औसत −1.13% • 50-दिन औसत के ऊपर 32%
-    #5
-    Telecommunication
-    47.9
-    27 stocks • 0 STRONG • 5D औसत −1.17% • 50-दिन औसत के ऊपर 32%
+    28 stocks • 0 STRONG • 5D औसत −1.04% • 50-दिन औसत के ऊपर 30%
     #6
     Consumer Durables
-    47.8
-    144 stocks • 8 STRONG • 5D औसत −0.65% • 50-दिन औसत के ऊपर 31%
+    47.7
+  49-sectors-2 (21:40:41 IST):
+    सेक्टर की ताकत
+    127 stocks • 9 STRONG • 5D औसत −2.16% • 50-दिन औसत के ऊपर 39%
+    #4
+    Consumer Services
+    48.0
+    131 stocks • 8 STRONG • 5D औसत −1.20% • 50-दिन औसत के ऊपर 32%
+    #5
+    Telecommunication
+    47.9
+    28 stocks • 0 STRONG • 5D औसत −1.04% • 50-दिन औसत के ऊपर 30%
+    #6
+    Consumer Durables
+    47.7
+    145 stocks • 8 STRONG • 5D औसत −0.68% • 50-दिन औसत के ऊपर 30%
     #7
     Diversified
     47.7
@@ -5860,10 +6073,13 @@ Physical size: 1080x2400
     Oil Gas & Consumable Fuels
     47.1
     45 stocks • 2 STRONG • 5D औसत −1.99% • 50-दिन औसत के ऊपर 26%
+    #9
+    Fast Moving Consumer Goods
+    46.9
 --- Menu → बड़े पैसे की चाल
   tapped menuButton
   tapped बड़े पैसे की चाल
-  50-bigmoney-1 (20:41:34 IST):
+  50-bigmoney-1 (21:41:36 IST):
     💰 बड़े पैसे की चाल
     21 Dec शाम का NSE data · 3,193 शेयर
     🟢 चुपचाप खरीद
@@ -5882,9 +6098,9 @@ Physical size: 1080x2400
     भाव −0.61% · 1.1 Cr शेयर का सौदा · score 59
     MANOMAY · delivery 34% (औसत 16.8%, 2.02 गुना)
     भाव +0.27% · 2.9 L शेयर का सौदा · score 22
-  50-bigmoney-2 (20:41:40 IST):
+  50-bigmoney-2 (21:41:43 IST):
     💰 बड़े पैसे की चाल
-    21 Dec शाम का NSE data · 3,193 शेयर
+    भाव −1.10% · 16.9 L शेयर का सौदा · score 50
     YATRA · delivery 63.1% (औसत 29.9%, 2.11 गुना)
     भाव +0.47% · 11 L शेयर का सौदा · score 50
     HUBTOWN · delivery 57.8% (औसत 28.1%, 2.06 गुना)
@@ -5900,9 +6116,9 @@ Physical size: 1080x2400
     COMSYN · delivery 93% (औसत 51.6%, 1.8 गुना)
     भाव −1.38% · 4 L शेयर का सौदा · score 0
     यह खरीदने-बेचने की सलाह नहीं है। Track record बीते साल का है; आगे भी वैसा ही हो, ज़रूरी नहीं। अपना stop-loss ज़रूर रखें।
-  50-bigmoney-3 (20:41:47 IST):
+  50-bigmoney-3 (21:41:49 IST):
     💰 बड़े पैसे की चाल
-    21 Dec शाम का NSE data · 3,193 शेयर
+    YATRA · delivery 63.1% (औसत 29.9%, 2.11 गुना)
     भाव +0.47% · 11 L शेयर का सौदा · score 50
     HUBTOWN · delivery 57.8% (औसत 28.1%, 2.06 गुना)
     भाव −0.61% · 1.1 Cr शेयर का सौदा · score 59
@@ -5920,7 +6136,7 @@ Physical size: 1080x2400
 --- Menu → Footprint और Order Flow
   tapped menuButton
   tapped Footprint और Order Flow
-  51-orderflow-1 (20:42:40 IST):
+  51-orderflow-1 (21:42:43 IST):
     Footprint और Order Flow
     सिर्फ़ स्पष्ट buy/sell aggressor वाले executed trades • अभी live NSE feed जुड़ा नहीं है
     Normalized CSV import करें
@@ -5930,7 +6146,7 @@ Physical size: 1080x2400
     अभी कोई trade data लोड नहीं है
     Import में हर trade का symbol, timezone वाला timestamp, price, whole-number quantity और स्पष्ट aggressor (buy/sell) होना ज़रूरी है। OHLCV से असली bid/ask footpr
     CSV columns: symbol,timestamp,price,quantity,aggressor,trade_id
-  51-orderflow-2 (20:42:46 IST):
+  51-orderflow-2 (21:42:50 IST):
     Footprint और Order Flow
     सिर्फ़ स्पष्ट buy/sell aggressor वाले executed trades • अभी live NSE feed जुड़ा नहीं है
     Normalized CSV import करें
@@ -5943,7 +6159,7 @@ Physical size: 1080x2400
 --- Menu → Angel One live data
   tapped menuButton
   tapped Angel One live data
-  52-angel-1 (20:43:39 IST):
+  52-angel-1 (21:43:44 IST):
     Angel One live data
     अपनी Angel One SmartAPI keys एक बार डालें। बाज़ार के समय बाज़ार और Order Block screen के भाव हर 5 सेकंड, और जो शेयर खोलें उसका live भाव, Bid/Ask और Order Flow t
     अभी कोई keys नहीं जुड़ीं।
@@ -5953,7 +6169,7 @@ Physical size: 1080x2400
     TOTP key (QR के नीचे लिखे अक्षर)
     जोड़ें
     Keys सिर्फ़ इसी phone पर, ताले में (Android Keystore) रहती हैं; backup या किसी server पर नहीं जातीं। App सिर्फ़ भाव पढ़ता है, कभी order नहीं डालता। TOTP key किस
-  52-angel-2 (20:43:45 IST):
+  52-angel-2 (21:43:50 IST):
     Angel One live data
     अपनी Angel One SmartAPI keys एक बार डालें। बाज़ार के समय बाज़ार और Order Block screen के भाव हर 5 सेकंड, और जो शेयर खोलें उसका live भाव, Bid/Ask और Order Flow t
     अभी कोई keys नहीं जुड़ीं।
@@ -5963,7 +6179,7 @@ Physical size: 1080x2400
     TOTP key (QR के नीचे लिखे अक्षर)
     जोड़ें
     Keys सिर्फ़ इसी phone पर, ताले में (Android Keystore) रहती हैं; backup या किसी server पर नहीं जातीं। App सिर्फ़ भाव पढ़ता है, कभी order नहीं डालता। TOTP key किस
-  52-angel-3 (20:43:51 IST):
+  52-angel-3 (21:43:57 IST):
     Angel One live data
     अपनी Angel One SmartAPI keys एक बार डालें। बाज़ार के समय बाज़ार और Order Block screen के भाव हर 5 सेकंड, और जो शेयर खोलें उसका live भाव, Bid/Ask और Order Flow t
     अभी कोई keys नहीं जुड़ीं।
@@ -5976,10 +6192,10 @@ Physical size: 1080x2400
 --- Menu → सेटिंग्स
   tapped menuButton
   tapped सेटिंग्स
-  53-settings-1 (20:44:49 IST):
+  53-settings-1 (21:44:56 IST):
     सेटिंग्स
     बदलाव तुरंत लागू होते हैं
-    APP
+    App
     स्कैन के दौरान स्क्रीन ऑन रखें
     बंद करें तो स्क्रीन बंद हो जाने पर भी स्कैन background में notification के साथ चलता रहेगा
     आसमान का animation
@@ -6002,9 +6218,9 @@ Physical size: 1080x2400
     TradingView
     Chartink
     Google Finance
-  53-settings-2 (20:44:56 IST):
+  53-settings-2 (21:45:03 IST):
     सेटिंग्स
-    बदलाव तुरंत लागू होते हैं
+    ग्लास इफ़ेक्ट
     बंद करने पर बोर्ड, कार्ड, बटन और sheets सादे और ठोस • कोई कांच, चमक या धुंधलापन नहीं
     स्कैन बोर्ड, कार्ड, sheets, chips और switches का कांच • चुनते ही पूरा app उसी में
     धुंधला
@@ -6024,12 +6240,12 @@ Physical size: 1080x2400
     Angel One
     Zerodha
     डेटा
-    Watchlist साफ़ करें (0)
+    Watchlist साफ़ करें (3)
     सभी Filters reset करें
     NEW / ▲▼ rank history साफ़ करें
-  53-settings-3 (20:45:02 IST):
+  53-settings-3 (21:45:09 IST):
     सेटिंग्स
-    बदलाव तुरंत लागू होते हैं
+    ग्लास इफ़ेक्ट
     बंद करने पर बोर्ड, कार्ड, बटन और sheets सादे और ठोस • कोई कांच, चमक या धुंधलापन नहीं
     स्कैन बोर्ड, कार्ड, sheets, chips और switches का कांच • चुनते ही पूरा app उसी में
     धुंधला
@@ -6049,13 +6265,13 @@ Physical size: 1080x2400
     Angel One
     Zerodha
     डेटा
-    Watchlist साफ़ करें (0)
+    Watchlist साफ़ करें (3)
     सभी Filters reset करें
     NEW / ▲▼ rank history साफ़ करें
 --- Menu → रूप-रंग
   tapped menuButton
   tapped रूप-रंग
-  54-look-1 (20:46:01 IST):
+  54-look-1 (21:46:09 IST):
     रूप-रंग
     App कैसा दिखे: भाषा और font, रंग, background और list का layout
     अ Aa
@@ -6071,7 +6287,7 @@ Physical size: 1080x2400
 --- Menu → App के बारे में
   tapped menuButton
   tapped App के बारे में
-  55-about-1 (20:46:59 IST):
+  55-about-1 (21:47:09 IST):
     Share Scan
     Version 1.2.999 (build 999)
     NSE • BSE pre-breakout scanner
@@ -6079,42 +6295,38 @@ Physical size: 1080x2400
     App शेयर करें
     क्या नया है
     v1.2.999 · 21 Dec 2026 • आपका version
-  55-about-2 (20:47:05 IST):
+  55-about-2 (21:47:15 IST):
+  55-about-3 (21:47:22 IST):
     v1.2.170 · 20 Dec 2026
-  55-about-3 (20:47:12 IST):
-    v1.2.169 · 20 Dec 2026
-    • गोपनीयता नीति के हिस्से क्रम से ठीक किए
-    v1.2.168 · 11 Dec 2026
-    • Menu → App के बारे में: सबसे नीचे दो नए पेज, 🔒 गोपनीयता नीति (app आपकी कौन-सी जानकारी कहाँ रखता है, किन sites से data लेता है, और सब कैसे हटाएँ) और 📜 नियम और 
 --- Support स्कैन
   tapped modeSupport
-  60-support-1 (20:47:53 IST):
+  60-support-1 (21:48:04 IST):
     Share Scan
     v1.2.999
-    NSE • BSE pre-breakout scanner
-    Breakout स्कैन
-    Support स्कैन
+    Breakout
+    Support
     Order Block
+    बाज़ार
+    संभावना
     बाज़ार बंद · AUTO हर 30 मिनट
     Support स्कैन पूरा
-    504 stocks 6 महीने से support पर टिके • आज 20:25 का scan
-    दोबारा Support स्कैन करें
-    Clear scan
+    504 stocks 6 महीने से support पर टिके • आज 21:24 का scan
     2,668
     स्कैन हुए
     504
     6M support
     142
     5% के अंदर
+    दोबारा Support स्कैन करें
     Top candidates
     1
     टैप करें → details
     TATA
     Filters
     कोई भी दूरी
-    5% तक पास
-    10% तक पास
-    929
+    सेक्टर
+    Support ↓
+    939
     TATACOMM
     NSE
     💻 Tata Communications · Telecommunication
@@ -6125,24 +6337,17 @@ Physical size: 1080x2400
     RVOL 1.05×
     WEAK
     52.1
-  60-support-2 (20:48:00 IST):
+  60-support-2 (21:48:12 IST):
     दोबारा Support स्कैन करें
-    Clear scan
-    2,668
-    स्कैन हुए
-    504
-    6M support
-    142
-    5% के अंदर
     Top candidates
     1
     टैप करें → details
     TATA
     Filters
     कोई भी दूरी
-    5% तक पास
-    10% तक पास
-    929
+    सेक्टर
+    Support ↓
+    939
     TATACOMM
     NSE
     💻 Tata Communications · Telecommunication
@@ -6153,10 +6358,16 @@ Physical size: 1080x2400
     RVOL 1.05×
     WEAK
     52.1
+  tapped supportReachChip
+  62-reach-dropdown (21:48:29 IST):
+    कोई भी दूरी
+    5% तक पास
+    10% तक पास
+    20% तक पास
   tapped modeBreakout
 --- 🎯 संभावना
   tapped modeSambhavna
-  61-sambhavna-1 (20:48:43 IST):
+  61-sambhavna-1 (21:49:09 IST):
     🎯 संभावना
     कल के लिए · शाम 19:04 बने
     ⚠ कल 8% उछाल
@@ -6173,7 +6384,7 @@ Physical size: 1080x2400
     आज शाम किसी share की संभावना इस tab के नियम की हद तक नहीं पहुँची। जगह भरने के लिए कमज़ोर नाम नहीं दिए जाते।
     पिछले 30 दिन का हिसाब अभी बन रहा है: पहले नामों के दिन पूरे होते ही यहाँ दिखेगा।
     ये नाम पिछले 5 साल के भाव से सीखी संभावना हैं, गारंटी नहीं। जाँच में पास tab के भी लगभग हर 5 में से 1 नाम नुकसान में बंद हुआ, और ⚠ वाले tab में इससे कहीं ज़्याद
-  61-sambhavna-2 (20:48:49 IST):
+  61-sambhavna-2 (21:49:16 IST):
     🎯 संभावना
     कल के लिए · शाम 19:04 बने
     ⚠ कल 8% उछाल
@@ -6190,7 +6401,7 @@ Physical size: 1080x2400
     आज शाम किसी share की संभावना इस tab के नियम की हद तक नहीं पहुँची। जगह भरने के लिए कमज़ोर नाम नहीं दिए जाते।
     पिछले 30 दिन का हिसाब अभी बन रहा है: पहले नामों के दिन पूरे होते ही यहाँ दिखेगा।
     ये नाम पिछले 5 साल के भाव से सीखी संभावना हैं, गारंटी नहीं। जाँच में पास tab के भी लगभग हर 5 में से 1 नाम नुकसान में बंद हुआ, और ⚠ वाले tab में इससे कहीं ज़्याद
-  61-sambhavna-3 (20:48:55 IST):
+  61-sambhavna-3 (21:49:22 IST):
     🎯 संभावना
     कल के लिए · शाम 19:04 बने
     ⚠ कल 8% उछाल
@@ -6213,244 +6424,288 @@ Physical size: 1080x2400
   tapped Layout
   tapped Accordion
   could not find बंद करें
-  70-layout-accordion-1 (20:50:30 IST):
+  70-layout-accordion-1 (21:50:57 IST):
     Share Scan
     v1.2.999
-    NSE • BSE pre-breakout scanner
-    Breakout स्कैन
-    Support स्कैन
+    Breakout
+    Support
     Order Block
+    बाज़ार
+    संभावना
     बाज़ार बंद · AUTO हर 30 मिनट
     स्कैन पूरा
-    2622 top candidates • आज 20:25 का scan
-    दोबारा स्कैन करें
-    Clear scan
+    2640 top candidates • आज 21:24 का scan
     2,668
     स्कैन हुए
     94.3
     Top score
-    221
+    224
     Volume spikes
+    दोबारा स्कैन करें
     Top candidates
     13
     टैप करें → details
     TATA
     Filters
-    ★ Watchlist
+    ★ Watchlist (3)
     सेक्टर
     Score ↓
-    180
+    184
     TATACONSUM
     NSE
     ₹1,154.90  −0.97%
     73.2
-    616
+    621
     TCS
     NSE
     ₹2,513.70  −1.04%
     58.7
-    721
+    726
     TATAPOWER
     NSE
     ₹324.40  +0.45%
     56.4
-  70-layout-accordion-2 (20:50:37 IST):
-    दोबारा स्कैन करें
-    Clear scan
-    2,668
-    स्कैन हुए
-    94.3
-    Top score
-    221
-    Volume spikes
-    Top candidates
-    13
-    टैप करें → details
-    TATA
-    Filters
-    ★ Watchlist
-    सेक्टर
-    Score ↓
-    180
-    TATACONSUM
-    NSE
-    ₹1,154.90  −0.97%
-    73.2
-    616
-    TCS
-    NSE
-    ₹2,513.70  −1.04%
-    58.7
-    721
-    TATAPOWER
-    NSE
-    ₹324.40  +0.45%
-    56.4
-    734
+    739
     TATACAP
     NSE
     ₹336.90  −1.91%
     56.2
-    846
+    855
     TMCV
     NSE
     ₹412.85  −3.08%
     53.7
-    929
+    939
     TATACOMM
     NSE
     ₹1,753.50  −2.08%
     52.1
-    954
+    964
     TATAELXSI
     NSE
     ₹3,800.00  +1.06%
     51.7
-    1030
+  70-layout-accordion-2 (21:51:05 IST):
+    दोबारा स्कैन करें
+    Top candidates
+    13
+    टैप करें → details
+    TATA
+    Filters
+    ★ Watchlist (3)
+    सेक्टर
+    Score ↓
+    621
+    TCS
+    NSE
+    ₹2,513.70  −1.04%
+    58.7
+    726
+    TATAPOWER
+    NSE
+    ₹324.40  +0.45%
+    56.4
+    739
+    TATACAP
+    NSE
+    ₹336.90  −1.91%
+    56.2
+    855
+    TMCV
+    NSE
+    ₹412.85  −3.08%
+    53.7
+    939
+    TATACOMM
+    NSE
+    ₹1,753.50  −2.08%
+    52.1
+    964
+    TATAELXSI
+    NSE
+    ₹3,800.00  +1.06%
+    51.7
+    1040
     TATACHEM
     NSE
     ₹651.35  −3.07%
     50.4
-    1148
+    1159
     TATATECH
     NSE
     ₹663.75  −1.88%
     48.5
+    1168
+    TMPV
+    NSE
+    ₹251.15  −2.31%
+    48.3
+    1216
+    TATASTEEL
+    NSE
+    ₹160.91  −1.31%
+    47.7
+    1528
+    TATAINVEST
+    NSE
+    ₹592.70  −1.22%
+    43.2
+    2045
+    TTML
+    NSE
+    ₹29.76  −2.68%
+    35.8
   tapped menuButton
   tapped रूप-रंग
   tapped Layout
   tapped Bento grid
   could not find बंद करें
-  71-layout-bento-1 (20:51:57 IST):
+  71-layout-bento-1 (21:52:28 IST):
     Share Scan
     v1.2.999
-    NSE • BSE pre-breakout scanner
-    Breakout स्कैन
-    Support स्कैन
+    Breakout
+    Support
     Order Block
+    बाज़ार
+    संभावना
     बाज़ार बंद · AUTO हर 30 मिनट
     स्कैन पूरा
-    2622 top candidates • आज 20:25 का scan
-    दोबारा स्कैन करें
-    Clear scan
+    2640 top candidates • आज 21:24 का scan
     2,668
     स्कैन हुए
     94.3
     Top score
-    221
+    224
     Volume spikes
+    दोबारा स्कैन करें
     Top candidates
     13
     टैप करें → details
     TATA
     Filters
-    ★ Watchlist
+    ★ Watchlist (3)
     सेक्टर
     Score ↓
-    #180
+    #184
     NSE
     TATACONSUM
     73
     🥤🌾🌶️ TATA CONSUMER PRODUCTS
     ₹1,154.90 / −0.97%
     ▲ 0.96%
-    #616
+    #621
     NSE
     TCS
     59
     💻 Tata Consultancy Services
     ₹2,513.70 / −1.04%
     ▼ 3.86%
-  71-layout-bento-2 (20:52:05 IST):
-    दोबारा स्कैन करें
-    Clear scan
-    2,668
-    स्कैन हुए
-    94.3
-    Top score
-    221
-    Volume spikes
-    Top candidates
-    13
-    टैप करें → details
-    TATA
-    Filters
-    ★ Watchlist
-    सेक्टर
-    Score ↓
-    #180
-    NSE
-    TATACONSUM
-    73
-    🥤🌾🌶️ TATA CONSUMER PRODUCTS
-    ₹1,154.90 / −0.97%
-    ▲ 0.96%
-    #616
-    NSE
-    TCS
-    59
-    💻 Tata Consultancy Services
-    ₹2,513.70 / −1.04%
-    ▼ 3.86%
-    #721
+    #726
     NSE
     TATAPOWER
     56
     ⚡☀️🔌 Tata Power Company
     ₹324.40 / +0.45%
     ▼ 1.25%
-    #734
+    #739
     NSE
     TATACAP
     56
     💰 Tata Capital
     ₹336.90 / −1.91%
     ▼ 0.24%
-    #846
+  71-layout-bento-2 (21:52:36 IST):
+    दोबारा स्कैन करें
+    Top candidates
+    13
+    टैप करें → details
+    TATA
+    Filters
+    ★ Watchlist (3)
+    सेक्टर
+    Score ↓
+    TATACONSUM
+    🥤🌾🌶️ TATA CONSUMER PRODUCTS
+    ₹1,154.90 / −0.97%
+    ▲ 0.96%
+    TCS
+    💻 Tata Consultancy Services
+    ₹2,513.70 / −1.04%
+    ▼ 3.86%
+    #726
+    NSE
+    TATAPOWER
+    56
+    ⚡☀️🔌 Tata Power Company
+    ₹324.40 / +0.45%
+    ▼ 1.25%
+    #739
+    NSE
+    TATACAP
+    56
+    💰 Tata Capital
+    ₹336.90 / −1.91%
+    ▼ 0.24%
+    #855
     NSE
     TMCV
     54
     Tata Motors
     ₹412.85 / −3.08%
     ▼ 0.04%
-    #929
+    #939
     NSE
     TATACOMM
     52
     💻 Tata Communications
     ₹1,753.50 / −2.08%
+    ▼ 6.94%
+    #964
+    NSE
+    TATAELXSI
+    52
+    📺💻 Tata Elxsi
+    ₹3,800.00 / +1.06%
+    ▲ 0.11%
+    #1040
+    NSE
+    TATACHEM
+    50
+    🧪🧱 Tata Chemicals
+    ₹651.35 / −3.07%
+    ▼ 7.60%
   tapped menuButton
   tapped रूप-रंग
   tapped Layout
   tapped Swipe cards
   could not find बंद करें
-  72-layout-swipe-1 (20:53:26 IST):
+  72-layout-swipe-1 (21:53:58 IST):
     Share Scan
     v1.2.999
-    NSE • BSE pre-breakout scanner
-    Breakout स्कैन
-    Support स्कैन
+    Breakout
+    Support
     Order Block
+    बाज़ार
+    संभावना
     बाज़ार बंद · AUTO हर 30 मिनट
     स्कैन पूरा
-    2622 top candidates • आज 20:25 का scan
-    दोबारा स्कैन करें
-    Clear scan
+    2640 top candidates • आज 21:24 का scan
     2,668
     स्कैन हुए
     94.3
     Top score
-    221
+    224
     Volume spikes
+    दोबारा स्कैन करें
     Top candidates
     13
     टैप करें → details
     TATA
     Filters
-    ★ Watchlist
+    ★ Watchlist (3)
     सेक्टर
     Score ↓
-    180
+    184
     TATACONSUM
     NSE
     🥤🌾🌶️ TATA CONSUMER PRODUCTS · Fast Moving Consumer Goods
@@ -6463,43 +6718,7 @@ Physical size: 1080x2400
     WATCH
     73.2
     ⋮
-    616
-    TCS
-    NSE
-    💻 Tata Consultancy Services · Information Technology
-    ₹2,513.70
-    ▼ 1.04% आज · ▼ 3.86% 5D
-  72-layout-swipe-2 (20:53:33 IST):
-    दोबारा स्कैन करें
-    Clear scan
-    2,668
-    स्कैन हुए
-    94.3
-    Top score
-    221
-    Volume spikes
-    Top candidates
-    13
-    टैप करें → details
-    TATA
-    Filters
-    ★ Watchlist
-    सेक्टर
-    Score ↓
-    180
-    TATACONSUM
-    NSE
-    🥤🌾🌶️ TATA CONSUMER PRODUCTS · Fast Moving Consumer Goods
-    ₹1,154.90
-    ▼ 0.97% आज · ▲ 0.96% 5D
-    MCap ₹1.1 लाख Cr
-    Vol 6.2 L
-    RVOL 0.45×
-    R/S 74
-    WATCH
-    73.2
-    ⋮
-    616
+    621
     TCS
     NSE
     💻 Tata Consultancy Services · Information Technology
@@ -6513,7 +6732,47 @@ Physical size: 1080x2400
     WEAK
     58.7
     ⋮
-    721
+    726
+    TATAPOWER
+    NSE
+    ⚡☀️🔌 Tata Power Company · Power
+    ₹324.40
+    ▲ 0.45% आज · ▼ 1.25% 5D
+  72-layout-swipe-2 (21:54:06 IST):
+    दोबारा स्कैन करें
+    Top candidates
+    13
+    टैप करें → details
+    TATA
+    Filters
+    ★ Watchlist (3)
+    सेक्टर
+    Score ↓
+    184
+    🥤🌾🌶️ TATA CONSUMER PRODUCTS · Fast Moving Consumer Goods
+    ▼ 0.97% आज · ▲ 0.96% 5D
+    MCap ₹1.1 लाख Cr
+    Vol 6.2 L
+    RVOL 0.45×
+    R/S 74
+    WATCH
+    73.2
+    ⋮
+    621
+    TCS
+    NSE
+    💻 Tata Consultancy Services · Information Technology
+    ₹2,513.70
+    ▼ 1.04% आज · ▼ 3.86% 5D
+    MCap ₹9.1 लाख Cr
+    Vol 32.9 L
+    RVOL 0.81×
+    Supp ₹2,002.50
+    R/S 65
+    WEAK
+    58.7
+    ⋮
+    726
     TATAPOWER
     NSE
     ⚡☀️🔌 Tata Power Company · Power
@@ -6526,7 +6785,7 @@ Physical size: 1080x2400
     WEAK
     56.4
     ⋮
-    734
+    739
     TATACAP
     NSE
     💰 Tata Capital · Financial Services
@@ -6536,38 +6795,54 @@ Physical size: 1080x2400
     Vol 8.9 L
     RVOL 0.65×
     R/S 76
+    WEAK
+    56.2
+    ⋮
+    855
+    TMCV
+    NSE
+    Tata Motors · Capital Goods
+    ₹412.85
+    ▼ 3.08% आज · ▼ 0.04% 5D
+    MCap ₹1.5 लाख Cr
+    Vol 73.4 L
+    RVOL 1.01×
+    R/S 73
+    WEAK
+    53.7
+    ⋮
   tapped menuButton
   tapped रूप-रंग
   tapped Layout
   tapped Background वाला
   could not find बंद करें
-  73-layout-auto-1 (20:54:53 IST):
+  73-layout-auto-1 (21:55:29 IST):
     Share Scan
     v1.2.999
-    NSE • BSE pre-breakout scanner
-    Breakout स्कैन
-    Support स्कैन
+    Breakout
+    Support
     Order Block
+    बाज़ार
+    संभावना
     बाज़ार बंद · AUTO हर 30 मिनट
     स्कैन पूरा
-    2622 top candidates • आज 20:25 का scan
-    दोबारा स्कैन करें
-    Clear scan
+    2640 top candidates • आज 21:24 का scan
     2,668
     स्कैन हुए
     94.3
     Top score
-    221
+    224
     Volume spikes
+    दोबारा स्कैन करें
     Top candidates
     13
     टैप करें → details
     TATA
     Filters
-    ★ Watchlist
+    ★ Watchlist (3)
     सेक्टर
     Score ↓
-    180
+    184
     TATACONSUM
     NSE
     🥤🌾🌶️ TATA CONSUMER PRODUCTS · Fast Moving Consumer Goods
@@ -6577,36 +6852,7 @@ Physical size: 1080x2400
     RVOL 0.45×
     WATCH
     73.2
-    TCS
-    NSE
-  73-layout-auto-2 (20:55:00 IST):
-    दोबारा स्कैन करें
-    Clear scan
-    2,668
-    स्कैन हुए
-    94.3
-    Top score
-    221
-    Volume spikes
-    Top candidates
-    13
-    टैप करें → details
-    TATA
-    Filters
-    ★ Watchlist
-    सेक्टर
-    Score ↓
-    180
-    TATACONSUM
-    NSE
-    🥤🌾🌶️ TATA CONSUMER PRODUCTS · Fast Moving Consumer Goods
-    ▼ 0.97% आज · ▲ 0.96% 5D
-    MCap ₹1.1 लाख Cr · Vol 6.2 L · R/S 74
-    ₹1,154.90
-    RVOL 0.45×
-    WATCH
-    73.2
-    616
+    621
     TCS
     NSE
     💻 Tata Consultancy Services · Information Technology
@@ -6617,7 +6863,38 @@ Physical size: 1080x2400
     RVOL 0.81×
     WEAK
     58.7
-    721
+    TATAPOWER
+    NSE
+  73-layout-auto-2 (21:55:37 IST):
+    दोबारा स्कैन करें
+    Top candidates
+    13
+    टैप करें → details
+    TATA
+    Filters
+    ★ Watchlist (3)
+    सेक्टर
+    Score ↓
+    184
+    🥤🌾🌶️ TATA CONSUMER PRODUCTS · Fast Moving Consumer Goods
+    ▼ 0.97% आज · ▲ 0.96% 5D
+    MCap ₹1.1 लाख Cr · Vol 6.2 L · R/S 74
+    ₹1,154.90
+    RVOL 0.45×
+    WATCH
+    73.2
+    621
+    TCS
+    NSE
+    💻 Tata Consultancy Services · Information Technology
+    ▼ 1.04% आज · ▼ 3.86% 5D
+    MCap ₹9.1 लाख Cr · Vol 32.9 L · R/S 65
+    Support ₹2,002.50 · 6 महीने · 3 बार
+    ₹2,513.70
+    RVOL 0.81×
+    WEAK
+    58.7
+    726
     TATAPOWER
     NSE
     ⚡☀️🔌 Tata Power Company · Power
@@ -6627,13 +6904,30 @@ Physical size: 1080x2400
     RVOL 0.61×
     WEAK
     56.4
+    739
     TATACAP
+    NSE
+    💰 Tata Capital · Financial Services
+    ▼ 1.91% आज · ▼ 0.24% 5D
+    MCap ₹1.4 लाख Cr · Vol 8.9 L · R/S 76
+    ₹336.90
+    RVOL 0.65×
+    WEAK
+    56.2
+    855
+    TMCV
+    NSE
+    Tata Motors · Capital Goods
+    ▼ 3.08% आज · ▼ 0.04% 5D
+    MCap ₹1.5 लाख Cr · Vol 73.4 L · R/S 73
+    ₹412.85
+    RVOL 1.01×
   tapped menuButton
   tapped रूप-रंग
   tapped Background
   tapped Space Glass
   could not find बंद करें
-  74-compact-1 (20:56:21 IST):
+  74-compact-1 (21:56:59 IST):
     Share Scan
     v1.2
     SCAN 100% • 2,668 STOCKS
@@ -6643,7 +6937,7 @@ Physical size: 1080x2400
     PRICE / आज
     5D CHG / RVOL
     SCORE
-    #180
+    #184
     TATACONSUM
     NSE
     🥤🌾🌶️ TATA CONSUMER PRODUCTS
@@ -6651,7 +6945,7 @@ Physical size: 1080x2400
     +0.96%
     RVOL 0.45×
     73.2
-    #616
+    #621
     TCS
     NSE
     💻 Tata Consultancy Services
@@ -6659,7 +6953,7 @@ Physical size: 1080x2400
     −3.86%
     RVOL 0.81×
     58.7
-    #721
+    #726
     TATAPOWER
     NSE
     ⚡☀️🔌 Tata Power Company
@@ -6667,7 +6961,7 @@ Physical size: 1080x2400
     −1.25%
     RVOL 0.61×
     56.4
-    #734
+    #739
     TATACAP
     NSE
     💰 Tata Capital
@@ -6675,7 +6969,7 @@ Physical size: 1080x2400
     −0.24%
     RVOL 0.65×
     56.2
-    #846
+    #855
     TMCV
     NSE
     Tata Motors
@@ -6683,7 +6977,7 @@ Physical size: 1080x2400
     −0.04%
     RVOL 1.01×
     53.7
-    #929
+    #939
     TATACOMM
     NSE
     💻 Tata Communications
@@ -6691,7 +6985,7 @@ Physical size: 1080x2400
     −6.94%
     RVOL 1.05×
     52.1
-    #954
+    #964
     TATAELXSI
     NSE
     📺💻 Tata Elxsi
@@ -6699,7 +6993,7 @@ Physical size: 1080x2400
     +0.11%
     RVOL 0.81×
     51.7
-    #1030
+    #1040
     TATACHEM
     NSE
     🧪🧱 Tata Chemicals
@@ -6707,7 +7001,7 @@ Physical size: 1080x2400
     −7.60%
     RVOL 0.20×
     50.4
-    #1148
+    #1159
     TATATECH
     NSE
     💻 Tata Technologies
@@ -6715,7 +7009,7 @@ Physical size: 1080x2400
     −5.72%
     RVOL 0.52×
     48.5
-    #1157
+    #1168
     TMPV
     NSE
     🚗🚙 Tata Motors Passenger Vehicles
@@ -6723,7 +7017,7 @@ Physical size: 1080x2400
     −4.43%
     RVOL 0.86×
     48.3
-    #1204
+    #1216
     TATASTEEL
     NSE
     🔩⛏️🏭 Tata Steel
@@ -6731,7 +7025,7 @@ Physical size: 1080x2400
     −0.06%
     RVOL 0.36×
     47.7
-    #1513
+    #1528
     TATAINVEST
     NSE
     📈💰 Tata Investment Corporation
@@ -6739,17 +7033,17 @@ Physical size: 1080x2400
     −4.02%
     RVOL 0.17×
     43.2
-    #2029
+    #2045
     TTML
     NSE
     ₹29.76 / −2.68%
     −7.09%
     35.8
     Filters
-    ★ Watchlist
+    ★ Watchlist (3)
     Score ↓
-    आज बदलाव
-  74-compact-2 (20:56:27 IST):
+    सेक्टर
+  74-compact-2 (21:57:05 IST):
     Share Scan
     v1.2
     SCAN 100% • 2,668 STOCKS
@@ -6759,7 +7053,7 @@ Physical size: 1080x2400
     PRICE / आज
     5D CHG / RVOL
     SCORE
-    #721
+    #726
     TATAPOWER
     NSE
     ⚡☀️🔌 Tata Power Company
@@ -6767,7 +7061,7 @@ Physical size: 1080x2400
     −1.25%
     RVOL 0.61×
     56.4
-    #734
+    #739
     TATACAP
     NSE
     💰 Tata Capital
@@ -6775,7 +7069,7 @@ Physical size: 1080x2400
     −0.24%
     RVOL 0.65×
     56.2
-    #846
+    #855
     TMCV
     NSE
     Tata Motors
@@ -6783,7 +7077,7 @@ Physical size: 1080x2400
     −0.04%
     RVOL 1.01×
     53.7
-    #929
+    #939
     TATACOMM
     NSE
     💻 Tata Communications
@@ -6791,7 +7085,7 @@ Physical size: 1080x2400
     −6.94%
     RVOL 1.05×
     52.1
-    #954
+    #964
     TATAELXSI
     NSE
     📺💻 Tata Elxsi
@@ -6799,7 +7093,7 @@ Physical size: 1080x2400
     +0.11%
     RVOL 0.81×
     51.7
-    #1030
+    #1040
     TATACHEM
     NSE
     🧪🧱 Tata Chemicals
@@ -6807,7 +7101,7 @@ Physical size: 1080x2400
     −7.60%
     RVOL 0.20×
     50.4
-    #1148
+    #1159
     TATATECH
     NSE
     💻 Tata Technologies
@@ -6815,7 +7109,7 @@ Physical size: 1080x2400
     −5.72%
     RVOL 0.52×
     48.5
-    #1157
+    #1168
     TMPV
     NSE
     🚗🚙 Tata Motors Passenger Vehicles
@@ -6823,7 +7117,7 @@ Physical size: 1080x2400
     −4.43%
     RVOL 0.86×
     48.3
-    #1204
+    #1216
     TATASTEEL
     NSE
     🔩⛏️🏭 Tata Steel
@@ -6831,7 +7125,7 @@ Physical size: 1080x2400
     −0.06%
     RVOL 0.36×
     47.7
-    #1513
+    #1528
     TATAINVEST
     NSE
     📈💰 Tata Investment Corporation
@@ -6839,7 +7133,7 @@ Physical size: 1080x2400
     −4.02%
     RVOL 0.17×
     43.2
-    #2029
+    #2045
     TTML
     NSE
     📶🌐 Tata Teleservices (Maharashtra)
@@ -6848,42 +7142,59 @@ Physical size: 1080x2400
     RVOL 0.28×
     35.8
     Filters
-    ★ Watchlist
+    ★ Watchlist (3)
     Score ↓
-    आज बदलाव
+    सेक्टर
+  tapped statusPill
+  76-compact-panel (21:57:24 IST):
+    Breakout
+    Support
+    Order Block
+    बाज़ार
+    संभावना
+    बाज़ार बंद · AUTO हर 30 मिनट
+    स्कैन पूरा
+    2640 top candidates • आज 21:24 का scan
+    2,668
+    स्कैन हुए
+    94.3
+    Top score
+    224
+    Volume spikes
+    दोबारा स्कैन करें
   could not find menuButton
   tapped compactMenu
   tapped रूप-रंग
   tapped Background
   tapped Galaxy
   could not find बंद करें
-  75-galaxy-again-1 (20:57:53 IST):
+  75-galaxy-again-1 (21:58:53 IST):
     Share Scan
     v1.2.999
-    NSE • BSE pre-breakout scanner
-    Breakout स्कैन
-    Support स्कैन
+    Breakout
+    Support
     Order Block
+    बाज़ार
+    संभावना
     बाज़ार बंद · AUTO हर 30 मिनट
     स्कैन पूरा
-    2622 top candidates • आज 20:25 का scan
-    दोबारा स्कैन करें
-    Clear scan
+    2640 top candidates • आज 21:24 का scan
     2,668
     स्कैन हुए
     94.3
     Top score
-    221
+    224
     Volume spikes
+    दोबारा स्कैन करें
     Top candidates
     13
     टैप करें → details
     TATA
     Filters
-    ★ Watchlist
+    ★ Watchlist (3)
     सेक्टर
     Score ↓
-    180
+    184
     TATACONSUM
     NSE
     🥤🌾🌶️ TATA CONSUMER PRODUCTS · Fast Moving Consumer Goods
@@ -6893,36 +7204,7 @@ Physical size: 1080x2400
     RVOL 0.45×
     WATCH
     73.2
-    TCS
-    NSE
-  75-galaxy-again-2 (20:58:00 IST):
-    दोबारा स्कैन करें
-    Clear scan
-    2,668
-    स्कैन हुए
-    94.3
-    Top score
-    221
-    Volume spikes
-    Top candidates
-    13
-    टैप करें → details
-    TATA
-    Filters
-    ★ Watchlist
-    सेक्टर
-    Score ↓
-    180
-    TATACONSUM
-    NSE
-    🥤🌾🌶️ TATA CONSUMER PRODUCTS · Fast Moving Consumer Goods
-    ▼ 0.97% आज · ▲ 0.96% 5D
-    MCap ₹1.1 लाख Cr · Vol 6.2 L · R/S 74
-    ₹1,154.90
-    RVOL 0.45×
-    WATCH
-    73.2
-    616
+    621
     TCS
     NSE
     💻 Tata Consultancy Services · Information Technology
@@ -6933,7 +7215,40 @@ Physical size: 1080x2400
     RVOL 0.81×
     WEAK
     58.7
-    721
+    TATAPOWER
+    NSE
+  75-galaxy-again-2 (21:59:01 IST):
+    दोबारा स्कैन करें
+    Top candidates
+    13
+    टैप करें → details
+    TATA
+    Filters
+    ★ Watchlist (3)
+    सेक्टर
+    Score ↓
+    184
+    TATACONSUM
+    NSE
+    🥤🌾🌶️ TATA CONSUMER PRODUCTS · Fast Moving Consumer Goods
+    ▼ 0.97% आज · ▲ 0.96% 5D
+    MCap ₹1.1 लाख Cr · Vol 6.2 L · R/S 74
+    ₹1,154.90
+    RVOL 0.45×
+    WATCH
+    73.2
+    621
+    TCS
+    NSE
+    💻 Tata Consultancy Services · Information Technology
+    ▼ 1.04% आज · ▼ 3.86% 5D
+    MCap ₹9.1 लाख Cr · Vol 32.9 L · R/S 65
+    Support ₹2,002.50 · 6 महीने · 3 बार
+    ₹2,513.70
+    RVOL 0.81×
+    WEAK
+    58.7
+    726
     TATAPOWER
     NSE
     ⚡☀️🔌 Tata Power Company · Power
@@ -6943,8 +7258,26 @@ Physical size: 1080x2400
     RVOL 0.61×
     WEAK
     56.4
+    739
+    TATACAP
+    NSE
+    💰 Tata Capital · Financial Services
+    ▼ 1.91% आज · ▼ 0.24% 5D
+    MCap ₹1.4 लाख Cr · Vol 8.9 L · R/S 76
+    ₹336.90
+    RVOL 0.65×
+    WEAK
+    56.2
+    855
+    TMCV
+    NSE
+    Tata Motors · Capital Goods
+    ▼ 3.08% आज · ▼ 0.04% 5D
+    MCap ₹1.5 लाख Cr · Vol 73.4 L · R/S 73
+    ₹412.85
+    RVOL 1.01×
 --- Order Block
-  80-ob-board-1 (20:59:35 IST):
+  80-ob-board-1 (22:00:37 IST):
     Order Block · F&O
     बाज़ार
     Bullish/Bearish
@@ -7032,7 +7365,7 @@ Physical size: 1080x2400
     -6.51%
     1.45
     Choppy: 57 शेयर · F&O: 218 में से 218 के भाव मिले
-  80-ob-board-2 (20:59:41 IST):
+  80-ob-board-2 (22:00:43 IST):
     Order Block · F&O
     बाज़ार
     Bullish/Bearish
@@ -7120,7 +7453,7 @@ Physical size: 1080x2400
     -6.51%
     1.45
     Choppy: 57 शेयर · F&O: 218 में से 218 के भाव मिले
-  81-ob-chart-1 (20:59:53 IST):
+  81-ob-chart-1 (22:00:55 IST):
     TITAN
     4742.00
     +1.70%
@@ -7134,7 +7467,7 @@ Physical size: 1080x2400
     R:R
     1:9.9
     यह सलाह नहीं, सिर्फ़ chart का हिसाब है
-  81-ob-chart-2 (20:59:59 IST):
+  81-ob-chart-2 (22:01:01 IST):
     TITAN
     4742.00
     +1.70%
@@ -7149,7 +7482,7 @@ Physical size: 1080x2400
     1:9.9
     यह सलाह नहीं, सिर्फ़ chart का हिसाब है
   tapped header
-  82-ob-full (21:00:12 IST):
+  82-ob-full (22:01:14 IST):
     NSE · EQUITY
     TITAN
     Titan Company · Consumer Durables
@@ -7158,7 +7491,7 @@ Physical size: 1080x2400
     WATCH
     70.4 / 100
     जानकारी
-    खबरें · 40
+    खबरें · 39
     Order Flow
     क्या बनाती है
     घड़ी / चश्मे
@@ -7168,35 +7501,53 @@ Physical size: 1080x2400
     पिछले 60 सत्र · ▼ 2.83%
     आज
     3 महीने
-    ये सिर्फ़ price-volume पर आधारित अनुमान हैं — निवेश सलाह नहीं।
+    चार्ट
     Groww
     Angel One
     Zerodha
-    TradingView पर चार्ट
 --- बाज़ार
-  90-market (21:02:53 IST):
+  90-market (22:03:56 IST):
     बाज़ार · F&O
     बाज़ार
     Bullish/Bearish
     बाज़ार बंद · आख़िरी session 21 Dec
-  91-market-lit (21:03:02 IST):
+  91-market-lit (22:04:05 IST):
     बाज़ार · F&O
     बाज़ार
     Bullish/Bearish
     बाज़ार बंद · आख़िरी session 21 Dec
-  92-market-tap (21:03:12 IST):
+  92-market-tap (22:04:15 IST):
     ENRIN
     3461.70
     +0.95%
     ↗ आज ऊपर
     अभी कोई खुला order block नहीं बना
-    Entry
-    —
-    Stop
-    —
-    Target
-    —
-    R:R
-    —
     यह सलाह नहीं, सिर्फ़ chart का हिसाब है
-done at 21:03:27 IST
+  tapped header
+  93-market-detail (22:04:29 IST):
+    NSE · EQUITY
+    ENRIN
+    Siemens Energy India · Capital Goods
+    ₹3,461.70
+    ▲ 0.95% आज · ▲ 2.12% 5D
+    STRONG
+    83.4 / 100
+    जानकारी
+    खबरें · 21
+    Order Flow
+    क्या बनाती है
+    बिजली
+  93-market-detail-2 (22:04:35 IST):
+    NSE · EQUITY
+    ENRIN
+    Siemens Energy India · Capital Goods
+    ₹3,461.70
+    ▲ 0.95% आज · ▲ 2.12% 5D
+    STRONG
+    83.4 / 100
+    जानकारी
+    खबरें · 21
+    Order Flow
+    क्या बनाती है
+    बिजली
+done at 22:04:54 IST
