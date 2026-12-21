@@ -14,7 +14,8 @@ import javax.xml.parsers.DocumentBuilderFactory
  * The home screen gives the list its room: the five ways in (Breakout, Support, Order Block, बाज़ार, संभावना) all on
  * the screen at once as equal tiles, the scan board's three counts in one line inside it instead of three big cards
  * under it, SCAN and Clear on one row, no tagline under the name, and the sort as one drop-down instead of seven chips
- * to slide through. Read from activity_main.xml and MainActivity's own code.
+ * to slide through, ahead of the sector so the row's end never cuts it off. Read from activity_main.xml and
+ * MainActivity's own code.
  */
 class HomeSpaceTest {
     private val main = listOf("src/main", "app/src/main").map(::File).first { it.exists() }
@@ -86,6 +87,25 @@ class HomeSpaceTest {
         assertNull("the reach chips are gone", byId("supportReachChips"))
         assertNotNull(byId("supportReachChip"))
         assertTrue("the choices open in a drop-down", code.contains("PopupMenu("))
+    }
+
+    @Test
+    fun theSortComesBeforeTheSectorSoTheRowNeverCutsItOff() {
+        val tools = children(byId("listTools")!!).map { it.id() }
+        val sort = tools.indexOf("sortChip")
+        assertTrue("the sort sits before the sector: $tools", sort >= 0 && sort < tools.indexOf("sectorChip"))
+        assertNull("no divider taking room before the sort", byId("listToolsDivider"))
+    }
+
+    @Test
+    fun inSpaceGlassTheBinIsAsTallAsScan() {
+        val panel = code.substringAfter("private fun styleScanPanel()").substringBefore("\n    }\n")
+        val scan = Regex("""startButton\.updateLayoutParams<[^>]*> \{ height = px\((\d+)\) \}""").find(panel)
+        val bin = Regex("""clearScanButton\.updateLayoutParams<[^>]*> \{\s*width = px\((\d+)\)\s*height = px\((\d+)\)\s*\}""").find(panel)
+        assertNotNull("SCAN's height in the panel", scan)
+        assertNotNull("the bin's size in the panel", bin)
+        assertEquals(scan!!.groupValues[1], bin!!.groupValues[1])
+        assertEquals(bin.groupValues[1], bin.groupValues[2])
     }
 
     private companion object {

@@ -748,13 +748,9 @@ class MainActivity : AppCompatActivity() {
         ui.compactMenu.setOnClickListener { openMenu() }
         ui.compactPaper.setOnClickListener { openPaper(fromMenu = false) }
 
-        // The tools into the floating bar in the redesign's order (Filters, Watchlist, the sort), then the sector
-        // and sharing; the list keeps room under its last line.
+        // The tools into the floating bar in their own order (Filters, Watchlist, the sort, the sector), then
+        // sharing; the list keeps room under its last line.
         ui.resultsSection.removeView(ui.listToolsScroll)
-        ui.listToolsDivider.isVisible = false
-        ui.sortChip.updateLayoutParams<ViewGroup.MarginLayoutParams> { marginStart = (8 * dp).roundToInt() }
-        ui.listTools.removeView(ui.sectorChip)
-        ui.listTools.addView(ui.sectorChip)
         // Inset by the bar, not by its own padding: the chips would draw unfaded in the padding past the fading edges.
         ui.listToolsScroll.updatePadding(left = 0, right = 0)
         // The chips can run past the bar's end; its edges fade to show there is more to scroll to.
@@ -856,7 +852,12 @@ class MainActivity : AppCompatActivity() {
 
         ui.startButton.wearFlatAction()
         ui.startButton.updateLayoutParams<ViewGroup.LayoutParams> { height = px(50) }
-        ui.clearScanButton.cornerRadius = px(22)
+        // Round, and as tall as SCAN beside it.
+        ui.clearScanButton.updateLayoutParams<ViewGroup.LayoutParams> {
+            width = px(50)
+            height = px(50)
+        }
+        ui.clearScanButton.cornerRadius = px(25)
         ui.clearScanButton.strokeColor = ColorStateList.valueOf(muted.withAlpha(0.45f))
         ui.clearScanButton.setTextColor(muted)
         ui.clearScanButton.iconTint = ColorStateList.valueOf(muted)

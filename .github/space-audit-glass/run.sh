@@ -20,7 +20,8 @@ dump() {
   done
   echo "  (ui dump failed)" >> "$LOG"; return 1
 }
-# The centre of the first node by id ("id X"), exact text ("text X") or text that starts with X ("starts X").
+# The centre of the first node by id ("id X"), exact text ("text X"), text that starts with X ("starts X") or holds it
+# ("has X").
 center() {
   dump
   python3 - "$1" "$2" <<'PY'
@@ -34,6 +35,7 @@ for n in re.finditer(r'<node [^>]*>', xml):
     text = html.unescape(t.group(1)) if t else ''
     ok = (mode == 'id' and rid and rid.group(1) == want) or (mode == 'text' and text.upper() == want.upper()) \
         or (mode == 'starts' and text.startswith(want))
+        or (mode == 'has' and want in text)
     if ok:
         x1, y1, x2, y2 = map(int, re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', node).groups())
         if y2 > y1 and x2 > x1 and y1 >= 0:
@@ -157,7 +159,7 @@ tap id compactSearch; sleep 2; adb shell input text "TATA"; sleep 3; shot g12-se
 tap id searchClose; sleep 2; adb shell input keyevent 4; sleep 1; home
 
 echo "--- a stock's sheet" >> "$LOG"
-tap id symbol || tap id price; sleep 6; unstall
+tap id rowSymbol || tap id symbol; sleep 6; unstall
 shot g20-detail-1; up; shot g20-detail-2; up; shot g20-detail-3
 home
 sheet_of compactPaper g30-paper 1
@@ -180,14 +182,16 @@ home; tap id statusPill && { sleep 3; tap id modeSupport; sleep 8; shot g60-pane
 home; shot g60-support-list
 tap id supportReachChip && { sleep 2; shot g62-reach-dropdown; adb shell input keyevent 4; sleep 1; }
 home; tap id statusPill && { sleep 3; tap id modeBreakout; sleep 3; }
-home; tap id statusPill && { sleep 3; tap id modeSambhavna && { sleep 8; unstall; shot g61-sambhavna-1; up; shot g61-sambhavna-2; }; }
+home; tap id statusPill && { sleep 3; tap id modeSambhavna && { sleep 8; unstall; shot g61-sambhavna-1
+  tap id targetPick && { sleep 2; shot g63-sambhavna-pick; adb shell input keyevent 4; sleep 1; }
+  up; shot g61-sambhavna-2; }; }
 home
 
 echo "--- sideways, Space Glass" >> "$LOG"
 turn 1
 home; shot g70-land-home
 tap id statusPill && { sleep 3; shot g71-land-panel; }
-home; tap id symbol || tap id price; sleep 6; unstall; shot g72-land-detail-1; adb shell input swipe 1200 900 1200 300 700; sleep 2; shot g72-land-detail-2
+home; tap id rowSymbol || tap id symbol; sleep 6; unstall; shot g72-land-detail-1; adb shell input swipe 1200 900 1200 300 700; sleep 2; shot g72-land-detail-2
 home; open_menu; shot g73-land-menu
 for k in 1 2 3 4 5; do center text "सेटिंग्स" > /dev/null && break; up; done
 tap text "सेटिंग्स" && { sleep 4; shot g74-land-settings; }
@@ -198,7 +202,8 @@ echo "--- Galaxy: sideways, then English and Hindi" >> "$LOG"
 look Background "Galaxy" g80-galaxy
 turn 1
 home; shot g81-land-galaxy
-tap id symbol || tap id price; sleep 6; unstall; shot g82-land-galaxy-detail
+adb shell input swipe 1200 900 1200 150 700; sleep 2; shot g81-land-galaxy-list
+tap id symbol || tap id price; sleep 6; unstall; shot g82-land-galaxy-detail-1; adb shell input swipe 1200 900 1200 300 700; sleep 2; shot g82-land-galaxy-detail-2
 home
 turn 0
 speak en

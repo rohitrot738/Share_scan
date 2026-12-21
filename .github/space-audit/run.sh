@@ -19,7 +19,8 @@ dump() {
   done
   echo "  (ui dump failed)" >> "$LOG"; return 1
 }
-# The centre of the first node by id ("id X"), exact text ("text X") or text that starts with X ("starts X").
+# The centre of the first node by id ("id X"), exact text ("text X"), text that starts with X ("starts X") or holds it
+# ("has X").
 center() {
   dump
   python3 - "$1" "$2" <<'PY'
@@ -33,6 +34,7 @@ for n in re.finditer(r'<node [^>]*>', xml):
     text = html.unescape(t.group(1)) if t else ''
     ok = (mode == 'id' and rid and rid.group(1) == want) or (mode == 'text' and text.upper() == want.upper()) \
         or (mode == 'starts' and text.startswith(want))
+        or (mode == 'has' and want in text)
     if ok:
         x1, y1, x2, y2 = map(int, re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', node).groups())
         if y2 > y1 and x2 > x1 and y1 >= 0:
@@ -149,7 +151,7 @@ home
 echo "--- the list's tools" >> "$LOG"
 tap id filterChip; sleep 3; shot 10-filters-1; up; shot 10-filters-2; home
 tap id sectorChip; sleep 4; shot 11-sector-chip-1; up; shot 11-sector-chip-2; home
-tap id searchButton; sleep 2; adb shell input text "TATA"; sleep 3; shot 12-search; adb shell input keyevent 4; sleep 1; home
+tap id searchButton; sleep 2; adb shell input text "TATA"; sleep 3; shot 12-search; tap id searchClose; sleep 2; adb shell input keyevent 4; sleep 1; home
 top
 
 echo "--- a stock's sheet" >> "$LOG"
@@ -194,7 +196,11 @@ top; tap id modeBreakout; sleep 3
 
 echo "--- 🎯 संभावना" >> "$LOG"
 home
-tap id modeSambhavna && { sleep 8; unstall; shot 61-sambhavna-1; up; shot 61-sambhavna-2; up; shot 61-sambhavna-3; }
+tap id modeSambhavna && { sleep 8; unstall; shot 61-sambhavna-1
+  # The targets' drop-down, then the कल 8% and कल 5% उछाल targets picked from it (no swipe down: it would close the sheet).
+  tap id targetPick && { sleep 2; shot 63-sambhavna-pick; tap has "कल 8%" && { sleep 3; shot 64-sambhavna-held; }; }
+  tap id targetPick && { sleep 2; tap has "कल 5%" && { sleep 3; shot 65-sambhavna-jump; }; }
+  up; shot 61-sambhavna-2; up; shot 61-sambhavna-3; }
 home
 
 echo "--- the other list layouts" >> "$LOG"

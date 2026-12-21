@@ -1,6 +1,7 @@
 package com.rohit.share_scan
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -12,7 +13,8 @@ import javax.xml.parsers.DocumentBuilderFactory
  * Every sheet gives its page the room: the sheet's name sits in the top bar between ← and ✕ instead of a big line of
  * its own under it, and the line that explains the sheet scrolls away with the page instead of staying put above it.
  * A share's full sheet keeps only one row of buttons at its foot, the note moving to the end of the page, and the
- * sheets drawn over बाज़ार (a phone on its side) take the screen's whole width.
+ * sheets drawn over बाज़ार (a phone on its side) take the screen's whole width. 🎯 संभावना picks its target from one
+ * drop-down instead of rows of chips over the names.
  */
 class SheetSpaceTest {
     private val main = listOf("src/main", "app/src/main").map(::File).first { it.exists() }
@@ -74,6 +76,22 @@ class SheetSpaceTest {
         // The one place every sheet's frame is set up, and the sheets that set up their own.
         for (file in listOf("MenuSheets.kt", "StockDetailSheet.kt", "OrderBlockChartSheet.kt", "FilterSheet.kt")) {
             assertTrue("$file: the whole width", java.resolve(file).readText().contains("fillWidth()"))
+        }
+    }
+
+    @Test
+    fun sambhavnasTargetsAreOneDropDown() {
+        val code = java.resolve("SambhavnaSheet.kt").readText()
+        assertFalse("no rows of eight chips over the names", code.contains("ChipGroup("))
+        assertTrue("the targets open in a drop-down", code.contains("PopupMenu("))
+    }
+
+    @Test
+    fun theChartSettingNoLongerCallsItsButtonBig() {
+        for (dir in listOf("values", "values-hi", "values-en")) {
+            val text = main.resolve("res/$dir/strings_menu.xml").readText()
+            val line = Regex("<string name=\"settings_chart_body\">([^<]*)</string>").find(text)!!.groupValues[1]
+            assertFalse("$dir: $line", line.contains("बड़ा") || line.contains("big", ignoreCase = true))
         }
     }
 

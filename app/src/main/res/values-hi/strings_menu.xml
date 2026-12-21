@@ -41,7 +41,7 @@
     <string name="settings_bse">BSE शेयर भी स्कैन करें</string>
     <string name="settings_bse_body">NSE चालू हो तो सिर्फ़ BSE वाले ~2,000 शेयर जुड़ते हैं, NSE बंद हो तो BSE के सभी ~4,400 • स्कैन लंबा होगा • सिर्फ़ BSE वाले शेयरों की बाज़ार पूँजी नहीं दिखती • अगले स्कैन से</string>
     <string name="settings_section_chart">चार्ट</string>
-    <string name="settings_chart_body">शेयर विवरण का बड़ा बटन कहाँ खुले: चार्ट की साइट या ट्रेडिंग ऐप</string>
+    <string name="settings_chart_body">शेयर के पन्ने का पहला बटन (चार्ट) कहाँ खुले: चार्ट की साइट या ट्रेडिंग ऐप</string>
     <string name="settings_section_data">डेटा</string>
     <string name="settings_clear_watchlist">वॉचलिस्ट साफ़ करें (%1$d)</string>
     <string name="settings_reset_filters">सभी फ़िल्टर रीसेट करें</string>

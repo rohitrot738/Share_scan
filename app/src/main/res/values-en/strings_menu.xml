@@ -41,7 +41,7 @@
     <string name="settings_bse">Also scan BSE stocks</string>
     <string name="settings_bse_body">With NSE on, only the ~2,000 BSE-only stocks are added; with NSE off, all ~4,400 on BSE • the scan takes longer • BSE-only stocks show no market cap • from the next scan</string>
     <string name="settings_section_chart">Chart</string>
-    <string name="settings_chart_body">Where the stock detail\'s big button opens: a chart site or a trading app</string>
+    <string name="settings_chart_body">Where the first button on a stock\'s page (Chart) opens: a chart site or a trading app</string>
     <string name="settings_section_data">Data</string>
     <string name="settings_clear_watchlist">Clear the watchlist (%1$d)</string>
     <string name="settings_reset_filters">Reset all Filters</string>

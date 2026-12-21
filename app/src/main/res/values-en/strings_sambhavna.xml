@@ -33,6 +33,9 @@
     <string name="sambhavna_check">Check: 4 periods of the past 2 years that the learning had never seen. Of %1$d names, %2$s reached the target and %3$s closed at a loss. Any share picked at random: %4$s reached it. The average trade: %5$s.</string>
     <string name="sambhavna_held">No tab for these, as their check could not be run this time: %1$s</string>
     <string name="sambhavna_tab_held">⚠ %1$s</string>
+    <!-- The drop-down that picks the target (SambhavnaSheet): its label while none is showing, and how it is read out. -->
+    <string name="sambhavna_pick">Pick a target</string>
+    <string name="sambhavna_pick_described">Pick the target, now %1$s</string>
     <string name="sambhavna_held_check">⚠ This target did not pass its check: of %1$d names only %2$s reached it and %3$s closed at a loss (passing takes at least 60%% reaching it and at most 20%% at a loss). Its names are on this tab alone, not on the list, the detail or the notice.</string>
     <string name="sambhavna_held_live">⚠ This target\'s recent live names fell below the bar: in the last %1$d days, of %2$d names %3$s reached it and %4$s closed at a loss. Its names are on this tab alone, not on the list, the detail or the notice.</string>
 
