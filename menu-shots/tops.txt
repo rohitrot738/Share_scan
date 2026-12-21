@@ -1,7 +1,7 @@
-349	Menu
-349	रूप-रंग
-349	भाषा और Font
-349	थीम
-349	Background
-349	Layout
-349	App के बारे में
+234	Menu
+234	रूप-रंग
+234	भाषा और Font
+234	थीम
+234	Background
+234	Layout
+234	App के बारे में

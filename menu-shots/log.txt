@@ -1,5 +1,5 @@
 Success
-  screenshot home at 18:48:56 IST
+  screenshot home at 19:02:20 IST
   home:
     Share Scan
     v1.2.999
@@ -26,7 +26,7 @@ Success
     ऊपर का बटन दबाएँ — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
 --- the Menu, top to bottom
   tapped menuButton
-  screenshot menu at 18:49:07 IST
+  screenshot menu at 19:02:31 IST
   menu:
     Share Scan
     Version 1.2.999
@@ -48,11 +48,12 @@ Success
     लिए गए trades, नफ़ा-नुकसान, रोज़ की सीमा और 15:15 का square-off
     Track record
     हर दिन के STRONG picks बाद में कितने चले, Nifty के मुकाबले
-  Menu: sheet top 349
-  screenshot menu-end at 18:49:33 IST
+  Menu: sheet top 234
+  screenshot menu-end at 19:02:57 IST
   menu-end:
     Share Scan
     Version 1.2.999
+    हर दिन के STRONG picks बाद में कितने चले, Nifty के मुकाबले
     बाज़ार का data
     सेक्टर की ताकत
     कौन सा sector आज सबसे मज़बूत है • दबाकर उसी के stocks देखें
@@ -78,7 +79,7 @@ PASS: रूप-रंग says the theme in use
   theme now: Galaxy
 --- रूप-रंग
   tapped रूप-रंग
-  screenshot look at 18:49:45 IST
+  screenshot look at 19:03:10 IST
   look:
     रूप-रंग
     App कैसा दिखे: भाषा और font, रंग, background और list का layout
@@ -92,13 +93,13 @@ PASS: रूप-रंग says the theme in use
     Layout
     अभी: Background वाला
     कुछ भी बदलें तो screen एक पल में नए रूप में बनती है; चल रहा scan और उसकी list वैसी ही रहती है।
-  रूप-रंग: sheet top 349
+  रूप-रंग: sheet top 234
 PASS: रूप-रंग's font card shows its sample (अ Aa)
 PASS: रूप-रंग opened with its four rows
 PASS: रूप-रंग has Background and Layout too
 PASS: रूप-रंग has its ← button
   tapped भाषा और Font
-  screenshot look-text at 18:50:13 IST
+  screenshot look-text at 19:03:38 IST
   look-text:
     भाषा और Font
     पूरी app किस भाषा में और किस font में दिखे
@@ -116,12 +117,12 @@ PASS: रूप-रंग has its ← button
     Space Grotesk
     JetBrains Mono
     Share Scan · ब्रेकआउट स्कैन · ₹1,234.50 ▲ 2.40% · 86.0
-  भाषा और Font: sheet top 349
+  भाषा और Font: sheet top 234
 PASS: भाषा और Font opened (भाषा और Font)
   tapped sheetBack
 PASS: भाषा और Font: ← (arrow) came back to रूप-रंग
   tapped थीम
-  screenshot look-theme at 18:50:42 IST
+  screenshot look-theme at 19:04:07 IST
   look-theme:
     थीम चुनें
     टैप करते ही पूरा app नए रंग में
@@ -137,12 +138,14 @@ PASS: भाषा और Font: ← (arrow) came back to रूप-रंग
     नारंगी-गुलाबी शाम का आसमान
     Ocean
     गहरा नीला समंदर
-  थीम: sheet top 349
+    Emerald
+    Mars
+  थीम: sheet top 234
 PASS: थीम opened (थीम चुनें)
   pressed Back
 PASS: थीम: ← (key) came back to रूप-रंग
   tapped Background
-  screenshot look-background at 18:51:06 IST
+  screenshot look-background at 19:04:31 IST
   look-background:
     Background चुनें
     हर background का अपना layout और animation • रंग वही जो theme के हैं
@@ -150,12 +153,12 @@ PASS: थीम: ← (key) came back to रूप-रंग
     आकाशगंगा, टिमटिमाते और टूटते तारे • बड़े cards वाला layout
     Space Glass
     तैरती रोशनियाँ, चलती trading grid और chart-line • compact table वाला layout
-  Background: sheet top 349
+  Background: sheet top 234
 PASS: Background opened (Background चुनें)
   tapped sheetBack
 PASS: Background: ← (arrow) came back to रूप-रंग
   tapped Layout
-  screenshot look-layout at 18:51:34 IST
+  screenshot look-layout at 19:04:59 IST
   look-layout:
     Layout चुनें
     Stocks की list किस रूप में दिखे · background और theme वही रहते हैं
@@ -167,13 +170,13 @@ PASS: Background: ← (arrow) came back to रूप-रंग
     दो कतारों में tiles: score dial, 15 दिन की line और भाव
     Swipe cards
     आँकड़े छोटे capsules में · बाएँ swipe पर ★ Watchlist और Chart
-  Layout: sheet top 349
+  Layout: sheet top 234
 PASS: Layout opened (Layout चुनें)
   pressed Back
 PASS: Layout: ← (key) came back to रूप-रंग
   tapped sheetBack
 PASS: ← on रूप-रंग came back to the Menu
-  screenshot menu-again at 18:52:00 IST
+  screenshot menu-again at 19:05:25 IST
   menu-again:
     Share Scan
     Version 1.2.999
@@ -201,7 +204,7 @@ PASS: ← on रूप-रंग came back to the Menu
   tapped थीम
   picking: Nebula
   tapped Nebula
-  screenshot theme-picked at 18:53:02 IST
+  screenshot theme-picked at 19:06:27 IST
   theme-picked:
     Share Scan
     v1.2.999
@@ -228,10 +231,11 @@ PASS: ← on रूप-रंग came back to the Menu
     ऊपर का बटन दबाएँ — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
   tapped menuButton
 PASS: after the pick, रूप-रंग says अभी: Nebula
-  screenshot menu-new-theme at 18:53:25 IST
+  screenshot menu-new-theme at 19:06:50 IST
   menu-new-theme:
     Share Scan
     Version 1.2.999
+    हर दिन के STRONG picks बाद में कितने चले, Nifty के मुकाबले
     बाज़ार का data
     सेक्टर की ताकत
     कौन सा sector आज सबसे मज़बूत है • दबाकर उसी के stocks देखें
@@ -250,7 +254,7 @@ PASS: after the pick, रूप-रंग says अभी: Nebula
     Version, update देखें, app शेयर करें, data source, disclaimer, गोपनीयता नीति और शर्तें
 --- App के बारे में
   tapped App के बारे में
-  screenshot about at 18:53:36 IST
+  screenshot about at 19:07:00 IST
   about:
     Share Scan
     Version 1.2.999 (build 999)
@@ -260,9 +264,9 @@ PASS: after the pick, रूप-रंग says अभी: Nebula
     क्या नया है
     v1.2.999 · 21 Dec 2026 • आपका version
     v1.2.170 · 20 Dec 2026
-  App के बारे में: sheet top 349
+  App के बारे में: sheet top 234
 PASS: Update देखें and App शेयर करें show without scrolling
-  screenshot about-buttons at 18:53:47 IST
+  screenshot about-buttons at 19:07:12 IST
   about-buttons:
     Share Scan
     Version 1.2.999 (build 999)
@@ -278,7 +282,7 @@ PASS: App के बारे में has App शेयर करें
   screenshot about-update (the toast)
 PASS: Update देखें left App के बारे में open
   tapped aboutShare
-  screenshot share at 18:54:14 IST
+  screenshot share at 19:07:39 IST
   share:
     Sharing text
     Share Scan — NSE और BSE के stocks को breakout setup, trend और volume पर rank करने वाला Android app। / Download: https://github.com/rohitrot738/Share_scan/releases/latest/download/ShareScan.apk
@@ -292,8 +296,8 @@ PASS: Update देखें left App के बारे में open
   on screen: package="com.android.intentresolver" 
 PASS: App शेयर करें opened Android's share sheet
 --- one height
-  tops: Menu 349, रूप-रंग 349, भाषा और Font 349, थीम 349, Background 349, Layout 349, App के बारे में 349
+  tops: Menu 234, रूप-रंग 234, भाषा और Font 234, थीम 234, Background 234, Layout 234, App के बारे में 234
 PASS: every sheet opens at the same height
 --- crashes
 PASS: no crash
-done at 18:54:27 IST
+done at 19:07:52 IST
