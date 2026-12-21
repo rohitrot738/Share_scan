@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- A part's heading in the Menu (MenuSheet): शुरुआत, Scan और trading, बाज़ार का data, App. -->
+<!-- A part's heading in the Menu (MenuSheet): शुरुआत, Scan और trading, बाज़ार का data, App. Written as it is, not in
+     capitals, which turned "बाज़ार का data" into "बाज़ार का DATA". -->
 <TextView xmlns:android="http://schemas.android.com/apk/res/android"
     style="@style/SettingsSection"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:paddingHorizontal="12dp" />
+    android:letterSpacing="0.02"
+    android:paddingHorizontal="12dp"
+    android:textAllCaps="false"
+    android:textSize="13sp" />

@@ -18,10 +18,13 @@
     <string name="menu_group_trading">Scan और trading</string>
     <string name="menu_group_market">बाज़ार का data</string>
     <string name="menu_group_app">App</string>
-    <string name="menu_look">🎨 रूप-रंग</string>
+    <string name="menu_look">रूप-रंग</string>
     <string name="menu_look_body">भाषा, font, थीम, background और layout • अभी: %1$s</string>
-    <string name="look_title">🎨 रूप-रंग</string>
+    <string name="look_title">रूप-रंग</string>
     <string name="look_subtitle">App कैसा दिखे: भाषा और font, रंग, background और list का layout</string>
+    <!-- The font card's sample: a Devanagari letter and Latin letters, in the picked font. -->
+    <string name="look_font_sample" translatable="false">अ Aa</string>
+    <string name="look_hint">कुछ भी बदलें तो screen एक पल में नए रूप में बनती है; चल रहा scan और उसकी list वैसी ही रहती है।</string>
 
     <!-- Manual update check -->
     <string name="update_checking">Update check हो रहा है…</string>

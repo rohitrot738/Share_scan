@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Temporary: on an emulator, the Menu in four parts (15 entries), 🎨 रूप-रंग and its four sheets with ← back to it and
+# Temporary: on an emulator, the Menu in four parts (15 entries), रूप-रंग and its four sheets with ← back to it and
 # then to the Menu, a theme picked from there, and App के बारे में with Update देखें and App शेयर करें. Removed before merging.
 set -uo pipefail
 PKG=com.rohit.share_scan
@@ -69,7 +69,19 @@ down() { adb shell input swipe 540 900 540 2100 700; sleep 2; }
 close_warning() { dump; if grep -q 'बंद करें' /tmp/ui.xml; then tap text "बंद करें"; sleep 2; fi; unstall; }
 open_menu() { tap id menuButton; sleep 3; }
 on_menu() { center id menuVersion > /dev/null || center text "शुरुआती गाइड" > /dev/null; }
-on_look() { center text "🎨 रूप-रंग" > /dev/null && center text "थीम" > /dev/null && center text "भाषा और Font" > /dev/null; }
+on_look() { center text "रूप-रंग" > /dev/null && center text "थीम" > /dev/null && center text "भाषा और Font" > /dev/null; }
+# Where the open sheet's top bar is, in pixels from the screen's top, written to $TOPS under [1]: every sheet the Menu
+# leads to should sit at the same height as the Menu.
+TOPS="$OUT/tops.txt"; : > "$TOPS"
+top_of() {
+  dump
+  local t; t=$(python3 -c "
+import re
+xml = open('/tmp/ui.xml', encoding='utf-8').read()
+m = re.search(r'resource-id=\"[^\"]*:id/sheetTopBar\"[^>]*bounds=\"\[\d+,(\d+)\]', xml)
+print(m.group(1) if m else '-')")
+  printf '%s\t%s\n' "$t" "$1" >> "$TOPS"; echo "  $1: sheet top $t" >> "$LOG"
+}
 
 sleep 30
 adb install -r app.apk | tail -1 >> "$LOG"
@@ -83,6 +95,7 @@ shot home
 echo "--- the Menu, top to bottom" >> "$LOG"
 open_menu
 shot menu
+top_of Menu
 : > /tmp/menu.txt
 for k in 1 2 3 4; do nodes >> /tmp/menu.txt; up; done
 shot menu-end
@@ -98,7 +111,7 @@ for line in open(sys.argv[1], encoding='utf-8'):
     if rid == '' and head and head not in groups: groups.append(head)
 want_groups = list(heads)
 want = ['शुरुआती गाइड', 'अकाउंट', 'सूचनाएँ', 'स्कैन', 'आज के Intraday', 'Paper Trading', 'Trade log', 'Track record',
-        'सेक्टर की ताकत', 'बड़े पैसे की चाल', 'Footprint और Order Flow', 'Angel One live data', 'सेटिंग्स', '🎨 रूप-रंग',
+        'सेक्टर की ताकत', 'बड़े पैसे की चाल', 'Footprint और Order Flow', 'Angel One live data', 'सेटिंग्स', 'रूप-रंग',
         'App के बारे में']
 gone = ['थीम', 'Background', 'Layout', 'भाषा और Font', 'Update देखें', 'App शेयर करें', 'Score कैसे बनता है']
 print('  entries seen (%d): %s' % (len(seen), ' · '.join(seen)))
@@ -108,25 +121,28 @@ print(('PASS' if seen == want else 'FINDING') + ': the Menu has the 15 entries i
 left = [g for g in gone if g in seen]
 print(('PASS' if not left else 'FINDING') + ': no old entry is left in the Menu' + (' (%s)' % ', '.join(left) if left else ''))
 PY
-grep -q 'अभी:' /tmp/menu.txt && pass "🎨 रूप-रंग says the theme in use" || finding "🎨 रूप-रंग does not say the theme in use"
+grep -q 'अभी:' /tmp/menu.txt && pass "रूप-रंग says the theme in use" || finding "रूप-रंग does not say the theme in use"
 NOW_THEME=$(grep -o 'अभी: [^|]*$' /tmp/menu.txt | head -1 | sed 's/अभी: //')
 echo "  theme now: $NOW_THEME" >> "$LOG"
 
-echo "--- 🎨 रूप-रंग" >> "$LOG"
-tap text "🎨 रूप-रंग"; sleep 3
+echo "--- रूप-रंग" >> "$LOG"
+tap text "रूप-रंग"; sleep 3
 shot look
-check "🎨 रूप-रंग opened with its four rows" on_look
-check "🎨 रूप-रंग has Background and Layout too" 'center text Background > /dev/null && center text Layout > /dev/null'
-check "🎨 रूप-रंग has its ← button" 'center id sheetBack > /dev/null'
+top_of रूप-रंग
+check "रूप-रंग's font card shows its sample (अ Aa)" 'center text "अ Aa" > /dev/null'
+check "रूप-रंग opened with its four rows" on_look
+check "रूप-रंग has Background and Layout too" 'center text Background > /dev/null && center text Layout > /dev/null'
+check "रूप-रंग has its ← button" 'center id sheetBack > /dev/null'
 
 # [1] the row, [2] the title of the sheet it opens, [3] the shot's name, [4] "arrow" or "key" for how to go back.
 sub() {
   tap text "$1"; sleep 3
   shot "$3"
+  top_of "$1"
   check "$1 opened ($2)" "center text '$2' > /dev/null"
   if [ "$4" = arrow ]; then tap id sheetBack; else adb shell input keyevent 4; echo "  pressed Back" >> "$LOG"; fi
   sleep 3
-  check "$1: ← ($4) came back to 🎨 रूप-रंग" on_look
+  check "$1: ← ($4) came back to रूप-रंग" on_look
 }
 sub "भाषा और Font" "भाषा और Font" look-text arrow
 sub "थीम" "थीम चुनें" look-theme key
@@ -134,13 +150,13 @@ sub "Background" "Background चुनें" look-background arrow
 sub "Layout" "Layout चुनें" look-layout key
 
 tap id sheetBack; sleep 3
-check "← on 🎨 रूप-रंग came back to the Menu" on_menu
+check "← on रूप-रंग came back to the Menu" on_menu
 shot menu-again
 adb shell input keyevent 4; sleep 3
 
-echo "--- a theme picked from 🎨 रूप-रंग" >> "$LOG"
+echo "--- a theme picked from रूप-रंग" >> "$LOG"
 open_menu; for k in 1 2 3 4; do up; done
-tap text "🎨 रूप-रंग"; sleep 3
+tap text "रूप-रंग"; sleep 3
 tap text "थीम"; sleep 3
 pick=$(textsof themeName | grep -vxF "$NOW_THEME" | head -1)
 echo "  picking: $pick" >> "$LOG"
@@ -148,12 +164,14 @@ tap text "$pick"; sleep 8; unstall; close_warning
 shot theme-picked
 open_menu; for k in 1 2 3 4; do up; done
 nodes > /tmp/menu2.txt
-grep -q "अभी: $pick" /tmp/menu2.txt && pass "after the pick, 🎨 रूप-रंग says अभी: $pick" || finding "after the pick, 🎨 रूप-रंग does not say अभी: $pick"
+grep -q "अभी: $pick" /tmp/menu2.txt && pass "after the pick, रूप-रंग says अभी: $pick" || finding "after the pick, रूप-रंग does not say अभी: $pick"
 shot menu-new-theme
 
 echo "--- App के बारे में" >> "$LOG"
 tap text "App के बारे में"; sleep 3
 shot about
+top_of "App के बारे में"
+check "Update देखें and App शेयर करें show without scrolling" 'center id aboutUpdate > /dev/null && center id aboutShare > /dev/null'
 # Its buttons sit below क्या नया है: scrolled to, a swipe at a time.
 for k in 1 2 3 4 5 6; do center id aboutShare > /dev/null && break; up; done
 shot about-buttons
@@ -169,6 +187,17 @@ dump; pkgs=$(grep -o 'package="[^"]*"' /tmp/ui.xml | sort -u | tr '\n' ' '); ech
 echo "$pkgs" | grep -qE 'package="(com.android.intentresolver|android)"' && pass "App शेयर करें opened Android's share sheet" || finding "App शेयर करें opened no share sheet"
 adb shell input keyevent 4; sleep 3
 adb shell input keyevent 4; sleep 3
+
+echo "--- one height" >> "$LOG"
+python3 - "$TOPS" >> "$LOG" <<'PY'
+import sys
+rows = [l.split('\t', 1) for l in open(sys.argv[1], encoding='utf-8').read().splitlines() if l.strip()]
+tops = {name: int(t) for t, name in rows if t.isdigit()}
+missing = [name for t, name in rows if not t.isdigit()]
+print('  tops: ' + ', '.join(f'{n} {t}' for n, t in tops.items()))
+same = len(tops) >= 7 and max(tops.values()) - min(tops.values()) <= 4 and not missing
+print(('PASS' if same else 'FINDING') + ': every sheet opens at the same height' + (f' (no top for {", ".join(missing)})' if missing else ''))
+PY
 
 echo "--- crashes" >> "$LOG"
 adb logcat -d -b crash > "$OUT/crash.txt" 2>/dev/null

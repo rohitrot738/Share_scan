@@ -62,6 +62,45 @@
                 android:textColor="@color/text_secondary"
                 android:textSize="13sp" />
 
+            <!-- The two things people come here to do, first, side by side: look for a newer version, and send the app. -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/aboutUpdate"
+                    android:stateListAnimator="@animator/press_scale_soft"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="@string/menu_update"
+                    android:textAllCaps="false"
+                    app:cornerRadius="16dp"
+                    app:icon="@drawable/ic_system_update"
+                    app:iconGravity="textStart" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/aboutShare"
+                    android:stateListAnimator="@animator/press_scale_soft"
+                    style="@style/Widget.ShareScan.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_marginStart="4dp"
+                    android:layout_weight="1"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="@string/menu_share"
+                    android:textAllCaps="false"
+                    app:cornerRadius="16dp"
+                    app:icon="@drawable/ic_share"
+                    app:iconGravity="textStart" />
+            </LinearLayout>
+
             <!-- Every app update, newest first (assets/changelog.json); the older ones open on request. -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/aboutUpdatesCard"
@@ -143,40 +182,12 @@
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/aboutUpdate"
-                android:stateListAnimator="@animator/press_scale_soft"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginTop="16dp"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
-                android:text="@string/menu_update"
-                android:textAllCaps="false"
-                app:cornerRadius="16dp"
-                app:icon="@drawable/ic_system_update"
-                app:iconGravity="textStart" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/aboutShare"
-                android:stateListAnimator="@animator/press_scale_soft"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginTop="8dp"
-                android:insetTop="0dp"
-                android:insetBottom="0dp"
-                android:text="@string/menu_share"
-                android:textAllCaps="false"
-                app:cornerRadius="16dp"
-                app:icon="@drawable/ic_share"
-                app:iconGravity="textStart" />
-
-            <com.google.android.material.button.MaterialButton
                 android:id="@+id/aboutReleases"
                 android:stateListAnimator="@animator/press_scale_soft"
                 style="@style/Widget.ShareScan.OutlinedButton"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="16dp"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
                 android:text="@string/about_releases"

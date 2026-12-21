@@ -15,10 +15,11 @@
     <string name="menu_group_trading">स्कैन और ट्रेडिंग</string>
     <string name="menu_group_market">बाज़ार का डेटा</string>
     <string name="menu_group_app">ऐप</string>
-    <string name="menu_look">🎨 रूप-रंग</string>
+    <string name="menu_look">रूप-रंग</string>
     <string name="menu_look_body">भाषा, फ़ॉन्ट, थीम, पृष्ठभूमि और रूप • अभी: %1$s</string>
-    <string name="look_title">🎨 रूप-रंग</string>
+    <string name="look_title">रूप-रंग</string>
     <string name="look_subtitle">ऐप कैसा दिखे: भाषा और फ़ॉन्ट, रंग, पृष्ठभूमि और सूची का रूप</string>
+    <string name="look_hint">कुछ भी बदलें तो स्क्रीन एक पल में नए रूप में बनती है; चल रहा स्कैन और उसकी सूची वैसी ही रहती है।</string>
     <string name="update_checking">अपडेट जाँचा जा रहा है…</string>
     <string name="update_found">नया संस्करण मिला — ऐप चलाने के लिए इसे इंस्टॉल करें</string>
     <string name="update_latest">आप नवीनतम संस्करण (%1$s) पर हैं</string>

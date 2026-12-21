@@ -60,6 +60,44 @@ class MenuLayoutTest {
         assertEquals(listOf("TEXT", "THEME", "BACKGROUND", "LAYOUT"), Regex("""add\(\s*Look\.(\w+)""").findAll(look).map { it.groupValues[1] }.toList())
     }
 
+    /** 🎨 रूप-रंग shows its four choices as picture cards, as the sheets they open do, not as a short list. */
+    @Test
+    fun theLookShowsEachChoiceAsAPictureCard() {
+        assertTrue(classBody("LookSheet").contains("ItemThemeBinding.inflate"))
+    }
+
+    /** The Menu and every sheet it leads to come up at the one full height: no page opens half way. */
+    @Test
+    fun everySheetOpensAtTheSameFullHeight() {
+        assertTrue("showSheet is not full height by default", code.contains("fullHeight: Boolean = true"))
+        val sources = main.resolve("java/com/rohit/share_scan").listFiles { f -> f.name.endsWith(".kt") }!!
+        assertEquals(emptyList<String>(), sources.filter { it.readText().contains("fullHeight = false") }.map { it.name })
+    }
+
+    /** Update देखें and App शेयर करें sit at the top of App के बारे में, above क्या नया है, not below the whole changelog. */
+    @Test
+    fun aboutPutsUpdateAndShareAboveWhatsNew() {
+        val about = main.resolve("res/layout/sheet_about.xml").readText()
+        val whatsNew = about.indexOf("@+id/aboutUpdatesCard")
+        assertTrue("Update देखें is below क्या नया है", about.indexOf("@+id/aboutUpdate\"") in 0 until whatsNew)
+        assertTrue("App शेयर करें is below क्या नया है", about.indexOf("@+id/aboutShare\"") in 0 until whatsNew)
+    }
+
+    /** A part's heading reads as written (बाज़ार का data, not बाज़ार का DATA), and no entry wears an emoji beside its icon. */
+    @Test
+    fun headingsKeepTheirCaseAndTitlesCarryNoEmoji() {
+        assertTrue(main.resolve("res/layout/item_menu_group.xml").readText().contains("""android:textAllCaps="false""""))
+        val titles = Regex("""add\(\s*Entry\.\w+,\s*R\.drawable\.\w+,\s*R\.string\.(\w+)""").findAll(classBody("MenuSheet"))
+            .map { it.groupValues[1] }.toList() + "look_title"
+        listOf("values", "values-hi", "values-en").forEach { folder ->
+            val strings = main.resolve("res/$folder").listFiles { f -> f.name.endsWith(".xml") }!!.joinToString("\n") { it.readText() }
+            titles.forEach { name ->
+                val value = Regex("""<string name="$name"[^>]*>([^<]*)</string>""").find(strings)?.groupValues?.get(1) ?: return@forEach
+                assertTrue("$folder/$name: $value", value.codePoints().noneMatch { it in 0x1F300..0x1FAFF || it in 0x2600..0x27BF })
+            }
+        }
+    }
+
     @Test
     fun everyPartHeadingIsInEachLanguage() {
         val headings = parts(classBody("MenuSheet")).map { it.first } + "menu_look" + "menu_look_body"

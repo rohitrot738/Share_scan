@@ -15,10 +15,11 @@
     <string name="menu_group_trading">Scan and trading</string>
     <string name="menu_group_market">Market data</string>
     <string name="menu_group_app">App</string>
-    <string name="menu_look">🎨 Look</string>
+    <string name="menu_look">Appearance</string>
     <string name="menu_look_body">Language, font, theme, background and layout • Now: %1$s</string>
-    <string name="look_title">🎨 Look</string>
+    <string name="look_title">Appearance</string>
     <string name="look_subtitle">How the app looks: language and font, colours, background and the list\'s layout</string>
+    <string name="look_hint">Change anything and the screen redraws in its new look in a moment; a running scan and its list stay as they are.</string>
     <string name="update_checking">Checking for updates…</string>
     <string name="update_found">A new version is out — install it to keep using the app</string>
     <string name="update_latest">You\'re on the latest version (%1$s)</string>
