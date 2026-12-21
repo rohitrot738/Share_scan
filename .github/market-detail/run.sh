@@ -182,17 +182,26 @@ if [ -n "$card" ]; then
       if center id detailChartCard > /dev/null; then seen_chart=$k; break; fi
     done
     [ -n "$seen_chart" ] && echo "PASS: the chart showed after $((seen_chart - 1)) swipes" | tee -a "$LOG" || echo "FINDING: the chart never showed" | tee -a "$LOG"
-    # The chart's visible part, tapped: the trade window.
-    if cb=$(find_node id detailChartCard bounds); then
-      read -r cx1 cy1 cx2 cy2 <<< "$cb"
-      cy2=$(( cy2 > 1000 ? 1000 : cy2 ))
-      adb shell input tap $(( (cx1 + cx2) / 2 )) $(( (cy1 + cy2) / 2 )); sleep 5
-      center id tradeTitle > /dev/null && echo "PASS: the chart opened the trade window" | tee -a "$LOG" || echo "FINDING: the chart opened no trade window" | tee -a "$LOG"
+    # The plan button, once it is fully on the screen: the trade window.
+    txy=""
+    for k in 1 2 3 4 5 6; do
+      if xy2=$(center id detailOpenTrade); then
+        read -r bx by <<< "$xy2"
+        [ "$by" -ge 150 ] && [ "$by" -le 950 ] && { txy="$bx $by"; break; }
+      fi
+      sheet_up
+    done
+    shot plan-button
+    if [ -n "$txy" ]; then
+      adb shell input tap $txy; sleep 5
+      center id tradeTitle > /dev/null && echo "PASS: the plan button opened the trade window" | tee -a "$LOG" || echo "FINDING: the plan button opened no trade window" | tee -a "$LOG"
       shot trade-1; sheet_up; shot trade-2; sheet_up; shot trade-3
       adb shell input keyevent 4; sleep 3
-      center id detailSymbol > /dev/null || center id detailChartCard > /dev/null \
+      { center id detailSymbol > /dev/null || center id detailOpenTrade > /dev/null || center text "Score कैसे बना" > /dev/null; } \
         && echo "PASS: Back from the trade window left the sheet" | tee -a "$LOG" || echo "FINDING: Back from the trade window closed the sheet too" | tee -a "$LOG"
       shot after-trade
+    else
+      echo "FINDING: the plan button never came fully on the screen" | tee -a "$LOG"
     fi
     adb shell input keyevent 4; sleep 4
     center id detailSymbol > /dev/null && echo "FINDING: the sheet still shows after Back" | tee -a "$LOG" || echo "PASS: no sheet after Back" | tee -a "$LOG"
