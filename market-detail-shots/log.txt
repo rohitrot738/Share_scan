@@ -1,10 +1,12 @@
 Success
-  (ui dump failed)
-  (ui dump failed)
 --- a scan
+  tapped startButton
   (ui dump failed)
-  scan done after ~19s
-  screenshot home at 14:29:48 IST
+  (ui dump failed)
+  (ui dump failed)
+  (ui dump failed)
+  scan done after ~240s
+  screenshot home at 17:39:16 IST
   home:
     Share Scan
     v1.2.999
@@ -12,16 +14,16 @@ Success
     Breakout स्कैन
     Support स्कैन
     Order Block
-    ● LIVE · 14:29 का भाव · AUTO हर 30 मिनट
-    Live scan पूरा
-    2639 top candidates • आज 14:29 का scan
+    बाज़ार बंद · AUTO हर 30 मिनट
+    स्कैन पूरा
+    2621 top candidates • आज 17:39 का scan
     दोबारा स्कैन करें
     Clear scan
     2,668
     स्कैन हुए
-    94.8
+    94.3
     Top score
-    237
+    221
     Volume spikes
     Top candidates
     2,668
@@ -35,262 +37,311 @@ Success
     NSE
     📰 Order
     ✈️🏭🛡️ Azad Engineering · Capital Goods
-    ▲ 5.38% आज · ▲ 6.54% 5D
-    MCap ₹18,516 Cr · Vol 23.9 L · R/S 62
+    ▲ 5.33% आज · ▲ 6.46% 5D
+    MCap ₹18,501 Cr · Vol 26 L · R/S 62
     Support ₹2,204.50 · 6 महीने · 4 बार
-    🎯 High-probability breakout • volume 6.46×
-    ₹2,866.30
-    RVOL ≈6.46×
+    🎯 High-probability breakout • volume 5.18×
+    ₹2,864.80
+    RVOL 5.18×
     STRONG
-    94.8
+    94.3
+    2
     HAL
     NSE
+    ✈️🏭 Hindustan Aeronautics · Capital Goods
+    ₹5,762.50
 --- बाज़ार
-  screenshot market-all at 14:32:23 IST
+  screenshot market-all at 17:41:51 IST
   market-all:
     बाज़ार · F&O
     बाज़ार
     Bullish/Bearish
-    14:31:56
-    खरीदार ➜ METAL · BANK · OIL & GAS / बेचने वाले ➜ FINANCE · TEXTILES · FMCG
-  density 420, lines 786 430 2389 1001
+    बाज़ार बंद · आख़िरी session 21 Dec
+  density 420, lines 693 430 2389 1001
 --- a lit sector's first name tag
-  card: DEFENCE, +1.26%, 5 ऊपर, 3 नीचे, खरीदारी
+  card: DEFENCE, +1.21%, 5 ऊपर, 3 नीचे
   tags: 8
-  tag (1810,468) opened: 0.1s full HAL
-PASS: a name tag opened the full sheet
-  screenshot detail-1 at 14:32:41 IST
+  tag (1791,468) opened: 0.1s chart HAL
+PASS: a name tag opened the Order Block chart
+  screenshot ob-chart at 17:42:12 IST
+  ob-chart:
+    HAL
+    5762.50
+    +3.61%
+    ↗ आज ऊपर
+    अभी कोई खुला order block नहीं बना
+    Entry
+    —
+    Stop
+    —
+    Target
+    —
+    R:R
+    —
+    यह सलाह नहीं, सिर्फ़ chart का हिसाब है
+  tapped header
+PASS: बाज़ार tag: the chart's name (HAL) opened its full sheet
+  screenshot detail-1 at 17:42:28 IST
   detail-1:
     NSE · EQUITY
     HAL
     Hindustan Aeronautics · Capital Goods
-    ₹5,764.50
-    ▲ 3.65% आज · ▲ 4.82% 5D / ● LIVE 14:32:32
+    ₹5,762.50
+    ▲ 3.61% आज · ▲ 4.95% 5D
     STRONG
-    94.5 / 100
+    94.3 / 100
     जानकारी
-    खबरें · 48
+    खबरें · 51
     Order Flow
     क्या बनाती है
-  screenshot detail-2 at 14:32:46 IST
+  screenshot detail-2 at 17:42:33 IST
   detail-2:
     क्या बनाती है
     विमान / aviation
     मशीनरी
     चार्ट
-    आज +3.65%
+    पिछले 60 सत्र · ▲ 19.16%
     आज
     3 महीने
 PASS: the chart showed after 1 swipes
-  screenshot plan-button at 14:33:02 IST
+  screenshot plan-button at 17:42:50 IST
   plan-button:
     🎯 लक्ष्य, Trade plan, कितने शेयर और order › (या चार्ट पर दबाएँ)
     Score कैसे बना
     हर हिस्सा 0 से 100 · वज़न = कुल score में हिस्सा · दबाकर पूरा हिसाब देखें
 PASS: the plan button opened the trade window
-  screenshot trade-1 at 14:33:11 IST
+  screenshot trade-1 at 17:42:59 IST
   trade-1:
     HAL: चार्ट और Trade plan
     लक्ष्य (Intraday, Short, Long term), Trade plan, कितने शेयर, order ticket, smart money और आसार
-    पिछले 60 सत्र · ▲ 19.00%
-  screenshot trade-2 at 14:33:16 IST
-  trade-2:
-    HAL: चार्ट और Trade plan
-    लक्ष्य (Intraday, Short, Long term), Trade plan, कितने शेयर, order ticket, smart money और आसार
-    लक्ष्य: कब के लिए कितना
-    ⚡ Intraday (आज ही, MIS)
-    अभी entry नहीं: भाव ₹5,766.50, 9:15–9:30 के range ₹5,711.00–₹5,940.00 के अंदर है। ₹5,940.00 के ऊपर close (VWAP के ऊपर) हो तो BUY, ₹5,711.00 के नीचे close (VWAP के नीचे) हो तो SELL
-  screenshot trade-3 at 14:33:21 IST
-  trade-3:
-    HAL: चार्ट और Trade plan
-    लक्ष्य (Intraday, Short, Long term), Trade plan, कितने शेयर, order ticket, smart money और आसार
-    लक्ष्य: कब के लिए कितना
-    ⚡ Intraday (आज ही, MIS)
-    अभी entry नहीं: भाव ₹5,766.50, 9:15–9:30 के range ₹5,711.00–₹5,940.00 के अंदर है। ₹5,940.00 के ऊपर close (VWAP के ऊपर) हो तो BUY, ₹5,711.00 के नीचे close (VWAP के नीचे) हो तो SELL
-    📅 Short-term (2 दिन से 4 हफ्ते, delivery)
-    Entry ₹5,755.00 (अभी) • Stop ₹5,459.71 • Target ₹6,197.93 (5–15 दिन में), ₹6,493.21 (7–23 दिन में)
-    🌱 Long-term (1 से 5 साल)
-    ₹3,892.32 या उससे नीचे खरीदें (buy price) • Target ₹4,865.40 (fair value, −15.46%) / भाव ₹5,755.00, खरीद भाव से 47.9% ऊपर / Fair value = sector model (₹4,735.57) और company के usual P/E (₹4,995.23) का बीच, penalty हो तो उसके बाद
+    पिछले 60 सत्र · ▲ 19.16%
 PASS: Back from the trade window left the sheet
-  screenshot after-trade at 14:33:30 IST
-  after-trade:
-    🎯 लक्ष्य, Trade plan, कितने शेयर और order › (या चार्ट पर दबाएँ)
-    Score कैसे बना
-    हर हिस्सा 0 से 100 · वज़न = कुल score में हिस्सा · दबाकर पूरा हिसाब देखें
-PASS: no sheet after Back
-PASS: बाज़ार after Back
-  screenshot back-to-market at 14:33:41 IST
+PASS: बाज़ार tag: Back from the full sheet left the chart
+PASS: बाज़ार tag: Back again left the screen under it
+  screenshot back-to-market at 17:43:22 IST
   back-to-market:
     बाज़ार · F&O
     बाज़ार
     Bullish/Bearish
-    14:31:56
-    खरीदार ➜ METAL · BANK · OIL & GAS / बेचने वाले ➜ FINANCE · TEXTILES · FMCG
-  tag again opened: 0.0s full HAL
+    बाज़ार बंद · आख़िरी session 21 Dec
+  tag again opened: 0.1s chart HAL
+  tapped header
+PASS: बाज़ार tag again: the chart's name (HAL) opened its full sheet
   tapped खबरें
-  screenshot detail-news at 14:34:01 IST
+  screenshot detail-news at 17:43:59 IST
   detail-news:
     NSE · EQUITY
     HAL
     Hindustan Aeronautics · Capital Goods
     ₹5,762.50
-    ▲ 3.61% आज · ▲ 4.82% 5D / ● LIVE 14:33:58
+    ▲ 3.61% आज · ▲ 4.95% 5D
     STRONG
-    94.5 / 100
+    94.3 / 100
     जानकारी
-    खबरें · 48
+    खबरें · 51
     Order Flow
     Exchange की घोषणाएँ (30 दिन) और अख़बारों की ख़बरें (7 दिन) • सबसे नई ऊपर • दबाकर पूरी ख़बर पढ़ें
     ख़बर
     लाइव
-    आज 13:33
-    Defence stocks fire up as Paras Defence, HAL rally up to 10%; index hits 52-week high
-    The Economic Times
-  screenshot detail-news-2 at 14:34:06 IST
-  detail-news-2:
-    Exchange की घोषणाएँ (30 दिन) और अख़बारों की ख़बरें (7 दिन) • सबसे नई ऊपर • दबाकर पूरी ख़बर पढ़ें
-    ख़बर
-    लाइव
-    आज 13:33
-    Defence stocks fire up as Paras Defence, HAL rally up to 10%; index hits 52-week high
-    The Economic Times
-    नतीजे
-    लाइव
-    आज 12:10
-    HAL could see 3-5% earnings upgrade if it delivers 16-18 Tejas jets in FY27: Elara Securities
-    CNBC TV18
-    ख़बर
-    लाइव
-    आज 12:08
+    आज 15:14
     HAL shares rally over 7% as IAF clears Tejas Mk1A for induction; brokerages see positive catalyst
-    ET Manufacturing
+PASS: खबरें: Back from the full sheet left the chart
+PASS: खबरें: Back again left the screen under it
 --- a line
-  line at 1747 476 opened: 0.0s full ACUTAAS
-PASS: a line opened the full sheet
-  screenshot detail-line at 14:34:22 IST
+  line at 1710 477 opened: 0.1s chart ACUTAAS
+PASS: a line opened the Order Block chart
+  screenshot line-chart at 17:44:25 IST
+  line-chart:
+    ACUTAAS
+    4356.10
+    +2.41%
+    ↗ आज ऊपर
+    Entry
+    4230.00
+    Stop
+    4203.60
+    Target
+    4360.00
+    R:R
+    1:4.9
+    यह सलाह नहीं, सिर्फ़ chart का हिसाब है
+  tapped header
+PASS: line: the chart's name (ACUTAAS) opened its full sheet
+  screenshot detail-line at 17:44:42 IST
   detail-line:
     NSE · EQUITY
     ACUTAAS
     Acutaas Chemicals · Healthcare
-    ₹4,371.60
-    ▲ 2.77% आज · ▲ 2.20% 5D / ● LIVE 14:34:12
+    ₹4,356.10
+    ▲ 2.41% आज · ▲ 1.73% 5D
     STRONG
-    90.8 / 100
+    89.4 / 100
     जानकारी
     खबरें · 10
     Order Flow
     क्या बनाती है
---- Order Block board row (still its chart)
-  screenshot boards at 14:35:59 IST
+PASS: line: Back from the full sheet left the chart
+PASS: line: Back again left the screen under it
+--- Order Block board row
+  screenshot boards at 17:46:29 IST
   boards:
     Order Block · F&O
     बाज़ार
     Bullish/Bearish
-    14:34:58
+    बाज़ार बंद · आख़िरी session 21 Dec
     ↗ Bullish
     01
     MAZDOCK
-    +2.99%
-    0.94
+    +2.92%
+    0.92
     02
-    TITAN
-    +1.89%
+    BDL
+    +2.26%
     0.75
     03
-    BDL
-    +2.18%
-    0.72
+    CROMPTON
+    +4.22%
+    0.69
     04
-    CUMMINSIND
-    +2.07%
+    TITAN
+    +1.70%
     0.66
     05
-    VMM
-    +3.20%
-    0.64
+    FORCEMOT
+    +2.63%
+    0.65
     06
-    CROMPTON
-    +3.82%
-    0.60
+    VMM
+    +3.23%
+    0.65
     07
-    GLENMARK
-    +1.47%
-    0.59
+    CUMMINSIND
+    +1.87%
+    0.57
     08
-    LODHA
-    +1.72%
-    0.47
+    GLENMARK
+    +1.34%
+    0.55
     09
-    DATAPATTNS
-    +2.24%
-    0.46
-    10
-    HINDPETRO
-    +0.08%
-    0.46
-    11
     BEL
-    +1.55%
+    +1.66%
+    0.48
+    10
+    HDFCAMC
+    +1.09%
+    0.47
+    LODHA
+    +1.63%
     ↘ Bearish
     01
-    BOSCHLTD
-    -4.31%
-    1.96
+    INDIANB
+    -5.76%
+    1.99
     02
     LUPIN
-    -5.03%
-    1.96
-    03
-    INDIANB
-    -5.07%
-    1.78
-    04
-    WAAREEENER
-    -5.47%
-    1.68
-    05
-    AMBUJACEM
-    -4.35%
-    1.67
-    06
-    PREMIERENE
-    -4.79%
-    1.61
-    07
-    PNB
     -5.09%
-    1.59
-    08
+    1.99
+    03
+    BOSCHLTD
+    -4.23%
+    1.93
+    04
+    AMBUJACEM
+    -4.91%
+    1.85
+    05
     SUZLON
-    -3.65%
-    1.49
+    -4.42%
+    1.72
+    06
+    WAAREEENER
+    -5.62%
+    1.70
+    07
+    PREMIERENE
+    -5.04%
+    1.65
+    08
+    PNB
+    -5.03%
+    1.56
     09
-    CUB
-    -9.09%
-    1.41
+    SHREECEM
+    -4.12%
+    1.50
     10
+    BANKINDIA
+    -6.51%
+    1.45
     TORNTPHARM
-    -2.50%
-    1.40
-    11
-    LICHSGFIN
-    -3.74%
-    Choppy: 50 शेयर · F&O: 218 में से 218 के भाव मिले
+    -2.65%
+    Choppy: 57 शेयर · F&O: 218 में से 218 के भाव मिले
   board row opened: 0.1s chart MAZDOCK
 PASS: the board row opened its Order Block chart
-  screenshot board-chart at 14:36:12 IST
+  screenshot board-chart at 17:46:42 IST
   board-chart:
     MAZDOCK
-    1906.10
-    +3.03%
+    1904.00
+    +2.92%
     #1 Bullish
-    14:35:58
     Entry
     1903.30
     Stop
     1901.32
     Target
-    1909.60
+    1908.20
     R:R
-    1:3.2
+    1:2.5
     यह सलाह नहीं, सिर्फ़ chart का हिसाब है
+  tapped header
+PASS: board row: the chart's name (MAZDOCK) opened its full sheet
+  screenshot board-detail at 17:47:01 IST
+  board-detail:
+    NSE · EQUITY
+    MAZDOCK
+    Mazagon Dock Shipbuilders · Capital Goods
+    ₹1,904.00
+    ▲ 2.92% आज · ▲ 0.09% 5D
+    WATCH
+    71.0 / 100
+    जानकारी
+    खबरें · 10
+    Order Flow
+    क्या बनाती है
+    जहाज़ / shipping
+    Logistics
+    Construction / infra
+    चार्ट
+    पिछले 60 सत्र · ▼ 13.90%
+    आज
+    3 महीने
+    ये सिर्फ़ price-volume पर आधारित अनुमान हैं — निवेश सलाह नहीं।
+    Groww
+    Angel One
+    Zerodha
+    TradingView पर चार्ट
+  screenshot board-detail-2 at 17:47:06 IST
+  board-detail-2:
+    NSE · EQUITY
+    MAZDOCK
+    Mazagon Dock Shipbuilders · Capital Goods
+    ₹1,904.00
+    ▲ 2.92% आज · ▲ 0.09% 5D
+    WATCH
+    71.0 / 100
+    जानकारी
+    खबरें · 10
+    Order Flow
+    🎯 लक्ष्य, Trade plan, कितने शेयर और order › (या चार्ट पर दबाएँ)
+    Score कैसे बना
+    हर हिस्सा 0 से 100 · वज़न = कुल score में हिस्सा · दबाकर पूरा हिसाब देखें
+    Breakout के क़रीब ▾
+    वज़न 35%
+    63
+    ये सिर्फ़ price-volume पर आधारित अनुमान हैं — निवेश सलाह नहीं।
+    Groww
+    Angel One
+    Zerodha
+    TradingView पर चार्ट
+PASS: board row: Back from the full sheet left the chart
+PASS: board row: Back again left the screen under it
