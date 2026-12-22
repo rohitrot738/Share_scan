@@ -39,7 +39,7 @@ enum class BackgroundChoice(val key: String) {
 
 /**
  * How the home list draws its stocks (Menu → Layout): the background's own ([AUTO]: the Milky Way's cards, Space
- * Glass's table), or one of the blueprint's three, on either background. [key] is what the settings store.
+ * Glass's table, Horizon's thin row), or one of the blueprint's three, on any background. [key] is what the settings store.
  */
 enum class ListLayout(val key: String) {
     AUTO("auto"),
@@ -49,7 +49,11 @@ enum class ListLayout(val key: String) {
 
     /** The item style the list uses with [background]. */
     fun style(background: BackgroundChoice): ItemStyle = when (this) {
-        AUTO -> if (background.compact) ItemStyle.ROW else ItemStyle.CARD
+        AUTO -> when {
+            background.compact -> ItemStyle.ROW
+            background.plain -> ItemStyle.CLEAN
+            else -> ItemStyle.CARD
+        }
         ACCORDION -> ItemStyle.ACCORDION
         BENTO -> ItemStyle.BENTO
         SWIPE -> ItemStyle.SWIPE
@@ -60,5 +64,8 @@ enum class ListLayout(val key: String) {
     }
 }
 
-/** One stock in the home list: a card, a table line, an accordion card, a bento tile or a swipe card. */
-enum class ItemStyle { CARD, ROW, ACCORDION, BENTO, SWIPE }
+/**
+ * One stock in the home list: a card, a table line, an accordion card, a bento tile, a swipe card or Horizon's thin row
+ * ([CLEAN], last, so the others keep their places).
+ */
+enum class ItemStyle { CARD, ROW, ACCORDION, BENTO, SWIPE, CLEAN }

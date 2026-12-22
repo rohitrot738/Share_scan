@@ -32,6 +32,7 @@ import com.google.android.material.chip.ChipGroup
 import com.rohit.share_scan.databinding.ItemStockAccordionBinding
 import com.rohit.share_scan.databinding.ItemStockBentoBinding
 import com.rohit.share_scan.databinding.ItemStockBinding
+import com.rohit.share_scan.databinding.ItemStockCleanBinding
 import com.rohit.share_scan.databinding.ItemStockCompactBinding
 import com.rohit.share_scan.databinding.ItemStockSwipeBinding
 import java.util.Locale
@@ -84,6 +85,7 @@ class StockAdapter(
         val accordion: ItemStockAccordionBinding? = null,
         val bento: ItemStockBentoBinding? = null,
         val swipe: ItemStockSwipeBinding? = null,
+        val clean: ItemStockCleanBinding? = null,
     ) : RecyclerView.ViewHolder(root) {
         /** The tier whose colour stains the rank circle's and tier pill's glass, so a rebind keeps the same glass. */
         var glassTier: StockFormat.Tier? = null
@@ -116,6 +118,7 @@ class StockAdapter(
                 if (flat) it.swipeScoreBar.wearFlat()
                 Holder(it.root, swipe = it)
             }
+            ItemStyle.CLEAN -> ItemStockCleanBinding.inflate(inflater, parent, false).let { Holder(it.root, clean = it) }
         }
         fun stockAt(): ScanResult? = holder.bindingAdapterPosition.takeIf { it != RecyclerView.NO_POSITION }?.let { getItem(it).stock }
         val star = View.OnClickListener { stockAt()?.let(onStar) }
@@ -144,6 +147,11 @@ class StockAdapter(
             ui.accDetails.setOnClickListener { stockAt()?.let(onOpen) }
         }
         holder.bento?.let { ui ->
+            ui.root.setOnClickListener { stockAt()?.let(onOpen) }
+            ui.root.setOnLongClickListener(starOnLongPress)
+        }
+        // Horizon's thin row: a tap opens the share, a long press adds or removes its star.
+        holder.clean?.let { ui ->
             ui.root.setOnClickListener { stockAt()?.let(onOpen) }
             ui.root.setOnLongClickListener(starOnLongPress)
         }
@@ -195,6 +203,10 @@ class StockAdapter(
         }
         holder.swipe?.let {
             bindSwipe(holder, it, item)
+            return
+        }
+        holder.clean?.let {
+            bindClean(it, item)
             return
         }
         val stock = item.stock
@@ -338,6 +350,50 @@ class StockAdapter(
      * white, the change green or red and RVOL muted; the score turns gold, with a ★, for the watchlist's stocks. The
      * rest of the card (setups, support, R/S, market cap) is in the stock's detail, a tap away.
      */
+    /**
+     * Horizon's thin row: the symbol (with a small star once on the watchlist) over "NSE · Score 78.4", and the price
+     * over the day's change in green or red, or a dash in grey when the scan has none ([cleanChangeText]).
+     */
+    private fun bindClean(ui: ItemStockCleanBinding, item: RankedStock) {
+        val stock = item.stock
+        val context = ui.root.context
+        fun color(id: Int) = ContextCompat.getColor(context, id)
+        ui.cleanSymbol.text = stock.symbol
+        val star = if (item.starred) ContextCompat.getDrawable(context, R.drawable.ic_star)?.mutate() else null
+        star?.let {
+            val size = (STAR_DP * context.resources.displayMetrics.density).roundToInt()
+            it.setBounds(0, 0, size, size)
+            it.setTint(color(R.color.warn))
+        }
+        ui.cleanSymbol.setCompoundDrawablesRelative(null, null, star, null)
+        val exchange = context.getString(MarketStyle.of(stock.market).label)
+        val charted = stock.charted
+        ui.cleanMeta.text = when {
+            charted -> context.getString(R.string.clean_meta, exchange, StockFormat.score(stock.score))
+            else -> exchange + " · " + context.getString(if (item.unscanned) R.string.compact_no_chart else R.string.compact_no_data)
+        }
+        val change = stock.change1d.takeIf { charted }
+        ui.cleanPrice.text = if (charted) context.getString(R.string.item_price, StockFormat.price(stock.price)) else context.getString(R.string.stat_empty)
+        val changeText = cleanChangeText(change)
+        ui.cleanChange.text = changeText
+        ui.cleanChange.setTextColor(
+            color(
+                when {
+                    change == null || changeText == "0.00%" -> R.color.neutral
+                    change > 0 -> R.color.bull
+                    else -> R.color.bear
+                },
+            ),
+        )
+        ViewCompat.replaceAccessibilityAction(
+            ui.root,
+            AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_LONG_CLICK,
+            context.getString(if (item.starred) R.string.list_star_remove else R.string.list_star_add, stock.symbol),
+            null,
+        )
+        ui.root.contentDescription = listOf(stock.symbol, ui.cleanMeta.text, ui.cleanPrice.text, changeText).joinToString(", ")
+    }
+
     private fun bindRow(ui: ItemStockCompactBinding, item: RankedStock) {
         val stock = item.stock
         val context = ui.root.context
@@ -813,6 +869,9 @@ class StockAdapter(
 
         /** The score's gap to a table line's edge, as the SCORE column name keeps (compactColumns). */
         const val SCORE_EDGE_DP = 8
+
+        /** The small star after a watchlisted symbol on Horizon's thin row. */
+        const val STAR_DP = 14
 
         /** The payload that opens or closes an accordion card without binding it again. */
         val UNFOLD = Any()

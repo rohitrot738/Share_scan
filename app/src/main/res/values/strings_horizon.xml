@@ -6,4 +6,7 @@
     <string name="star_toggle">सिर्फ़ Watchlist के shares</string>
     <string name="filters_reach">Floor से कितनी दूर</string>
     <string name="filter_chip_remove">%1$s हटाएँ</string>
+    <!-- The thin row's second line: the exchange and the setup score. -->
+    <string name="clean_meta">%1$s · Score %2$s</string>
+    <string name="layout_auto_now_rows">अभी Horizon background है: पतली rows</string>
 </resources>

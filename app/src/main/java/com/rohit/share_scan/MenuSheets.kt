@@ -799,9 +799,15 @@ class LayoutSheet(
                 card.themeLogo.isVisible = false
                 card.themeAccent.backgroundTintList = ColorStateList.valueOf(accent)
                 card.themeName.setText(choice.title)
-                // The background's own says which it is now: cards or the table.
+                // The background's own says which it is now: cards, the table or Horizon's thin rows.
                 card.themeBody.text = if (choice == ListLayout.AUTO) {
-                    activity.getString(if (background.compact) R.string.layout_auto_now_table else R.string.layout_auto_now_cards)
+                    activity.getString(
+                        when {
+                            background.compact -> R.string.layout_auto_now_table
+                            background.plain -> R.string.layout_auto_now_rows
+                            else -> R.string.layout_auto_now_cards
+                        },
+                    )
                 } else {
                     activity.getString(choice.body)
                 }

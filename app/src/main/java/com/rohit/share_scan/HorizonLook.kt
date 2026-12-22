@@ -41,3 +41,17 @@ fun niftyMove(closes: List<Double>): NiftyMove? {
     if (before <= 0.0 || last <= 0.0) return null
     return NiftyMove(last, (last - before) / before * 100.0)
 }
+
+/**
+ * The day's change on Horizon's thin row: "+2.40%", "−1.20%" (a real minus sign), "0.00%" for no move (a change that
+ * rounds to nothing is not signed), and "—" when the scan has no day's change for the share.
+ */
+fun cleanChangeText(change: Double?): String {
+    if (change == null) return "—"
+    val text = String.format(java.util.Locale.US, "%.2f", kotlin.math.abs(change))
+    return when {
+        text == "0.00" -> "0.00%"
+        change > 0 -> "+$text%"
+        else -> "\u2212$text%"
+    }
+}
