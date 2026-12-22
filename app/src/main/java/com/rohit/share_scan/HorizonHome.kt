@@ -145,23 +145,31 @@ internal class HorizonHome(
     private fun renderChips(state: ScanUiState) {
         val support = state.scanMode == ScanMode.SUPPORT
         val filters = state.activeFilters
-        val set: (ScanFilters) -> Unit = if (support) scan::setSupportFilters else scan::setFilters
         val chips = buildList<Pair<String, () -> Unit>> {
-            if (filters.sectors.isNotEmpty()) add(filters.sectors.sorted().joinToString(", ") to { set(filters.copy(sectors = emptySet())) })
+            // A chip outlives the state it was drawn from (it is redrawn only when the labels change, and Breakout and
+            // Support can show the same ones), so its ✕ takes the filter off the scan shown at the time of the tap.
+            fun removable(label: String, off: (ScanFilters) -> ScanFilters) = add(
+                label to {
+                    val now = scan.uiState.value
+                    val next = off(now.activeFilters)
+                    if (now.scanMode == ScanMode.SUPPORT) scan.setSupportFilters(next) else scan.setFilters(next)
+                },
+            )
+            if (filters.sectors.isNotEmpty()) removable(filters.sectors.sorted().joinToString(", ")) { it.copy(sectors = emptySet()) }
             if (support && state.supportReach != null) add(activity.reachLabel(state.supportReach) to { scan.setSupportReach(null) })
             state.product?.let { add(ProductLabels.name(activity, it) to { scan.setProduct(null) }) }
             val any = activity.getString(R.string.filters_any)
             filters.bounds.filterValues { it.isActive }.forEach { (metric, bound) ->
                 val label = activity.getString(nameOf(metric)) + " " + StockFormat.range(metric, bound, any)
-                add(label to { set(filters.with(metric, Bound())) })
+                removable(label) { it.with(metric, Bound()) }
             }
-            if (filters.quality) add(activity.getString(R.string.filters_quality) to { set(filters.copy(quality = false)) })
+            if (filters.quality) removable(activity.getString(R.string.filters_quality)) { it.copy(quality = false) }
             val bigMoney = when (filters.bigMoney) {
                 ScanFilters.BigMoney.ALL -> null
                 ScanFilters.BigMoney.ACCUMULATION -> R.string.filters_big_money_acc
                 ScanFilters.BigMoney.NO_CHURN -> R.string.filters_big_money_no_churn
             }
-            bigMoney?.let { add(activity.getString(it) to { set(filters.copy(bigMoney = ScanFilters.BigMoney.ALL)) }) }
+            bigMoney?.let { removable(activity.getString(it)) { now -> now.copy(bigMoney = ScanFilters.BigMoney.ALL) } }
         }
         home.activeFilters.isVisible = chips.isNotEmpty()
         val labels = chips.map { it.first }
