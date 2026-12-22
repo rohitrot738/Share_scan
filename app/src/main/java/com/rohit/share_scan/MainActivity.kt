@@ -592,7 +592,9 @@ class MainActivity : AppCompatActivity() {
             else -> getString(R.string.hero_closed)
         }
         ui.heroLabel.text = if (settings.liveScan) getString(R.string.hero_auto, market, settings.liveInterval) else market
-        ui.heroLabel.setTextColor(ContextCompat.getColor(this, if (open) R.color.bull else R.color.hero_text_muted))
+        ui.heroLabel.setTextColor(
+            if (open) ContextCompat.getColor(this, R.color.bull) else if (settings.background.plain) flatMuted() else ContextCompat.getColor(this, R.color.hero_text_muted),
+        )
     }
 
     /** "आज 11:42" for today, otherwise the day as well: "शुक्र 16 अक्टू 15:30". */
@@ -870,6 +872,12 @@ class MainActivity : AppCompatActivity() {
         ui.statusTitle.textSize = 19f
         ui.statusBody.textSize = 13f
         ui.statusBody.setTextColor(muted)
+        // White in the layout, for the dark looks; Horizon's day card is white, so they take the ink and the muted ink.
+        val ink = scanInk()
+        for (text in listOf(ui.statusTitle, ui.ringPercent, ui.statScannedValue, ui.statTopValue, ui.statSpikesValue)) text.setTextColor(ink)
+        if (settings.background.plain) {
+            for (text in listOf(ui.statScannedLabel, ui.statTopLabel, ui.statSpikesLabel)) text.setTextColor(muted)
+        }
         (ui.progressRing.parent as View).updateLayoutParams<ViewGroup.MarginLayoutParams> {
             width = px(60)
             height = px(60)

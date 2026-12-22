@@ -28,6 +28,20 @@ class HorizonInkTest {
         assertTrue("white drawn over a surface:\n" + left.joinToString("\n"), left.isEmpty())
     }
 
+    /** The scan board's title, percentage and counts are white in the layout, made for the dark looks: on Horizon's
+     *  white day card they vanished (shots run 6). The flat panel gives them the ink, and the soft lines the muted ink. */
+    @Test
+    fun theScanBoardsWhiteTextsTakeTheInk() {
+        val panel = code.resolve("MainActivity.kt").readText().substringAfter("private fun styleScanPanel()").substringBefore("\n    }\n")
+        val coloured = panel.lines().filter { it.contains("setTextColor") }.joinToString("\n")
+        val missing = listOf(
+            "statusTitle", "ringPercent", "statScannedValue", "statTopValue", "statSpikesValue", "statScannedLabel", "statTopLabel", "statSpikesLabel",
+        ).filterNot { coloured.contains("ui.$it,") || coloured.contains("ui.$it)") }
+        assertTrue("left white on the flat scan board: $missing", missing.isEmpty())
+        val main = code.resolve("MainActivity.kt").readText()
+        assertTrue("the board's market line stays the dark looks' pale lavender on Horizon", main.contains("R.color.bull) else if (settings.background.plain) flatMuted() else"))
+    }
+
     @Test
     fun wearsFlatCoversHorizon() {
         assertTrue(code.resolve("FlatStyle.kt").readText().contains("background.compact || background.plain"))

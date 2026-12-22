@@ -327,6 +327,7 @@
                             style="@style/HeroStatValue" />
 
                         <TextView
+                            android:id="@+id/statScannedLabel"
                             style="@style/HeroStatLabel"
                             android:text="@string/stat_scanned" />
                     </LinearLayout>

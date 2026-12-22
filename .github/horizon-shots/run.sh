@@ -283,21 +283,11 @@ fixes() {
   privacy ${p}36-privacy
 }
 
-echo "--- Horizon by day" >> "$LOG"
-home; shot d00-home-1
-fixes d
-
-echo "--- Horizon by night" >> "$LOG"
+# Run 7: only the scan board by day, whose title, percentage and counts were white on white in run 6.
+echo "--- Horizon by day: the scan board" >> "$LOG"
+home; tap id scanSummary && { sleep 3; shot d02-panel-1; up; shot d02-panel-2; }
+sleep 90; home; tap id scanSummary && { sleep 3; shot d02-panel-3; }
 night yes
-fixes n
-night no
-
-echo "--- Galaxy and Space Glass, unchanged" >> "$LOG"
-relook galaxy; home; shot g01-galaxy
-entry "शुरुआती गाइड" g05-galaxy-guide 0
-privacy g06-galaxy-privacy
-relook space_glass; home; shot g03-space-glass
-entry "सेटिंग्स" g07-space-glass-settings 0
-entry "शुरुआती गाइड" g08-space-glass-guide 0
+home; tap id scanSummary && { sleep 3; shot n02-panel-1; }
 
 finish
