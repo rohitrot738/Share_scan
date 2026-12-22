@@ -691,8 +691,21 @@ class MainActivity : AppCompatActivity() {
             )
         }
 
+        val (label, icon) = scanButtonOf(state)
+        ui.startButton.setText(label)
+        ui.startButton.setIconResource(icon)
+        // A running scan's button stops it; it rests only while a stop finishes the requests under way.
+        ui.startButton.isEnabled = !state.stopping
+        // Nothing to clear without a scan, nor while one runs: it would put a scan straight back.
+        ui.clearScanButton.isVisible = state.results.isNotEmpty() && !state.isRunning
+        if (compact) renderPill(state)
+    }
+
+    /** The scan button's label and icon for [state]: SCAN, Stop, Rescan or Retry; Horizon's scan line shows the same. */
+    internal fun scanButtonOf(state: ScanUiState): Pair<Int, Int> {
+        val support = state.scanMode == ScanMode.SUPPORT
         val start = if (support) R.string.support_action_start else R.string.action_start
-        val (label, icon) = when (state.phase) {
+        return when (state.phase) {
             ScanPhase.IDLE -> start to R.drawable.ic_play
             ScanPhase.LOADING, ScanPhase.SCANNING ->
                 (if (state.stopping) R.string.action_stopping else R.string.action_stop) to R.drawable.ic_stop
@@ -703,13 +716,6 @@ class MainActivity : AppCompatActivity() {
             }
             ScanPhase.FAILED -> R.string.action_retry to R.drawable.ic_refresh
         }
-        ui.startButton.setText(label)
-        ui.startButton.setIconResource(icon)
-        // A running scan's button stops it; it rests only while a stop finishes the requests under way.
-        ui.startButton.isEnabled = !state.stopping
-        // Nothing to clear without a scan, nor while one runs: it would put a scan straight back.
-        ui.clearScanButton.isVisible = state.results.isNotEmpty() && !state.isRunning
-        if (compact) renderPill(state)
     }
 
     /** The compact header's status pill: what the scan is doing, with a dot green while live or scanning. */

@@ -23,6 +23,7 @@ internal class HorizonHome(
 ) {
     private val home = ui.horizonHome
     private var shownChips: List<String>? = null
+    private var shownLabel = 0
 
     fun setUp() {
         home.root.isVisible = true
@@ -31,7 +32,9 @@ internal class HorizonHome(
         ui.menuButton.isVisible = false
         ui.horizonSearch.isVisible = true
         ui.horizonSearch.setOnClickListener { ui.searchButton.performClick() }
-        for (view in listOf(ui.modeRow, ui.hero, ui.resultsHeading, ui.listToolsScroll)) view.isVisible = false
+        // The mode tiles and the scan board are in the scan panel by now (MainActivity.buildScanPanel); the list's own
+        // heading and chips give way to the lines below.
+        for (view in listOf(ui.resultsHeading, ui.listToolsScroll)) view.isVisible = false
 
         // The tools line and the filter chips stay put while the list scrolls: into the app bar's pinned part.
         val pinned = ui.resultsSection
@@ -65,11 +68,15 @@ internal class HorizonHome(
         val summary = summary(state)
         if (home.scanSummary.text.toString() != summary) home.scanSummary.text = summary
         home.scanLine.contentDescription = activity.getString(R.string.pill_description, summary)
-        // SCAN, Stop or Rescan, as the board's own button reads (MainActivity.renderHero set it just now).
-        if (home.horizonScan.text != ui.startButton.text) home.horizonScan.text = ui.startButton.text
-        home.horizonScan.icon = ui.startButton.icon
-        home.horizonScan.isEnabled = ui.startButton.isEnabled
-        home.horizonClear.isVisible = ui.clearScanButton.isVisible
+        // SCAN, Stop or Rescan, as the board's own button reads; the bin only once there is a scan and none runs.
+        val (label, icon) = activity.scanButtonOf(state)
+        if (label != shownLabel) {
+            shownLabel = label
+            home.horizonScan.setText(label)
+            home.horizonScan.setIconResource(icon)
+        }
+        home.horizonScan.isEnabled = !state.stopping
+        home.horizonClear.isVisible = state.results.isNotEmpty() && !state.isRunning
         home.horizonProgress.visibility = if (state.isRunning) android.view.View.VISIBLE else android.view.View.INVISIBLE
         if (state.isRunning) home.horizonProgress.setProgressCompat(state.percent, true)
 
