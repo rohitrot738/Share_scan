@@ -7,6 +7,12 @@ PKG=com.rohit.share_scan
 OUT=${OUT:-horizon-shots}
 rm -rf "$OUT"; mkdir -p "$OUT"
 LOG="$OUT/log.txt"; : > "$LOG"
+# Run 4 sat 80 minutes on one step: no adb call may hang the run. Each gets 30 s (the install and the logcat stream
+# call adb themselves), and after 40 minutes the run keeps what it has.
+ADB=$(command -v adb)
+adb() { timeout 30 "$ADB" "$@"; }
+trap 'echo "FINDING: 40 minutes, stopping here" | tee -a "$LOG"; finish' USR1
+( sleep 2400; kill -USR1 $$ ) &
 python3 -m pip install --quiet pillow > /dev/null 2>&1
 adb root > /dev/null 2>&1; sleep 3
 adb shell svc power stayon true
@@ -225,14 +231,14 @@ every_screen() {
 }
 
 sleep 30
-adb install -r app.apk | tail -1 >> "$LOG"
+timeout 300 "$ADB" install -r app.apk | tail -1 >> "$LOG"
 adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS
 adb shell cmd locale set-app-locales "$PKG" --locales hi-Latn
 DPI=$(adb shell wm density | grep -o '[0-9]\+' | tail -1); echo "density $DPI" >> "$LOG"
 adb shell wm size >> "$LOG"
 adb shell cmd uimode night no
 adb logcat -c
-adb logcat -v threadtime > "$OUT/logcat-full.txt" 2>&1 &
+"$ADB" logcat -v threadtime > "$OUT/logcat-full.txt" 2>&1 &
 LOGCAT_PID=$!
 adb shell am start -W -n "$PKG/.MainActivity" > /dev/null; sleep 20
 close_warning
