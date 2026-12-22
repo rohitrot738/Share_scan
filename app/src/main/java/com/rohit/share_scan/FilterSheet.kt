@@ -209,6 +209,7 @@ class FilterSheet(
         box.addView(heading(R.string.sector_chip))
         box.addView(
             ChipChoiceBinding.inflate(activity.layoutInflater, box, false).root.apply {
+                id = R.id.filterSector
                 text = head.sector
                 isCheckable = false
                 chipIcon = ContextCompat.getDrawable(activity, R.drawable.ic_sector)

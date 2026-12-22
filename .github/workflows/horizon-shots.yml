@@ -1,0 +1,64 @@
+# Temporary: the Horizon look by day and by night, sideways, English and Hindi, then Galaxy and Space Glass, on an emulator. Removed before merging.
+name: Horizon shots
+on:
+  push:
+    branches: ['claude/third-look-*']
+    paths: ['.github/horizon-shots/**', '.github/workflows/horizon-shots.yml', 'app/src/main/**']
+permissions:
+  contents: write
+concurrency:
+  group: horizon-shots-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Debug APK of this branch (numbered past the latest release, so no update screen)
+        env:
+          SHARESCAN_VERSION_CODE: '999'
+        run: |
+          curl -sSL https://services.gradle.org/distributions/gradle-8.10.2-bin.zip -o gradle.zip
+          unzip -q gradle.zip -d "$RUNNER_TEMP"
+          "$RUNNER_TEMP/gradle-8.10.2/bin/gradle" -q :app:assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk app.apk
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Take the screens
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: bash .github/horizon-shots/run.sh
+      # Not when cancelled: a cancelled run's half set once replaced a whole one. The folder is laid over the branch as
+      # it is now, so the other shots run's commits never conflict with it.
+      - name: Commit them to the branch
+        if: ${{ !cancelled() }}
+        run: |
+          [ -d horizon-shots ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp -r horizon-shots "$RUNNER_TEMP/shots"
+          for try in 1 2 3; do
+            git fetch -q origin "${GITHUB_REF_NAME}"
+            git checkout -q -f -B shots FETCH_HEAD
+            rm -rf horizon-shots
+            cp -r "$RUNNER_TEMP/shots" horizon-shots
+            git add -A horizon-shots
+            git commit -q -m "Add Horizon shots" || exit 0
+            git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 10
+          done
+          exit 1
