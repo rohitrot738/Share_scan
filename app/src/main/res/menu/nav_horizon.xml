@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Horizon's bar (HorizonNav): at the bottom upright, as a rail at the side on a phone on its side. स्कैन is home; बाज़ार
+    and Order Block are their screens, each with its own item lit; संभावना and Menu open their sheets over home.
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_scan"
+        android:icon="@drawable/ic_radar"
+        android:title="@string/nav_scan" />
+    <item
+        android:id="@+id/nav_market"
+        android:icon="@drawable/ic_market"
+        android:title="@string/nav_market" />
+    <item
+        android:id="@+id/nav_order_block"
+        android:icon="@drawable/ic_order_block"
+        android:title="@string/nav_order_block" />
+    <item
+        android:id="@+id/nav_sambhavna"
+        android:icon="@drawable/ic_target"
+        android:title="@string/nav_sambhavna" />
+    <item
+        android:id="@+id/nav_menu"
+        android:icon="@drawable/ic_menu"
+        android:title="@string/nav_menu" />
+</menu>

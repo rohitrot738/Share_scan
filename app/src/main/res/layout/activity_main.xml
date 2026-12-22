@@ -896,6 +896,15 @@
             android:paddingVertical="4dp" />
     </com.google.android.material.card.MaterialCardView>
     <!--
+        Horizon's bar (HorizonNav): at the bottom upright, a rail at the side on a phone on its side. Hidden in the
+        other looks. It takes no touches itself, so whatever is under it outside the bar still gets them.
+    -->
+    <FrameLayout
+        android:id="@+id/navHost"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+    <!--
         A newer signed release is on GitHub and has to be installed first (UpdateViewModel, AppGate): this covers the whole
         screen and takes every touch until the new version is in. Back leaves the app.
     -->

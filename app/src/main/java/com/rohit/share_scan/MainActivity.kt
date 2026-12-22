@@ -59,6 +59,7 @@ import com.google.android.material.bottomsheet.BottomSheetDragHandleView
 import com.google.android.material.chip.Chip
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.firebase.auth.FirebaseAuth
+import com.rohit.share_scan.HorizonNav.onRoom
 import com.rohit.share_scan.databinding.ActivityMainBinding
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -139,6 +140,9 @@ class MainActivity : AppCompatActivity() {
     private var listStyle = ItemStyle.CARD
     /** Room on either side of the list beyond the system bars': the bento grid's tiles keep their gutter. */
     private var listSide = 0
+    /** The room Horizon's bar takes from the bottom (upright) or the start (the rail); none in the other looks. */
+    private var navBottom = 0
+    private var navStart = 0
     /** The compact list's scan controls (the Breakout/Support chips and the scan board), shown in [scanPanel]. */
     private var panelContent: LinearLayout? = null
     private var scanPanel: BottomSheetDialog? = null
@@ -238,6 +242,7 @@ class MainActivity : AppCompatActivity() {
         ui.appBar.addOnOffsetChangedListener { _, _ -> (if (compact) ui.spaceSky else ui.galaxySky).invalidate() }
         ui.results.adapter = adapter
         if (compact) setUpCompact()
+        if (settings.background.plain) setUpHorizonNav()
         applyWindowInsets()
         setUpListTools()
         if (compact) {
@@ -256,6 +261,7 @@ class MainActivity : AppCompatActivity() {
             if (intent.getBooleanExtra(Notifier.EXTRA_PAPER, false)) openPaper(fromMenu = false)
             if (intent.getBooleanExtra(Notifier.EXTRA_BIG_MONEY, false)) openBigMoney(fromMenu = false)
             if (intent.getBooleanExtra(Notifier.EXTRA_SAMBHAVNA, false)) openSambhavna()
+            if (intent.getBooleanExtra(HorizonNav.EXTRA_MENU, false)) openMenu()
         }
         // The paper account's background checks go on while it has orders waiting or shares open.
         if (PaperEngine.watched(PaperStore.load(this)).isNotEmpty()) PaperWorker.schedule(this)
@@ -359,6 +365,8 @@ class MainActivity : AppCompatActivity() {
         if (intent.getBooleanExtra(Notifier.EXTRA_PAPER, false)) openPaper(fromMenu = false)
         if (intent.getBooleanExtra(Notifier.EXTRA_BIG_MONEY, false)) openBigMoney(fromMenu = false)
         if (intent.getBooleanExtra(Notifier.EXTRA_SAMBHAVNA, false)) openSambhavna()
+        // Horizon's bar on बाज़ार or Order Block: Menu comes back here and opens.
+        if (intent.getBooleanExtra(HorizonNav.EXTRA_MENU, false)) openMenu()
     }
 
     /**
@@ -1115,11 +1123,36 @@ class MainActivity : AppCompatActivity() {
             val inset = insets.getInsets(bars)
             // The compact list's floating bar stays clear of the navigation bar.
             ui.bottomBar.updateLayoutParams<ViewGroup.MarginLayoutParams> { bottomMargin = barBottom + inset.bottom }
-            // While the search keyboard is up, the last cards can still scroll above it.
-            val bottom = maxOf(inset.bottom, insets.getInsets(WindowInsetsCompat.Type.ime()).bottom)
-            ui.results.updatePadding(left = inset.left + listSide, right = inset.right + listSide, bottom = listBottom + bottom)
+            // While the search keyboard is up, the last cards can still scroll above it; Horizon's bar takes its own room.
+            val bottom = maxOf(inset.bottom, navBottom, insets.getInsets(WindowInsetsCompat.Type.ime()).bottom)
+            // The rail already keeps clear of the start side's system bar.
+            val left = if (navStart > 0) 0 else inset.left
+            ui.results.updatePadding(left = left + listSide, right = inset.right + listSide, bottom = listBottom + bottom)
             ui.emptyState.updatePadding(bottom = emptyBottom + bottom)
             insets
+        }
+    }
+
+    /**
+     * Horizon's bar: स्कैन is this screen; बाज़ार and Order Block open theirs, संभावना and Menu their sheets. The app bar and
+     * the list move clear of the rail on a phone on its side, and the list's end clears the bottom bar.
+     */
+    private fun setUpHorizonNav() {
+        val bar = HorizonNav.attach(this, ui.navHost, R.id.nav_scan) { item ->
+            when (item) {
+                R.id.nav_market -> startActivity(Intent(this, MarketActivity::class.java))
+                R.id.nav_order_block -> startActivity(Intent(this, OrderBlockActivity::class.java))
+                R.id.nav_sambhavna -> openSambhavna()
+                R.id.nav_menu -> openMenu()
+            }
+        }
+        bar.onRoom { bottom, start ->
+            navBottom = bottom
+            navStart = start
+            for (view in listOf(ui.appBar, ui.listContainer)) {
+                view.updateLayoutParams<ViewGroup.MarginLayoutParams> { marginStart = start }
+            }
+            ViewCompat.requestApplyInsets(ui.listContainer)
         }
     }
 
