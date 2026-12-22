@@ -54,10 +54,14 @@ class MenuLayoutTest {
         assertEquals(declared.sorted(), shown.sorted())
     }
 
+    /** On Horizon, दिन या रात (DAY_NIGHT) takes थीम's place: Horizon has its own colours. */
     @Test
     fun theLookEntryOpensLanguageThemeBackgroundAndLayout() {
         val look = classBody("LookSheet")
-        assertEquals(listOf("TEXT", "THEME", "BACKGROUND", "LAYOUT"), Regex("""add\(\s*Look\.(\w+)""").findAll(look).map { it.groupValues[1] }.toList())
+        assertEquals(
+            listOf("TEXT", "DAY_NIGHT", "THEME", "BACKGROUND", "LAYOUT"),
+            Regex("""add\(\s*Look\.(\w+)""").findAll(look).map { it.groupValues[1] }.toList(),
+        )
     }
 
     /** 🎨 रूप-रंग shows its four choices as picture cards, as the sheets they open do, not as a short list. */
