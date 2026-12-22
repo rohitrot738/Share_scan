@@ -81,7 +81,13 @@ class HorizonHomeTest {
             assertEquals("$id carries no words", "", button.getAttributeNS(android, "text"))
             assertTrue("$id has a drawn icon", button.getAttributeNS(app, "icon").startsWith("@drawable/ic_"))
         }
-        assertEquals("the counts take the small size", "12sp", byId("scanSummary")!!.getAttributeNS(android, "textSize"))
+        val summary = byId("scanSummary")!!
+        assertEquals("the counts take the small size", "12sp", summary.getAttributeNS(android, "textSize"))
+        // A 360 dp phone squeezed "2,629 चुने" to "2,629 / चुने…" and lost the time: there the counts shrink to fit.
+        assertEquals("uniform", summary.getAttributeNS(android, "autoSizeTextType"))
+        assertEquals("10sp", summary.getAttributeNS(android, "autoSizeMinTextSize"))
+        assertEquals("12sp", summary.getAttributeNS(android, "autoSizeMaxTextSize"))
+        assertEquals("a fixed height to size within", "48dp", summary.getAttributeNS(android, "layout_height"))
     }
 
     @Test
