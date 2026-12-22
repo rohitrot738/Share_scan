@@ -40,7 +40,7 @@ class TradeLogSheet(
     private lateinit var dialog: BottomSheetDialog
 
     fun show(): BottomSheetDialog {
-        ui.listTitle.setText(R.string.log_title)
+        ui.sheetTopBar.sheetTitle.setText(R.string.log_title)
         ui.listSubtitle.setText(R.string.log_subtitle)
         dialog = activity.showSheet(ui.root, ui.sheetTopBar, onBack, fullHeight = true)
         render()

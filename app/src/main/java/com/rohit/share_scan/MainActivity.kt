@@ -30,6 +30,7 @@ import androidx.activity.viewModels
 import androidx.annotation.DrawableRes
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.PopupMenu
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.core.content.edit
@@ -220,12 +221,11 @@ class MainActivity : AppCompatActivity() {
             ui.appVersion.isVisible = true
         }
         ui.hero.clipToOutline = true
-        // The scan board, its button, the stat cards and the empty-state circle wear the Filters chip's glass;
-        // so do the stock cards (StockAdapter) and the filter sheet's sliders and button (FilterSheet).
+        // The scan board, its button and the empty-state circle wear the Filters chip's glass; so do the stock
+        // cards (StockAdapter) and the filter sheet's sliders and button (FilterSheet).
         ui.hero.wearChipGlass(HERO_CORNER_DP, tintBoost = 1.5f)
         ui.startButton.wearChipGlass(START_BUTTON_CORNER_DP, tintBoost = 1.8f, ripple = true)
         ui.emptyCircle.wearChipGlass(null, tintBoost = 2f)
-        listOf(ui.statCardScanned, ui.statCardTop, ui.statCardSpikes).forEach { it.wearCardGlass() }
         // Frosted glass: the Milky Way behind the scan board is drawn blurred, and follows the board as the bar scrolls.
         // Space Glass's compact table keeps the board in its scan panel, off the screen behind it.
         if (settings.glassEnabled && !compact) {
@@ -290,14 +290,9 @@ class MainActivity : AppCompatActivity() {
                 FilterSheet(this, state, state.filters, state.results, ScanFilters(), scan::setFilters, flat = compact)
             }.show()
         }
-        // A tap on another sort picks it, highest first; a tap on the one in use turns its order round.
-        for (mode in SortMode.entries) {
-            sortChip(mode).setOnClickListener {
-                val turning = scan.uiState.value.sort == mode
-                scan.pickSort(mode)
-                if (turning) Toast.makeText(this, sortName(scan.uiState.value), Toast.LENGTH_SHORT).show()
-            }
-        }
+        // The sort chip, or its ▾, opens the sorts in a drop-down.
+        ui.sortChip.setOnClickListener { pickSortFrom(ui.sortChip) }
+        ui.sortChip.setOnCloseIconClickListener { pickSortFrom(ui.sortChip) }
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -739,7 +734,6 @@ class MainActivity : AppCompatActivity() {
         ui.resultsSection.removeView(ui.compactHeader)
         ui.appBar.addView(ui.compactHeader, 0, AppBarLayout.LayoutParams(MATCH_PARENT, headerHeight).apply { scrollFlags = 0 })
         ui.brandHeader.isVisible = false
-        ui.statsRow.isVisible = false
         ui.resultsHeading.isVisible = false
         ui.resultsSection.updatePadding(top = 0, bottom = 0)
         ui.compactHeader.isVisible = true
@@ -754,16 +748,12 @@ class MainActivity : AppCompatActivity() {
         ui.compactMenu.setOnClickListener { openMenu() }
         ui.compactPaper.setOnClickListener { openPaper(fromMenu = false) }
 
-        // The tools into the floating bar in the redesign's order (Filters, Watchlist, the sorts), then the sector
-        // and sharing; the list keeps room under its last line.
+        // The tools into the floating bar in their own order (Filters, Watchlist, the sort, the sector), then
+        // sharing; the list keeps room under its last line.
         ui.resultsSection.removeView(ui.listToolsScroll)
-        ui.listToolsDivider.isVisible = false
-        ui.sortChips.updateLayoutParams<ViewGroup.MarginLayoutParams> { marginStart = (8 * dp).roundToInt() }
-        ui.listTools.removeView(ui.sectorChip)
-        ui.listTools.addView(ui.sectorChip)
         // Inset by the bar, not by its own padding: the chips would draw unfaded in the padding past the fading edges.
         ui.listToolsScroll.updatePadding(left = 0, right = 0)
-        // The sort chips run past the bar's end; its edges fade to show there is more to scroll to.
+        // The chips can run past the bar's end; its edges fade to show there is more to scroll to.
         ui.listToolsScroll.isHorizontalFadingEdgeEnabled = true
         ui.listToolsScroll.setFadingEdgeLength((20 * dp).roundToInt())
         ui.bottomBarTools.addView(ui.listToolsScroll, FrameLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
@@ -778,7 +768,7 @@ class MainActivity : AppCompatActivity() {
             orientation = LinearLayout.VERTICAL
             updatePadding(bottom = (24 * dp).roundToInt())
         }
-        for (view in listOf(ui.modeScroll, ui.hero)) {
+        for (view in listOf(ui.modeRow, ui.hero)) {
             (view.parent as ViewGroup).removeView(view)
             panel.addView(
                 view,
@@ -806,6 +796,7 @@ class MainActivity : AppCompatActivity() {
             addView(content)
         }
         scanPanel = BottomSheetDialog(this).apply {
+            fillWidth()
             setContentView(root)
             behavior.state = BottomSheetBehavior.STATE_EXPANDED
             behavior.skipCollapsed = true
@@ -817,17 +808,16 @@ class MainActivity : AppCompatActivity() {
 
     /**
      * The compact list's chips as the redesign draws them: outlined capsules, without the glass chips' shine or
-     * ticks. In the floating bar, Filters, Watchlist, the sector and sharing are ringed in the accent; the sorts (and
-     * the Support scan's reach) in grey, the chosen one lit with its ↓ or ↑. The scan panel's Breakout / Support
-     * chips are choices too.
+     * ticks. In the floating bar, Filters, Watchlist, the sector, the sort and sharing are ringed in the accent; so is
+     * the Support scan's reach. The scan panel's five ways in are grey until picked, the picked scan lit.
      */
     private fun styleBarChips() {
-        listOfNotNull(ui.filterChip, ui.watchlistChip, ui.productChip, ui.sectorChip, compactShare).forEach { it.wearFlat(accented = true) }
-        listOf(ui.sortChips, ui.supportReachChips, ui.scanModeChips)
-            .flatMap { group -> (0 until group.childCount).map(group::getChildAt) }
-            .filterIsInstance<Chip>()
-            .forEach { it.wearFlat(accented = false) }
+        listOfNotNull(ui.filterChip, ui.watchlistChip, ui.productChip, ui.sectorChip, ui.sortChip, ui.supportReachChip, compactShare)
+            .forEach { it.wearFlat(accented = true) }
+        modeTiles().forEach { it.wearFlatToggle() }
     }
+
+    private fun modeTiles() = listOf(ui.modeBreakout, ui.modeSupport, ui.modeOrderBlock, ui.modeMarket, ui.modeSambhavna)
 
     /**
      * The scan panel's board in the redesign's flat style: a plain card with a hairline rim instead of the glass and
@@ -862,7 +852,12 @@ class MainActivity : AppCompatActivity() {
 
         ui.startButton.wearFlatAction()
         ui.startButton.updateLayoutParams<ViewGroup.LayoutParams> { height = px(50) }
-        ui.clearScanButton.cornerRadius = px(22)
+        // Round, and as tall as SCAN beside it.
+        ui.clearScanButton.updateLayoutParams<ViewGroup.LayoutParams> {
+            width = px(50)
+            height = px(50)
+        }
+        ui.clearScanButton.cornerRadius = px(25)
         ui.clearScanButton.strokeColor = ColorStateList.valueOf(muted.withAlpha(0.45f))
         ui.clearScanButton.setTextColor(muted)
         ui.clearScanButton.iconTint = ColorStateList.valueOf(muted)
@@ -883,6 +878,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun renderStats(state: ScanUiState) {
+        // Before the first scan the three counts would only say "—"; the board shows them once there is something to count.
+        ui.statsRow.isVisible = state.total > 0 || state.results.isNotEmpty()
         val empty = getString(R.string.stat_empty)
         ui.statScannedValue.text = if (state.total > 0) StockFormat.count(state.done) else empty
         if (state.scanMode == ScanMode.SUPPORT) {
@@ -910,7 +907,7 @@ class MainActivity : AppCompatActivity() {
         renderListTools(state, hasResults)
         // Invisible rather than gone: the hint also pushes the search and share buttons to the end of the row.
         ui.resultsHint.isInvisible = !hasResults
-        for (index in 0 until ui.sortChips.childCount) ui.sortChips.getChildAt(index).isEnabled = hasResults
+        ui.sortChip.isEnabled = hasResults
         renderSort(state)
 
         ui.results.isVisible = hasResults
@@ -1029,20 +1026,16 @@ class MainActivity : AppCompatActivity() {
         ui.filterChip.isActivated = active > 0
     }
 
-    /** The chosen sort is checked and carries its direction: "RVOL ↓" highest first, "RVOL ↑" lowest first. */
+    /** The sort chip names the sort in use with its direction: "RVOL ↓" highest first, "RVOL ↑" lowest first. */
     private fun renderSort(state: ScanUiState) {
-        for (mode in SortMode.entries) {
-            val chip = sortChip(mode)
-            val label = getString(sortLabel(mode))
-            val chosen = mode == state.sort
-            val text = if (!chosen) label else getString(if (state.ascending) R.string.sort_up else R.string.sort_down, label)
-            // Every progress tick renders; leave the chip alone unless its text changes, so it does not lay out again.
-            if (chip.text.toString() != text) chip.text = text
-            chip.contentDescription = if (chosen) sortName(state) else null
-        }
-        val checked = sortChip(state.sort).id
-        if (ui.sortChips.checkedChipId != checked) ui.sortChips.check(checked)
+        val text = sortText(state.sort, state.ascending)
+        // Every progress tick renders; leave the chip alone unless its text changes, so it does not lay out again.
+        if (ui.sortChip.text.toString() != text) ui.sortChip.text = text
+        ui.sortChip.contentDescription = getString(R.string.sort_pick_described, sortName(state))
     }
+
+    private fun sortText(mode: SortMode, ascending: Boolean): String =
+        getString(if (ascending) R.string.sort_up else R.string.sort_down, getString(sortLabel(mode)))
 
     /** "RVOL: कम से ज़्यादा". */
     private fun sortName(state: ScanUiState): String = getString(
@@ -1051,15 +1044,52 @@ class MainActivity : AppCompatActivity() {
         getString(if (state.ascending) R.string.sort_low_first else R.string.sort_high_first),
     )
 
-    private fun sortChip(mode: SortMode): Chip = when (mode) {
-        SortMode.SCORE -> ui.sortScore
-        SortMode.TODAY -> ui.sortToday
-        SortMode.RVOL -> ui.sortRvol
-        SortMode.CHANGE -> ui.sortChange
-        SortMode.PRICE -> ui.sortPrice
-        SortMode.SUPPORT -> ui.sortSupport
-        SortMode.CR360 -> ui.sortCr360
+    /**
+     * The sorts in a drop-down under [anchor], the one in use ticked with its direction. Another one picks it, highest
+     * first; the one in use turns its order round. Support sorts by distance from the floor only in the Support scan.
+     */
+    private fun pickSortFrom(anchor: View) {
+        val state = scan.uiState.value
+        val modes = SortMode.entries.filter { it != SortMode.SUPPORT || state.scanMode == ScanMode.SUPPORT }
+        val popup = PopupMenu(this, anchor)
+        modes.forEachIndexed { index, mode ->
+            val title = if (mode == state.sort) sortText(mode, state.ascending) else getString(sortLabel(mode))
+            popup.menu.add(SORT_GROUP, index, index, title).isChecked = mode == state.sort
+        }
+        popup.menu.setGroupCheckable(SORT_GROUP, true, true)
+        popup.setOnMenuItemClickListener { item ->
+            val mode = modes[item.itemId]
+            val turning = scan.uiState.value.sort == mode
+            scan.pickSort(mode)
+            if (turning) Toast.makeText(this, sortName(scan.uiState.value), Toast.LENGTH_SHORT).show()
+            true
+        }
+        popup.show()
     }
+
+    /** The Support scan's distances above the floor in a drop-down under [anchor], the one in use ticked. */
+    private fun pickReachFrom(anchor: View) {
+        val now = scan.uiState.value.supportReach
+        val popup = PopupMenu(this, anchor)
+        SUPPORT_REACHES.forEachIndexed { index, reach ->
+            popup.menu.add(SORT_GROUP, index, index, reachLabel(reach)).isChecked = reach == now
+        }
+        popup.menu.setGroupCheckable(SORT_GROUP, true, true)
+        popup.setOnMenuItemClickListener { item ->
+            scan.setSupportReach(SUPPORT_REACHES[item.itemId])
+            true
+        }
+        popup.show()
+    }
+
+    /** Lights the tile of the scan in use; the other three tiles open their own screens and are never lit. */
+    private fun showScanMode(support: Boolean) {
+        ui.modeBreakout.isChecked = !support
+        ui.modeSupport.isChecked = support
+    }
+
+    private fun reachLabel(reach: Double?): String =
+        reach?.let { getString(R.string.support_reach_within, it.toInt()) } ?: getString(R.string.support_reach_any)
 
     private fun sortLabel(mode: SortMode): Int = when (mode) {
         SortMode.SCORE -> R.string.sort_score
@@ -1110,21 +1140,15 @@ class MainActivity : AppCompatActivity() {
         ui.productChip.setOnClickListener { scan.setProduct(null) }
         ui.productChip.setOnCloseIconClickListener { scan.setProduct(null) }
         ui.productChip.closeIconContentDescription = getString(R.string.product_filter_leave)
-        ui.modeBreakout.setOnClickListener { scan.setScanMode(ScanMode.BREAKOUT) }
-        ui.modeSupport.setOnClickListener { scan.setScanMode(ScanMode.SUPPORT) }
+        // A checkable tile flips itself on a tap, so the tap puts both tiles right again at once.
+        ui.modeBreakout.setOnClickListener { scan.setScanMode(ScanMode.BREAKOUT); showScanMode(support = false) }
+        ui.modeSupport.setOnClickListener { scan.setScanMode(ScanMode.SUPPORT); showScanMode(support = true) }
         ui.modeOrderBlock.setOnClickListener { startActivity(Intent(this, OrderBlockActivity::class.java)) }
         ui.modeMarket.setOnClickListener { startActivity(Intent(this, MarketActivity::class.java)) }
         ui.modeSambhavna.setOnClickListener { openSambhavna() }
-        // The Support scan's reach: any distance above the floor, or within a few percent of it.
-        for (reach in SUPPORT_REACHES) {
-            val chip = layoutInflater.inflate(R.layout.chip_choice, ui.supportReachChips, false) as Chip
-            chip.id = View.generateViewId()
-            chip.tag = reach
-            chip.text = reach?.let { getString(R.string.support_reach_within, it.toInt()) } ?: getString(R.string.support_reach_any)
-            chip.isCheckable = true
-            chip.setOnClickListener { scan.setSupportReach(reach) }
-            ui.supportReachChips.addView(chip)
-        }
+        // The Support scan's reach: any distance above the floor, or within a few percent of it, picked from one list.
+        ui.supportReachChip.setOnClickListener { pickReachFrom(ui.supportReachChip) }
+        ui.supportReachChip.setOnCloseIconClickListener { pickReachFrom(ui.supportReachChip) }
         ui.searchButton.setOnClickListener { openSearch() }
         ui.searchClose.setOnClickListener { closeSearch() }
         ui.searchField.doAfterTextChanged { scan.setQuery(it?.toString().orEmpty()) }
@@ -1159,15 +1183,10 @@ class MainActivity : AppCompatActivity() {
 
         // The Support scan has its own list and filters, a reach to pick and no watchlist view.
         val support = state.scanMode == ScanMode.SUPPORT
-        val modeChip = if (support) ui.modeSupport.id else ui.modeBreakout.id
-        if (ui.scanModeChips.checkedChipId != modeChip) ui.scanModeChips.check(modeChip)
+        showScanMode(support)
         ui.watchlistChip.isVisible = !support
-        ui.supportReachChips.isVisible = support
-        ui.sortSupport.isVisible = support
-        // Checked through the group, which unchecks the others; unchecking one by hand would fight selectionRequired.
-        val reachChip = (0 until ui.supportReachChips.childCount).map(ui.supportReachChips::getChildAt)
-            .firstOrNull { it.tag == state.supportReach }
-        if (reachChip != null && ui.supportReachChips.checkedChipId != reachChip.id) ui.supportReachChips.check(reachChip.id)
+        ui.supportReachChip.isVisible = support
+        ui.supportReachChip.text = reachLabel(state.supportReach)
 
         val scanned = state.results.isNotEmpty()
         ui.searchButton.isVisible = scanned
@@ -1705,6 +1724,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     private companion object {
+        /** The one group of a drop-down's choices, so that only one of them is ticked. */
+        const val SORT_GROUP = 1
+
         /** The copy warning was closed in this run of the app ([warnOfCopy]). */
         var copyWarningClosed = false
 

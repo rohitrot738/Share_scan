@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="mode_breakout">ब्रेकआउट स्कैन</string>
-    <string name="mode_support">सपोर्ट स्कैन</string>
+    <string name="mode_breakout">ब्रेकआउट</string>
+    <string name="mode_support">सपोर्ट</string>
     <string name="support_ready_title">सपोर्ट स्कैन</string>
     <string name="support_ready_body">वे शेयर जो 6 महीने से एक भाव के नीचे बंद नहीं हुए, जबकि बार-बार उस तक आए</string>
     <string name="support_done_title">सपोर्ट स्कैन पूरा</string>

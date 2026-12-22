@@ -47,7 +47,7 @@ class PaperOrderSheet(
         val source: PaperSource = PaperSource.MANUAL,
     )
 
-    private val ui = SheetPaperOrderBinding.inflate(activity.layoutInflater)
+    private val ui = SheetPaperOrderBinding.inflate(activity.layoutInflater).also { it.sheetTopBar.sheetTitle.setText(R.string.paper_order_new) }
     private lateinit var dialog: BottomSheetDialog
     private var stock: ScanResult? = preset?.stock
     private var ltp: Double? = null

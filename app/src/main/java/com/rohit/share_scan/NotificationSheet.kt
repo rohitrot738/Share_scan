@@ -31,7 +31,7 @@ class NotificationSheet(
     private lateinit var dialog: BottomSheetDialog
 
     fun show(): BottomSheetDialog {
-        ui.listTitle.setText(R.string.inbox_title)
+        ui.sheetTopBar.sheetTitle.setText(R.string.inbox_title)
         ui.listSubtitle.setText(R.string.inbox_subtitle)
         dialog = activity.showSheet(ui.root, ui.sheetTopBar, onBack, fullHeight = true)
         val app = activity.applicationContext

@@ -50,7 +50,7 @@ class AccountSheet(
     private val onBack: () -> Unit,
     private val required: Boolean = false,
 ) {
-    private val ui = SheetAccountBinding.inflate(activity.layoutInflater)
+    private val ui = SheetAccountBinding.inflate(activity.layoutInflater).also { it.sheetTopBar.sheetTitle.setText(R.string.account_title) }
     private var childDialog: AlertDialog? = null
     private var busy = false
 

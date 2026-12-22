@@ -25,7 +25,7 @@ class UnchartedShareSheet(
     fun show() {
         val ui = SheetListBinding.inflate(activity.layoutInflater)
         val symbol = stock.symbol
-        ui.listTitle.text = symbol
+        ui.sheetTopBar.sheetTitle.text = symbol
         val entry = book.of(symbol)
         val reason = when {
             entry?.tooNewToChart == true -> activity.getString(R.string.big_money_share_new, entry.sessions ?: 0, BreakoutSignals.MIN_SESSIONS)

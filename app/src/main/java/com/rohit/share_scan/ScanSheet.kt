@@ -38,7 +38,7 @@ class ScanSheet(
         fun openBackgroundSettings(allowed: Boolean)
     }
 
-    private val ui = SheetScanBinding.inflate(activity.layoutInflater)
+    private val ui = SheetScanBinding.inflate(activity.layoutInflater).also { it.sheetTopBar.sheetTitle.setText(R.string.scan_title) }
     private val markets = LinkedHashMap<Market, ItemScanMarketBinding>()
 
     fun show(): BottomSheetDialog {

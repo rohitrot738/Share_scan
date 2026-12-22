@@ -39,6 +39,7 @@
     <string name="sort_high_first">ज़्यादा से कम</string>
     <string name="sort_low_first">कम से ज़्यादा</string>
     <string name="sort_named">%1$s: %2$s</string>
+    <string name="sort_pick_described">क्रम चुनें, अभी %1$s</string>
     <string name="empty_title">अभी कोई नतीजा नहीं</string>
     <string name="empty_body">ऊपर का बटन दबाएँ — स्कैन पूरा होते ही सबसे अच्छे उम्मीदवार स्कोर के हिसाब से यहाँ दिखेंगे।</string>
     <string name="empty_scanning_title">बाज़ार स्कैन हो रहा है</string>

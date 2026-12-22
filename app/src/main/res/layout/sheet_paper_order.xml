@@ -11,13 +11,6 @@
         android:id="@+id/sheetTopBar"
         layout="@layout/sheet_top_bar" />
 
-    <TextView
-        android:id="@+id/orderTitle"
-        style="@style/SheetTitle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/paper_order_new" />
-
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"

@@ -22,7 +22,7 @@ class AngelOneSheet(
     private val activity: AppCompatActivity,
     private val onBack: () -> Unit,
 ) {
-    private val ui = SheetAngelOneBinding.inflate(activity.layoutInflater)
+    private val ui = SheetAngelOneBinding.inflate(activity.layoutInflater).also { it.sheetTopBar.sheetTitle.setText(R.string.angel_title) }
     private var busy = false
 
     fun show(): BottomSheetDialog {

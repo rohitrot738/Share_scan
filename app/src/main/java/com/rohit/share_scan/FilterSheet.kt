@@ -67,7 +67,9 @@ class FilterSheet(
             onApply(draft)
             dialog.dismiss()
         }
-        val height = (activity.resources.displayMetrics.heightPixels * 0.88f).toInt()
+        // The same height as every other sheet, and the whole width of a phone on its side.
+        val height = (activity.resources.displayMetrics.heightPixels * 0.9f).toInt()
+        dialog.fillWidth()
         dialog.setContentView(ui.root, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, height))
         dialog.behavior.state = BottomSheetBehavior.STATE_EXPANDED
         dialog.behavior.skipCollapsed = true

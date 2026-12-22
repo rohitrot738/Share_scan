@@ -62,7 +62,7 @@ class PaperHoldingSheet(
         }
         val h = PaperEngine.holding(book, p)
         val opened = WHEN.withLocale(activity.dateLocale()).format(Instant.ofEpochMilli(p.openedAt).atZone(MarketClock.INDIA))
-        ui.listTitle.text = activity.getString(R.string.paper_position_title, p.symbol, PaperText.side(activity, p.side), abs(p.qty))
+        ui.sheetTopBar.sheetTitle.text = activity.getString(R.string.paper_position_title, p.symbol, PaperText.side(activity, p.side), abs(p.qty))
         ui.listSubtitle.text = activity.getString(R.string.paper_detail_subtitle, PaperText.product(activity, p.product), opened)
         ui.listItems.removeAllViews()
 

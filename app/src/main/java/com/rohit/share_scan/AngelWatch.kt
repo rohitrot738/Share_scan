@@ -87,9 +87,6 @@ internal class BidAskShown(
         }
     }
 
-    /** No Angel One keys on this phone. */
-    fun noKeys() = view.showMessage(context.getString(R.string.bidask_hint), muted)
-
     override fun onNoToken() {
         view.showMessage(context.getString(R.string.bidask_no_token, symbol), muted)
         also?.onNoToken()

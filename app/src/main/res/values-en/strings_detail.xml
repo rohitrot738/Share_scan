@@ -83,5 +83,7 @@
     <string name="orderflow_no_candles">No trades in this share\'s 1-minute candles for the latest session.</string>
     <string name="orderflow_refresh">↻ Refresh</string>
     <string name="detail_open_chart">Chart on TradingView</string>
+    <string name="detail_chart_short">Chart</string>
+    <string name="detail_screener_short">Screener</string>
     <string name="detail_disclaimer">These are estimates from price and volume alone — not investment advice.</string>
 </resources>

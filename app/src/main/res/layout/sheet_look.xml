@@ -20,12 +20,6 @@
             android:orientation="vertical">
 
             <TextView
-                style="@style/SheetTitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/look_title" />
-
-            <TextView
                 style="@style/SheetSubtitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

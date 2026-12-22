@@ -141,10 +141,11 @@ class StockDetailSheet internal constructor(
         bindMoat()
         BigMoneyCard(activity, bigMoney, stock.symbol).bind(ui.detailBigMoney)
         ui.detailNoStructure.isVisible = structure == null
-        OpenApps.bind(activity, stock, chartSite, ui.detailOpenChart, ui.detailOpenGroww, ui.detailOpenAngelOne, ui.detailOpenZerodha)
+        OpenApps.bind(activity, stock, chartSite, ui.detailOpenChart, ui.detailOpenGroww, ui.detailOpenAngelOne, ui.detailOpenZerodha, short = true)
 
         val height = (activity.resources.displayMetrics.heightPixels * 0.9f).toInt()
         if (SheetFit.scrollsWhole(height / activity.resources.displayMetrics.density)) scrollAsOne()
+        dialog.fillWidth()
         dialog.setContentView(ui.root, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, height))
         if (activity.wearsFlat) ui.root.keepFlat()
         dialog.behavior.state = BottomSheetBehavior.STATE_EXPANDED
@@ -536,7 +537,7 @@ class StockDetailSheet internal constructor(
             shown.behavior.state = BottomSheetBehavior.STATE_EXPANDED
             return
         }
-        trade.tradeTitle.text = activity.getString(R.string.trade_window_title, stock.symbol)
+        trade.sheetTopBar.sheetTitle.text = activity.getString(R.string.trade_window_title, stock.symbol)
         tools = TradeTools(activity, stock, plan, trade.tradeBody) { zones ->
             if (tradeCloses.size >= 2) trade.tradeChart.setData(tradeCloses, tradeLevels + zones, tradeTrend)
         }.also {
@@ -1443,7 +1444,9 @@ class StockDetailSheet internal constructor(
         val strip = BidAskShown(ui.detailBidAsk, stock.symbol, color(R.color.text_secondary), color(R.color.warn), also = flowFeed)
         val job = AngelWatch.start(activity, stock, strip)
         if (job == null) {
-            strip.noKeys()
+            // No keys: the header keeps its room, and the page's end says where to add them.
+            ui.detailBidAsk.isVisible = false
+            ui.detailBidAskHint.isVisible = true
             return
         }
         strip.begin()

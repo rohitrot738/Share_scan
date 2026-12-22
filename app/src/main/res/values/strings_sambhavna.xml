@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- The main screen's chip and the sheet (SambhavnaSheet) -->
-    <string name="mode_sambhavna">🎯 संभावना</string>
+    <string name="mode_sambhavna">संभावना</string>
     <string name="sambhavna_title">🎯 संभावना</string>
     <string name="sambhavna_subtitle_tomorrow">कल के लिए · शाम %1$s बने</string>
     <string name="sambhavna_subtitle">%1$s के close से, अगले कारोबारी दिन के लिए · %2$s बने</string>
@@ -33,6 +33,9 @@
     <string name="sambhavna_check">जाँच: पिछले 2 साल के 4 दौर, जो सीखने ने पहले कभी नहीं देखे थे। %1$d नाम में से %2$s लक्ष्य तक पहुँचे, %3$s नुकसान में बंद हुए। कोई भी share चुनते तो %4$s पहुँचते। एक सौदे का औसत नतीजा: %5$s।</string>
     <string name="sambhavna_held">इनकी जाँच इस बार नहीं हो पाई, इसलिए इनका tab नहीं: %1$s</string>
     <string name="sambhavna_tab_held">⚠ %1$s</string>
+    <!-- The drop-down that picks the target (SambhavnaSheet): its label while none is showing, and how it is read out. -->
+    <string name="sambhavna_pick">लक्ष्य चुनें</string>
+    <string name="sambhavna_pick_described">लक्ष्य चुनें, अभी %1$s</string>
     <string name="sambhavna_held_check">⚠ यह लक्ष्य अपनी जाँच में खरा नहीं उतरा: %1$d नाम में से सिर्फ़ %2$s लक्ष्य तक पहुँचे और %3$s नुकसान में बंद हुए (पास होने के लिए कम से कम 60%% का पहुँचना और 20%% या कम का नुकसान चाहिए)। इसके नाम सिर्फ़ इसी tab में हैं; list, detail और सूचना में नहीं आते।</string>
     <string name="sambhavna_held_live">⚠ इस लक्ष्य के हाल के असली नाम पैमाने से नीचे गए: पिछले %1$d दिन में %2$d नाम में से %3$s पहुँचे और %4$s नुकसान में बंद हुए। इसके नाम सिर्फ़ इसी tab में हैं; list, detail और सूचना में नहीं आते।</string>
 

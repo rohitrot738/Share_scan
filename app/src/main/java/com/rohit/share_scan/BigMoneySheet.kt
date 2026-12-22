@@ -42,7 +42,7 @@ class BigMoneySheet(
     private var checked = false
 
     fun show(): BottomSheetDialog {
-        ui.listTitle.setText(R.string.big_money_title)
+        ui.sheetTopBar.sheetTitle.setText(R.string.big_money_title)
         val dialog = activity.showSheet(ui.root, ui.sheetTopBar, onBack, fullHeight = true)
         render()
         activity.lifecycleScope.launch {

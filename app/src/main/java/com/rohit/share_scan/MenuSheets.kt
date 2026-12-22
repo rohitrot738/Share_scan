@@ -186,6 +186,15 @@ val ChartSite.label: Int
     }
 
 /**
+ * Material keeps a sheet at most 640dp wide, which on a phone on its side (बाज़ार, Order Block) leaves a narrow strip
+ * with a cramped chart; every sheet takes the screen's whole width instead, turned either way.
+ */
+internal fun BottomSheetDialog.fillWidth() {
+    val screen = context.resources.displayMetrics
+    behavior.maxWidth = maxOf(screen.widthPixels, screen.heightPixels)
+}
+
+/**
  * Shared shape of the app's sheets: fully expanded, no half-open state, and all at one height (nine tenths of the
  * screen), so going from the Menu to a sheet and back never jumps between a tall page and a half one; a sheet's content
  * scrolls below its top bar. Its [bar]'s ✕ closes it; a sheet opened from the menu gets [onBack], which ← and the
@@ -198,6 +207,8 @@ internal fun AppCompatActivity.showSheet(
     fullHeight: Boolean = true,
 ): BottomSheetDialog {
     val dialog = BottomSheetDialog(this)
+    dialog.fillWidth()
+    ViewCompat.setAccessibilityHeading(bar.sheetTitle, true)
     if (fullHeight) {
         val height = (resources.displayMetrics.heightPixels * 0.9f).toInt()
         dialog.setContentView(root, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, height))
@@ -303,7 +314,7 @@ class LookSheet(
     enum class Look { TEXT, THEME, BACKGROUND, LAYOUT }
 
     fun show(): BottomSheetDialog {
-        val ui = SheetLookBinding.inflate(activity.layoutInflater)
+        val ui = SheetLookBinding.inflate(activity.layoutInflater).also { it.sheetTopBar.sheetTitle.setText(R.string.look_title) }
         lateinit var dialog: BottomSheetDialog
         val res = activity.resources
         // The layout sketches' own height, so none of the four pictures is stretched.
@@ -421,7 +432,7 @@ class SettingsSheet(
         fun clearRankHistory()
     }
 
-    private val ui = SheetSettingsBinding.inflate(activity.layoutInflater)
+    private val ui = SheetSettingsBinding.inflate(activity.layoutInflater).also { it.sheetTopBar.sheetTitle.setText(R.string.settings_title) }
     private var confirmDialog: AlertDialog? = null
 
     fun show(): BottomSheetDialog {
@@ -522,7 +533,7 @@ class ThemeSheet(
     private val onBack: () -> Unit,
 ) {
     fun show(): BottomSheetDialog {
-        val ui = SheetThemeBinding.inflate(activity.layoutInflater)
+        val ui = SheetThemeBinding.inflate(activity.layoutInflater).also { it.sheetTopBar.sheetTitle.setText(R.string.theme_title) }
         lateinit var dialog: BottomSheetDialog
         ThemeChoice.entries.chunked(2).forEach { pair ->
             val row = LinearLayout(activity).apply { orientation = LinearLayout.HORIZONTAL }
@@ -573,7 +584,7 @@ class BackgroundSheet(
 
     fun show(): BottomSheetDialog {
         val ui = SheetThemeBinding.inflate(activity.layoutInflater)
-        ui.themeTitle.setText(R.string.background_title)
+        ui.sheetTopBar.sheetTitle.setText(R.string.background_title)
         ui.themeSubtitle.setText(R.string.background_subtitle)
         val corner = activity.resources.getDimension(R.dimen.background_preview_corner)
         val accent = color(theme.preview.third)
@@ -695,7 +706,7 @@ class LayoutSheet(
 ) {
     fun show(): BottomSheetDialog {
         val ui = SheetThemeBinding.inflate(activity.layoutInflater)
-        ui.themeTitle.setText(R.string.layout_title)
+        ui.sheetTopBar.sheetTitle.setText(R.string.layout_title)
         ui.themeSubtitle.setText(R.string.layout_subtitle)
         val corner = activity.resources.getDimension(R.dimen.background_preview_corner)
         val accent = ContextCompat.getColor(activity, theme.preview.third)

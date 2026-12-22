@@ -269,23 +269,26 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
             <li><b>Galaxy</b> (पहले से चालू): ऊपर बड़ा "scan बोर्ड" है। उसमें <span class="ui">SCAN</span> दबाएँ।</li>
             <li><b>Space Glass</b> (compact table): ऊपर की पतली header में हरी pill है, जैसे "SCAN 100% • 2,623 STOCKS"। उसे दबाएँ, एक panel खुलेगा, उसमें <span class="ui">SCAN</span> दबाएँ।</li>
           </ul>
-          <p>Panel में दो तरह के scan हैं, और साथ में Order Block और बाज़ार screens के chips:</p>
+          <p>Scan बोर्ड के ठीक ऊपर (Space Glass में panel में) एक कतार में <b>पाँच बराबर tiles</b> हैं, हर एक पर ऊपर अपना छोटा निशान और नीचे नाम। पाँचों हमेशा screen पर रहते हैं, कतार को खिसकाना नहीं पड़ता। पहले दो scan की तरह हैं (जो चुना है उसका tile रंग से भरा दिखता है), बाक़ी तीन अपनी अलग screen खोलते हैं:</p>
           <ul>
-            <li><span class="ui">Breakout स्कैन</span>: वे stocks जो अपने हाल के ऊँचे भाव के पास हैं और ऊपर निकलने की तैयारी में दिखते हैं। ज़्यादातर यही इस्तेमाल होता है।</li>
-            <li><span class="ui">Support स्कैन</span>: वे stocks जो 6 महीने से एक भाव के नीचे बंद नहीं हुए, जबकि बार-बार उस तक आए। मज़बूत "फ़र्श" वाले stocks ढूँढने के लिए।</li>
+            <li><span class="ui">Breakout</span>: वे stocks जो अपने हाल के ऊँचे भाव के पास हैं और ऊपर निकलने की तैयारी में दिखते हैं। ज़्यादातर यही इस्तेमाल होता है।</li>
+            <li><span class="ui">Support</span>: वे stocks जो 6 महीने से एक भाव के नीचे बंद नहीं हुए, जबकि बार-बार उस तक आए। मज़बूत "फ़र्श" वाले stocks ढूँढने के लिए।</li>
             <li><span class="ui">Order Block</span>: यह scan नहीं, F&amp;O शेयरों के Bullish और Bearish boards की अलग screen खोलता है (भाग 17)। Boards के लिए पहले ऊपर का कोई scan होना चाहिए।</li>
             <li><span class="ui">बाज़ार</span>: यह भी scan नहीं, F&amp;O के सारे शेयरों को एक आड़ी screen पर दिखाता है: कौन ऊपर, कौन नीचे, कौन-सा sector आगे और पैसा किधर जा रहा है (भाग 18)। इसके लिए भी पहले एक scan चाहिए।</li>
-            <li><span class="ui">🎯 संभावना</span>: यह भी scan नहीं। हर कारोबारी शाम app पूरे बाज़ार के भाव से सीखकर अगले दिन के लिए कुछ शेयरों के नाम देता है, जिनके किसी तय लक्ष्य (जैसे 4 हफ़्ते में 5%) तक पहुँचने के आसार सबसे ज़्यादा हैं; छह लक्ष्य, हर एक का अपना tab, और जाँच में फेल हुए tab पर ⚠ (भाग 19)। इसके लिए scan ज़रूरी नहीं।</li>
+            <li><span class="ui">संभावना</span> (🎯 वाले निशान का tile): यह भी scan नहीं। हर कारोबारी शाम app पूरे बाज़ार के भाव से सीखकर अगले दिन के लिए कुछ शेयरों के नाम देता है, जिनके किसी तय लक्ष्य (जैसे 4 हफ़्ते में 5%) तक पहुँचने के आसार सबसे ज़्यादा हैं; छह लक्ष्य, हर एक का अपना tab, जो sheet के ऊपर <span class="ui">🎯 … ▾</span> वाले drop-down से चुना जाता है, और जाँच में फेल हुए tab पर ⚠ (भाग 19)। इसके लिए scan ज़रूरी नहीं।</li>
           </ul>
           <p>Scan में आम तौर पर 2 से 5 मिनट लगते हैं (BSE भी चालू हो तो ज़्यादा)। App से बाहर जाएँ या screen बंद करें, तब भी scan चलता रहता है: notification में progress और <span class="ui">रोकें</span> बटन दिखता है, और पूरा होने पर नतीजे की notification आती है। बीच में रोकना हो तो panel में <span class="ui">रोकें</span>।</p>
-          <p>आख़िरी scan phone में सहेजा रहता है, इसलिए app दोबारा खोलने पर list तुरंत दिखती है। <span class="ui">Clear scan</span> से उसे मिटा सकते हैं।</p>
+          <p>Scan पूरा होने पर बोर्ड में <b>एक line में तीन गिनती</b> दिखती हैं: <span class="ui">स्कैन हुए</span> (कितने शेयर जाँचे), <span class="ui">Top score</span> (list में सबसे ऊँचा score) और <span class="ui">Volume spikes</span> (कितने शेयरों में आज औसत से बहुत ज़्यादा volume)। Support चुना हो तो बीच और आख़िरी गिनती बदलकर <span class="ui">6M support</span> (कितने शेयर 6 महीने के फ़र्श पर) और <span class="ui">5% के अंदर</span> (उनमें से कितने फ़र्श से 5% के भीतर) हो जाती हैं। पहले scan से पहले यह line नहीं दिखती, ताकि खाली "—" जगह न घेरें।</p>
+          <div class="callout tip"><b>उदाहरण: 21 Dec 2026 (सोमवार) शाम का scan</b>बोर्ड पर "स्कैन पूरा", नीचे एक line: <b>2,668</b> स्कैन हुए · <b>94.3</b> Top score · <b>224</b> Volume spikes। मतलब 2,668 शेयर जाँचे गए, सबसे ऊपर वाले (AZAD) का score 94.3 है, और 224 शेयरों में आज volume बहुत ऊँचा रहा। ये 224 सबसे पहले देखने लायक हैं, पर सिर्फ़ ऊँचा volume ख़रीदने की वजह नहीं।</div>
+          <p>आख़िरी scan phone में सहेजा रहता है, इसलिए app दोबारा खोलने पर list तुरंत दिखती है। उसे मिटाना हो तो <span class="ui">SCAN</span> बटन के दाएँ वाला छोटा 🗑 बटन दबाएँ (scan पूरा होने के बाद ही दिखता है); app पहले पूछता है, फिर मिटाता है।</p>
+          <div class="callout warn"><b>ध्यान दें</b>Breakout और Support के tile दबाने से नया scan नहीं चलता: एक ही scan की दो list हैं, tile बस बदलता है कि कौन-सी दिखे। 🗑 से मिटाया scan वापस नहीं आता; नई list के लिए फिर SCAN दबाना होगा, जिसमें 2 से 5 मिनट लगते हैं।</div>
           <div class="callout tip">
             <b>बाज़ार के समय अपने-आप scan</b>
             <span class="ui">Menu</span> → <span class="ui">स्कैन</span> में "बाज़ार खुला रहते auto-scan" चालू करें: सोमवार से शुक्रवार 9:15 से 3:30 तक हर 15, 30 या 60 मिनट पर पूरा scan, app बंद हो तब भी। दिन के बीच आज का volume अधूरा होता है, इसलिए app उसे पूरे दिन के अनुमान में बदलकर गिनता है (card पर ≈ का निशान)। इसमें mobile data ज़्यादा लग सकता है।
           </div>
         </div>
         <div class="shots">
-          <figure><img src="img/scan-panel.jpg" alt="हरी pill दबाने पर खुला scan panel: Breakout स्कैन, Support स्कैन और SCAN बटन" loading="lazy" width="360" height="800"><figcaption>Space Glass में pill दबाने पर scan panel</figcaption></figure>
+          <figure><img src="img/scan-panel.jpg" alt="हरी pill दबाने पर खुला scan panel: ऊपर पाँच tiles (Breakout, Support, Order Block, बाज़ार, संभावना), फिर scan बोर्ड, उसमें तीन गिनती की line 2,668 · 94.3 · 224 और दोबारा स्कैन करें के बगल में उतना ही ऊँचा गोल 🗑" loading="lazy" width="360" height="800"><figcaption>Space Glass में pill दबाने पर scan panel (21 Dec 2026)</figcaption></figure>
         </div>
       </div>
     </section>
@@ -326,7 +329,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
           <ul>
             <li><b>Line या card दबाएँ</b>: stock का पूरा detail खुलता है।</li>
             <li><b>Watchlist में जोड़ें</b>: compact table में line को दबाकर रखें; Galaxy cards में ☆ दबाएँ।</li>
-            <li><b>नीचे की तैरती bar</b> (Space Glass) या cards के ऊपर chips (Galaxy): <span class="ui">Filters</span>, <span class="ui">★ Watchlist</span>, sort (<span class="ui">Score</span>, <span class="ui">आज बदलाव</span>, <span class="ui">RVOL</span>, 5D, Price, R/S), <span class="ui">सेक्टर</span> और top 10 शेयर करना। Bar को दाएँ-बाएँ खिसकाएँ।</li>
+            <li><b>नीचे की तैरती bar</b> (Space Glass) या cards के ऊपर chips (Galaxy): <span class="ui">Filters</span>, <span class="ui">★ Watchlist</span>, क्रम का एक बटन (जैसे <span class="ui">Score ↓ ▾</span>, भाग 5), <span class="ui">सेक्टर</span> और top 10 शेयर करना। क्रम वाला बटन सेक्टर से पहले है, ताकि कतार के आख़िर में कटे नहीं। पहले क्रम के सात अलग chips थे; अब एक ही बटन है, इसलिए सब कुछ एक नज़र में।</li>
             <li><b>🔍 खोज</b>: symbol या company का नाम लिखें, जैसे TCS या Reliance।</li>
           </ul>
           <h3>List के आख़िर में: बिना chart वाले शेयर</h3>
@@ -348,8 +351,8 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
           <div class="callout warn"><b>सावधानी</b>इन शेयरों का score, setup या trade plan नहीं बनता; filters, sort और alerts इन्हें नहीं गिनते। नए listed शेयर कुछ ही दिनों में 20% तक ऊपर-नीचे हो सकते हैं, और जिस शेयर की trading रुकी हो उसे ख़रीदने के बाद आप बेच भी नहीं पाएँगे। List में दिखने भर से कोई शेयर ख़रीदने लायक नहीं बनता: chart और पूरा detail देखे बिना trade न करें।</div>
         </div>
         <div class="shots">
-          <figure><img src="img/list-compact.jpg" alt="Space Glass की compact table: rank, symbol, भाव और उसके नीचे आज का बदलाव, 5 दिन का बदलाव, RVOL और score" loading="lazy" width="360" height="800"><figcaption>Space Glass: हर stock एक line में</figcaption></figure>
-          <figure><img src="img/galaxy.jpg" alt="Galaxy layout: ऊपर scan बोर्ड, नीचे बड़े cards" loading="lazy" width="360" height="800"><figcaption>Galaxy: scan बोर्ड और बड़े cards</figcaption></figure>
+          <figure><img src="img/list-compact.jpg" alt="Space Glass की compact table: rank, symbol, भाव और उसके नीचे आज का बदलाव, 5 दिन का बदलाव, RVOL और score; नीचे तैरती bar में Filters, ★ Watchlist और Score ↓ ▾" loading="lazy" width="360" height="800"><figcaption>Space Glass: हर stock एक line में</figcaption></figure>
+          <figure><img src="img/galaxy.jpg" alt="Galaxy layout: ऊपर पाँच tiles, उनके नीचे छोटा scan बोर्ड (2,668 · 94.3 · 224 एक line में, दोबारा स्कैन करें और 🗑), फिर Top candidates, Filters, ★ Watchlist, Score ↓ ▾ और सेक्टर; नीचे AZAD और HAL के बड़े cards" loading="lazy" width="360" height="800"><figcaption>Galaxy: tiles, छोटा scan बोर्ड और बड़े cards (21 Dec 2026)</figcaption></figure>
         </div>
       </div>
     </section>
@@ -393,8 +396,14 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
           </ul>
           <div class="callout tip"><b>शुरुआत के लिए एक आसान filter</b>Turnover कम से कम ₹5 Cr, RVOL 1.5× या ज़्यादा, और Score 70+। इससे बहुत कम कारोबार वाले और कमज़ोर setups हट जाते हैं।</div>
           <h3>Sort</h3>
-          <p>Score, आज बदलाव, RVOL, 5D बदलाव, Price, R/S या Support पर list लगाएँ। उसी chip को दोबारा दबाने पर क्रम उल्टा (↓ / ↑)।</p>
-          <div class="callout tip"><b>आज के top gainers और losers</b><span class="ui">आज बदलाव</span> chip दबाएँ: सबसे ऊपर आज सबसे ज़्यादा चढ़े शेयर (जैसे +8.4%, +6.1%…)। वही chip दोबारा दबाएँ: सबसे ऊपर आज सबसे ज़्यादा गिरे शेयर। Filters में "आज का बदलाव" कम से कम +3% रखें तो सिर्फ़ आज 3% या ज़्यादा चढ़े शेयर बचते हैं।</div>
+          <p>List किस क्रम में लगी है, यह एक बटन बताता है: Galaxy में list के ऊपर, Space Glass में नीचे की तैरती bar में, जैसे <span class="ui">Score ↓ ▾</span>। ↓ का मतलब सबसे ज़्यादा वाला सबसे ऊपर, ↑ का मतलब सबसे कम वाला ऊपर। ▾ बताता है कि दबाने पर list खुलेगी।</p>
+          <ol>
+            <li>क्रम वाला बटन दबाएँ। उसके नीचे एक छोटी list खुलती है: <span class="ui">Score</span>, <span class="ui">आज बदलाव</span>, <span class="ui">RVOL</span>, <span class="ui">5D बदलाव</span>, <span class="ui">Price</span>, <span class="ui">R/S</span> (Support चुना हो तो <span class="ui">Support</span> भी, यानी फ़र्श से दूरी)। अभी वाले के आगे ✓ और उसकी दिशा।</li>
+            <li>कोई दूसरा चुनें: list उस पर लग जाती है, सबसे ज़्यादा वाला ऊपर, और बटन पर नया नाम आ जाता है, जैसे <span class="ui">RVOL ↓ ▾</span>।</li>
+            <li>वही दोबारा चुनें जो अभी लगा है: क्रम उल्टा हो जाता है (↓ से ↑), और नीचे थोड़ी देर लिखा आता है, जैसे "RVOL: कम से ज़्यादा"।</li>
+          </ol>
+          <p>Support चुना हो तो क्रम वाले बटन से पहले एक और बटन दिखता है, जैसे <span class="ui">कोई भी दूरी ▾</span>। उसे दबाकर चुनें कि फ़र्श से कितनी दूरी तक के शेयर दिखें: <span class="ui">कोई भी दूरी</span>, <span class="ui">5% तक पास</span>, <span class="ui">10% तक पास</span> या <span class="ui">20% तक पास</span>। Support पर ख़रीदने की सोच हो तो 5% तक पास सबसे काम का है।</p>
+          <div class="callout tip"><b>आज के top gainers और losers</b>क्रम वाला बटन दबाकर <span class="ui">आज बदलाव</span> चुनें: सबसे ऊपर आज सबसे ज़्यादा चढ़े शेयर (जैसे +8.4%, +6.1%…)। बटन फिर दबाकर वही <span class="ui">आज बदलाव</span> दोबारा चुनें: सबसे ऊपर आज सबसे ज़्यादा गिरे शेयर। Filters में "आज का बदलाव" कम से कम +3% रखें तो सिर्फ़ आज 3% या ज़्यादा चढ़े शेयर बचते हैं।</div>
           <div class="callout warn"><b>ध्यान दें</b>आज बहुत चढ़ा शेयर हमेशा अच्छा मौका नहीं: अक्सर अगले दिन मुनाफ़ा-वसूली में गिरता है। RVOL (volume) और score भी देखें, और पीछा न करें। पुराने scan में आज का बदलाव नहीं होता; नया scan चलाएँ।</div>
           <h3>Sector</h3>
           <p><span class="ui">सेक्टर</span> chip से हर sector की ताकत दिखती है (आज कौन सा sector सबसे मज़बूत)। किसी sector को दबाएँ तो list सिर्फ़ उसी के stocks तक। Scan में कौन से sectors शामिल हों, यह <span class="ui">Menu</span> → <span class="ui">स्कैन</span> में हर exchange के लिए अलग चुन सकते हैं।</p>
@@ -412,7 +421,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
       <div class="lesson-head"><span class="n">6</span><div><h2>Stock का detail</h2><p>List में किसी stock को दबाने पर उसकी पूरी जानकारी एक sheet में। Order Block के chart में ऊपर शेयर का नाम दबाने पर भी यही sheet खुलती है (भाग 17)।</p></div></div>
       <div class="cols has-shot">
         <div>
-          <p>सबसे ऊपर exchange, symbol, company और sector, आज का भाव, आज का और 5 दिन का बदलाव। उसके ठीक नीचे Angel One जुड़ा हो तो बाज़ार के समय उस शेयर की live Bid/Ask की पट्टी (भाग 19), न जुड़ा हो तो उसकी याद दिलाती एक छोटी line। फिर score की पट्टी (STRONG/WATCH/WEAK)। उसके नीचे दो tabs हैं:</p>
+          <p>सबसे ऊपर exchange, symbol, company और sector, आज का भाव, आज का और 5 दिन का बदलाव। उसके ठीक नीचे Angel One जुड़ा हो तो बाज़ार के समय उस शेयर की live Bid/Ask की पट्टी (भाग 21); न जुड़ा हो तो यहाँ कुछ नहीं, ताकि page ऊपर से शुरू हो, और keys कहाँ जोड़ें यह page के आख़िर में लिखा रहता है। फिर score की पट्टी (STRONG/WATCH/WEAK)। उसके नीचे दो tabs हैं:</p>
           <p>जिस शेयर का नाम आज शाम 🎯 संभावना के किसी पास हुए (बिना ⚠ वाले) लक्ष्य में आया हो, उसके score वाली पंक्ति के नीचे एक line: "🎯 संभावना: 4 हफ़्ते 5% · चांस 81% · लक्ष्य ≈ ₹433 4 हफ़्ते (20 कारोबारी दिन) में" (भाग 19)।</p>
           <h3>जानकारी tab</h3>
           <ul>
@@ -423,7 +432,8 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
             <li><b>R/S इतिहास</b> और <b>मुख्य आँकड़े</b>: शीर्षक दबाकर खोलें/बंद करें (▾/▴)। इतिहास में हर quarter के नतीजे, FII/DII/promoter की हिस्सेदारी (▲ ख़रीदा, ▼ बेचा), सालाना cash flow और 3 साल का भाव।</li>
             <li><b>क्या बनाती है</b>: company के products, तस्वीरों के साथ। किसी product को दबाएँ तो उसे बनाने वाली सारी companies list में।</li>
             <li><b>ब्रांड</b>: जिस company के brands app में जुड़ चुके हैं, उसके "क्या बनाती है" के नीचे 🏷️ "59 brands देखें" की पट्टी आती है। उसे (या "क्या बनाती है" शीर्षक को) दबाएँ तो एक नई window खुलती है, जैसे chart दबाने पर Trade window: ऊपर कुल गिनती और तस्वीरें कहाँ से हैं, फिर हर product की टोली (जैसे 🍪 Packaged food · 29) में दो-दो brands की तस्वीरें, हर एक के नीचे नाम। जिस brand की तस्वीर नहीं, उसका नाम ही बड़े अक्षरों में।</li>
-            <li>नीचे <span class="ui">Groww</span>, <span class="ui">Angel One</span>, <span class="ui">Zerodha</span>: symbol copy होता है और वह app खुलता है, वहाँ search में paste करें। <span class="ui">TradingView पर चार्ट</span> बड़ा chart खोलता है (Settings में दूसरी site चुन सकते हैं)।</li>
+            <li>सबसे नीचे <b>एक ही line में चार बटन</b>: <span class="ui">चार्ट</span> बड़ा chart खोलता है (अपने-आप TradingView पर; Settings में दूसरी site या trading app चुन सकते हैं), और <span class="ui">Groww</span>, <span class="ui">Angel One</span>, <span class="ui">Zerodha</span> दबाने पर symbol copy होता है और वह app खुलता है, वहाँ search में paste करें। Settings में chart के लिए कोई trading app चुना हो, तो उस app का अलग बटन नहीं दिखता, क्योंकि <span class="ui">चार्ट</span> ही उसे खोलता है।</li>
+            <li>"ये सिर्फ़ price-volume पर आधारित अनुमान हैं — निवेश सलाह नहीं" वाली बात अब हर page के नीचे अटकी नहीं रहती, page के आख़िर में एक बार लिखी है। पहले नीचे के बटन और यह बात मिलकर screen का लगभग पाँचवाँ हिस्सा घेरते थे; अब वह जगह chart और जानकारी को मिलती है।</li>
           </ul>
           <h3>खबरें tab</h3>
           <ul>
@@ -542,7 +552,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
           <div class="callout warn"><b>Intraday सबसे जोखिम वाला</b>15:15 तक हर intraday trade बंद करना होता है। नए हों तो पहले कुछ हफ़्ते सिर्फ़ Paper Trading में intraday करें।</div>
         </div>
         <div class="shots">
-          <figure><img src="img/intraday.jpg" alt="आज के Intraday picks: BUY, SELL और बाकी calls वजह के साथ" loading="lazy" width="360" height="800"><figcaption>आज के Intraday picks</figcaption></figure>
+          <figure><img src="img/intraday.jpg" alt="आज के Intraday picks: ऊपर की पट्टी में नाम, नीचे हर call का card: INDIGO · BUY ₹5,542.50 (15:20), MEESHO · BUY, ICICIBANK · SELL, NFL · SELL, M&amp;M · BUY, SBIN · SELL; हर card में Stop, Target, अभी का भाव और अब तक क्या हुआ" loading="lazy" width="360" height="800"><figcaption>आज के Intraday picks (21 Dec 2026)</figcaption></figure>
         </div>
       </div>
     </section>
@@ -695,12 +705,12 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
             <li><b>Sort</b>: <span class="ui">Return</span>, <span class="ui">नए पहले</span>, <span class="ui">Target के पास</span>। दोबारा दबाने पर उल्टा क्रम।</li>
             <li><b>≡ menu</b>: सभी / सिर्फ़ फ़ायदे वाले / सिर्फ़ नुकसान वाले / सिर्फ़ alert वाले, <b>💼 पोर्टफोलियो बाँटें</b>, और Home की list में दिखाएँ।</li>
             <li><b>पोर्टफोलियो बाँटें</b>: रकम डालें, app उसे watchlist के stocks में बाँटता है। कम उतार-चढ़ाव वाले stock को ज़्यादा हिस्सा, साथ में शेयर और tax (1 साल से कम = short-term 20%, ज़्यादा = long-term 12.5%)।</li>
-            <li>बाएँ swipe करके हटाएँ, दबाकर रखें तो अपना खरीद भाव डालें, ↻ से भाव ताज़ा।</li>
+            <li>बाएँ swipe करके हटाएँ, दबाकर रखें तो अपना खरीद भाव डालें। ऊपर की पट्टी में नाम "★ Watchlist (12)" के बगल में तीन बटन: ↻ भाव ताज़ा, ≡ menu, और शेयर करें; फिर ✕।</li>
           </ul>
           <div class="callout tip"><b>Watchlist हर phone पर</b>App login के साथ चलता है, इसलिए watchlist cloud पर भी रहती है: नए phone में उसी account से login करें, वही stocks मिलेंगे।</div>
         </div>
         <div class="shots">
-          <figure><img src="img/watchlist.jpg" alt="Watchlist page: औसत return, pills, sort और stocks की पट्टियाँ" loading="lazy" width="360" height="800"><figcaption>Watchlist page</figcaption></figure>
+          <figure><img src="img/watchlist.jpg" alt="Watchlist page: ऊपर की पट्टी में ★ Watchlist (3) और ↻, ≡, शेयर, ✕ बटन; फिर औसत return 0.00%, pills, Return ↓, नए पहले, Target के पास, और ACE, PARAGMILK की पट्टियाँ" loading="lazy" width="360" height="800"><figcaption>Watchlist page</figcaption></figure>
           <figure><img src="img/watch-menu.jpg" alt="Watchlist का ≡ menu: filters, पोर्टफोलियो बाँटें, home list" loading="lazy" width="360" height="800"><figcaption>≡ menu</figcaption></figure>
           <figure><img src="img/watch-split.jpg" alt="पोर्टफोलियो बाँटें का नतीजा: हर stock का हिस्सा, शेयर और tax" loading="lazy" width="360" height="800"><figcaption>पोर्टफोलियो बाँटें</figcaption></figure>
         </div>
@@ -812,13 +822,13 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
     </section>
 
     <section class="lesson" id="orderblock">
-      <div class="lesson-head"><span class="n">17</span><div><h2>📊 Order Block screen</h2><p>Main screen पर <span class="ui">Breakout स्कैन</span> और <span class="ui">Support स्कैन</span> के बगल वाला तीसरा chip <span class="ui">Order Block</span>: F&amp;O के लगभग 200 शेयरों में से आज किसने open से एक ही तरफ़ सबसे ज़ोर की चाल पकड़ी, और उसका chart कहाँ सहारा और रुकावट दिखाता है।</p></div></div>
+      <div class="lesson-head"><span class="n">17</span><div><h2>📊 Order Block screen</h2><p>Main screen पर पाँच tiles में तीसरा, <span class="ui">Breakout</span> और <span class="ui">Support</span> के बाद वाला <span class="ui">Order Block</span>: F&amp;O के लगभग 200 शेयरों में से आज किसने open से एक ही तरफ़ सबसे ज़ोर की चाल पकड़ी, और उसका chart कहाँ सहारा और रुकावट दिखाता है।</p></div></div>
       <div class="cols has-shot">
         <div>
           <h3>कैसे खोलें</h3>
           <ol>
             <li>पहले एक scan करें (भाग 2)। Board हर शेयर का ATR (रोज़ की औसत चाल) उसी scan से लेता है; scan न हो तो screen "पहले एक scan करें" कहती है।</li>
-            <li>Galaxy रूप में chips की कतार में, Space Glass में ऊपर की हरी pill से खुलने वाले panel में <span class="ui">Order Block</span> दबाएँ। एक अलग, गहरे रंग की screen खुलती है। Back दबाकर लौटें तो Breakout या Support, जो चुना था, वही चुना मिलता है। बाज़ार screen (भाग 18) के ऊपर वाले switch में <span class="ui">Bullish/Bearish</span> दबाकर भी यही screen खुलती है।</li>
+            <li>Galaxy रूप में scan बोर्ड के ऊपर पाँच tiles की कतार में, Space Glass में ऊपर की हरी pill से खुलने वाले panel में <span class="ui">Order Block</span> tile दबाएँ। एक अलग, गहरे रंग की screen खुलती है। Back दबाकर लौटें तो Breakout या Support, जो चुना था, वही चुना मिलता है। बाज़ार screen (भाग 18) के ऊपर वाले switch में <span class="ui">Bullish/Bearish</span> दबाकर भी यही screen खुलती है।</li>
             <li>दिन में पहली बार हर F&amp;O शेयर का आज का open पढ़ा जाता है। ऊपर "203 में से 120 पढ़े…" जैसी गिनती चलती है; इसमें 20 से 40 सेकंड लगते हैं। उसी दिन दोबारा खोलें तो board तुरंत आता है।</li>
           </ol>
           <h3>Board पर क्या-क्या</h3>
@@ -850,7 +860,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
             <li><b>Liquidity</b> (पीली कटी-कटी line): वह भाव जहाँ बहुत से लोगों के stop-loss जमा होने का अंदाज़ा है; भाव कई बार वहाँ तक जाकर लौटता है। इसके डैश लगातार बाईं ओर सरकते हैं और एक चिंगारी line पर दौड़ती है।</li>
             <li><b>फीके डिब्बे</b>: दिन में पहले बने दूसरे order blocks, बिना नाम के।</li>
             <li><b>बिंदु और बिंदीदार line</b>: अभी का भाव, दाएँ किनारे उसके tag तक। बिंदु के चारों ओर हर 2.2 सेकंड एक घेरा फैलकर मिटता है; नया भाव आए तो tag एक पल चमकता है।</li>
-            <li><b>नीचे Entry, Stop, Target, R:R</b>: Bullish में Entry = zone का ऊपरी किनारा, Stop = zone के नीचे (zone की ऊँचाई का 10% और), Target = Resistance, R:R = (Target − Entry) ÷ (Entry − Stop)। Bearish में सब उल्टा। कोई खुला block न हो तो "अभी कोई खुला order block नहीं बना" और ये चारों "—"। भाव दिन के high पर हो और उसके ऊपर कोई swing high न बना हो (तस्वीर में PETRONET, ₹345.00 पर) तो Target और R:R "—" रहते हैं: ऊपर कोई छत अभी बनी ही नहीं, इसलिए app अंदाज़े से target नहीं गढ़ता।</li>
+            <li><b>नीचे Entry, Stop, Target, R:R</b>: Bullish में Entry = zone का ऊपरी किनारा, Stop = zone के नीचे (zone की ऊँचाई का 10% और), Target = Resistance, R:R = (Target − Entry) ÷ (Entry − Stop)। Bearish में सब उल्टा। कोई खुला block न हो तो chart के नीचे "अभी कोई खुला order block नहीं बना" लिखा आता है और चारों अंकों वाला डिब्बा दिखता ही नहीं, ताकि chart को जगह मिले। भाव दिन के high पर हो और उसके ऊपर कोई swing high न बना हो (तस्वीर में PETRONET, ₹345.00 पर) तो Target और R:R "—" रहते हैं: ऊपर कोई छत अभी बनी ही नहीं, इसलिए app अंदाज़े से target नहीं गढ़ता।</li>
           </ul>
           <div class="callout tip"><b>उदाहरण: Entry से R:R तक</b>Zone ₹836.20 से ₹838.40, Resistance ₹848.60। Entry = ₹838.40। Zone की ऊँचाई 2.20, उसका 10% = 0.22, तो Stop = 836.20 − 0.22 = <b>₹835.98</b>। Target = <b>₹848.60</b>। फ़ायदा 848.60 − 838.40 = 10.20, जोखिम 838.40 − 835.98 = 2.42, R:R = 10.20 ÷ 2.42 = 4.2, sheet पर <b>1:4.2</b>: हर ₹1 के जोखिम पर लगभग ₹4.2 का संभावित फ़ायदा।</div>
           <h3>शेयर का नाम दबाएँ: पूरी जानकारी</h3>
@@ -884,14 +894,14 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
     </section>
 
     <section class="lesson" id="bazaar">
-      <div class="lesson-head"><span class="n">18</span><div><h2>🌐 बाज़ार: पूरा F&amp;O बाज़ार एक नज़र में</h2><p>Main screen का चौथा chip <span class="ui">बाज़ार</span>: F&amp;O के लगभग 200 शेयर एक आड़ी (landscape) screen पर। कितने ऊपर, कितने नीचे, कौन-सा sector आगे, कौन पीछे, और पिछले 15 मिनट में पैसा किन sectors में जा रहा है और किनसे निकल रहा है।</p></div></div>
+      <div class="lesson-head"><span class="n">18</span><div><h2>🌐 बाज़ार: पूरा F&amp;O बाज़ार एक नज़र में</h2><p>Main screen के पाँच tiles में चौथा, <span class="ui">बाज़ार</span>: F&amp;O के लगभग 200 शेयर एक आड़ी (landscape) screen पर। कितने ऊपर, कितने नीचे, कौन-सा sector आगे, कौन पीछे, और पिछले 15 मिनट में पैसा किन sectors में जा रहा है और किनसे निकल रहा है।</p></div></div>
       <figure class="wide"><img src="img/market-view.jpg" alt="बाज़ार screen (आड़ी): ऊपर बिंदुओं वाली पट्टी, उसमें LAGGING SECTOR और LEADING SECTOR, दाएँ BULLISH 85 और BEARISH 133; नीचे बाईं पतली हरी-लाल पट्टी, sectors के डिब्बे, बीच में हर शेयर की आज की line, नीली 0% और Nifty की lines, सफ़ेद अब की line और दाएँ हर शेयर की bar" loading="lazy" width="360" height="162"><figcaption>बाज़ार screen (4 Dec 2026 का session)</figcaption></figure>
       <div class="cols">
         <div>
           <h3>कैसे खोलें</h3>
           <ol>
             <li>पहले एक scan करें (भाग 2)। बाज़ार F&amp;O शेयरों की सूची उसी scan से लेता है; scan न हो तो screen "पहले एक scan करें" कहती है।</li>
-            <li>तीन रास्ते: (1) main screen पर chips की कतार में <span class="ui">Order Block</span> के बाद वाला <span class="ui">बाज़ार</span> (छोटी screen पर यह कतार के दाएँ किनारे के बाहर छिपा रहता है: कतार को उँगली से बाईं ओर खिसकाएँ; Space Glass में ऊपर की हरी pill से खुलने वाले panel में); (2) Order Block screen पर ऊपर के switch में <span class="ui">बाज़ार</span>; (3) Order Block screen पर boards के ऊपर वाली छोटी पट्टी को दबाएँ।</li>
+            <li>तीन रास्ते: (1) main screen पर पाँच tiles में <span class="ui">Order Block</span> के बाद वाला <span class="ui">बाज़ार</span> tile (पाँचों हमेशा दिखते हैं; Space Glass में ऊपर की हरी pill से खुलने वाले panel में); (2) Order Block screen पर ऊपर के switch में <span class="ui">बाज़ार</span>; (3) Order Block screen पर boards के ऊपर वाली छोटी पट्टी को दबाएँ।</li>
             <li>Screen हमेशा आड़ी खुलती है: phone को घुमा लें। Phone उल्टा घुमाएँ तो screen भी घूम जाती है।</li>
             <li>दिन में पहली बार हर शेयर की आज की line (9:15 से अब तक, हर 5 मिनट का भाव) पढ़ी जाती है। ऊपर दाएँ "आज की lines: 218 में से 120 पढ़ीं…" जैसी गिनती चलती है (हर 10 शेयरों की एक request, कुल कुछ सेकंड)। उसी दिन दोबारा खोलें तो screen तुरंत बनती है। किसी शेयर की line उस समय न आए, तो app दो मिनट बाद सिर्फ़ उसे दोबारा माँगता है।</li>
             <li>Switch में <span class="ui">Bullish/Bearish</span> दबाएँ तो Order Block के boards; वहाँ <span class="ui">बाज़ार</span> दबाएँ तो वापस यहीं। Back बटन उस screen पर ले जाता है जहाँ से बाज़ार खोला था।</li>
@@ -933,7 +943,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
           <h3>किसी line या bar को दबाएँ: उस शेयर का chart</h3>
           <p>बीच की कोई भी line, दाईं ओर की कोई bar, या sector चमका हो तो उसके किसी शेयर का नाम दबाएँ, तो उसी शेयर का Order Block chart खुलता है, वही sheet जो Order Block board की row दबाने पर खुलती है (भाग 17)।</p>
           <figure class="wide"><img src="img/market-tap.jpg" alt="बाज़ार screen पर DEFENCE sector चमका हुआ; उसकी एक line दबाने पर वह सफ़ेद चमकती है और उसके दाएँ सिरे पर tag SOLARINDS +1.94%; बाक़ी sectors की lines और bars फीकी" loading="lazy" width="360" height="162"><figcaption>Line दबाते ही: सफ़ेद चमक और शेयर का नाम (8 Dec 2026)</figcaption></figure>
-          <figure class="wide"><img src="img/market-chart.jpg" alt="बाज़ार screen के ऊपर ATHERENERG की chart वाली sheet: 2032.90 +4.97%, chip ↗ आज ऊपर, 5-minute candles, Resistance 2038.70 और Support 2022.60 की lines, Bullish OB, नीचे Entry 2027.40, Stop 2024.21, Target 2038.70, R:R 1:3.5" loading="lazy" width="360" height="162"><figcaption>Bar दबाने पर खुली sheet (8 Dec 2026)</figcaption></figure>
+          <figure class="wide"><img src="img/market-chart.jpg" alt="बाज़ार screen पर TORNTPHARM की chart वाली sheet, आड़ी screen की पूरी चौड़ाई में: 5124.50 −2.65%, chip #15 Bearish, 5-minute candles, Resistance 5162.50 और Support 5099.50 की lines, Bearish OB, नीचे Entry 5148.50, Stop 5152.90, Target 5099.50, R:R 1:11.1" loading="lazy" width="360" height="162"><figcaption>Bar दबाने पर खुली sheet (21 Dec 2026 का session)</figcaption></figure>
           <ol>
             <li>जिस line, bar या नाम को देखना है, उस पर उँगली रखकर छोड़ दें (बस हल्का-सा दबाना; उँगली खिसकाई तो कुछ नहीं खुलता)। भीड़ में सही शेयर पकड़ना हो तो पहले उसका sector का डिब्बा दबाएँ और फिर उसका नाम दबाएँ: नाम बड़ा निशाना है, line पतली।</li>
             <li>उँगली के सबसे पास वाली line (या bar) एक पल सफ़ेद चमकती है और उसके पास एक छोटा tag आता है, जैसे "SBIN +1.24%": यह बताता है कि कौन-सा शेयर पकड़ा गया और आज वह कितना चला।</li>
@@ -948,7 +958,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
             <li><b>Sector चमका हो तो</b>: उँगली के पास (14 dp के अंदर) उस sector की कोई line या bar हो तो वही पकड़ी जाती है, चाहे किसी दूसरे sector की line और भी पास हो। पास में उस sector का कोई न हो, तो जो भी line या bar पास है, उसी का chart खुलता है (फीकी हो तब भी)। नाम वाली पट्टी में उँगली जिस नाम की ऊँचाई पर हो, वही शेयर खुलता है।</li>
             <li>यह tap कोई नई request नहीं भेजता: भाव और बदलाव screen पर पहले से हैं। Sheet खुलने के बाद वह अपने हिसाब से उस शेयर की candles लाती है (भाग 17 की सावधानी देखें)।</li>
           </ul>
-          <div class="callout tip"><b>उदाहरण: 8 Dec 2026 (मंगलवार) की screen</b>LEADING SECTOR DEFENCE +2.18% (6 शेयर ऊपर, 2 नीचे)। उसके शेयर कैसे चले? (1) बाएँ DEFENCE का डिब्बा दबाएँ: उसके 8 शेयरों की lines और bars चमकती हैं, बाक़ी फीकी। (2) चमकती हरी lines में से एक दबाएँ। (3) वह सफ़ेद चमकती है और tag आता है "SOLARINDS +1.94%"। (4) Sheet खुलती है: "SOLARINDS 20250.00 +1.94%" और chip "↗ आज ऊपर", क्योंकि उस दिन Order Block screen नहीं खोली गई थी और boards बने ही नहीं थे (Order Block screen खोलकर लौटते और SOLARINDS Bullish board पर चौथे नंबर पर होता, तो chip "#4 Bullish" होता)। उसी sector की सबसे ऊँची line DATAPATTNS +9.61% की है: उसकी sheet में "अभी कोई खुला order block नहीं बना" और Entry, Stop, Target, R:R चारों "—"। फिर डिब्बा दोबारा दबाकर सब पहले जैसा करें और दाईं ओर ऊपर की ओर की एक bar दबाएँ: ATHERENERG +4.97%, जिसकी sheet में Bullish OB, Entry 2027.40, Stop 2024.21, Target 2038.70 और R:R 1:3.5 (फ़ायदा 2038.70 − 2027.40 = 11.30, जोखिम 2027.40 − 2024.21 = 3.19, 11.30 ÷ 3.19 = 3.5)।</div>
+          <div class="callout tip"><b>उदाहरण: 8 Dec 2026 (मंगलवार) की screen</b>LEADING SECTOR DEFENCE +2.18% (6 शेयर ऊपर, 2 नीचे)। उसके शेयर कैसे चले? (1) बाएँ DEFENCE का डिब्बा दबाएँ: उसके 8 शेयरों की lines और bars चमकती हैं, बाक़ी फीकी। (2) चमकती हरी lines में से एक दबाएँ। (3) वह सफ़ेद चमकती है और tag आता है "SOLARINDS +1.94%"। (4) Sheet खुलती है: "SOLARINDS 20250.00 +1.94%" और chip "↗ आज ऊपर", क्योंकि उस दिन Order Block screen नहीं खोली गई थी और boards बने ही नहीं थे (Order Block screen खोलकर लौटते और SOLARINDS Bullish board पर चौथे नंबर पर होता, तो chip "#4 Bullish" होता)। उसी sector की सबसे ऊँची line DATAPATTNS +9.61% की है: उसकी sheet में "अभी कोई खुला order block नहीं बना", और Entry, Stop, Target, R:R वाला डिब्बा नहीं दिखता। फिर डिब्बा दोबारा दबाकर सब पहले जैसा करें और कोई bar दबाएँ। तस्वीर 21 Dec 2026 के session की है: TORNTPHARM की नीचे की ओर की bar दबाने पर sheet आड़ी screen की पूरी चौड़ाई में खुली, "TORNTPHARM 5124.50 −2.65%" और chip "#15 Bearish" (उस दिन Order Block screen खुल चुकी थी, इसलिए Bearish board पर उसका नंबर), Bearish OB, Entry 5148.50, Stop 5152.90, Target 5099.50 और R:R 1:11.1। यह बेचने (short) का हिसाब है: फ़ायदा 5148.50 − 5099.50 = 49.00, जोखिम 5152.90 − 5148.50 = 4.40, 49.00 ÷ 4.40 = 11.1। R:R इतना बड़ा इसलिए है कि stop entry के बहुत पास है: भाव का ज़रा-सा उछाल भी stop छू लेगा।</div>
           <div class="callout tip"><b>उदाहरण: 9 Dec 2026 (बुधवार), 11:55 के आसपास, BANK</b>बाएँ BANK का डिब्बा "+0.81%" और उसकी bar में 11 टुकड़े: 5 हरे, 6 लाल। डिब्बा दबाएँ तो नामों की पट्टी में 11 नाम, ऊपर से नीचे लगभग ऐसे: INDUSINDBK +4.05%, YESBANK +3.89%, BANDHANBNK +1.46%, RBLBANK +1.34%, ICICIBANK +0.37% (हरे), फिर IDFCFIRSTB −0.04%, FEDERALBNK −0.18%, AXISBANK −0.23%, KOTAKBANK −0.37%, AUBANK −0.54%, HDFCBANK −0.80% (लाल)। औसत: (4.05 + 3.89 + 1.46 + 1.34 + 0.37 − 0.04 − 0.18 − 0.23 − 0.37 − 0.54 − 0.80) ÷ 11 = 8.95 ÷ 11 = +0.81%, यही डिब्बे का अंक (sector का % उसके शेयरों के % का औसत)। लाल वाले छह शेयर 0% के ठीक नीचे थे, नीली 0% और Nifty वाली lines के पास, जहाँ उनकी lines पहचानना मुश्किल; नाम दबाकर, जैसे "HDFCBANK −0.80%", सीधे उसका chart खुलता है। SBIN, PNB, BANKBARODA, CANBK जैसे सरकारी बैंक इस सूची में नहीं, वे अलग PSU BANK डिब्बे में हैं (उस दिन +2.57%)।</div>
           <div class="callout warn"><b>सावधानी</b>200 से ज़्यादा lines पास-पास हों तो उँगली के नीचे कई lines होती हैं, और सबसे पास वाली पकड़ी जाती है, जो शायद वह न हो जो आप चाहते थे। Bars तो और पतली हैं (218 शेयरों में हर bar एक मिलीमीटर से भी कम), इसलिए "सबसे ऊपर की bar" दबाने पर भी उसके दो-तीन नीचे वाली पकड़ी जा सकती है। Sheet खुलने से पहले tag का नाम देख लें; ग़लत हो तो sheet बंद करके दोबारा दबाएँ, या पहले sector का डिब्बा दबाकर उसका नाम दबाएँ। बहुत बड़े sector (जैसे 20 से ज़्यादा शेयरों वाला NBFC) के सारे नाम छोटी screen पर नहीं समाते: तब सिर्फ़ आज सबसे ज़्यादा चढ़े और सबसे ज़्यादा गिरे शेयरों के नाम आते हैं (आधे-आधे), बाक़ी उसकी line या bar दबाकर खुलते हैं। नाम के साथ लिखा % हर मिनट के नए भाव से बदलता है। Chart ख़रीदने-बेचने की सलाह नहीं।</div>
           <h3>हर मिनट क्या बदलता है</h3>
@@ -971,7 +981,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
     </section>
 
     <section class="lesson" id="sambhavna">
-      <div class="lesson-head"><span class="n">19</span><div><h2>🎯 संभावना: अगले दिन किन शेयरों के चढ़ने के आसार</h2><p>Main screen पर chips की कतार में <span class="ui">बाज़ार</span> के बाद वाला <span class="ui">🎯 संभावना</span>: हर कारोबारी शाम app पूरे बाज़ार के पिछले लगभग 5 साल के भाव से सीखता है कि चढ़ने से पहले शेयर कैसे दिखते थे, और आज जो शेयर वैसे ही दिखते हैं उनके नाम अगले दिन के लिए देता है। छह लक्ष्यों का अपना-अपना tab है; जो लक्ष्य अपनी जाँच में खरा नहीं उतरा, उसके tab पर <b>⚠</b> लगा रहता है।</p></div></div>
+      <div class="lesson-head"><span class="n">19</span><div><h2>🎯 संभावना: अगले दिन किन शेयरों के चढ़ने के आसार</h2><p>Main screen के पाँच tiles में आख़िरी, 🎯 वाले निशान का <span class="ui">संभावना</span>: हर कारोबारी शाम app पूरे बाज़ार के पिछले लगभग 5 साल के भाव से सीखता है कि चढ़ने से पहले शेयर कैसे दिखते थे, और आज जो शेयर वैसे ही दिखते हैं उनके नाम अगले दिन के लिए देता है। छह लक्ष्यों का अपना-अपना tab है, जो sheet के ऊपर एक drop-down से चुना जाता है; जो लक्ष्य अपनी जाँच में खरा नहीं उतरा, उसके tab पर <b>⚠</b> लगा रहता है।</p></div></div>
       <div class="cols has-shot">
         <div>
           <h3>यह कैसे बनता है</h3>
@@ -1008,7 +1018,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
           <h3>Sheet में क्या-क्या</h3>
           <ul>
             <li><b>सबसे ऊपर</b>: "कल के लिए · शाम 19:42 बने" (आज के बंद भाव से बने नाम), या पुरानी file हो तो "9 Dec के close से, अगले कारोबारी दिन के लिए"।</li>
-            <li><b>Tabs</b>: छहों लक्ष्य, इसी क्रम में: कल 8% उछाल, कल 5% उछाल, 5 दिन में 8%, आज 1%, 4 हफ़्ते 5%, 6 महीने 20%। जो जाँच में पास नहीं हुआ, उसके नाम के आगे ⚠। Sheet पहले पास हुए tab पर खुलती है। छह लक्ष्यों के बाद दो और tab आते हैं, <b>🔍 उछाल की जाँच</b> और <b>🚀 उछाल शुरू</b> (<a href="#jumps">भाग 20</a>)। किसी लक्ष्य की जाँच ही न चल पाई हो (बहुत कम होता है), तो उसका tab नहीं बनता और नीचे लिखा आता है "इनकी जाँच इस बार नहीं हो पाई…"।</li>
+            <li><b>ऊपर का drop-down</b>: नामों के ऊपर एक ही बटन, जैसे <span class="ui">🎯 आज 1% ▾</span>। यह बताता है कि अभी कौन-सा tab खुला है। दबाएँ तो छोटी list खुलती है: पहले छहों लक्ष्य, इसी क्रम में: कल 8% उछाल, कल 5% उछाल, 5 दिन में 8%, आज 1%, 4 हफ़्ते 5%, 6 महीने 20%; फिर एक line के नीचे <b>🔍 उछाल की जाँच</b> और <b>🚀 उछाल शुरू</b> (<a href="#jumps">भाग 20</a>)। जो खुला है, उसकी line में दाईं ओर का गोला भरा होता है। जो जाँच में पास नहीं हुआ, उसके नाम के आगे ⚠, list में भी और बटन पर भी। Sheet पहले पास हुए tab पर खुलती है। पहले ये आठ chips तीन कतारों में नामों के ऊपर जगह घेरते थे; अब एक कतार, और नामों को ज़्यादा जगह। किसी लक्ष्य की जाँच ही न चल पाई हो (बहुत कम होता है), तो वह list में नहीं आता और नीचे लिखा आता है "इनकी जाँच इस बार नहीं हो पाई…"।</li>
             <li><b>⚠ वाला tab</b>: सबसे ऊपर लाल line, जैसे "⚠ यह लक्ष्य अपनी जाँच में खरा नहीं उतरा: 252 नाम में से सिर्फ़ 26% लक्ष्य तक पहुँचे और 54% नुकसान में बंद हुए…"। नाम उसी लक्ष्य के नियम से चुने जाते हैं (जैसे "कल 8% उछाल" में सबसे ऊपर का 1), card का शीर्षक पीला होता है और उस पर उस tab का असली, कम चांस लिखा होता है। ये नाम देखने और परखने के लिए हैं; पैसा लगाने से पहले याद रखें कि जाँच में इनमें से आधे से ज़्यादा नुकसान में बंद हुए।</li>
             <li><b>सौदे का नियम</b>: tab के नीचे की पहली line, कब खरीदें और कब बेचें। नाम इसी नियम पर परखे गए हैं; दूसरा नियम अपनाएँ (जैसे बीच में बेच देना) तो ये आँकड़े उस पर लागू नहीं होते।</li>
             <li><b>जाँच की line</b>: "जाँच: … 501 नाम में से 80% लक्ष्य तक पहुँचे, 19% नुकसान में बंद हुए। कोई भी share चुनते तो 63% पहुँचते। एक सौदे का औसत नतीजा: +1.9%।" "कोई भी share" वाला आँकड़ा बताता है कि बिना सीखे, आँख बंद करके चुनने पर कितने पहुँचते; दोनों का फ़र्क़ ही सीखने की कमाई है। <b>औसत नतीजा</b> हर नाम पर नियम से किए सौदे का औसत फ़ायदा या नुकसान है (brokerage और टैक्स से पहले)।</li>
@@ -1088,9 +1098,9 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
           </ul>
           <h3>कदम-दर-कदम</h3>
           <ol>
-            <li>शाम 8 बजे के बाद main screen पर chips की कतार में <span class="ui">बाज़ार</span> के बाद वाला <span class="ui">🎯 संभावना</span> दबाएँ (छोटी screen पर कतार को उँगली से बाईं ओर खिसकाएँ; Space Glass में हरी pill वाले panel में)। या शाम की notification दबाएँ। इसके लिए scan ज़रूरी नहीं।</li>
+            <li>शाम 8 बजे के बाद main screen पर पाँच tiles में आख़िरी, <span class="ui">संभावना</span> tile दबाएँ (Space Glass में हरी pill वाले panel में)। या शाम की notification दबाएँ। इसके लिए scan ज़रूरी नहीं।</li>
             <li>ऊपर देखें नाम किस दिन के हैं: "कल के लिए" यानी आज शाम बने।</li>
-            <li>वह tab चुनें जो आपके तरीके से मेल खाए: दिन में ही निकलना हो तो "आज 1%", कुछ हफ़्ते रख सकते हों तो "4 हफ़्ते 5%"। ⚠ वाले tab के नाम खोलें तो पहले उसकी लाल line पढ़ें।</li>
+            <li>ऊपर का <span class="ui">🎯 … ▾</span> बटन दबाकर वह लक्ष्य चुनें जो आपके तरीके से मेल खाए: दिन में ही निकलना हो तो "आज 1%", कुछ हफ़्ते रख सकते हों तो "4 हफ़्ते 5%"। ⚠ वाले tab के नाम खोलें तो पहले उसकी लाल line पढ़ें।</li>
             <li>Tab के नीचे सौदे का नियम और जाँच की line पढ़ें, खासकर <b>औसत नतीजा</b>।</li>
             <li>Card पढ़ें, फिर दबाकर detail में chart, R/S और ख़बरें देखें। अगले कुछ दिनों में नतीजे या कोई बड़ी घोषणा हो, तो भाव अचानक किसी भी तरफ़ जा सकता है।</li>
             <li>अगली सुबह 9:15 पर भाव देखें। शेयर upper circuit पर खुले (बेचने वाला कोई नहीं), तो खरीदा ही नहीं जा सकता; ऐसे नाम जाँच के हिसाब में भी नहीं गिने गए।</li>
@@ -1110,10 +1120,10 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
           <div class="callout warn"><b>सावधानी</b>ये पिछले भाव से सीखी संभावना हैं, गारंटी नहीं: पास हुए tab में भी जाँच में हर 5 में से लगभग 1 नाम नुकसान में बंद हुआ, और ⚠ वाले tab में आधे के आसपास। <b>"आज 1%" का चांस ऊँचा है पर फ़ायदा छोटा</b>: जो 1% तक नहीं पहुँचते, उनमें औसतन लगभग 4.5% का नुकसान हुआ, इसलिए 9 Dec 2026 की जाँच में एक सौदे का औसत नतीजा लगभग शून्य रहा; brokerage और टैक्स के बाद यह घाटा भी बन सकता है। बीते 5 साल जैसा आगे हो, यह ज़रूरी नहीं; इसीलिए जाँच हर हफ़्ते दोहराई जाती है और track record हर दिन। उतना ही पैसा लगाएँ जितना खो सकें, stop-loss अपने हिसाब से रखें। यह सलाह नहीं, सिर्फ़ data है।</div>
         </div>
         <div class="shots">
-          <figure><img src="img/sambhavna-chip.jpg" alt="Main screen पर chips की कतार: Order Block, बाज़ार और उसके बाद 🎯 संभावना" loading="lazy" width="360" height="800"><figcaption>बाज़ार के बाद 🎯 संभावना का chip</figcaption></figure>
-          <figure><img src="img/sambhavna.jpg" alt="🎯 संभावना sheet: ऊपर पाँच tab, कल 8% उछाल, 5 दिन में 8% और 6 महीने 20% पर ⚠; खुला tab आज 1%, उसमें TCC, SINGERIND और ARTEMISMED, हर एक पर चांस 82%" loading="lazy" width="360" height="800"><figcaption>9 Dec की sheet: पाँचों tab, "आज 1%" खुला</figcaption></figure>
-          <figure><img src="img/sambhavna-held.jpg" alt="⚠ कल 8% उछाल वाला tab: ऊपर लाल चेतावनी कि 252 में से सिर्फ़ 26% पहुँचे और 54% नुकसान में, नीचे TCC का पीला card, चांस 26%" loading="lazy" width="360" height="800"><figcaption>⚠ वाला tab: लाल चेतावनी और कम चांस</figcaption></figure>
-          <figure><img src="img/sambhavna-jump.jpg" alt="⚠ कल 5% उछाल वाला tab: लाल चेतावनी, जाँच में 4860 में से 27% पहुँचे, चार लक्षण वाले सारे शेयर 20%, learning के सबसे ऊपर 10 नाम 33%, और नीचे सारे लक्षण, learning के जोड़े दो लक्षण 9 Dec की तारीख़ के साथ" loading="lazy" width="360" height="800"><figcaption>"⚠ कल 5% उछाल": लक्षण, जाँच और ऊपर के 10</figcaption></figure>
+          <figure><img src="img/sambhavna-chip.jpg" alt="Main screen पर पाँच tiles: Breakout, Support, Order Block, बाज़ार और आख़िर में संभावना" loading="lazy" width="360" height="800"><figcaption>पाँच tiles में आख़िरी: संभावना</figcaption></figure>
+          <figure><img src="img/sambhavna.jpg" alt="🎯 संभावना sheet, 21 Dec 2026: ऊपर का 🎯 5 दिन में 8% ▾ बटन दबाने पर खुली list: ⚠ कल 8% उछाल, ⚠ कल 5% उछाल, 5 दिन में 8% (गोला भरा, यही खुला है), आज 1%, 4 हफ़्ते 5%, ⚠ 6 महीने 20%, फिर एक line, फिर 🔍 उछाल की जाँच और ⚠ 🚀 उछाल शुरू" loading="lazy" width="360" height="800"><figcaption>21 Dec की sheet: ऊपर का drop-down खुला</figcaption></figure>
+          <figure><img src="img/sambhavna-held.jpg" alt="⚠ कल 8% उछाल चुना हुआ: ऊपर लाल चेतावनी कि जाँच में 252 नाम में से सिर्फ़ 27% लक्ष्य तक पहुँचे और 50% नुकसान में बंद हुए, नीचे JSWHL का पीला card, ₹12,622.04, चांस 23%, लक्ष्य ≈ ₹13,631.80" loading="lazy" width="360" height="800"><figcaption>⚠ वाला लक्ष्य: लाल चेतावनी और कम चांस</figcaption></figure>
+          <figure><img src="img/sambhavna-jump.jpg" alt="⚠ कल 5% उछाल चुना हुआ: लाल चेतावनी, जाँच में 4801 नाम में से 27% पहुँचे, सिर्फ़ चार लक्षण वाले सारे शेयर 20%, learning के रोज़ के सबसे ऊपर 10 नाम 32%, और नीचे सारे लक्षण, learning के जोड़े दो लक्षण 10 Dec की तारीख़ के साथ" loading="lazy" width="360" height="800"><figcaption>"⚠ कल 5% उछाल": लक्षण, जाँच और ऊपर के 10</figcaption></figure>
           <figure><img src="img/sambhavna-list.jpg" alt="Scan list में TCC का card, उस पर 🎯 आज 1% · 82%" loading="lazy" width="360" height="800"><figcaption>List के card पर लक्ष्य और चांस</figcaption></figure>
           <figure><img src="img/sambhavna-detail.jpg" alt="TCC का detail: score की पट्टी के नीचे 🎯 संभावना: आज 1% · चांस 83% · लक्ष्य ≈ ₹38.78 उसी दिन" loading="lazy" width="360" height="800"><figcaption>Detail में संभावना की line</figcaption></figure>
         </div>
@@ -1121,7 +1131,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
     </section>
 
     <section class="lesson" id="jumps">
-      <div class="lesson-head"><span class="n">20</span><div><h2>🔍 उछाल की जाँच और 🚀 उछाल शुरू</h2><p>🎯 संभावना sheet में tabs की कतार के आख़िर में दो tab। <span class="ui">🔍 उछाल की जाँच</span> हर शाम बताता है कि उस दिन कौन-से शेयर 8% या ज़्यादा चढ़कर बंद हुए, और app को एक शाम पहले उनके बारे में क्या पता था। <span class="ui">🚀 उछाल शुरू</span> सुबह 9:45 से 12:45 तक उन शेयरों को देखता है जो चढ़ना शुरू कर चुके हैं (पिछले बंद भाव से 2–8% ऊपर), और बताता है कि पहले उनके जैसे शेयरों में से कितने उसी दिन 8% तक गए; पक्का लगे तो phone पर सूचना भी देता है।</p></div></div>
+      <div class="lesson-head"><span class="n">20</span><div><h2>🔍 उछाल की जाँच और 🚀 उछाल शुरू</h2><p>🎯 संभावना sheet के ऊपर वाले drop-down में, छह लक्ष्यों के बाद एक line के नीचे, दो और tab। <span class="ui">🔍 उछाल की जाँच</span> हर शाम बताता है कि उस दिन कौन-से शेयर 8% या ज़्यादा चढ़कर बंद हुए, और app को एक शाम पहले उनके बारे में क्या पता था। <span class="ui">🚀 उछाल शुरू</span> सुबह 9:45 से 12:45 तक उन शेयरों को देखता है जो चढ़ना शुरू कर चुके हैं (पिछले बंद भाव से 2–8% ऊपर), और बताता है कि पहले उनके जैसे शेयरों में से कितने उसी दिन 8% तक गए; पक्का लगे तो phone पर सूचना भी देता है।</p></div></div>
       <div class="cols has-shot">
         <div>
           <h3>ये क्यों बने</h3>
@@ -1131,7 +1141,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
             <li><b>सुबह चलते-चलते पकड़ना</b>: जो शेयर चढ़ना शुरू कर चुका है, उसे पुराने ऐसे मौक़ों से मिलाकर बताना कि आगे 8% तक जाने के कितने आसार हैं।</li>
           </ol>
           <h3>कहाँ मिलेंगे</h3>
-          <p>Main screen पर <span class="ui">🎯 संभावना</span> chip दबाएँ (भाग 19)। ऊपर tabs की कतार में छह लक्ष्यों के बाद <span class="ui">🔍 उछाल की जाँच</span> और <span class="ui">🚀 उछाल शुरू</span>। 🚀 के आगे <b>⚠</b> लगा हो, तो सुबह की तालिका अपनी जाँच में पास नहीं है या पुरानी है, और तब कोई सूचना नहीं जाती।</p>
+          <p>Main screen पर <span class="ui">संभावना</span> tile दबाएँ (भाग 19), फिर ऊपर का <span class="ui">🎯 … ▾</span> बटन। खुली list में छह लक्ष्यों के बाद, एक line के नीचे, <span class="ui">🔍 उछाल की जाँच</span> और <span class="ui">🚀 उछाल शुरू</span>। 🚀 के आगे <b>⚠</b> लगा हो, तो सुबह की तालिका अपनी जाँच में पास नहीं है या पुरानी है, और तब कोई सूचना नहीं जाती।</p>
 
           <h3>🔍 उछाल की जाँच: tab में ऊपर से नीचे</h3>
           <ul>
@@ -1264,7 +1274,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
           </ol>
           <h3>बाज़ार और Order Block पर Angel One के भाव</h3>
           <ol>
-            <li>बाज़ार के समय (9:15–3:30) main screen से <span class="ui">बाज़ार</span> या <span class="ui">Order Block</span> chip दबाएँ। पहला round पहले जैसा Yahoo से बनता है; कुछ सेकंड में Angel One जुड़ता है और F&amp;O के सारे (लगभग 218) शेयर उससे माँगे जाते हैं।</li>
+            <li>बाज़ार के समय (9:15–3:30) main screen से <span class="ui">बाज़ार</span> या <span class="ui">Order Block</span> tile दबाएँ। पहला round पहले जैसा Yahoo से बनता है; कुछ सेकंड में Angel One जुड़ता है और F&amp;O के सारे (लगभग 218) शेयर उससे माँगे जाते हैं।</li>
             <li>Angel One का पहला भाव आते ही अगला round बनता है। ऊपर का समय अब <b>"● LIVE 12:26:08 · Angel One"</b> दिखता है: "· Angel One" = इस round के भाव Angel One से आए।</li>
             <li>LIVE के साथ वाली पतली bar अब 60 की जगह <b>5 सेकंड</b> में भरती है: हर 5 सेकंड पर बिंदु, lines, sectors की गिनती, खरीदार और बेचने वाले, और Bullish/Bearish board नए भावों से बनते हैं।</li>
             <li>Angel One से हर शेयर का भाव, आज का बदलाव % (कल के बंद से) और दिन का कुल volume आता है। जिस शेयर का भाव Angel One ने अभी तक नहीं भेजा, उसका भाव Yahoo से, मिनट में एक बार।</li>
@@ -1300,6 +1310,10 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
       <div class="cols has-shot">
         <div>
           <p>Menu चार हिस्सों में है, हर हिस्से का नाम ऊपर छोटे रंगीन अक्षरों में: <b>शुरुआत</b>, <b>Scan और trading</b>, <b>बाज़ार का data</b> और <b>App</b>। कुल 15 entries।</p>
+          <h3>हर पन्ने के ऊपर की पट्टी</h3>
+          <p>Menu से खुलने वाला हर पन्ना (और Watchlist, Paper Trading, Trade window जैसे पन्ने भी) सबसे ऊपर एक पतली पट्टी से शुरू होता है: बीच में छोटा पकड़ने का निशान, फिर एक ही line में <b>←</b> (Menu पर वापस), <b>पन्ने का नाम</b>, पन्ने के अपने बटन (जैसे Watchlist में ↻, ≡ और शेयर) और <b>✕</b> (बंद)। नाम लंबा हो तो "…" पर कट जाता है।</p>
+          <p>पन्ना क्या करता है, यह बताने वाली छोटी line नाम के नीचे अटकी नहीं रहती: वह page के साथ ऊपर खिसक जाती है, ताकि नीचे की list या cards को पूरी screen मिले। Phone आड़ा हो (जैसे बाज़ार screen पर), तब भी हर पन्ना screen की पूरी चौड़ाई में खुलता है; पहले बीच में एक पतली पट्टी जितना खुलता था।</p>
+          <div class="callout tip"><b>उदाहरण: आज के Intraday</b>पहले ऊपर बड़ा नाम "आज के Intraday" और उसके नीचे चार line की समझ हमेशा दिखती थी, और BUY/SELL वाले cards उन सबके नीचे से शुरू होते थे। अब नाम ऊपर की पट्टी में ← और ✕ के बीच है, और चार line की समझ पहले card के ऊपर है: एक बार पढ़ लें, फिर उँगली से ऊपर खिसकाएँ तो पूरी screen cards की।</div>
           <h3>शुरुआत</h3>
           <ul>
             <li><b>शुरुआती गाइड</b>: यही गाइड, app के अंदर (internet के बिना भी खुलती है)।</li>
@@ -1488,6 +1502,8 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
         <div><dt>Trading रुकना (suspension)</dt><dd>Exchange किसी शेयर का कारोबार रोक दे (जैसे नियम न मानने पर); तब न ख़रीद सकते हैं, न बेच सकते हैं।</dd></div>
         <div><dt>Brand (ब्रांड)</dt><dd>वह नाम जिससे company अपना सामान बेचती है, जैसे ITC का Aashirvaad आटा। एक company के कई brands हो सकते हैं।</dd></div>
         <div><dt>Market cap</dt><dd>Company की कुल बाज़ार value = भाव × कुल शेयर।</dd></div>
+        <div><dt>Tile</dt><dd>बराबर आकार का बड़ा बटन, ऊपर छोटा निशान और नीचे नाम। Main screen पर scan बोर्ड के ऊपर पाँच tiles हैं: Breakout, Support, Order Block, बाज़ार, संभावना।</dd></div>
+        <div><dt>Drop-down (▾)</dt><dd>ऐसा बटन जिसे दबाने पर उसके नीचे चुनने की छोटी list खुलती है। जैसे list का क्रम वाला बटन <span class="ui">Score ↓ ▾</span>, Support scan की दूरी वाला <span class="ui">कोई भी दूरी ▾</span>, या 🎯 संभावना में लक्ष्य वाला <span class="ui">🎯 आज 1% ▾</span>।</dd></div>
         <div><dt>Win rate, Profit factor</dt><dd>जीते trades का %; कुल जीत ÷ कुल हार (1 से ऊपर = फ़ायदे में)।</dd></div>
         <div><dt>Drawdown</dt><dd>सबसे ऊँचे स्तर से account की सबसे बड़ी गिरावट।</dd></div>
         <div><dt>Breakeven</dt><dd>वह भाव जिस पर बेचें तो लेने-बेचने के charges मिलाकर न फ़ायदा, न नुकसान।</dd></div>
@@ -1536,7 +1552,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
         <div><h3>Angel One जोड़ने में पैसे लगते हैं?</h3><p>Share Scan कुछ नहीं लेता। SmartAPI Angel One की मुफ़्त सेवा है; बस Angel One account चाहिए। Keys आपके phone से सीधे Angel One जाती हैं, किसी और server पर नहीं।</p></div>
         <div><h3>मेरे पास Angel One account नहीं है, या किसी दोस्त की keys डाल लूँ?</h3><p>Angel One account के बिना live नहीं आता: Order Flow tab पहले जैसा Yahoo की 1-minute candles से अनुमान दिखाता है, और licensed vendor की trade CSV import करें तो असली footprint (भाग 15)। किसी और की keys न लें और अपनी किसी को न दें: PIN और TOTP key से उस account में login होकर order तक डाले जा सकते हैं, और एक account का data दूसरों को दिखाना Angel One के नियमों में नहीं। हर व्यक्ति अपने ही account की keys डाले; वे सिर्फ़ उसी phone में रहती हैं, किसी और phone या server पर नहीं जातीं।</p></div>
         <div><h3>जोड़ें दबाने पर "Invalid totp" आता है।</h3><p>TOTP key के खाने में QR के नीचे वाले लंबे अक्षर डालें, 6 अंकों वाला code नहीं। फिर भी आए तो phone का समय देखें: code समय से बनता है, इसलिए Settings → Date &amp; time में "अपने-आप" चालू रखें। TOTP नए सिरे से बनाई हो तो पुरानी key नहीं चलेगी: नई डालें।</p></div>
-        <div><h3>शेयर के भाव के नीचे Bid/Ask की पट्टी क्यों नहीं दिख रही?</h3><p>पट्टी की जगह एक line कारण बताती है: "Menu → Angel One में keys जोड़ें तो live Bid/Ask" (keys नहीं जुड़ीं, भाग 19), "Live Bid/Ask बाज़ार के समय (9:15–3:30) दिखेगा।" (बाज़ार बंद, छुट्टी या शनिवार-रविवार), "Angel One की सूची में … नहीं मिला" (बिल्कुल नया शेयर; सूची हर हफ़्ते ताज़ा होती है), या Angel One ने मना किया (तब Menu → Angel One live data में keys फिर जोड़ें)। Bid या Ask की जगह "—" हो तो उस तरफ़ अभी कोई order नहीं, जैसे upper circuit पर बिकवाल नहीं होते।</p></div>
+        <div><h3>शेयर के भाव के नीचे Bid/Ask की पट्टी क्यों नहीं दिख रही?</h3><p>Keys नहीं जुड़ीं तो पट्टी दिखती ही नहीं, ताकि page ऊपर से शुरू हो; page के आख़िर में लिखा रहता है "Menu → Angel One में keys जोड़ें तो live Bid/Ask" (भाग 21)। Keys जुड़ी हों तो पट्टी की जगह एक line कारण बताती है: "Live Bid/Ask बाज़ार के समय (9:15–3:30) दिखेगा।" (बाज़ार बंद, छुट्टी या शनिवार-रविवार), "Angel One की सूची में … नहीं मिला" (बिल्कुल नया शेयर; सूची हर हफ़्ते ताज़ा होती है), या Angel One ने मना किया (तब Menu → Angel One live data में keys फिर जोड़ें)। Bid या Ask की जगह "—" हो तो उस तरफ़ अभी कोई order नहीं, जैसे upper circuit पर बिकवाल नहीं होते।</p></div>
         <div><h3>कुल ख़रीद, कुल बिक्री से ज़्यादा है: क्या भाव बढ़ेगा?</h3><p>ज़रूरी नहीं। यह सिर्फ़ इस पल खड़े orders की गिनती है; orders रद्द भी होते हैं, और बड़े खिलाड़ी कभी-कभी दिखाने के लिए order लगाकर हटा लेते हैं। इसे chart, volume और Order Flow के साथ मिलाकर पढ़ें, अकेले इसके भरोसे trade न लें।</p></div>
         <div><h3>Order Flow tab में LIVE क्यों नहीं आ रहा?</h3><p>Tab पर नाम के नीचे की line कारण बताती है: बाज़ार बंद है (9:15–3:30 के बाहर, छुट्टी या शनिवार-रविवार), Angel One की सूची में वह शेयर नहीं (कोई बिल्कुल नया शेयर), keys नहीं जुड़ीं, या Angel One ने मना किया (तब Menu → Angel One live data में keys फिर जोड़ें)। LIVE लिखा हो पर नई candle न बने, तो उस शेयर में अभी सौदा नहीं हो रहा।</p></div>
         <div><h3>Angel One जोड़ा है, फिर भी बाज़ार screen पर "· Angel One" नहीं दिखता और भाव हर मिनट ही बदलते हैं।</h3><p>पहला round हमेशा Yahoo से बनता है; Angel One जुड़ते ही (आम तौर पर कुछ सेकंड में) अगला round उसके भाव से बनता है और समय के आगे "· Angel One" आता है। न आए तो: बाज़ार बंद है (9:15–3:30 के बाहर, छुट्टी या शनिवार-रविवार), internet नहीं है, या Angel One ने keys मना कर दीं। कोई शेयर खोलकर उसकी Bid/Ask वाली पट्टी देखें: वहाँ कारण लिखा आता है (भाग 19)। ज़रूरत हो तो Menu → Angel One live data में keys फिर जोड़ें।</p></div>
@@ -1562,6 +1578,11 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
         <div><h3>बाज़ार से खुले chart पर "#3 Bullish" जैसा क्रम क्यों नहीं, सिर्फ़ "↗ आज ऊपर"?</h3><p>क्रम Order Block के boards से आता है, और boards तभी बनते हैं जब आज Order Block screen एक बार खुल चुकी हो। उसे एक बार खोलकर बाज़ार पर लौटें। फिर भी "↗ आज ऊपर" आए, तो वह शेयर आज किसी board पर नहीं (Choppy है, या 20 की गिनती से बाहर)।</p></div>
         <div><h3>Order Block के chart से उस शेयर का score, खबरें या R/S कैसे देखूँ?</h3><p>Chart वाली sheet में सबसे ऊपर शेयर का नाम दबाएँ। उसकी पूरी जानकारी वाली sheet (भाग 6) chart के ऊपर खुलती है; Back दबाने पर फिर वही chart। यह board की row से खुले chart में भी होता है और बाज़ार screen से खुले chart में भी (भाग 17)।</p></div>
         <div><h3>Order Block chart का Entry/Stop और पूरी जानकारी वाले trade plan के अंक अलग क्यों?</h3><p>दोनों अलग हिसाब हैं। Order Block वाला आज की 5-minute candles के zone से बनता है (आज के दिन का trade); पूरी जानकारी वाला scan से, पिछले 60 sessions के chart से (कुछ दिन रखने वाला trade)। जिस तरह का trade करें, उसी का plan और उसी का stop-loss लें (भाग 17)।</p></div>
+        <div><h3>Score, RVOL, आज बदलाव वाले sort के chips कहाँ गए?</h3><p>सातों अब एक बटन में हैं: list के ऊपर (Space Glass में नीचे की bar में) <span class="ui">Score ↓ ▾</span> जैसा बटन दबाएँ, list खुलेगी, उसमें से चुनें। वही दोबारा चुनें तो क्रम उल्टा (भाग 5)।</p></div>
+        <div><h3>🎯 संभावना में ऊपर के लक्ष्य वाले chips कहाँ गए?</h3><p>आठों अब एक बटन में हैं: sheet के ऊपर <span class="ui">🎯 … ▾</span> दबाएँ और list में से लक्ष्य चुनें। <span class="ui">🔍 उछाल की जाँच</span> और <span class="ui">🚀 उछाल शुरू</span> उसी list में, एक line के नीचे हैं। ⚠ अब भी नाम के आगे लगता है (भाग 19)।</p></div>
+        <div><h3>Clear scan वाला बड़ा बटन कहाँ गया?</h3><p>अब वह <span class="ui">SCAN</span> बटन के दाएँ एक छोटा 🗑 बटन है, उसी line में। Scan पूरा होने के बाद ही दिखता है, और दबाने पर app पहले पूछता है (भाग 2)।</p></div>
+        <div><h3>Order Block और बाज़ार के chips ढूँढने के लिए कतार खिसकानी पड़ती थी। अब?</h3><p>अब scan बोर्ड के ऊपर पाँच बराबर tiles हैं: Breakout, Support, Order Block, बाज़ार और संभावना। पाँचों हमेशा screen पर, कुछ खिसकाना नहीं (भाग 2)।</p></div>
+        <div><h3>पन्ने का बड़ा नाम और उसके नीचे की समझाने वाली line कहाँ गई?</h3><p>नाम अब ऊपर की पट्टी में ← और ✕ के बीच है, और समझाने वाली line page के सबसे ऊपर, पहली चीज़ के ठीक पहले; page ऊपर खिसकाएँ तो वह भी खिसक जाती है ताकि list को पूरी जगह मिले (भाग 22)।</p></div>
         <div><h3>STRONG stock ख़रीदें तो फ़ायदा पक्का?</h3><p>नहीं। Score सिर्फ़ बताता है कि setup अच्छा दिखता है। हर trade में stop-loss रखें, 1% से ज़्यादा जोखिम न लें, और पहले Paper Trading से परखें।</p></div>
       </div>
     </section>

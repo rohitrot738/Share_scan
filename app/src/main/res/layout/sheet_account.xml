@@ -10,18 +10,6 @@
         android:id="@+id/sheetTopBar"
         layout="@layout/sheet_top_bar" />
 
-    <TextView
-        style="@style/SheetTitle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/account_title" />
-
-    <TextView
-        android:id="@+id/accountSubtitle"
-        style="@style/SheetSubtitle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content" />
-
     <com.google.android.material.progressindicator.LinearProgressIndicator
         android:id="@+id/accountProgress"
         android:layout_width="match_parent"
@@ -41,6 +29,11 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingBottom="24dp">
+            <TextView
+                android:id="@+id/accountSubtitle"
+                style="@style/SheetSubtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
 
             <!-- This build has no Firebase config yet. -->
             <com.google.android.material.card.MaterialCardView

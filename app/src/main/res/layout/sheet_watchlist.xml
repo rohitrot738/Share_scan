@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The Watchlist & P&L page (WatchlistSheet): the basket's card and its order on top, then a card a stock. -->
+<!-- The Watchlist & P&L page (WatchlistSheet): its name and buttons in the top bar, then in one list the explaining line,
+     the basket's card and its order, then a card a stock. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -10,21 +11,13 @@
         android:id="@+id/sheetTopBar"
         layout="@layout/sheet_top_bar" />
 
+    <!-- Refresh, show in the list and share: WatchlistSheet moves these into the top bar beside ✕. -->
     <LinearLayout
-        android:layout_width="match_parent"
+        android:id="@+id/watchActions"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingEnd="8dp">
-
-        <TextView
-            android:id="@+id/watchTitle"
-            style="@style/SheetTitle"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:ellipsize="end"
-            android:maxLines="1" />
+        android:visibility="gone">
 
         <ImageButton
             android:id="@+id/watchRefresh"
@@ -53,13 +46,6 @@
             android:src="@drawable/ic_share"
             app:tint="@color/text_primary" />
     </LinearLayout>
-
-    <TextView
-        android:id="@+id/watchSubtitle"
-        style="@style/SheetSubtitle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/watch_subtitle" />
 
     <FrameLayout
         android:layout_width="match_parent"

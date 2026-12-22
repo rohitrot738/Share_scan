@@ -29,65 +29,58 @@
         app:liftOnScroll="false"
         app:statusBarForeground="?android:attr/colorBackground">
 
-        <!-- Brand header (the compact list's slim header, compactHeader, takes its place) -->
+        <!--
+            Brand header (the compact list's slim header, compactHeader, takes its place): one line, the logo, name
+            and version, so the list below gets the room; the tagline lives in App के बारे में.
+        -->
         <LinearLayout
             android:id="@+id/brandHeader"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingHorizontal="20dp"
-            android:paddingTop="12dp"
-            android:paddingBottom="16dp"
+            android:paddingStart="16dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="6dp"
             app:layout_scrollFlags="scroll">
 
             <!-- The app's own launcher icon, as on the home screen. -->
             <ImageView
-                android:layout_width="44dp"
-                android:layout_height="44dp"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
                 android:importantForAccessibility="no"
                 android:src="@mipmap/ic_launcher" />
 
+            <!-- The name and, beside it, the version running (MainActivity). -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
+                android:layout_marginStart="10dp"
                 android:layout_weight="1"
-                android:orientation="vertical">
-
-                <!-- The name and, beside it, the version running (MainActivity). -->
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:baselineAligned="true"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/app_name"
-                        android:textColor="@color/text_primary"
-                        android:textSize="22sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/appVersion"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:fontFeatureSettings="tnum"
-                        android:textColor="@color/brand_primary"
-                        android:textSize="13sp"
-                        android:textStyle="bold"
-                        android:visibility="gone" />
-                </LinearLayout>
+                android:baselineAligned="true"
+                android:orientation="horizontal">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/app_tagline"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="13sp" />
+                    android:maxLines="1"
+                    android:text="@string/app_name"
+                    android:textColor="@color/text_primary"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/appVersion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:fontFeatureSettings="tnum"
+                    android:maxLines="1"
+                    android:textColor="@color/brand_primary"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
             </LinearLayout>
 
             <!-- Paper Trading's own way in (PaperSheet). -->
@@ -115,85 +108,69 @@
                 app:tint="@color/text_primary" />
         </LinearLayout>
 
-        <!-- Which scan the screen shows: the main Breakout scan or the separate Support scan; Order Block opens its own screen. -->
-        <HorizontalScrollView
-            android:id="@+id/modeScroll"
+        <!--
+            The five ways in, all on the screen at once as equal tiles (none slides off the edge): the Breakout and
+            Support scans (the one picked lit, MainActivity.renderListTools), and the Order Block, बाज़ार and संभावना
+            screens, which open over this one and leave the picked scan as it is.
+        -->
+        <LinearLayout
+            android:id="@+id/modeRow"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="6dp"
-            android:clipToPadding="false"
-            android:paddingHorizontal="16dp"
-            android:scrollbars="none"
+            android:layout_marginBottom="8dp"
+            android:baselineAligned="false"
+            android:orientation="horizontal"
+            android:paddingHorizontal="13dp"
             app:layout_scrollFlags="scroll">
 
-            <com.google.android.material.chip.ChipGroup
-                android:id="@+id/scanModeChips"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                app:checkedChip="@id/modeBreakout"
-                app:selectionRequired="true"
-                app:singleLine="true"
-                app:singleSelection="true">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/modeBreakout"
+                style="@style/ModeTile"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:checkable="true"
+                android:checked="true"
+                android:text="@string/mode_breakout"
+                app:icon="@drawable/ic_trending_up" />
 
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/modeBreakout"
-                    style="@style/ShareScanChip"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:checked="true"
-                    android:text="@string/mode_breakout"
-                    app:chipIcon="@drawable/ic_trending_up"
-                    app:chipIconVisible="true"
-                    app:checkedIconVisible="false" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/modeSupport"
+                style="@style/ModeTile"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:checkable="true"
+                android:text="@string/mode_support"
+                app:icon="@drawable/ic_support" />
 
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/modeSupport"
-                    style="@style/ShareScanChip"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/mode_support"
-                    app:chipIcon="@drawable/ic_support"
-                    app:chipIconVisible="true"
-                    app:checkedIconVisible="false" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/modeOrderBlock"
+                style="@style/ModeTile"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:text="@string/mode_order_block"
+                app:icon="@drawable/ic_order_block" />
 
-                <!-- Not a mode: opens the Order Block screen, leaving Breakout or Support picked. -->
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/modeOrderBlock"
-                    style="@style/ShareScanChip"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:checkable="false"
-                    android:text="@string/mode_order_block"
-                    app:chipIcon="@drawable/ic_order_block"
-                    app:chipIconVisible="true"
-                    app:checkedIconVisible="false" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/modeMarket"
+                style="@style/ModeTile"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:text="@string/mode_market"
+                app:icon="@drawable/ic_market" />
 
-                <!-- Not a mode: opens the बाज़ार screen (the whole F&O market), leaving the picked mode as it is. -->
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/modeMarket"
-                    style="@style/ShareScanChip"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:checkable="false"
-                    android:text="@string/mode_market"
-                    app:chipIcon="@drawable/ic_market"
-                    app:chipIconVisible="true"
-                    app:checkedIconVisible="false" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/modeSambhavna"
+                style="@style/ModeTile"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:text="@string/mode_sambhavna"
+                app:icon="@drawable/ic_target" />
+        </LinearLayout>
 
-                <!-- Not a mode: opens 🎯 संभावना (the evening's likely risers), leaving the picked mode as it is. -->
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/modeSambhavna"
-                    style="@style/ShareScanChip"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:checkable="false"
-                    android:text="@string/mode_sambhavna"
-                    app:chipIconVisible="false"
-                    app:checkedIconVisible="false" />
-            </com.google.android.material.chip.ChipGroup>
-        </HorizontalScrollView>
-
-        <!-- Scan status hero -->
+        <!--
+            The scan board: the market's state, what the scan did, its three counts in one line, and SCAN (or Stop) with
+            Clear beside it as an icon, so the list under it gets the room.
+        -->
         <FrameLayout
             android:id="@+id/hero"
             android:layout_width="match_parent"
@@ -204,11 +181,11 @@
 
             <ImageView
                 android:id="@+id/heroArt"
-                android:layout_width="220dp"
-                android:layout_height="220dp"
+                android:layout_width="180dp"
+                android:layout_height="180dp"
                 android:layout_gravity="top|end"
-                android:layout_marginTop="-60dp"
-                android:layout_marginEnd="-50dp"
+                android:layout_marginTop="-56dp"
+                android:layout_marginEnd="-44dp"
                 android:importantForAccessibility="no"
                 android:src="?attr/scanHeroArt" />
 
@@ -217,7 +194,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="20dp">
+                android:paddingHorizontal="16dp"
+                android:paddingTop="14dp"
+                android:paddingBottom="14dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -237,7 +216,9 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:accessibilityLiveRegion="polite"
-                            android:letterSpacing="0.12"
+                            android:letterSpacing="0.08"
+                            android:maxLines="1"
+                            android:ellipsize="end"
                             android:text="@string/hero_label"
                             android:textColor="@color/hero_text_muted"
                             android:textSize="11sp"
@@ -247,27 +228,27 @@
                             android:id="@+id/statusTitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
+                            android:layout_marginTop="4dp"
                             android:accessibilityLiveRegion="polite"
                             android:textColor="@android:color/white"
-                            android:textSize="24sp"
+                            android:textSize="20sp"
                             android:textStyle="bold" />
 
                         <TextView
                             android:id="@+id/statusBody"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
+                            android:layout_marginTop="2dp"
                             android:fontFeatureSettings="tnum"
-                            android:lineSpacingExtra="2dp"
+                            android:lineSpacingExtra="1dp"
                             android:textColor="@color/hero_text_soft"
-                            android:textSize="14sp" />
+                            android:textSize="13sp" />
                     </LinearLayout>
 
                     <FrameLayout
-                        android:layout_width="80dp"
-                        android:layout_height="80dp"
-                        android:layout_marginStart="16dp">
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:layout_marginStart="12dp">
 
                         <com.google.android.material.progressindicator.CircularProgressIndicator
                             android:id="@+id/progressRing"
@@ -277,15 +258,15 @@
                             android:max="100"
                             app:indicatorColor="@android:color/white"
                             app:indicatorInset="0dp"
-                            app:indicatorSize="80dp"
+                            app:indicatorSize="56dp"
                             app:trackColor="@color/hero_track"
-                            app:trackCornerRadius="4dp"
-                            app:trackThickness="7dp" />
+                            app:trackCornerRadius="3dp"
+                            app:trackThickness="5dp" />
 
                         <ImageView
                             android:id="@+id/ringIcon"
-                            android:layout_width="30dp"
-                            android:layout_height="30dp"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
                             android:layout_gravity="center"
                             android:importantForAccessibility="no"
                             android:src="@drawable/ic_radar"
@@ -298,172 +279,115 @@
                             android:layout_gravity="center"
                             android:fontFeatureSettings="tnum"
                             android:textColor="@android:color/white"
-                            android:textSize="18sp"
+                            android:textSize="14sp"
                             android:textStyle="bold"
                             android:visibility="gone" />
                     </FrameLayout>
                 </LinearLayout>
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/startButton"
-                    android:stateListAnimator="@animator/press_scale_soft"
+                <!--
+                    The scan's three counts in one line (MainActivity.renderStats): stocks scanned, the top score and the
+                    volume spikes, or for the Support scan the stocks on a six-month floor and those near it. Hidden
+                    until there is a scan to count.
+                -->
+                <LinearLayout
+                    android:id="@+id/statsRow"
                     android:layout_width="match_parent"
-                    android:layout_height="56dp"
-                    android:layout_marginTop="20dp"
-                    android:insetTop="0dp"
-                    android:insetBottom="0dp"
-                    android:text="@string/action_start"
-                    android:textAllCaps="false"
-                    android:textColor="@color/hero_button_text"
-                    android:textSize="15sp"
-                    android:textStyle="bold"
-                    app:cornerRadius="18dp"
-                    app:icon="@drawable/ic_play"
-                    app:iconGravity="textStart"
-                    app:iconPadding="8dp"
-                    app:iconTint="@color/hero_button_text" />
-
-                <!-- Clears the kept scan; shown only with a scan on screen and none running. -->
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/clearScanButton"
-                    style="@style/Widget.ShareScan.OutlinedButton"
-                    android:layout_width="match_parent"
-                    android:layout_height="44dp"
+                    android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:insetTop="0dp"
-                    android:insetBottom="0dp"
-                    android:text="@string/action_clear_scan"
-                    android:textAllCaps="false"
-                    android:textColor="@color/hero_text_soft"
-                    android:textSize="14sp"
-                    android:textStyle="bold"
-                    android:visibility="gone"
-                    app:cornerRadius="18dp"
-                    app:icon="@drawable/ic_delete"
-                    app:iconGravity="textStart"
-                    app:iconPadding="8dp"
-                    app:iconSize="18dp"
-                    app:iconTint="@color/hero_text_soft"
-                    app:strokeColor="@color/hero_text_muted" />
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <LinearLayout style="@style/HeroStat">
+
+                        <TextView
+                            android:id="@+id/statScannedValue"
+                            style="@style/HeroStatValue" />
+
+                        <TextView
+                            style="@style/HeroStatLabel"
+                            android:text="@string/stat_scanned" />
+                    </LinearLayout>
+
+                    <View style="@style/HeroStatDivider" />
+
+                    <LinearLayout style="@style/HeroStat">
+
+                        <TextView
+                            android:id="@+id/statTopValue"
+                            style="@style/HeroStatValue" />
+
+                        <TextView
+                            android:id="@+id/statTopLabel"
+                            style="@style/HeroStatLabel"
+                            android:text="@string/stat_top_score" />
+                    </LinearLayout>
+
+                    <View style="@style/HeroStatDivider" />
+
+                    <LinearLayout style="@style/HeroStat">
+
+                        <TextView
+                            android:id="@+id/statSpikesValue"
+                            style="@style/HeroStatValue" />
+
+                        <TextView
+                            android:id="@+id/statSpikesLabel"
+                            style="@style/HeroStatLabel"
+                            android:text="@string/stat_spikes" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- SCAN (Stop while it runs), and beside it Clear, shown only with a scan on screen and none running. -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/startButton"
+                        android:stateListAnimator="@animator/press_scale_soft"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:text="@string/action_start"
+                        android:textAllCaps="false"
+                        android:textColor="@color/hero_button_text"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        app:cornerRadius="16dp"
+                        app:icon="@drawable/ic_play"
+                        app:iconGravity="textStart"
+                        app:iconPadding="8dp"
+                        app:iconTint="@color/hero_button_text" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/clearScanButton"
+                        style="@style/Widget.ShareScan.OutlinedButton"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:layout_marginStart="10dp"
+                        android:contentDescription="@string/action_clear_scan"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:minWidth="0dp"
+                        android:padding="0dp"
+                        android:tooltipText="@string/action_clear_scan"
+                        android:visibility="gone"
+                        app:cornerRadius="16dp"
+                        app:icon="@drawable/ic_delete"
+                        app:iconGravity="textStart"
+                        app:iconPadding="0dp"
+                        app:iconSize="20dp"
+                        app:iconTint="@color/hero_text_soft"
+                        app:strokeColor="@color/hero_text_muted" />
+                </LinearLayout>
             </LinearLayout>
         </FrameLayout>
-
-        <!-- Quick stats -->
-        <LinearLayout
-            android:id="@+id/statsRow"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="16dp"
-            android:layout_marginTop="12dp"
-            android:baselineAligned="false"
-            android:orientation="horizontal"
-            app:layout_scrollFlags="scroll">
-
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/statCardScanned"
-                style="@style/ShareScanCard"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="14dp">
-
-                    <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/ic_radar"
-                        app:tint="@color/brand_primary" />
-
-                    <TextView
-                        android:id="@+id/statScannedValue"
-                        style="@style/StatValue"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" />
-
-                    <TextView
-                        style="@style/StatLabel"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/stat_scanned" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/statCardTop"
-                style="@style/ShareScanCard"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="10dp"
-                android:layout_weight="1">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="14dp">
-
-                    <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/ic_trending_up"
-                        app:tint="@color/bull" />
-
-                    <TextView
-                        android:id="@+id/statTopValue"
-                        style="@style/StatValue"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" />
-
-                    <TextView
-                        android:id="@+id/statTopLabel"
-                        style="@style/StatLabel"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/stat_top_score" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/statCardSpikes"
-                style="@style/ShareScanCard"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="14dp">
-
-                    <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/ic_bolt"
-                        app:tint="@color/warn" />
-
-                    <TextView
-                        android:id="@+id/statSpikesValue"
-                        style="@style/StatValue"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" />
-
-                    <TextView
-                        android:id="@+id/statSpikesLabel"
-                        style="@style/StatLabel"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/stat_spikes" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-        </LinearLayout>
 
         <!-- Results heading, search and chips stay pinned while the list scrolls. -->
         <LinearLayout
@@ -776,15 +700,40 @@
                         app:closeIconTint="@color/glass_chip_text"
                         app:closeIconVisible="true" />
 
-                    <!-- Support scan only: how far above its floor a stock may sit. -->
-                    <com.google.android.material.chip.ChipGroup
-                        android:id="@+id/supportReachChips"
+                    <!-- Support scan only: how far above its floor a stock may sit, picked from a drop-down. -->
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/supportReachChip"
+                        style="@style/ShareScanChip"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:checkable="false"
                         android:visibility="gone"
-                        app:selectionRequired="true"
-                        app:singleLine="true"
-                        app:singleSelection="true" />
+                        app:closeIcon="@drawable/ic_arrow_drop_down"
+                        app:closeIconSize="18dp"
+                        app:closeIconTint="@color/glass_chip_text"
+                        app:closeIconVisible="true" />
+
+                    <!--
+                        The list's order in one drop-down (MainActivity.pickSortFrom): the sort in use and its direction,
+                        "Score ↓"; the list it opens has every sort, and picking the one in use turns its order round.
+                    -->
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/sortChip"
+                        style="@style/ShareScanChip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:checkable="false"
+                        android:text="@string/sort_score"
+                        app:chipIcon="@drawable/ic_sort"
+                        app:chipIconSize="18dp"
+                        app:chipIconTint="@color/glass_chip_icon"
+                        app:chipIconVisible="true"
+                        app:closeIcon="@drawable/ic_arrow_drop_down"
+                        app:closeIconSize="18dp"
+                        app:closeIconTint="@color/glass_chip_text"
+                        app:closeIconVisible="true" />
 
                     <!-- Industries ranked by strength; picking one filters the list to it. -->
                     <com.google.android.material.chip.Chip
@@ -795,75 +744,6 @@
                         android:layout_marginStart="8dp"
                         android:text="@string/sector_chip"
                         app:chipIcon="@drawable/ic_sector" />
-
-                    <View
-                        android:id="@+id/listToolsDivider"
-                        android:layout_width="1dp"
-                        android:layout_height="24dp"
-                        android:layout_marginHorizontal="8dp"
-                        android:background="?attr/colorOutline" />
-
-                    <com.google.android.material.chip.ChipGroup
-                        android:id="@+id/sortChips"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        app:checkedChip="@id/sortScore"
-                        app:selectionRequired="true"
-                        app:singleLine="true"
-                        app:singleSelection="true">
-
-                        <com.google.android.material.chip.Chip
-                            android:id="@+id/sortSupport"
-                            style="@style/ShareScanChip"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/sort_support"
-                            android:visibility="gone" />
-
-                        <com.google.android.material.chip.Chip
-                            android:id="@+id/sortScore"
-                            style="@style/ShareScanChip"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:checked="true"
-                            android:text="@string/sort_score" />
-
-                        <!-- Today's move: gainers first, a second tap the losers. -->
-                        <com.google.android.material.chip.Chip
-                            android:id="@+id/sortToday"
-                            style="@style/ShareScanChip"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/sort_today" />
-
-                        <com.google.android.material.chip.Chip
-                            android:id="@+id/sortRvol"
-                            style="@style/ShareScanChip"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/sort_rvol" />
-
-                        <com.google.android.material.chip.Chip
-                            android:id="@+id/sortChange"
-                            style="@style/ShareScanChip"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/sort_change" />
-
-                        <com.google.android.material.chip.Chip
-                            android:id="@+id/sortPrice"
-                            style="@style/ShareScanChip"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/sort_price" />
-
-                        <com.google.android.material.chip.Chip
-                            android:id="@+id/sortCr360"
-                            style="@style/ShareScanChip"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/sort_cr360" />
-                    </com.google.android.material.chip.ChipGroup>
                 </LinearLayout>
             </HorizontalScrollView>
 

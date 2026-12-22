@@ -48,6 +48,8 @@ object OrderBlockChartSheet {
     fun show(activity: AppCompatActivity, stock: ScanResult, entry: OrderBlockBoard.Entry, rank: Int?) {
         val dialog = BottomSheetDialog(activity, R.style.ThemeOverlay_ShareScan_TerminalSheet)
         val ui = SheetOrderBlockChartBinding.inflate(activity.layoutInflater)
+        // Over बाज़ार the phone lies on its side: the whole width gives the chart room instead of a 640dp strip.
+        dialog.fillWidth()
         dialog.setContentView(ui.root)
         dialog.behavior.state = BottomSheetBehavior.STATE_EXPANDED
         dialog.behavior.skipCollapsed = true
@@ -209,6 +211,8 @@ object OrderBlockChartSheet {
 
     private fun showPlan(ui: SheetOrderBlockChartBinding, setup: OrderBlockSetup.Setup?) {
         fun money(value: Double?) = value?.let { String.format(Locale.US, "%.2f", it) } ?: "—"
+        // Four "—" say nothing the status line does not; the chart keeps the room until there is a plan to show.
+        ui.planBox.isVisible = setup != null
         ui.entryValue.text = money(setup?.entry)
         ui.stopValue.text = money(setup?.stop)
         ui.targetValue.text = money(setup?.target)

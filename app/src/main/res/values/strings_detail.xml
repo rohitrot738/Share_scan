@@ -93,5 +93,7 @@
     <string name="orderflow_no_candles">इस शेयर की आख़िरी session की 1-minute candles में कोई सौदा नहीं मिला।</string>
     <string name="orderflow_refresh">↻ ताज़ा करें</string>
     <string name="detail_open_chart">TradingView पर चार्ट</string>
+    <string name="detail_chart_short">चार्ट</string>
+    <string name="detail_screener_short">Screener</string>
     <string name="detail_disclaimer">ये सिर्फ़ price-volume पर आधारित अनुमान हैं — निवेश सलाह नहीं।</string>
 </resources>

@@ -1,16 +1,16 @@
 package com.rohit.share_scan
 
-import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.PopupMenu
 import androidx.core.content.ContextCompat
+import androidx.core.view.MenuCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.bottomsheet.BottomSheetDialog
-import com.google.android.material.chip.ChipGroup
-import com.rohit.share_scan.databinding.ChipChoiceBinding
+import com.rohit.share_scan.databinding.ChipTargetPickBinding
 import com.rohit.share_scan.databinding.ItemHelpBinding
 import com.rohit.share_scan.databinding.SheetListBinding
 import kotlinx.coroutines.Dispatchers
@@ -18,7 +18,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * 🎯 संभावना, from the main screen's chip or the evening's notice: one tab per target whose check ran
+ * 🎯 संभावना, from the main screen's tile or the evening's notice: one tab per target whose check ran
  * ([SambhavnaBook.tabs]), each with what the target means, how its check went, a card per named share (the chance,
  * the target, how the rest did, why, how many like it got there) and the target's track record at the bottom. A
  * target that failed its check or record ([SambhavnaBook.Target.held]) has its tab marked ⚠ and a warning on top, and
@@ -26,7 +26,8 @@ import kotlinx.coroutines.withContext
  * shows its signs, how all shares with its base signs did against the learning's top 10, and what the risers had in
  * common, above its numbered names. A fresh file is fetched as the sheet opens when one is due.
  *
- * After the targets come two more tabs: 🔍 उछाल की जाँच (the latest session's 8%+ risers and what the evening before knew
+ * The tabs are picked from one drop-down at the top (the targets, then the two checks). After the targets come two
+ * more tabs: 🔍 उछाल की जाँच (the latest session's 8%+ risers and what the evening before knew
  * of each, [SambhavnaBook.jumps]) and 🚀 उछाल शुरू (the morning table, [SambhavnaBook.early], and today's 2–8% risers
  * the scans found, [EarlyToday]); the latter is marked ⚠ when its table failed its check or is stale.
  */
@@ -47,7 +48,7 @@ class SambhavnaSheet(
     private enum class Extra { JUMPS, EARLY }
 
     fun show(): BottomSheetDialog {
-        ui.listTitle.setText(R.string.sambhavna_title)
+        ui.sheetTopBar.sheetTitle.setText(R.string.sambhavna_title)
         val dialog = activity.showSheet(ui.root, ui.sheetTopBar, null, fullHeight = true)
         render()
         activity.lifecycleScope.launch {
@@ -126,37 +127,50 @@ class SambhavnaSheet(
         text(activity.getString(R.string.sambhavna_caution), R.color.text_secondary, 11f, top = 16)
     }
 
+    /**
+     * The targets and the two tabs after them in one drop-down instead of rows of chips over the names: a chip with
+     * the one showing (⚠ before a held one) and ▾, and the list it opens with the targets, then 🔍 and 🚀 under a line,
+     * the one showing ticked.
+     */
     private fun addTabs(tabs: List<SambhavnaBook.Target>, extras: List<Extra>, selected: SambhavnaBook.Kind?, showing: Extra?, today: java.time.LocalDate) {
-        val group = ChipGroup(activity).apply {
-            isSingleSelection = true
-            isSelectionRequired = true
-        }
-        fun chip(name: String, held: Boolean, checked: Boolean, pick: () -> Unit) {
-            val chip = ChipChoiceBinding.inflate(activity.layoutInflater, group, true).root
-            chip.id = View.generateViewId()
-            chip.text = if (held) activity.getString(R.string.sambhavna_tab_held, name) else name
-            chip.isChecked = checked
-            chip.setOnClickListener {
-                if (!checked) {
-                    pick()
-                    render()
-                }
-            }
-        }
-        for (each in tabs) {
-            chip(SambhavnaText.tab(activity, each.kind), each.held, showing == null && each.kind == selected) {
+        class Choice(val name: String, val group: Int, val on: Boolean, val pick: () -> Unit)
+        fun label(name: String, held: Boolean) = if (held) activity.getString(R.string.sambhavna_tab_held, name) else name
+        val choices = tabs.map { each ->
+            Choice(label(SambhavnaText.tab(activity, each.kind), each.held), TARGETS, showing == null && each.kind == selected) {
                 tab = each.kind
                 extra = null
             }
-        }
-        for (each in extras) {
+        } + extras.map { each ->
             val (name, held) = when (each) {
                 Extra.JUMPS -> activity.getString(R.string.jumps_tab) to false
                 Extra.EARLY -> activity.getString(R.string.early_tab) to (book.early?.let { !it.passes || !it.fresh(today) } ?: true)
             }
-            chip(name, held, showing == each) { extra = each }
+            Choice(label(name, held), CHECKS, showing == each) { extra = each }
         }
-        ui.listItems.addView(group, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+        val chip = ChipTargetPickBinding.inflate(activity.layoutInflater, ui.listItems, false).root
+        // None showing only when the opening target is missing from the file: the chip then just asks for one.
+        val now = choices.firstOrNull { it.on }?.name ?: activity.getString(R.string.sambhavna_pick)
+        chip.text = now
+        chip.contentDescription = activity.getString(R.string.sambhavna_pick_described, now)
+        fun open() {
+            val popup = PopupMenu(activity, chip)
+            choices.forEachIndexed { index, choice -> popup.menu.add(choice.group, index, index, choice.name).isChecked = choice.on }
+            popup.menu.setGroupCheckable(TARGETS, true, true)
+            popup.menu.setGroupCheckable(CHECKS, true, true)
+            MenuCompat.setGroupDividerEnabled(popup.menu, true)
+            popup.setOnMenuItemClickListener { item ->
+                val choice = choices[item.itemId]
+                if (!choice.on) {
+                    choice.pick()
+                    render()
+                }
+                true
+            }
+            popup.show()
+        }
+        chip.setOnClickListener { open() }
+        chip.setOnCloseIconClickListener { open() }
+        ui.listItems.addView(chip, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT))
     }
 
     /** 🔍 उछाल की जाँच: how many risers were foreseen, a card for each, what the risers had in common. */
@@ -397,6 +411,9 @@ class SambhavnaSheet(
     }
 
     private companion object {
+        /** The drop-down's two parts: the targets, and 🔍 / 🚀 under a line. */
+        const val TARGETS = 1
+        const val CHECKS = 2
         /** Of each rise's list, the codes shown, most telling first. */
         const val COMMON_LINES = 3
 
