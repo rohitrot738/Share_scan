@@ -164,7 +164,12 @@ PY
 )
   for xy in $rows; do adb shell input swipe "${xy%,*}" "${xy#*,}" "${xy%,*}" "${xy#*,}" 900; sleep 2; done
 }
-night() { adb shell cmd uimode night "$1"; sleep 10; unstall; close_warning; }
+# Day or night the same way: the app stopped, the phone's night changed, the app started in it.
+night() {
+  adb shell am force-stop "$PKG"; sleep 2
+  adb shell cmd uimode night "$1"; sleep 5
+  adb shell am start -W -n "$PKG/.MainActivity" > /dev/null; sleep 20; unstall; close_warning
+}
 wait_scan() {
   local start; start=$(date +%s)
   while [ $(( $(date +%s) - start )) -lt 3000 ]; do
@@ -240,6 +245,19 @@ adb shell cmd uimode night no
 adb logcat -c
 "$ADB" logcat -v threadtime > "$OUT/logcat-full.txt" 2>&1 &
 LOGCAT_PID=$!
+# The emulator went away twice (runs 1 and 5) right as the running app turned from Galaxy into Horizon, and never
+# otherwise: so each look is put in the settings while the app is stopped, and the app starts in it.
+relook() {
+  adb shell am force-stop "$PKG"; sleep 2
+  adb shell "run-as $PKG sed -i 's#name=\"background\">[a-z_]*<#name=\"background\">$1<#' shared_prefs/scan.xml"
+  adb shell am start -W -n "$PKG/.MainActivity" > /dev/null; sleep 20
+  close_warning
+}
+printf '%s' '<?xml version="1.0" encoding="utf-8" standalone="yes" ?><map><string name="background">horizon</string></map>' > /tmp/scan.xml
+adb push /tmp/scan.xml /data/local/tmp/scan.xml > /dev/null
+adb shell chmod 644 /data/local/tmp/scan.xml
+adb shell "run-as $PKG sh -c 'mkdir -p shared_prefs && cp /data/local/tmp/scan.xml shared_prefs/scan.xml'"
+adb shell "run-as $PKG cat shared_prefs/scan.xml" >> "$LOG"; echo >> "$LOG"
 adb shell am start -W -n "$PKG/.MainActivity" > /dev/null; sleep 20
 close_warning
 
@@ -266,7 +284,7 @@ fixes() {
 }
 
 echo "--- Horizon by day" >> "$LOG"
-look Background "Horizon" d00-home
+home; shot d00-home-1
 fixes d
 
 echo "--- Horizon by night" >> "$LOG"
@@ -275,10 +293,10 @@ fixes n
 night no
 
 echo "--- Galaxy and Space Glass, unchanged" >> "$LOG"
-look Background "Galaxy" g01-galaxy
+relook galaxy; home; shot g01-galaxy
 entry "शुरुआती गाइड" g05-galaxy-guide 0
 privacy g06-galaxy-privacy
-look Background "Space Glass" g03-space-glass
+relook space_glass; home; shot g03-space-glass
 entry "सेटिंग्स" g07-space-glass-settings 0
 entry "शुरुआती गाइड" g08-space-glass-guide 0
 
