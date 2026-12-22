@@ -172,55 +172,55 @@ wait_scan() {
 every_screen() {
   local p=$1
   echo "=== the $p set" >> "$LOG"
-  home; shot $p01-home-1; up; shot $p01-home-2; top
-  tap id scanLine && { sleep 3; shot $p02-panel-1; up; shot $p02-panel-2; }
+  home; shot ${p}01-home-1; up; shot ${p}01-home-2; top
+  tap id scanLine && { sleep 3; shot ${p}02-panel-1; up; shot ${p}02-panel-2; }
   home
-  tap id horizonSupport && { sleep 8; unstall; shot $p03-support-1; up; shot $p03-support-2; top; }
-  tap id filtersButton && { sleep 3; shot $p04-support-filters; }
+  tap id horizonSupport && { sleep 8; unstall; shot ${p}03-support-1; up; shot ${p}03-support-2; top; }
+  tap id filtersButton && { sleep 3; shot ${p}04-support-filters; }
   home; tap id horizonBreakout; sleep 4
-  tap id sortButton && { sleep 2; shot $p05-sort; adb shell input keyevent 4; sleep 1; }
-  home; tap id filtersButton && { sleep 3; shot $p06-filters-1; up; shot $p06-filters-2; }
-  home; tap id filtersButton && { sleep 3; tap id filterSector || tap starts "सेक्टर" || tap starts "Sector"; sleep 4; shot $p07-sectors; }
+  tap id sortButton && { sleep 2; shot ${p}05-sort; adb shell input keyevent 4; sleep 1; }
+  home; tap id filtersButton && { sleep 3; shot ${p}06-filters-1; up; shot ${p}06-filters-2; }
+  home; tap id filtersButton && { sleep 3; tap id filterSector || tap starts "सेक्टर" || tap starts "Sector"; sleep 4; shot ${p}07-sectors; }
   home
   [ "$p" = d ] && { up; star_rows; top; }
-  tap id starToggle && { sleep 4; shot $p08-watchlist-1; up; shot $p08-watchlist-2; }
+  tap id starToggle && { sleep 4; shot ${p}08-watchlist-1; up; shot ${p}08-watchlist-2; }
   home
-  tap id horizonSearch && { sleep 2; adb shell input text "TATA"; sleep 3; shot $p09-search; tap id searchClose; sleep 2; adb shell input keyevent 4; sleep 1; }
+  tap id horizonSearch && { sleep 2; adb shell input text "TATA"; sleep 3; shot ${p}09-search; tap id searchClose; sleep 2; adb shell input keyevent 4; sleep 1; }
   home
   echo "--- $p: a share's page" >> "$LOG"
-  tap id cleanSymbol && { sleep 6; unstall; shot $p10-detail-1; up; shot $p10-detail-2; up; shot $p10-detail-3; up; shot $p10-detail-4; }
+  tap id cleanSymbol && { sleep 6; unstall; shot ${p}10-detail-1; up; shot ${p}10-detail-2; up; shot ${p}10-detail-3; up; shot ${p}10-detail-4; }
   home
   echo "--- $p: the bottom bar" >> "$LOG"
-  tap id nav_sambhavna && { sleep 8; unstall; shot $p11-sambhavna-1; up; shot $p11-sambhavna-2; }
+  tap id nav_sambhavna && { sleep 8; unstall; shot ${p}11-sambhavna-1; up; shot ${p}11-sambhavna-2; }
   home
-  tap id nav_market && { sleep 10; unstall; shot $p12-market
-    adb shell input tap 1000 600; sleep 6; unstall; shot $p12-market-chart; adb shell input keyevent 4; sleep 2
-    tap id nav_order_block && { sleep 10; unstall; shot $p13-order-block
-      tap id row && { sleep 6; unstall; shot $p13-order-block-chart; adb shell input keyevent 4; sleep 2; }
-      tap id nav_menu && { sleep 3; shot $p13-order-block-menu; }
+  tap id nav_market && { sleep 10; unstall; shot ${p}12-market
+    adb shell input tap 1000 600; sleep 6; unstall; shot ${p}12-market-chart; adb shell input keyevent 4; sleep 2
+    tap id nav_order_block && { sleep 10; unstall; shot ${p}13-order-block
+      tap id row && { sleep 6; unstall; shot ${p}13-order-block-chart; adb shell input keyevent 4; sleep 2; }
+      tap id nav_menu && { sleep 3; shot ${p}13-order-block-menu; }
     }
   }
   main
-  tap id nav_menu && { sleep 3; shot $p14-menu-1; up; shot $p14-menu-2; up; shot $p14-menu-3; }
+  tap id nav_menu && { sleep 3; shot ${p}14-menu-1; up; shot ${p}14-menu-2; up; shot ${p}14-menu-3; }
   home
   echo "--- $p: Menu" >> "$LOG"
-  entry "अकाउंट" $p20-account 1
-  entry "शुरुआती गाइड" $p21-guide 2
-  entry "सूचनाएँ" $p22-inbox 0
-  entry "स्कैन" $p23-scan 1
-  entry "आज के Intraday" $p24-intraday 1
-  entry "Paper Trading" $p25-paper 1
-  entry "Trade log" $p26-trade-log 0
-  entry "Track record" $p27-track 1
-  entry "Footprint और Order Flow" $p28-orderflow 0
-  entry "सेक्टर की ताकत" $p29-sector-strength 1
-  entry "बड़े पैसे की चाल" $p30-big-money 1
-  entry "Angel One live data" $p31-angel 0
-  entry "सेटिंग्स" $p32-settings 2
-  entry "रूप-रंग" $p33-look 0
-  entry "App के बारे में" $p34-about 1
+  entry "अकाउंट" ${p}20-account 1
+  entry "शुरुआती गाइड" ${p}21-guide 2
+  entry "सूचनाएँ" ${p}22-inbox 0
+  entry "स्कैन" ${p}23-scan 1
+  entry "आज के Intraday" ${p}24-intraday 1
+  entry "Paper Trading" ${p}25-paper 1
+  entry "Trade log" ${p}26-trade-log 0
+  entry "Track record" ${p}27-track 1
+  entry "Footprint और Order Flow" ${p}28-orderflow 0
+  entry "सेक्टर की ताकत" ${p}29-sector-strength 1
+  entry "बड़े पैसे की चाल" ${p}30-big-money 1
+  entry "Angel One live data" ${p}31-angel 0
+  entry "सेटिंग्स" ${p}32-settings 2
+  entry "रूप-रंग" ${p}33-look 0
+  entry "App के बारे में" ${p}34-about 1
   open_menu; for k in 1 2 3 4 5; do center text "रूप-रंग" > /dev/null && break; up; done
-  tap text "रूप-रंग" && { sleep 3; tap text "दिन या रात" && { sleep 3; shot $p35-day-night; }; }
+  tap text "रूप-रंग" && { sleep 3; tap text "दिन या रात" && { sleep 3; shot ${p}35-day-night; }; }
   home
 }
 
