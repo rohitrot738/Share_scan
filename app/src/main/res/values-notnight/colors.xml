@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The raw colours layouts and code use directly (values/colors.xml), darker for white surfaces. Only Horizon by day
+    reads this folder: the Milky Way and Space Glass force night, so they keep values/ exactly. The containers are the
+    colour at 12% on white.
+-->
+<resources>
+    <color name="bull">#0E8A4F</color>
+    <color name="bull_container">#E2F1EA</color>
+    <color name="warn">#9A6200</color>
+    <color name="warn_container">#F3ECE0</color>
+    <color name="bear">#C62F45</color>
+    <color name="bear_container">#F8E6E9</color>
+    <color name="neutral">#5A5868</color>
+    <color name="neutral_container">#EBEBED</color>
+    <!-- Behind the required-update card: the app all but hidden under a white veil. -->
+    <color name="gate_scrim">#F2F7F7FA</color>
+</resources>

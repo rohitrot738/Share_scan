@@ -88,6 +88,20 @@
                 android:textSize="13sp"
                 android:textStyle="bold" />
         </LinearLayout>
+
+        <!-- Horizon: adds the share to the watchlist or takes it off, where the screen owns it (StockDetailSheet.onStar). -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/detailStar"
+            style="@style/Widget.Material3.Button.IconButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="4dp"
+            android:checkable="true"
+            android:contentDescription="@string/detail_star"
+            android:visibility="gone"
+            app:icon="@drawable/ic_star_outline"
+            app:iconTint="@color/warn" />
     </LinearLayout>
 
     <!-- Angel One's live Bid/Ask for this share, or where to add keys for it (StockDetailSheet.startFeed). -->
@@ -329,6 +343,63 @@
                         android:textColor="@color/text_secondary"
                         android:textSize="13sp" />
                 </com.google.android.material.card.MaterialCardView>
+
+                <!--
+                    Horizon: where the price sits between the 10-day low and the 20-day high, a dot on a thin bar, under
+                    the chart (StockDetailSheet.bindRangeBar).
+                -->
+                <LinearLayout
+                    android:id="@+id/detailRange"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="20dp"
+                    android:visibility="gone">
+
+                    <FrameLayout
+                        android:id="@+id/detailRangeBar"
+                        android:layout_width="match_parent"
+                        android:layout_height="12dp">
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="4dp"
+                            android:layout_gravity="center_vertical"
+                            android:background="@drawable/bg_range_track" />
+
+                        <View
+                            android:id="@+id/detailRangeDot"
+                            android:layout_width="12dp"
+                            android:layout_height="12dp"
+                            android:background="@drawable/bg_range_dot" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/detailRangeLow"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFeatureSettings="tnum"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/detailRangeHigh"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFeatureSettings="tnum"
+                            android:gravity="end"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </LinearLayout>
 
                 <!-- Chart -->
                 <LinearLayout

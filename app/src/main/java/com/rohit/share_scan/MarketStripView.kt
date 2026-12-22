@@ -70,12 +70,12 @@ class MarketStripView @JvmOverloads constructor(
     private val axisPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = dp(1f)
-        color = ColorUtils.setAlphaComponent(Color.WHITE, 0x48)
+        color = ColorUtils.setAlphaComponent(glow, 0x48)
     }
     private val zeroPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = dp(1f)
-        color = ColorUtils.setAlphaComponent(Color.WHITE, 0x70)
+        color = ColorUtils.setAlphaComponent(glow, 0x70)
     }
     private val glowPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val dotPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
@@ -212,7 +212,7 @@ class MarketStripView @JvmOverloads constructor(
         fun xOf(change: Double) = left + ((change.coerceIn(-s.range, s.range) + s.range) / (2 * s.range)).toFloat() * (right - left)
         lagX = s.lagging?.let { xOf(it.change) } ?: Float.NaN
         leadX = s.leading?.let { xOf(it.change) } ?: Float.NaN
-        glowPaint.shader = RadialGradient((left + right) / 2f, axisY, dp(GLOW_DP), Color.WHITE, Color.TRANSPARENT, Shader.TileMode.CLAMP)
+        glowPaint.shader = RadialGradient((left + right) / 2f, axisY, dp(GLOW_DP), glow, Color.TRANSPARENT, Shader.TileMode.CLAMP)
         val whole = s.range.toInt()
         tickXs = FloatArray(2 * whole + 1) { xOf((it - whole).toDouble()) }
         rangeText = whole.toString()
@@ -238,7 +238,7 @@ class MarketStripView @JvmOverloads constructor(
         val breath = if (running && animationsOn) 0.55f + 0.45f * sin(2 * PI * (t % BREATH_MS) / BREATH_MS).toFloat() else 1f
         glowPaint.alpha = (0xC0 * breath).toInt()
         canvas.drawCircle(zeroX, axisY, dp(GLOW_DP), glowPaint)
-        dotPaint.color = Color.WHITE
+        dotPaint.color = glow
         canvas.drawCircle(zeroX, axisY, dp(1.8f), dotPaint)
 
         // The lagging and leading sectors: ◆ on the axis, a dotted line up to the label.
@@ -266,7 +266,7 @@ class MarketStripView @JvmOverloads constructor(
             dotPaint.color = ColorUtils.setAlphaComponent(colors[i], (255 * alpha).toInt())
             canvas.drawCircle(x, y, if (lit && highlight != null) dot * 0.62f else dot * 0.5f, dotPaint)
             if (ringed[i]) {
-                ringPaint.color = ColorUtils.setAlphaComponent(Color.WHITE, (0xD0 * intro).toInt())
+                ringPaint.color = ColorUtils.setAlphaComponent(glow, (0xD0 * intro).toInt())
                 canvas.drawCircle(x, y, dot * 1.25f, ringPaint)
                 if (running && animationsOn) {
                     val phase = ((t + i * 377L) % PULSE_MS).toFloat() / PULSE_MS
@@ -302,7 +302,7 @@ class MarketStripView @JvmOverloads constructor(
         diamond.lineTo(x, axisY + half)
         diamond.lineTo(x - half, axisY)
         diamond.close()
-        markPaint.color = Color.WHITE
+        markPaint.color = glow
         canvas.drawPath(diamond, markPaint)
         markEdge.color = color
         canvas.drawPath(diamond, markEdge)

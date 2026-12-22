@@ -59,6 +59,7 @@ import com.google.android.material.bottomsheet.BottomSheetDragHandleView
 import com.google.android.material.chip.Chip
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.firebase.auth.FirebaseAuth
+import com.rohit.share_scan.HorizonNav.onRoom
 import com.rohit.share_scan.databinding.ActivityMainBinding
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -133,10 +134,17 @@ class MainActivity : AppCompatActivity() {
      * read when the screen is created. The list itself is drawn in [listStyle].
      */
     private var compact = false
+    /** The plain look's cards, chips and sliders in place of the glass: Space Glass's table and Horizon. */
+    private val flat: Boolean get() = compact || settings.background.plain
     /** How the list draws its stocks: Menu → Layout's pick, or the background's own (cards, or the compact table). */
     private var listStyle = ItemStyle.CARD
     /** Room on either side of the list beyond the system bars': the bento grid's tiles keep their gutter. */
     private var listSide = 0
+    /** The room Horizon's bar takes from the bottom (upright) or the start (the rail); none in the other looks. */
+    private var navBottom = 0
+    /** Horizon's home above the list; null in the other looks. */
+    private var horizon: HorizonHome? = null
+    private var navStart = 0
     /** The compact list's scan controls (the Breakout/Support chips and the scan board), shown in [scanPanel]. */
     private var panelContent: LinearLayout? = null
     private var scanPanel: BottomSheetDialog? = null
@@ -178,10 +186,10 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         // The picked theme has to be in place before any view (or the window background) is created.
         settings = AppSettings(this)
-        setTheme(settings.theme.style)
+        setTheme(settings.themeStyle())
         // The glass mode goes over the theme: cards, sheets, chips and switches read their glass from it. Glass
-        // switched off lays flat, solid surfaces over it instead.
-        theme.applyStyle(if (settings.glassEnabled) settings.glassStyle.overlay else GLASS_OFF_OVERLAY, true)
+        // switched off, or Horizon, lays flat, solid surfaces over it instead.
+        theme.applyStyle(if (settings.background.wearsGlass(settings.glassEnabled)) settings.glassStyle.overlay else GLASS_OFF_OVERLAY, true)
         // The picked font over all of it; the phone's own lays nothing.
         settings.font.overlay?.let {
             theme.applyStyle(R.style.ThemeOverlay_ShareScan_Font, true)
@@ -200,12 +208,13 @@ class MainActivity : AppCompatActivity() {
         // Glass's grid and price line behind the compact table. Either wears the theme's colours; the hidden view never
         // bakes or animates.
         compact = settings.background.compact
-        ui.galaxySky.isVisible = !compact
+        // Horizon has no sky at all: its plain day or night is the window's own background.
+        ui.galaxySky.isVisible = !compact && !settings.background.plain
         ui.spaceSky.isVisible = compact
         // Menu → Layout draws the list on either background; its cards wear the background's glass or flat look.
         listStyle = settings.listLayout.style(settings.background)
         adapter.style = listStyle
-        adapter.flat = compact
+        adapter.flat = flat
         adapter.productIcons = settings.productIcons
         if (listStyle == ItemStyle.BENTO) {
             ui.results.layoutManager = GridLayoutManager(this, BENTO_COLUMNS)
@@ -213,8 +222,9 @@ class MainActivity : AppCompatActivity() {
         }
         ui.galaxySky.palette = settings.theme.skyPalette
         if (settings.theme != ThemeChoice.SPACE_GLASS) ui.spaceSky.tintWith(this)
-        ui.galaxySky.animate = settings.skyAnimation
-        ui.spaceSky.animate = settings.skyAnimation
+        // Horizon shows no sky, so neither one runs behind it.
+        ui.galaxySky.animate = settings.skyAnimation && !settings.background.plain
+        ui.spaceSky.animate = settings.skyAnimation && !settings.background.plain
         // The version running, beside the name.
         updates.installedName.takeIf { it.isNotEmpty() }?.let {
             ui.appVersion.text = getString(R.string.header_version, it)
@@ -228,16 +238,21 @@ class MainActivity : AppCompatActivity() {
         ui.emptyCircle.wearChipGlass(null, tintBoost = 2f)
         // Frosted glass: the Milky Way behind the scan board is drawn blurred, and follows the board as the bar scrolls.
         // Space Glass's compact table keeps the board in its scan panel, off the screen behind it.
-        if (settings.glassEnabled && !compact) {
+        if (settings.background.wearsGlass(settings.glassEnabled) && !compact) {
             val glass = settings.glassStyle
             ui.galaxySky.frost(ui.hero, glass.heroFrost, glass.heroShade, HERO_CORNER_DP * resources.displayMetrics.density)
         }
         ui.appBar.addOnOffsetChangedListener { _, _ -> (if (compact) ui.spaceSky else ui.galaxySky).invalidate() }
         ui.results.adapter = adapter
         if (compact) setUpCompact()
+        if (settings.background.plain) {
+            setUpHorizonNav()
+            buildScanPanel()
+            horizon = HorizonHome(this, ui, scan).also { it.setUp() }
+        }
         applyWindowInsets()
         setUpListTools()
-        if (compact) {
+        if (compact || settings.background.plain) {
             styleBarChips()
             styleScanPanel()
         }
@@ -253,6 +268,7 @@ class MainActivity : AppCompatActivity() {
             if (intent.getBooleanExtra(Notifier.EXTRA_PAPER, false)) openPaper(fromMenu = false)
             if (intent.getBooleanExtra(Notifier.EXTRA_BIG_MONEY, false)) openBigMoney(fromMenu = false)
             if (intent.getBooleanExtra(Notifier.EXTRA_SAMBHAVNA, false)) openSambhavna()
+            if (intent.getBooleanExtra(HorizonNav.EXTRA_MENU, false)) openMenu()
         }
         // The paper account's background checks go on while it has orders waiting or shares open.
         if (PaperEngine.watched(PaperStore.load(this)).isNotEmpty()) PaperWorker.schedule(this)
@@ -284,10 +300,11 @@ class MainActivity : AppCompatActivity() {
                     state.supportReached.map { it.stock },
                     ScanFilters(limit = 0),
                     scan::setSupportFilters,
-                    flat = compact,
+                    flat = flat,
+                    top = filterTop(state),
                 )
             } else {
-                FilterSheet(this, state, state.filters, state.results, ScanFilters(), scan::setFilters, flat = compact)
+                FilterSheet(this, state, state.filters, state.results, ScanFilters(), scan::setFilters, flat = flat, top = filterTop(state))
             }.show()
         }
         // The sort chip, or its ▾, opens the sorts in a drop-down.
@@ -356,6 +373,8 @@ class MainActivity : AppCompatActivity() {
         if (intent.getBooleanExtra(Notifier.EXTRA_PAPER, false)) openPaper(fromMenu = false)
         if (intent.getBooleanExtra(Notifier.EXTRA_BIG_MONEY, false)) openBigMoney(fromMenu = false)
         if (intent.getBooleanExtra(Notifier.EXTRA_SAMBHAVNA, false)) openSambhavna()
+        // Horizon's bar on बाज़ार or Order Block: Menu comes back here and opens.
+        if (intent.getBooleanExtra(HorizonNav.EXTRA_MENU, false)) openMenu()
     }
 
     /**
@@ -444,6 +463,7 @@ class MainActivity : AppCompatActivity() {
         renderHero(state)
         renderStats(state)
         renderResults(state)
+        horizon?.render(state)
         // Only the user's own scan keeps the screen awake; live mode's run on their own.
         ui.root.keepScreenOn = state.isRunning && !state.runningAuto && settings.keepScreenOn
         openPending(state)
@@ -572,11 +592,13 @@ class MainActivity : AppCompatActivity() {
             else -> getString(R.string.hero_closed)
         }
         ui.heroLabel.text = if (settings.liveScan) getString(R.string.hero_auto, market, settings.liveInterval) else market
-        ui.heroLabel.setTextColor(ContextCompat.getColor(this, if (open) R.color.bull else R.color.hero_text_muted))
+        ui.heroLabel.setTextColor(
+            if (open) ContextCompat.getColor(this, R.color.bull) else if (settings.background.plain) flatMuted() else ContextCompat.getColor(this, R.color.hero_text_muted),
+        )
     }
 
     /** "आज 11:42" for today, otherwise the day as well: "शुक्र 16 अक्टू 15:30". */
-    private fun whenScanned(millis: Long): String {
+    internal fun whenScanned(millis: Long): String {
         val at = MarketClock.now(millis)
         return if (at.toLocalDate() == MarketClock.now().toLocalDate()) {
             getString(R.string.time_today, clockTime(millis))
@@ -671,8 +693,21 @@ class MainActivity : AppCompatActivity() {
             )
         }
 
+        val (label, icon) = scanButtonOf(state)
+        ui.startButton.setText(label)
+        ui.startButton.setIconResource(icon)
+        // A running scan's button stops it; it rests only while a stop finishes the requests under way.
+        ui.startButton.isEnabled = !state.stopping
+        // Nothing to clear without a scan, nor while one runs: it would put a scan straight back.
+        ui.clearScanButton.isVisible = state.results.isNotEmpty() && !state.isRunning
+        if (compact) renderPill(state)
+    }
+
+    /** The scan button's label and icon for [state]: SCAN, Stop, Rescan or Retry; Horizon's scan line shows the same. */
+    internal fun scanButtonOf(state: ScanUiState): Pair<Int, Int> {
+        val support = state.scanMode == ScanMode.SUPPORT
         val start = if (support) R.string.support_action_start else R.string.action_start
-        val (label, icon) = when (state.phase) {
+        return when (state.phase) {
             ScanPhase.IDLE -> start to R.drawable.ic_play
             ScanPhase.LOADING, ScanPhase.SCANNING ->
                 (if (state.stopping) R.string.action_stopping else R.string.action_stop) to R.drawable.ic_stop
@@ -683,13 +718,6 @@ class MainActivity : AppCompatActivity() {
             }
             ScanPhase.FAILED -> R.string.action_retry to R.drawable.ic_refresh
         }
-        ui.startButton.setText(label)
-        ui.startButton.setIconResource(icon)
-        // A running scan's button stops it; it rests only while a stop finishes the requests under way.
-        ui.startButton.isEnabled = !state.stopping
-        // Nothing to clear without a scan, nor while one runs: it would put a scan straight back.
-        ui.clearScanButton.isVisible = state.results.isNotEmpty() && !state.isRunning
-        if (compact) renderPill(state)
     }
 
     /** The compact header's status pill: what the scan is doing, with a dot green while live or scanning. */
@@ -764,6 +792,15 @@ class MainActivity : AppCompatActivity() {
         ui.bottomBar.isVisible = true
         ui.results.updatePadding(bottom = resources.getDimensionPixelSize(R.dimen.compact_list_bottom))
 
+        buildScanPanel()
+    }
+
+    /**
+     * The scan panel's content ([openScanPanel]): the Breakout/Support tiles and the scan board, moved out of the app bar.
+     * Space Glass's status pill opens it, and so does Horizon's scan line.
+     */
+    private fun buildScanPanel() {
+        val dp = resources.displayMetrics.density
         val panel = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             updatePadding(bottom = (24 * dp).roundToInt())
@@ -786,7 +823,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     /** The scan's controls in a sheet: Breakout or Support, the scan board with its SCAN / Stop and Clear buttons. */
-    private fun openScanPanel() {
+    internal fun openScanPanel() {
         val content = panelContent ?: return
         scanPanel?.dismiss()
         (content.parent as? ViewGroup)?.removeView(content)
@@ -835,6 +872,12 @@ class MainActivity : AppCompatActivity() {
         ui.statusTitle.textSize = 19f
         ui.statusBody.textSize = 13f
         ui.statusBody.setTextColor(muted)
+        // White in the layout, for the dark looks; Horizon's day card is white, so they take the ink and the muted ink.
+        val ink = scanInk()
+        for (text in listOf(ui.statusTitle, ui.ringPercent, ui.statScannedValue, ui.statTopValue, ui.statSpikesValue)) text.setTextColor(ink)
+        if (settings.background.plain) {
+            for (text in listOf(ui.statScannedLabel, ui.statTopLabel, ui.statSpikesLabel)) text.setTextColor(muted)
+        }
         (ui.progressRing.parent as View).updateLayoutParams<ViewGroup.MarginLayoutParams> {
             width = px(60)
             height = px(60)
@@ -842,7 +885,7 @@ class MainActivity : AppCompatActivity() {
         ui.progressRing.indicatorSize = px(60)
         ui.progressRing.trackThickness = px(5)
         ui.progressRing.setIndicatorColor(accent)
-        ui.progressRing.trackColor = Color.WHITE.withAlpha(0.1f)
+        ui.progressRing.trackColor = scanInk().withAlpha(0.1f)
         ui.ringIcon.updateLayoutParams<ViewGroup.LayoutParams> {
             width = px(24)
             height = px(24)
@@ -1034,11 +1077,11 @@ class MainActivity : AppCompatActivity() {
         ui.sortChip.contentDescription = getString(R.string.sort_pick_described, sortName(state))
     }
 
-    private fun sortText(mode: SortMode, ascending: Boolean): String =
+    internal fun sortText(mode: SortMode, ascending: Boolean): String =
         getString(if (ascending) R.string.sort_up else R.string.sort_down, getString(sortLabel(mode)))
 
     /** "RVOL: कम से ज़्यादा". */
-    private fun sortName(state: ScanUiState): String = getString(
+    internal fun sortName(state: ScanUiState): String = getString(
         R.string.sort_named,
         getString(sortLabel(state.sort)),
         getString(if (state.ascending) R.string.sort_low_first else R.string.sort_high_first),
@@ -1048,7 +1091,7 @@ class MainActivity : AppCompatActivity() {
      * The sorts in a drop-down under [anchor], the one in use ticked with its direction. Another one picks it, highest
      * first; the one in use turns its order round. Support sorts by distance from the floor only in the Support scan.
      */
-    private fun pickSortFrom(anchor: View) {
+    internal fun pickSortFrom(anchor: View) {
         val state = scan.uiState.value
         val modes = SortMode.entries.filter { it != SortMode.SUPPORT || state.scanMode == ScanMode.SUPPORT }
         val popup = PopupMenu(this, anchor)
@@ -1065,6 +1108,23 @@ class MainActivity : AppCompatActivity() {
             true
         }
         popup.show()
+    }
+
+    /**
+     * Horizon's sector row and Support reach at the top of Filters, as its home has no chips for them; null in the other
+     * looks, which keep their chips.
+     */
+    private fun filterTop(state: ScanUiState): FilterSheet.FilterTop? {
+        if (!settings.background.plain) return null
+        val sectors = state.activeFilters.sectors
+        val support = state.scanMode == ScanMode.SUPPORT
+        return FilterSheet.FilterTop(
+            sector = if (sectors.isEmpty()) getString(R.string.sector_chip) else sectors.sorted().joinToString(", "),
+            onSector = { openSectors(fromMenu = false) },
+            reaches = if (support) SUPPORT_REACHES.map(::reachLabel) else emptyList(),
+            reach = SUPPORT_REACHES.indexOf(state.supportReach).coerceAtLeast(0),
+            onReach = { scan.setSupportReach(SUPPORT_REACHES[it]) },
+        )
     }
 
     /** The Support scan's distances above the floor in a drop-down under [anchor], the one in use ticked. */
@@ -1088,7 +1148,7 @@ class MainActivity : AppCompatActivity() {
         ui.modeSupport.isChecked = support
     }
 
-    private fun reachLabel(reach: Double?): String =
+    internal fun reachLabel(reach: Double?): String =
         reach?.let { getString(R.string.support_reach_within, it.toInt()) } ?: getString(R.string.support_reach_any)
 
     private fun sortLabel(mode: SortMode): Int = when (mode) {
@@ -1112,11 +1172,36 @@ class MainActivity : AppCompatActivity() {
             val inset = insets.getInsets(bars)
             // The compact list's floating bar stays clear of the navigation bar.
             ui.bottomBar.updateLayoutParams<ViewGroup.MarginLayoutParams> { bottomMargin = barBottom + inset.bottom }
-            // While the search keyboard is up, the last cards can still scroll above it.
-            val bottom = maxOf(inset.bottom, insets.getInsets(WindowInsetsCompat.Type.ime()).bottom)
-            ui.results.updatePadding(left = inset.left + listSide, right = inset.right + listSide, bottom = listBottom + bottom)
+            // While the search keyboard is up, the last cards can still scroll above it; Horizon's bar takes its own room.
+            val bottom = maxOf(inset.bottom, navBottom, insets.getInsets(WindowInsetsCompat.Type.ime()).bottom)
+            // The rail already keeps clear of the start side's system bar.
+            val left = if (navStart > 0) 0 else inset.left
+            ui.results.updatePadding(left = left + listSide, right = inset.right + listSide, bottom = listBottom + bottom)
             ui.emptyState.updatePadding(bottom = emptyBottom + bottom)
             insets
+        }
+    }
+
+    /**
+     * Horizon's bar: स्कैन is this screen; बाज़ार and Order Block open theirs, संभावना and Menu their sheets. The app bar and
+     * the list move clear of the rail on a phone on its side, and the list's end clears the bottom bar.
+     */
+    private fun setUpHorizonNav() {
+        val bar = HorizonNav.attach(this, ui.navHost, R.id.nav_scan) { item ->
+            when (item) {
+                R.id.nav_market -> startActivity(Intent(this, MarketActivity::class.java))
+                R.id.nav_order_block -> startActivity(Intent(this, OrderBlockActivity::class.java))
+                R.id.nav_sambhavna -> openSambhavna()
+                R.id.nav_menu -> openMenu()
+            }
+        }
+        bar.onRoom { bottom, start ->
+            navBottom = bottom
+            navStart = start
+            for (view in listOf(ui.appBar, ui.listContainer)) {
+                view.updateLayoutParams<ViewGroup.MarginLayoutParams> { marginStart = start }
+            }
+            ViewCompat.requestApplyInsets(ui.listContainer)
         }
     }
 
@@ -1393,6 +1478,7 @@ class MainActivity : AppCompatActivity() {
                 orderFlowPicker.launch(arrayOf("text/*", "application/csv", "application/vnd.ms-excel"))
             },
             onProduct = ::pickProduct,
+            onStar = { scan.toggleStar(stock.symbol) },
         ).show()
     }
 
@@ -1418,7 +1504,7 @@ class MainActivity : AppCompatActivity() {
                 state.activeFilters.sectors,
                 ::pickSector,
                 if (fromMenu) ::openMenu else null,
-                flat = compact,
+                flat = flat,
             ).show()
         }
         if (fromMenu) {
@@ -1497,6 +1583,7 @@ class MainActivity : AppCompatActivity() {
         when (look) {
             LookSheet.Look.TEXT -> showMenuSheet { TextSheet(this, settings, ::applyFont, ::openLook).show() }
             LookSheet.Look.THEME -> showMenuSheet { ThemeSheet(this, settings.theme, ::applyTheme, ::openLook).show() }
+            LookSheet.Look.DAY_NIGHT -> showMenuSheet { DayNightSheet(this, settings.dayNight, ::applyDayNight, ::openLook).show() }
             LookSheet.Look.BACKGROUND -> showMenuSheet {
                 BackgroundSheet(this, settings.theme, settings.background, ::applyBackground, ::openLook).show()
             }
@@ -1683,10 +1770,16 @@ class MainActivity : AppCompatActivity() {
         recreate()
     }
 
-    /** The background and the layout that comes with it; the theme's colours stay. */
+    /** The background and the layout that comes with it; the theme's colours stay. Horizon brings its day or night. */
     private fun applyBackground(background: BackgroundChoice) {
         settings.background = background
-        recreate()
+        applyLook(settings)
+    }
+
+    /** Horizon's दिन या रात: the night mode follows it at once. */
+    private fun applyDayNight(dayNight: DayNight) {
+        settings.dayNight = dayNight
+        applyLook(settings)
     }
 
     /** The app's font, through the theme: the screen is re-created in it. */

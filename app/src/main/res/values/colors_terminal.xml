@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The Order Block screen's dark terminal look, the same in light and dark mode. App-chosen values. -->
+<!-- बाज़ार and Order Block: the dark terminal look (Horizon by day reads values-notnight/colors_terminal.xml). -->
 <resources>
     <color name="terminal_bg">#0A0F14</color>
     <color name="terminal_card">#111821</color>

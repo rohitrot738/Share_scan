@@ -27,7 +27,7 @@ class GlassMeter @JvmOverloads constructor(context: Context, attrs: AttributeSet
         }
 
     @ColorInt
-    var color = Color.WHITE
+    var color = Color.WHITE // stays white: every caller sets its own
         set(value) {
             field = value
             fillPaint.color = value
@@ -48,7 +48,7 @@ class GlassMeter @JvmOverloads constructor(context: Context, attrs: AttributeSet
     /** The compact list's flat look: a plain grey track filled edge to edge, without the glass or its gloss. */
     fun wearFlat() {
         flat = true
-        channel = context.flatCapsule(Color.WHITE.withAlpha(0.1f), Color.TRANSPARENT, 0f)
+        channel = context.flatCapsule(context.scanInk().withAlpha(0.1f), Color.TRANSPARENT, 0f)
         channel.setBounds(0, 0, width, height)
         invalidate()
     }
@@ -82,6 +82,6 @@ class GlassMeter @JvmOverloads constructor(context: Context, attrs: AttributeSet
         const val INSET_DP = 3.5f
 
         /** The shine along the top of the fill. */
-        const val GLOSS = 0x73FFFFFF
+        const val GLOSS = 0x73FFFFFF // stays white: the glass gloss, never on Horizon
     }
 }

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Horizon's home (HorizonHome, home_horizon.xml) and the top of its Filters sheet. -->
+<resources>
+    <string name="nifty_line">NIFTY 50  %1$s  %2$s</string>
+    <string name="scan_summary">%1$s checked · %2$s picked · %3$s</string>
+    <string name="star_toggle">Only watchlist shares</string>
+    <string name="filters_reach">How far above the floor</string>
+    <string name="filter_chip_remove">Remove %1$s</string>
+    <!-- The thin row's second line: the exchange and the setup score. -->
+    <string name="clean_meta">%1$s · Score %2$s</string>
+    <string name="layout_auto_now_rows">Horizon background now: thin rows</string>
+    <!-- Horizon's share page: the star and the range bar. -->
+    <string name="detail_star">Add to or remove from the watchlist</string>
+    <string name="detail_range_low">10-day low ₹%1$s</string>
+    <string name="detail_range_high">20-day high ₹%1$s</string>
+    <string name="detail_range_description">Price at %3$d%% between the 10-day low ₹%1$s and the 20-day high ₹%2$s</string>
+</resources>

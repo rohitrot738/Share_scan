@@ -2,4 +2,6 @@
 <resources>
     <!-- On a chip or toggle button already in the flat look (FlatStyle.kt), so keepFlat leaves it be. -->
     <item name="flat_dressed" type="id" />
+    <!-- Horizon's sector row at the top of Filters (FilterSheet.addTop). -->
+    <item name="filterSector" type="id" />
 </resources>

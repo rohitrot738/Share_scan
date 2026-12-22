@@ -3,13 +3,10 @@ package com.rohit.share_scan
 import android.content.Context
 import android.content.Intent
 import android.graphics.Canvas
-import android.graphics.Color
 import android.graphics.Paint
 import android.os.Bundle
 import android.util.AttributeSet
 import android.view.View
-import androidx.activity.SystemBarStyle
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
@@ -20,6 +17,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.rohit.share_scan.HorizonNav.onRoom
 import com.rohit.share_scan.databinding.ActivityOrderBlockBinding
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -45,15 +43,39 @@ class OrderBlockActivity : AppCompatActivity() {
     private val bullish = OrderBlockBoardAdapter(::open)
     private val bearish = OrderBlockBoardAdapter(::open)
 
+    /** The room Horizon's bar takes from the bottom or the start; none in the other looks. */
+    private var navBottom = 0
+    private var navStart = 0
+
     override fun onCreate(savedInstanceState: Bundle?) {
-        enableEdgeToEdge(SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(Color.TRANSPARENT))
+        // Horizon brings its own day or night; every other look keeps the dark terminal.
+        val settings = AppSettings(this)
+        settings.terminalStyle()?.let(::setTheme)
+        terminalEdgeToEdge(settings)
         super.onCreate(savedInstanceState)
         ui = ActivityOrderBlockBinding.inflate(layoutInflater)
         setContentView(ui.root)
         ViewCompat.setOnApplyWindowInsetsListener(ui.content) { view, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
-            view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+            // Horizon's bar takes its own room at the bottom, or at the start as a rail.
+            view.setPadding(if (navStart > 0) navStart else bars.left, bars.top, bars.right, maxOf(bars.bottom, navBottom))
             insets
+        }
+        if (settings.background.plain) {
+            // Horizon's bar, with this screen lit: स्कैन goes home, संभावना and Menu open there.
+            val bar = HorizonNav.attach(this, ui.navHost, R.id.nav_order_block) { item ->
+                when (item) {
+                    R.id.nav_scan -> HorizonNav.home(this)
+                    R.id.nav_market -> openMarket()
+                    R.id.nav_sambhavna -> HorizonNav.home(this, Notifier.EXTRA_SAMBHAVNA)
+                    R.id.nav_menu -> HorizonNav.home(this, HorizonNav.EXTRA_MENU)
+                }
+            }
+            bar.onRoom { bottom, start ->
+                navBottom = bottom
+                navStart = start
+                ViewCompat.requestApplyInsets(ui.content)
+            }
         }
         ui.back.setOnClickListener { finish() }
         ui.switcher.pick(market = false)

@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- The privacy policy shown in the app (Menu → App के बारे में → गोपनीयता नीति, GuideSheet). It says only what the
-     app's code does; LegalAssetTest checks that every site the code reaches is named here. The app is always dark. -->
-<html lang="hi" data-theme="dark">
+     app's code does; LegalAssetTest checks that every site the code reaches is named here. It follows the app's colours, light or dark (HorizonPagesTest). -->
+<html lang="hi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,10 +12,13 @@
 @font-face { font-family: "LegalBody"; src: url("file:///android_res/font/hind_regular.ttf"); font-weight: 400 500; }
 @font-face { font-family: "LegalBody"; src: url("file:///android_res/font/hind_bold.ttf"); font-weight: 600 800; }
 :root {
-  --bg: #0e0b21; --surface: #17132e; --ink: #ece9fb; --muted: #a7a2c8; --line: #2c2752;
-  --accent: #a98bff; --accent-soft: #262050; color-scheme: dark;
+  --bg: #f5f4fa; --surface: #ffffff; --ink: #1d1838; --muted: #5b5677; --line: #e1def0;
+  --accent: #5b3fd6; --accent-soft: #ece7ff;
   --display: "LegalDisplay", "Noto Sans Devanagari", sans-serif;
   --body: "LegalBody", "Noto Sans Devanagari", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0e0b21; --surface: #17132e; --ink: #ece9fb; --muted: #a7a2c8; --line: #2c2752; --accent: #a98bff; --accent-soft: #262050; color-scheme: dark; }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16.5px; line-height: 1.75; }

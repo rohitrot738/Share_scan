@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Horizon by day: white surfaces, near-black text, the violet a shade deeper (values/colors_horizon.xml by night). -->
+<resources>
+    <color name="horizon_bg">#F7F7FA</color>
+    <color name="horizon_surface">#FFFFFF</color>
+    <color name="horizon_surface_lowest">#FFFFFF</color>
+    <color name="horizon_surface_low">#F1F1F6</color>
+    <color name="horizon_surface_high">#E9E8F0</color>
+    <color name="horizon_surface_highest">#DEDCE7</color>
+    <color name="horizon_text">#16151F</color>
+    <color name="horizon_text_soft">#5A5868</color>
+    <color name="horizon_outline">#DAD8E3</color>
+    <color name="horizon_accent">#5B3FD0</color>
+    <color name="horizon_on_accent">#FFFFFF</color>
+    <color name="horizon_accent_container">#E9E3FF</color>
+    <color name="horizon_on_accent_container">#24116B</color>
+    <color name="horizon_primary_inverse">#A78BFA</color>
+    <color name="horizon_track">#E4E2EC</color>
+</resources>

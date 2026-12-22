@@ -29,6 +29,7 @@
         <item name="glassSwitchWash">@android:color/transparent</item>
         <item name="glassIrisTop">@android:color/transparent</item>
         <item name="glassIrisBottom">@android:color/transparent</item>
+        <item name="scanInk">@android:color/white</item>
     </style>
 
     <!-- धुंधला: the theme's own frosted glass, exactly the defaults above. -->

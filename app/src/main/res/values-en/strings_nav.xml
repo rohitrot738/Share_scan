@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Horizon's bar (menu/nav_horizon.xml): short labels, always shown, under drawn icons. -->
+<resources>
+    <string name="nav_scan">Scan</string>
+    <string name="nav_market">Market</string>
+    <string name="nav_order_block">Order Block</string>
+    <string name="nav_sambhavna">Likely</string>
+    <string name="nav_menu">Menu</string>
+</resources>
