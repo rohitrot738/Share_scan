@@ -135,6 +135,7 @@ class ScanViewModel(application: Application) : AndroidViewModel(application) {
                 results = results,
                 unscanned = unscanned,
                 marketCapDate = latest?.output?.marketCapDate,
+                niftyCloses = latest?.output?.benchmark?.closes.orEmpty(),
                 error = lastRun?.message,
                 rankBadges = latest?.badges.orEmpty(),
                 scanId = progress.runId,

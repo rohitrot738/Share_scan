@@ -142,6 +142,8 @@ class MainActivity : AppCompatActivity() {
     private var listSide = 0
     /** The room Horizon's bar takes from the bottom (upright) or the start (the rail); none in the other looks. */
     private var navBottom = 0
+    /** Horizon's home above the list; null in the other looks. */
+    private var horizon: HorizonHome? = null
     private var navStart = 0
     /** The compact list's scan controls (the Breakout/Support chips and the scan board), shown in [scanPanel]. */
     private var panelContent: LinearLayout? = null
@@ -220,8 +222,9 @@ class MainActivity : AppCompatActivity() {
         }
         ui.galaxySky.palette = settings.theme.skyPalette
         if (settings.theme != ThemeChoice.SPACE_GLASS) ui.spaceSky.tintWith(this)
-        ui.galaxySky.animate = settings.skyAnimation
-        ui.spaceSky.animate = settings.skyAnimation
+        // Horizon shows no sky, so neither one runs behind it.
+        ui.galaxySky.animate = settings.skyAnimation && !settings.background.plain
+        ui.spaceSky.animate = settings.skyAnimation && !settings.background.plain
         // The version running, beside the name.
         updates.installedName.takeIf { it.isNotEmpty() }?.let {
             ui.appVersion.text = getString(R.string.header_version, it)
@@ -242,10 +245,14 @@ class MainActivity : AppCompatActivity() {
         ui.appBar.addOnOffsetChangedListener { _, _ -> (if (compact) ui.spaceSky else ui.galaxySky).invalidate() }
         ui.results.adapter = adapter
         if (compact) setUpCompact()
-        if (settings.background.plain) setUpHorizonNav()
+        if (settings.background.plain) {
+            setUpHorizonNav()
+            buildScanPanel()
+            horizon = HorizonHome(this, ui, scan).also { it.setUp() }
+        }
         applyWindowInsets()
         setUpListTools()
-        if (compact) {
+        if (compact || settings.background.plain) {
             styleBarChips()
             styleScanPanel()
         }
@@ -294,9 +301,10 @@ class MainActivity : AppCompatActivity() {
                     ScanFilters(limit = 0),
                     scan::setSupportFilters,
                     flat = flat,
+                    top = filterTop(state),
                 )
             } else {
-                FilterSheet(this, state, state.filters, state.results, ScanFilters(), scan::setFilters, flat = flat)
+                FilterSheet(this, state, state.filters, state.results, ScanFilters(), scan::setFilters, flat = flat, top = filterTop(state))
             }.show()
         }
         // The sort chip, or its ▾, opens the sorts in a drop-down.
@@ -455,6 +463,7 @@ class MainActivity : AppCompatActivity() {
         renderHero(state)
         renderStats(state)
         renderResults(state)
+        horizon?.render(state)
         // Only the user's own scan keeps the screen awake; live mode's run on their own.
         ui.root.keepScreenOn = state.isRunning && !state.runningAuto && settings.keepScreenOn
         openPending(state)
@@ -587,7 +596,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     /** "आज 11:42" for today, otherwise the day as well: "शुक्र 16 अक्टू 15:30". */
-    private fun whenScanned(millis: Long): String {
+    internal fun whenScanned(millis: Long): String {
         val at = MarketClock.now(millis)
         return if (at.toLocalDate() == MarketClock.now().toLocalDate()) {
             getString(R.string.time_today, clockTime(millis))
@@ -775,6 +784,15 @@ class MainActivity : AppCompatActivity() {
         ui.bottomBar.isVisible = true
         ui.results.updatePadding(bottom = resources.getDimensionPixelSize(R.dimen.compact_list_bottom))
 
+        buildScanPanel()
+    }
+
+    /**
+     * The scan panel's content ([openScanPanel]): the Breakout/Support tiles and the scan board, moved out of the app bar.
+     * Space Glass's status pill opens it, and so does Horizon's scan line.
+     */
+    private fun buildScanPanel() {
+        val dp = resources.displayMetrics.density
         val panel = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             updatePadding(bottom = (24 * dp).roundToInt())
@@ -797,7 +815,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     /** The scan's controls in a sheet: Breakout or Support, the scan board with its SCAN / Stop and Clear buttons. */
-    private fun openScanPanel() {
+    internal fun openScanPanel() {
         val content = panelContent ?: return
         scanPanel?.dismiss()
         (content.parent as? ViewGroup)?.removeView(content)
@@ -1045,11 +1063,11 @@ class MainActivity : AppCompatActivity() {
         ui.sortChip.contentDescription = getString(R.string.sort_pick_described, sortName(state))
     }
 
-    private fun sortText(mode: SortMode, ascending: Boolean): String =
+    internal fun sortText(mode: SortMode, ascending: Boolean): String =
         getString(if (ascending) R.string.sort_up else R.string.sort_down, getString(sortLabel(mode)))
 
     /** "RVOL: कम से ज़्यादा". */
-    private fun sortName(state: ScanUiState): String = getString(
+    internal fun sortName(state: ScanUiState): String = getString(
         R.string.sort_named,
         getString(sortLabel(state.sort)),
         getString(if (state.ascending) R.string.sort_low_first else R.string.sort_high_first),
@@ -1059,7 +1077,7 @@ class MainActivity : AppCompatActivity() {
      * The sorts in a drop-down under [anchor], the one in use ticked with its direction. Another one picks it, highest
      * first; the one in use turns its order round. Support sorts by distance from the floor only in the Support scan.
      */
-    private fun pickSortFrom(anchor: View) {
+    internal fun pickSortFrom(anchor: View) {
         val state = scan.uiState.value
         val modes = SortMode.entries.filter { it != SortMode.SUPPORT || state.scanMode == ScanMode.SUPPORT }
         val popup = PopupMenu(this, anchor)
@@ -1076,6 +1094,23 @@ class MainActivity : AppCompatActivity() {
             true
         }
         popup.show()
+    }
+
+    /**
+     * Horizon's sector row and Support reach at the top of Filters, as its home has no chips for them; null in the other
+     * looks, which keep their chips.
+     */
+    private fun filterTop(state: ScanUiState): FilterSheet.FilterTop? {
+        if (!settings.background.plain) return null
+        val sectors = state.activeFilters.sectors
+        val support = state.scanMode == ScanMode.SUPPORT
+        return FilterSheet.FilterTop(
+            sector = if (sectors.isEmpty()) getString(R.string.sector_chip) else sectors.sorted().joinToString(", "),
+            onSector = { openSectors(fromMenu = false) },
+            reaches = if (support) SUPPORT_REACHES.map(::reachLabel) else emptyList(),
+            reach = SUPPORT_REACHES.indexOf(state.supportReach).coerceAtLeast(0),
+            onReach = { scan.setSupportReach(SUPPORT_REACHES[it]) },
+        )
     }
 
     /** The Support scan's distances above the floor in a drop-down under [anchor], the one in use ticked. */
@@ -1099,7 +1134,7 @@ class MainActivity : AppCompatActivity() {
         ui.modeSupport.isChecked = support
     }
 
-    private fun reachLabel(reach: Double?): String =
+    internal fun reachLabel(reach: Double?): String =
         reach?.let { getString(R.string.support_reach_within, it.toInt()) } ?: getString(R.string.support_reach_any)
 
     private fun sortLabel(mode: SortMode): Int = when (mode) {

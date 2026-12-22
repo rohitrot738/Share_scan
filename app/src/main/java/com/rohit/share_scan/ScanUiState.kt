@@ -47,6 +47,8 @@ data class ScanUiState(
     /** The listed shares the scan in [results] had no chart for ([ScanOutput.unscanned]), by symbol. */
     val unscanned: List<ScanResult> = emptyList(),
     val marketCapDate: LocalDate? = null,
+    /** The Nifty 50's daily closes the scan fetched ([ScanOutput.benchmark]), oldest first; Horizon's Nifty line. */
+    val niftyCloses: List<Double> = emptyList(),
     val error: String? = null,
     val sort: SortMode = SortMode.SCORE,
     /** [sort] runs from the lowest value up instead of from the highest down. */

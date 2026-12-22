@@ -32,7 +32,21 @@ class FilterSheet(
     private val defaults: ScanFilters,
     private val onApply: (ScanFilters) -> Unit,
     private val flat: Boolean = false,
+    /** Horizon: the sector and the Support scan's reach at the sheet's top, since its home has no chips for them. */
+    private val top: FilterTop? = null,
 ) {
+    /**
+     * Horizon's first rows: the sector picked (a tap opens the sector sheet) and, in the Support scan, its distance
+     * above the floor as choice chips.
+     */
+    class FilterTop(
+        val sector: String,
+        val onSector: () -> Unit,
+        val reaches: List<String>,
+        val reach: Int,
+        val onReach: (Int) -> Unit,
+    )
+
     private val dialog = BottomSheetDialog(activity)
     private val ui = SheetFiltersBinding.inflate(activity.layoutInflater)
     private val rows = LinkedHashMap<Metric, ItemFilterMetricBinding>()
@@ -45,6 +59,7 @@ class FilterSheet(
     private var bigMoneyGroup: com.google.android.material.chip.ChipGroup? = null
 
     fun show(): BottomSheetDialog {
+        top?.let(::addTop)
         Metric.entries.forEach(::addRow)
         addQuality()
         addBigMoney()
@@ -179,6 +194,51 @@ class FilterSheet(
         ui.filterMetrics.addView(box)
     }
 
+    /** Horizon's sector row and the Support scan's reach chips, above the limits. */
+    private fun addTop(head: FilterTop) {
+        val dp = activity.resources.displayMetrics.density
+        val box = android.widget.LinearLayout(activity).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+            setPadding((16 * dp).toInt(), (8 * dp).toInt(), (16 * dp).toInt(), 0)
+        }
+        fun heading(@StringRes text: Int) = android.widget.TextView(activity).apply {
+            setText(text)
+            setTextColor(ContextCompat.getColor(activity, R.color.text_primary))
+            textSize = 14f
+        }
+        box.addView(heading(R.string.sector_chip))
+        box.addView(
+            ChipChoiceBinding.inflate(activity.layoutInflater, box, false).root.apply {
+                text = head.sector
+                isCheckable = false
+                chipIcon = ContextCompat.getDrawable(activity, R.drawable.ic_sector)
+                isChipIconVisible = true
+                setOnClickListener {
+                    dialog.dismiss()
+                    head.onSector()
+                }
+            },
+        )
+        if (head.reaches.isNotEmpty()) {
+            box.addView(heading(R.string.filters_reach).apply { setPadding(0, (8 * dp).toInt(), 0, 0) })
+            val group = com.google.android.material.chip.ChipGroup(activity).apply {
+                isSingleSelection = true
+                isSelectionRequired = true
+            }
+            head.reaches.forEachIndexed { index, label ->
+                val chip = ChipChoiceBinding.inflate(activity.layoutInflater, group, true).root
+                chip.id = View.generateViewId()
+                chip.text = label
+                chip.isCheckable = true
+                chip.isChecked = index == head.reach
+                chip.setOnClickListener { head.onReach(index) }
+            }
+            box.addView(group)
+            if (flat) (0 until group.childCount).map(group::getChildAt).filterIsInstance<Chip>().forEach { it.wearFlat(accented = false) }
+        }
+        ui.filterMetrics.addView(box, 0)
+    }
+
     /** The evening's बड़े पैसे की चाल signals ([BigMoneyBook]): all shares, only those accumulating, or no churning ones. */
     private fun addBigMoney() {
         val dp = activity.resources.displayMetrics.density
@@ -306,26 +366,6 @@ class FilterSheet(
         else -> StockFormat.metricValue(metric, metric.valueAt(position) ?: 0.0)
     }
 
-    @StringRes
-    private fun nameOf(metric: Metric): Int = when (metric) {
-        Metric.MARKET_CAP -> R.string.metric_market_cap
-        Metric.PRICE -> R.string.metric_price
-        Metric.VOLUME -> R.string.metric_volume
-        Metric.TURNOVER -> R.string.metric_turnover
-        Metric.RVOL -> R.string.metric_rvol
-        Metric.CHANGE -> R.string.metric_change
-        Metric.TODAY -> R.string.metric_today
-        Metric.FROM_HIGH -> R.string.metric_from_high
-        Metric.BASE_RANGE -> R.string.metric_base_range
-        Metric.VS_SMA50 -> R.string.metric_vs_sma50
-        Metric.RSI -> R.string.metric_rsi
-        Metric.MACD -> R.string.metric_macd
-        Metric.MACD_CROSS -> R.string.metric_macd_cross
-        Metric.SUPPORT_AGE -> R.string.metric_support_age
-        Metric.SUPPORT_GAP -> R.string.metric_support_gap
-        Metric.SCORE -> R.string.metric_score
-    }
-
     private fun hintOf(metric: Metric): String? = when (metric) {
         Metric.MARKET_CAP -> when {
             state.marketCapDate != null -> activity.getString(
@@ -365,4 +405,25 @@ class FilterSheet(
             R.string.cap_large to Bound(min = 20_000.0),
         )
     }
+}
+
+/** A limit's name, as its Filters row and Horizon's filter chip on home show it. */
+@StringRes
+internal fun nameOf(metric: Metric): Int = when (metric) {
+    Metric.MARKET_CAP -> R.string.metric_market_cap
+    Metric.PRICE -> R.string.metric_price
+    Metric.VOLUME -> R.string.metric_volume
+    Metric.TURNOVER -> R.string.metric_turnover
+    Metric.RVOL -> R.string.metric_rvol
+    Metric.CHANGE -> R.string.metric_change
+    Metric.TODAY -> R.string.metric_today
+    Metric.FROM_HIGH -> R.string.metric_from_high
+    Metric.BASE_RANGE -> R.string.metric_base_range
+    Metric.VS_SMA50 -> R.string.metric_vs_sma50
+    Metric.RSI -> R.string.metric_rsi
+    Metric.MACD -> R.string.metric_macd
+    Metric.MACD_CROSS -> R.string.metric_macd_cross
+    Metric.SUPPORT_AGE -> R.string.metric_support_age
+    Metric.SUPPORT_GAP -> R.string.metric_support_gap
+    Metric.SCORE -> R.string.metric_score
 }

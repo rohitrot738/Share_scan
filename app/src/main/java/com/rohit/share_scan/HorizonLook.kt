@@ -25,3 +25,19 @@ fun nightMode(background: BackgroundChoice, dayNight: DayNight): NightMode = whe
     dayNight == DayNight.NIGHT -> NightMode.NIGHT
     else -> NightMode.FOLLOW
 }
+
+/** The Nifty 50's last close and its move from the close before, in percent ([niftyMove]). */
+data class NiftyMove(val close: Double, val percent: Double)
+
+/**
+ * Horizon's Nifty line from the series every scan fetches ([ScanOutput.benchmark]): the last close and its move from
+ * the one before. Null without two closes, or when the one before is not above zero, so the line hides rather than
+ * showing a made-up 0.00%.
+ */
+fun niftyMove(closes: List<Double>): NiftyMove? {
+    if (closes.size < 2) return null
+    val before = closes[closes.size - 2]
+    val last = closes.last()
+    if (before <= 0.0 || last <= 0.0) return null
+    return NiftyMove(last, (last - before) / before * 100.0)
+}

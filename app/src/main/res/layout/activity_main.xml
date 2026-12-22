@@ -83,6 +83,19 @@
                     android:visibility="gone" />
             </LinearLayout>
 
+            <!-- Horizon's symbol search, beside Paper Trading (HorizonHome); hidden in the other looks. -->
+            <ImageButton
+                android:id="@+id/horizonSearch"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/list_search_open"
+                android:padding="12dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_search"
+                android:visibility="gone"
+                app:tint="@color/text_primary" />
+
             <!-- Paper Trading's own way in (PaperSheet). -->
             <ImageButton
                 android:id="@+id/paperButton"
@@ -107,6 +120,15 @@
                 android:src="@drawable/ic_menu"
                 app:tint="@color/text_primary" />
         </LinearLayout>
+
+        <!-- Horizon's home above the list (HorizonHome); hidden in the other looks. -->
+        <include
+            android:id="@+id/horizonHome"
+            layout="@layout/home_horizon"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            app:layout_scrollFlags="scroll" />
 
         <!--
             The five ways in, all on the screen at once as equal tiles (none slides off the edge): the Breakout and
