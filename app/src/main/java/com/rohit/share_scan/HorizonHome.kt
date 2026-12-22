@@ -11,8 +11,8 @@ import com.google.android.material.chip.Chip
 import com.rohit.share_scan.databinding.ActivityMainBinding
 
 /**
- * Horizon's home above the list (home_horizon.xml): the Nifty line, Breakout or Support, one scan line and one tools
- * line, then the filters that are on as chips to remove. The scan board and the mode tiles wait in the scan panel
+ * Horizon's home above the list (home_horizon.xml): the Nifty line, Breakout or Support with the scan beside them, one
+ * tools line, then the filters that are on as chips to remove. The scan board and the mode tiles wait in the scan panel
  * (MainActivity.buildScanPanel), which a tap on the scan line opens. The original controls stay wired and hidden; the new
  * ones hand their taps to them, so a scan, Filters or the watchlist behave exactly as in the other looks.
  */
@@ -65,14 +65,18 @@ internal class HorizonHome(
         if (home.horizonBreakout.isChecked == support) home.horizonBreakout.isChecked = !support
         if (home.horizonSupport.isChecked != support) home.horizonSupport.isChecked = support
 
-        val summary = summary(state)
-        if (home.scanSummary.text.toString() != summary) home.scanSummary.text = summary
-        home.scanLine.contentDescription = activity.getString(R.string.pill_description, summary)
-        // SCAN, Stop or Rescan, as the board's own button reads; the bin only once there is a scan and none runs.
+        // Beside Breakout and Support the counts take two short lines; the full line is read out and in the scan panel.
+        val short = summary(state, short = true)
+        if (home.scanSummary.text.toString() != short) home.scanSummary.text = short
+        home.scanLine.contentDescription = activity.getString(R.string.pill_description, summary(state, short = false))
+        // SCAN, Stop or Rescan as an icon, named as the board's own button reads (read out, and shown on a long press);
+        // the bin only once there is a scan and none runs.
         val (label, icon) = activity.scanButtonOf(state)
         if (label != shownLabel) {
             shownLabel = label
-            home.horizonScan.setText(label)
+            val name = activity.getString(label)
+            home.horizonScan.contentDescription = name
+            home.horizonScan.tooltipText = name
             home.horizonScan.setIconResource(icon)
         }
         home.horizonScan.isEnabled = !state.stopping
@@ -108,8 +112,11 @@ internal class HorizonHome(
         home.niftyLine.text = line
     }
 
-    /** The scan in a few words: what it is doing, or what the last one found and when. */
-    private fun summary(state: ScanUiState): String {
+    /**
+     * The scan in a few words: what it is doing, or what the last one found and when. [short] is the home's two lines
+     * beside Breakout and Support: "2,631 चुने" over "आज 18:11", or the percent over the count while scanning.
+     */
+    private fun summary(state: ScanUiState, short: Boolean): String {
         val count = StockFormat::count
         val support = state.scanMode == ScanMode.SUPPORT
         return when (state.phase) {
@@ -121,13 +128,19 @@ internal class HorizonHome(
                 },
             )
             ScanPhase.LOADING -> activity.getString(R.string.pill_loading)
-            ScanPhase.SCANNING -> activity.getString(R.string.pill_scanning, state.percent, count(state.done), count(state.total))
+            ScanPhase.SCANNING -> activity.getString(
+                if (short) R.string.horizon_scanning else R.string.pill_scanning, state.percent, count(state.done), count(state.total),
+            )
             ScanPhase.DONE -> if (state.stopped) {
-                activity.getString(R.string.pill_stopped, state.percent, count(state.done), count(state.total))
+                activity.getString(
+                    if (short) R.string.horizon_stopped else R.string.pill_stopped, state.percent, count(state.done), count(state.total),
+                )
             } else {
                 val checked = if (state.total > 0) state.total else state.results.size + state.unscanned.size
                 val picked = if (support) state.supportStocks.size else state.visible.count { !it.unscanned }
-                activity.getString(R.string.scan_summary, count(checked), count(picked), activity.whenScanned(state.savedAt))
+                val at = activity.whenScanned(state.savedAt)
+                if (short) activity.getString(R.string.horizon_picked, count(picked), at)
+                else activity.getString(R.string.scan_summary, count(checked), count(picked), at)
             }
             ScanPhase.FAILED -> activity.getString(R.string.pill_failed)
         }

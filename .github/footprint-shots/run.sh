@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Temporary: Menu → Footprint और Order Flow with its live share buttons, on an emulator, for the guide and the
+# Temporary: Menu → Footprint और Order Flow with its live share buttons, and Horizon's home with the scan beside
+# Breakout and Support, on an emulator, for the guide and the
 # review. The helpers come from the Horizon shots script. Removed before merging.
 
 set -uo pipefail
@@ -223,8 +224,18 @@ close_warning
 
 echo "--- Horizon by day: before any scan" >> "$LOG"
 entry "Footprint और Order Flow" d01-orderflow-empty 0
-echo "--- after the scan, three shares starred" >> "$LOG"
-home; tap id horizonScan || tap id startButton; wait_scan
+home; shot d00-home-ready
+echo "--- the scan, its icon beside Breakout and Support" >> "$LOG"
+home; tap id horizonScan || tap id startButton; sleep 25; shot d00-home-scanning
+wait_scan
+home; shot d01-home-done
+echo "--- a 360 dp wide phone" >> "$LOG"
+adb shell wm density 480; sleep 8; unstall; home; shot d01-home-360
+adb shell wm density reset; sleep 8; unstall
+echo "--- night" >> "$LOG"
+night yes; home; shot n01-home
+night no
+echo "--- three shares starred" >> "$LOG"
 home; star_rows
 entry "Footprint और Order Flow" d02-orderflow 1
 open_menu; for k in 1 2 3 4 5; do center text "Footprint और Order Flow" > /dev/null && break; up; done

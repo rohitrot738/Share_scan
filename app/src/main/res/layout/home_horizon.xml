@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     Horizon's home above the list (HorizonHome), in place of the mode tiles, the scan board and the list's chips: the
-    Nifty 50 line, Breakout or Support, one scan line (counts and time, SCAN and 🗑, a thin progress line while
-    scanning; a tap on the line opens the scan panel) and one tools line (the sort, Filters with its count, ★), then
+    Nifty 50 line, one line with Breakout or Support and the scan beside them (counts and time, SCAN and 🗑 as icons, a
+    thin progress line under it while scanning; a tap on the counts opens the scan panel) and one tools line (the sort, Filters with its count, ★), then
     whatever filter is on as chips to remove. HorizonHome moves the tools line and the chips into the pinned part of the
     app bar, so they stay while the list scrolls. Only 24, 16, 14 and 12 sp; only 8, 16 and 24 dp gaps.
 -->
@@ -24,80 +24,92 @@
         android:textSize="14sp"
         android:visibility="gone" />
 
-    <!-- The two scans that switch the list; one is always picked. -->
-    <com.google.android.material.chip.ChipGroup
-        android:id="@+id/horizonModes"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:paddingHorizontal="16dp"
-        android:paddingTop="8dp"
-        app:selectionRequired="true"
-        app:singleLine="true"
-        app:singleSelection="true">
-
-        <com.google.android.material.chip.Chip
-            android:id="@+id/horizonBreakout"
-            style="@style/Widget.Material3.Chip.Filter"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:checkable="true"
-            android:text="@string/mode_breakout"
-            android:textSize="14sp" />
-
-        <com.google.android.material.chip.Chip
-            android:id="@+id/horizonSupport"
-            style="@style/Widget.Material3.Chip.Filter"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:checkable="true"
-            android:text="@string/mode_support"
-            android:textSize="14sp" />
-    </com.google.android.material.chip.ChipGroup>
-
-    <!-- The scan in one line; a tap on the line (not its buttons) opens the scan panel with the board's details. -->
+    <!--
+        One line for the scan: Breakout or Support (one is always picked), then the counts and time in two short lines,
+        and SCAN and 🗑 as icons. A tap on the counts (not the buttons) opens the scan panel with the board's details.
+    -->
     <LinearLayout
-        android:id="@+id/scanLine"
+        android:id="@+id/modeLine"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="?attr/selectableItemBackground"
-        android:clickable="true"
-        android:focusable="true"
         android:gravity="center_vertical"
-        android:minHeight="48dp"
         android:orientation="horizontal"
-        android:paddingHorizontal="16dp"
-        android:paddingVertical="8dp">
+        android:paddingStart="16dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="8dp">
 
-        <TextView
-            android:id="@+id/scanSummary"
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/horizonModes"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:selectionRequired="true"
+            app:singleLine="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/horizonBreakout"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checkable="true"
+                android:text="@string/mode_breakout"
+                android:textSize="14sp"
+                app:checkedIconVisible="false" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/horizonSupport"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checkable="true"
+                android:text="@string/mode_support"
+                android:textSize="14sp"
+                app:checkedIconVisible="false" />
+        </com.google.android.material.chip.ChipGroup>
+
+        <LinearLayout
+            android:id="@+id/scanLine"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:ellipsize="end"
-            android:fontFeatureSettings="tnum"
-            android:maxLines="2"
-            android:textColor="@color/text_secondary"
-            android:textSize="14sp" />
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:minHeight="48dp"
+            android:orientation="horizontal"
+            android:paddingStart="8dp">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/horizonScan"
-            style="@style/Widget.Material3.Button"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:text="@string/action_start"
-            android:textSize="14sp"
-            app:icon="@drawable/ic_play" />
+            <TextView
+                android:id="@+id/scanSummary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:fontFeatureSettings="tnum"
+                android:gravity="end|center_vertical"
+                android:maxLines="2"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/horizonClear"
-            style="@style/Widget.Material3.Button.IconButton.Outlined"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:layout_marginStart="8dp"
-            android:contentDescription="@string/action_clear_scan"
-            android:visibility="gone"
-            app:icon="@drawable/ic_delete" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/horizonScan"
+                style="@style/Widget.Material3.Button.IconButton.Filled"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="8dp"
+                android:contentDescription="@string/action_start"
+                app:icon="@drawable/ic_play" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/horizonClear"
+                style="@style/Widget.Material3.Button.IconButton.Outlined"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:contentDescription="@string/action_clear_scan"
+                android:visibility="gone"
+                app:icon="@drawable/ic_delete" />
+        </LinearLayout>
     </LinearLayout>
 
     <!-- A thin line under the scan line while a scan runs. -->

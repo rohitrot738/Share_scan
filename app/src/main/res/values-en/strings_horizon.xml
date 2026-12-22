@@ -3,6 +3,9 @@
 <resources>
     <string name="nifty_line">NIFTY 50  %1$s  %2$s</string>
     <string name="scan_summary">%1$s checked · %2$s picked · %3$s</string>
+    <string name="horizon_picked">%1$s picked\n%2$s</string>
+    <string name="horizon_scanning">SCAN %1$d%%\n%2$s/%3$s</string>
+    <string name="horizon_stopped">Stopped %1$d%%\n%2$s/%3$s</string>
     <string name="star_toggle">Only watchlist shares</string>
     <string name="filters_reach">How far above the floor</string>
     <string name="filter_chip_remove">Remove %1$s</string>

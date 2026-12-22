@@ -70,6 +70,21 @@ class HorizonHomeTest {
     }
 
     @Test
+    fun theScanSitsBesideBreakoutAndSupportAsIcons() {
+        // One line less above the list: the counts, the scan and 🗑 share the line of Breakout and Support.
+        fun parentOf(id: String) = (byId(id)!!.parentNode as Element).getAttributeNS(android, "id")
+        assertEquals("the scan line is in the modes' line", parentOf("horizonModes"), parentOf("scanLine"))
+        assertEquals("@+id/modeLine", parentOf("scanLine"))
+        listOf("horizonScan", "horizonClear").forEach { id ->
+            val button = byId(id)!!
+            assertTrue("$id is an icon button", button.getAttribute("style").contains("IconButton"))
+            assertEquals("$id carries no words", "", button.getAttributeNS(android, "text"))
+            assertTrue("$id has a drawn icon", button.getAttributeNS(app, "icon").startsWith("@drawable/ic_"))
+        }
+        assertEquals("the counts take the small size", "12sp", byId("scanSummary")!!.getAttributeNS(android, "textSize"))
+    }
+
+    @Test
     fun homeHorizonDrawsIcons() {
         listOf("sortButton", "filtersButton", "starToggle").forEach { id ->
             val element = byId(id)!!
