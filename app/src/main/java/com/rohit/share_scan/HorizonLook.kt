@@ -55,3 +55,12 @@ fun cleanChangeText(change: Double?): String {
         else -> "\u2212$text%"
     }
 }
+
+/**
+ * Where [price] sits between [low] and [high] on the share page's range bar, from 0 (at or below the low) to 1 (at or
+ * above the high); null for a flat or upside-down range, or a value that is not a number.
+ */
+fun rangeFraction(low: Double, high: Double, price: Double): Float? {
+    if (!low.isFinite() || !high.isFinite() || !price.isFinite() || high <= low) return null
+    return ((price - low) / (high - low)).coerceIn(0.0, 1.0).toFloat()
+}

@@ -9,4 +9,9 @@
     <!-- The thin row's second line: the exchange and the setup score. -->
     <string name="clean_meta">%1$s · स्कोर %2$s</string>
     <string name="layout_auto_now_rows">अभी Horizon पृष्ठभूमि है: पतली पंक्तियाँ</string>
+    <!-- Horizon's share page: the star and the range bar. -->
+    <string name="detail_star">वॉचलिस्ट में जोड़ें या हटाएँ</string>
+    <string name="detail_range_low">10 दिन का निचला ₹%1$s</string>
+    <string name="detail_range_high">20 दिन का ऊँचा ₹%1$s</string>
+    <string name="detail_range_description">दाम 10 दिन के निचले ₹%1$s और 20 दिन के ऊँचे ₹%2$s के बीच %3$d%% पर</string>
 </resources>

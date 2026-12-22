@@ -26,6 +26,7 @@ import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
+import androidx.core.view.doOnLayout
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.bottomsheet.BottomSheetBehavior
@@ -96,8 +97,14 @@ class StockDetailSheet internal constructor(
     private val photos: ProductPhotos.Company? = null,
     /** A product's tap: the list shows the companies making it ([Products] key); null leaves the products still. */
     private val onProduct: ((String) -> Unit)? = null,
+    /** Horizon: the header's star adds the share to the watchlist or takes it off; null hides it (the screen does not own the watchlist). */
+    private val onStar: (() -> Unit)? = null,
 ) {
     private val dialog = BottomSheetDialog(activity)
+    /** Horizon's share page ([arrangeForHorizon]); the other looks keep theirs. */
+    private val horizon = AppSettings(activity).background.plain
+    /** The star as the page shows it, flipped on each tap of [onStar]. */
+    private var starredNow = starred
     private val ui = SheetStockDetailBinding.inflate(activity.layoutInflater)
     /** The trade window ([openTrade]): the chart large, the targets by horizon and the trade plan, opened from the chart. */
     private val trade = SheetTradeWindowBinding.inflate(activity.layoutInflater)
@@ -141,6 +148,7 @@ class StockDetailSheet internal constructor(
         bindMoat()
         BigMoneyCard(activity, bigMoney, stock.symbol).bind(ui.detailBigMoney)
         ui.detailNoStructure.isVisible = structure == null
+        if (horizon) arrangeForHorizon()
         OpenApps.bind(activity, stock, chartSite, ui.detailOpenChart, ui.detailOpenGroww, ui.detailOpenAngelOne, ui.detailOpenZerodha, short = true)
 
         val height = (activity.resources.displayMetrics.heightPixels * 0.9f).toInt()
@@ -153,6 +161,64 @@ class StockDetailSheet internal constructor(
         watchLive()
         dialog.show()
         return dialog
+    }
+
+    /**
+     * Horizon's share page, arranged like a stock page: the price as large as the symbol; the chart first, the range bar
+     * under it, then the score, the key figures, R/S and the products; and the header's star where this screen owns
+     * the watchlist. The other looks keep their order.
+     */
+    private fun arrangeForHorizon() {
+        ui.detailPrice.textSize = HORIZON_PRICE_SP
+        val page = ui.detailOverview
+        val order = listOf(
+            ui.detailNoStructure,
+            ui.detailChartSection,
+            ui.detailOpenTrade,
+            ui.detailRange,
+            ui.detailScoreSection,
+            ui.detailStatsSection,
+            ui.detailCr360Section,
+            ui.detailProductsSection,
+        ).filter { it.parent === page }
+        val rest = (0 until page.childCount).map(page::getChildAt).filterNot { it in order }
+        page.removeAllViews()
+        (order + rest).forEach(page::addView)
+        bindRangeBar()
+        bindStar()
+    }
+
+    /** Where the price sits between the 10-day low and the 20-day high; hidden without a structure or a range. */
+    private fun bindRangeBar() {
+        val levels = structure ?: return
+        val fraction = rangeFraction(levels.low10, levels.high20, stock.price) ?: return
+        val low = StockFormat.price(levels.low10)
+        val high = StockFormat.price(levels.high20)
+        ui.detailRange.isVisible = true
+        ui.detailRangeLow.text = activity.getString(R.string.detail_range_low, low)
+        ui.detailRangeHigh.text = activity.getString(R.string.detail_range_high, high)
+        ui.detailRange.contentDescription = activity.getString(R.string.detail_range_description, low, high, (fraction * 100).roundToInt())
+        ui.detailRangeBar.doOnLayout { bar -> ui.detailRangeDot.translationX = (bar.width - ui.detailRangeDot.width) * fraction }
+    }
+
+    /** The header's star: filled once on the watchlist; a tap adds or removes the share. */
+    private fun bindStar() {
+        val toggle = onStar ?: return
+        fun show() {
+            ui.detailStar.isChecked = starredNow
+            ui.detailStar.setIconResource(if (starredNow) R.drawable.ic_star else R.drawable.ic_star_outline)
+            ui.detailStar.contentDescription = activity.getString(
+                if (starredNow) R.string.list_star_remove else R.string.list_star_add,
+                stock.symbol,
+            )
+        }
+        ui.detailStar.isVisible = true
+        show()
+        ui.detailStar.setOnClickListener {
+            toggle()
+            starredNow = !starredNow
+            show()
+        }
     }
 
     /**
@@ -2246,6 +2312,9 @@ class StockDetailSheet internal constructor(
     private fun percent(value: Double): String = String.format(Locale.US, "%.1f%%", abs(value))
 
     private companion object {
+        /** The price on Horizon's share page, as large as the symbol. */
+        const val HORIZON_PRICE_SP = 24f
+
         /** How often the open sheet's live price and today's chart are read ([watchLive]). */
         const val DETAIL_MS = 15_000L
 

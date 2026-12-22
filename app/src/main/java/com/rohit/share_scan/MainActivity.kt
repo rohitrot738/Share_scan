@@ -1464,6 +1464,7 @@ class MainActivity : AppCompatActivity() {
                 orderFlowPicker.launch(arrayOf("text/*", "application/csv", "application/vnd.ms-excel"))
             },
             onProduct = ::pickProduct,
+            onStar = { scan.toggleStar(stock.symbol) },
         ).show()
     }
 
