@@ -52,8 +52,25 @@ unstall() {
   done
 }
 tap() { unstall; local xy; xy=$(center "$@") && adb shell input tap $xy && echo "  tapped $2" >> "$LOG" || { echo "  could not find $2" | tee -a "$LOG"; return 1; }; }
+# The JPEGs, the crash log and the end of the full log; then the run ends.
+finish() {
+  kill "$LOGCAT_PID" 2> /dev/null
+  [ -f "$OUT/logcat-full.txt" ] && tail -n 6000 "$OUT/logcat-full.txt" > "$OUT/logcat.txt"; rm -f "$OUT/logcat-full.txt"
+  adb logcat -d -b crash 2> /dev/null | tail -80 > "$OUT/crash.txt"
+  [ -s "$OUT/crash.txt" ] && echo "FINDING: crash log in crash.txt" | tee -a "$LOG"
+  for f in "$OUT"/*.png; do [ -s "$f" ] || { rm -f "$f"; continue; }; python3 -c "
+import sys
+from PIL import Image
+im = Image.open(sys.argv[1]).convert('RGB'); w = 540 if im.width < im.height else 1000
+im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(sys.argv[1][:-4] + '.jpg', quality=78)" "$f" && rm -f "$f"; done
+  echo "done at $(TZ=Asia/Kolkata date +%H:%M:%S) IST" >> "$LOG"
+  exit 0
+}
+# The emulator went away (it once did right after Horizon was picked): say so and keep what there is.
+alive() { adb get-state > /dev/null 2>&1 || { echo "FINDING: the emulator is gone ($1)" | tee -a "$LOG"; finish; }; }
 # The picture and its screen dump, and the texts on it in the log.
 shot() {
+  alive "$1"
   sleep 1
   adb exec-out screencap -p > "$OUT/$1.png"
   dump && cp /tmp/ui.xml "$OUT/$1.xml"
@@ -215,6 +232,8 @@ DPI=$(adb shell wm density | grep -o '[0-9]\+' | tail -1); echo "density $DPI" >
 adb shell wm size >> "$LOG"
 adb shell cmd uimode night no
 adb logcat -c
+adb logcat -v threadtime > "$OUT/logcat-full.txt" 2>&1 &
+LOGCAT_PID=$!
 adb shell am start -W -n "$PKG/.MainActivity" > /dev/null; sleep 20
 close_warning
 
@@ -258,12 +277,4 @@ look Background "Space Glass" g03-space-glass
 tap id rowSymbol; sleep 6; unstall; shot g04-space-glass-detail
 home
 
-adb logcat -d -b crash | tail -80 > "$OUT/crash.txt"
-[ -s "$OUT/crash.txt" ] && echo "FINDING: crash log in crash.txt" | tee -a "$LOG"
-for f in "$OUT"/*.png; do python3 -c "
-import sys
-from PIL import Image
-im = Image.open(sys.argv[1]).convert('RGB'); w = 540 if im.width < im.height else 1000
-im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(sys.argv[1][:-4] + '.jpg', quality=78)" "$f" && rm -f "$f"; done
-echo "done at $(TZ=Asia/Kolkata date +%H:%M:%S) IST" >> "$LOG"
-exit 0
+finish
