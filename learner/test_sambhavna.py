@@ -105,6 +105,67 @@ class Buckets(unittest.TestCase):
         self.assertEqual(s.past(buckets, 0.93, {"named": 400, "hit": 0.7}), {"named": 400, "hit": 0.7})
 
 
+class Falls(unittest.TestCase):
+    """गिरावट: a share likely to fall, sold at the next session's open; its fall is measured from that sale."""
+
+    def test_the_falls_follow_the_rises_with_their_targets(self):
+        self.assertEqual(s.ORDER[-3:], ["fall1", "fall5", "fall20"])
+        self.assertEqual([(s.TARGETS[t][2], s.TARGETS[t][3]) for t in s.ORDER[-3:]], [(0.05, 1), (0.08, 5), (0.10, 20)])
+        self.assertTrue({"n_low5", "n_low20"} <= s.OUTCOMES)  # what came after is never learned from
+
+    def test_a_fall_is_measured_from_selling_at_the_open(self):
+        d = s.prepare_outcomes(frame([
+            {"day": 1, "n_open1": 0.0, "n_high1": 0.01, "n_low1": -0.06, "n_close1": -0.03, "n_o2h1": 0.01, "n_o2c1": -0.03,
+             "n_low5": -0.10, "n_close5": -0.05, "n_low20": -0.12, "n_close20": 0.02},
+            {"day": 1, "n_open1": 0.02, "n_high1": 0.03, "n_low1": -0.06, "n_close1": -0.04, "n_o2h1": 0.0098,
+             "n_o2c1": -0.0588, "n_low5": -0.06, "n_close5": 0.04, "n_low20": -0.06, "n_close20": 0.04},
+        ]))
+        one = s.with_outcome(d, "fall1")
+        self.assertAlmostEqual(float(one.best.iloc[0]), 0.06, places=5)
+        self.assertAlmostEqual(float(one.end.iloc[0]), 0.03, places=5)
+        self.assertAlmostEqual(float(one.best.iloc[1]), 1 - 0.94 / 1.02, places=5)  # sold at the open, 2% over the close
+        five = s.with_outcome(d, "fall5")
+        self.assertAlmostEqual(float(five.best.iloc[0]), 0.10, places=5)
+        self.assertAlmostEqual(float(five.end.iloc[0]), 0.05, places=5)
+        self.assertAlmostEqual(float(five.end.iloc[1]), 1 - 1.04 / 1.02, places=5)  # ended over the sale: selling cost
+        twenty = s.with_outcome(d, "fall20")
+        self.assertAlmostEqual(float(twenty.best.iloc[0]), 0.12, places=5)
+        self.assertAlmostEqual(float(twenty.end.iloc[0]), -0.02, places=5)
+
+    def test_only_a_lock_at_the_lower_limit_is_unsellable(self):
+        d = frame([
+            {"n_high1": 0.05, "n_low1": 0.05, "n_open1": 0.05},    # upper limit all day: a sale fills
+            {"n_high1": -0.05, "n_low1": -0.05, "n_open1": -0.05},  # lower limit all day: nobody buys from you
+            {"n_high1": 0.03, "n_low1": -0.01, "n_open1": 0.01},   # traded
+            {"n_high1": np.nan, "n_low1": np.nan, "n_open1": np.nan},  # not yet traded
+        ])
+        self.assertEqual(list(s.locked_down(d)), [False, True, False, False])
+        d = s.prepare_outcomes(d.assign(day=1, n_o2c1=0.0, n_o2h1=0.0))
+        self.assertEqual(list(s.with_outcome(d, "fall1").locked), [False, True, False])
+        self.assertEqual(list(s.with_outcome(d, "day").locked), [True, False, False])
+
+    def test_a_fall_record_counts_a_sale_that_was_wrong_as_lost(self):
+        rows = frame([
+            {"symbol": "A", "market": "NSE", "day": 10, "n_open1": 0.0, "n_high1": 0.0, "n_low1": -0.06, "n_o2h1": 0.0,
+             "n_o2c1": -0.04},
+            {"symbol": "B", "market": "NSE", "day": 10, "n_open1": -0.05, "n_high1": -0.05, "n_low1": -0.05, "n_o2h1": 0.0,
+             "n_o2c1": 0.0},
+            {"symbol": "C", "market": "NSE", "day": 10, "n_open1": 0.0, "n_high1": 0.02, "n_low1": -0.02, "n_o2h1": 0.02,
+             "n_o2c1": 0.01},
+            {"symbol": "D", "market": "NSE", "day": 10, "n_open1": 0.0, "n_high1": 0.0, "n_low1": -0.03, "n_o2h1": 0.0,
+             "n_o2c1": -0.01},
+        ])
+        record = [{"session": "1970-01-11", "target": "fall1", "symbol": x, "market": "NSE"} for x in "ABCD"]
+        by = {e["symbol"]: e for e in s.update_record(record, s.prepare_outcomes(rows))}
+        self.assertEqual(by["A"]["result"], "hit")
+        self.assertAlmostEqual(by["A"]["gain"], 0.05)
+        self.assertEqual(by["B"]["result"], "locked")  # locked at the lower limit: it could not be sold
+        self.assertEqual(by["C"]["result"], "lost")  # it ended over the sale
+        self.assertAlmostEqual(by["C"]["gain"], -0.01)
+        self.assertEqual(by["D"]["result"], "up")  # fell less than 5% but ended under the sale: the sale still saved 1%
+        self.assertAlmostEqual(by["D"]["gain"], 0.01)
+
+
 class Record(unittest.TestCase):
     def rows(self):
         # Day 10 is the pick's close; its outcomes are known. Day 11's are not yet.

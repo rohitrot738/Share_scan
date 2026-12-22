@@ -301,6 +301,8 @@ class StockAdapter(
         val sambhavnaDescription = SambhavnaText.mark(context, sambhavna, stock.symbol)
         ui.sambhavnaLine.isVisible = sambhavnaDescription != null
         sambhavnaDescription?.let { ui.sambhavnaLine.text = it }
+        // Red when a fall names the share: it may be time to sell; green for a rise alone.
+        ui.sambhavnaLine.setTextColor(color(if (sambhavna.fall(stock.symbol) != null) R.color.bear else R.color.bull))
 
         // A starred stock no chart has come in for yet: its symbol, and a word that its prices are on their way. A
         // listed share Yahoo had no chart for: its name and exchange, and why.
@@ -368,9 +370,17 @@ class StockAdapter(
         ui.cleanSymbol.setCompoundDrawablesRelative(null, null, star, null)
         val exchange = context.getString(MarketStyle.of(stock.market).label)
         val charted = stock.charted
-        ui.cleanMeta.text = when {
+        val meta = when {
             charted -> context.getString(R.string.clean_meta, exchange, StockFormat.score(stock.score))
             else -> exchange + " · " + context.getString(if (item.unscanned) R.string.compact_no_chart else R.string.compact_no_data)
+        }
+        // A share a 🎯 संभावना fall names gets a red "📉 गिरावट" after it, so a holder sees it in time to sell; its page
+        // says which fall and how far.
+        ui.cleanMeta.text = if (sambhavna.fall(stock.symbol) == null) meta else SpannableStringBuilder(meta).apply {
+            append(" · ")
+            val start = length
+            append(context.getString(R.string.sambhavna_clean_fall))
+            setSpan(ForegroundColorSpan(color(R.color.bear)), start, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
         }
         val change = stock.change1d.takeIf { charted }
         ui.cleanPrice.text = if (charted) context.getString(R.string.item_price, StockFormat.price(stock.price)) else context.getString(R.string.stat_empty)
