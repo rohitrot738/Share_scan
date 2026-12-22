@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!--
+        Horizon (BackgroundChoice.HORIZON): plain surfaces, white by day and dark by night. Its colours follow the night
+        mode ShareScanApp sets from रूप-रंग → दिन या रात: night ones in values/colors_horizon.xml, day ones in
+        values-notnight/. MainActivity starts on it in place of the picked colour theme and lays the glass-off overlay
+        over it, so nothing wears glass. Lines and hairlines drawn in code take scanInk, the text colour, where the dark
+        looks take white.
+    -->
+    <style name="Base.Theme.ShareScan.Horizon" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="glassCardTint">?attr/colorSurfaceContainer</item>
+        <item name="glassCardAlpha">1.0</item>
+        <item name="glassCardRimTint">@color/horizon_outline</item>
+        <item name="glassCardRimAlpha">1.0</item>
+        <item name="glassSheetTint">?attr/colorSurface</item>
+        <item name="glassSheetAlpha">1.0</item>
+        <item name="glassChipSurface">@android:color/transparent</item>
+        <item name="glassChipSurfaceOn">@android:color/transparent</item>
+        <item name="glassChipTintAlpha">0.0</item>
+        <item name="glassChipTintAlphaOn">0.14</item>
+        <item name="glassChipRimTint">@color/horizon_text</item>
+        <item name="glassChipRimAlpha">0.20</item>
+        <item name="glassShineRim">@android:color/transparent</item>
+        <item name="glassShineRimOn">@android:color/transparent</item>
+        <item name="glassShineSpecular">@android:color/transparent</item>
+        <item name="glassShineSpecularOn">@android:color/transparent</item>
+        <item name="glassShineGlint">@android:color/transparent</item>
+        <item name="glassSwitchBase">?attr/colorSurfaceContainerHighest</item>
+        <item name="glassSwitchWash">@android:color/transparent</item>
+        <item name="glassIrisTop">@android:color/transparent</item>
+        <item name="glassIrisBottom">@android:color/transparent</item>
+        <item name="scanInk">@color/horizon_text</item>
+    </style>
+
+    <style name="Theme.ShareScan.Horizon" parent="Base.Theme.ShareScan.Horizon">
+        <item name="colorPrimary">@color/horizon_accent</item>
+        <item name="colorOnPrimary">@color/horizon_on_accent</item>
+        <item name="colorPrimaryContainer">@color/horizon_accent_container</item>
+        <item name="colorOnPrimaryContainer">@color/horizon_on_accent_container</item>
+        <item name="colorPrimaryInverse">@color/horizon_primary_inverse</item>
+        <item name="colorSecondary">@color/horizon_accent</item>
+        <item name="colorOnSecondary">@color/horizon_on_accent</item>
+        <item name="colorSecondaryContainer">@color/horizon_accent_container</item>
+        <item name="colorOnSecondaryContainer">@color/horizon_on_accent_container</item>
+        <item name="colorTertiary">@color/warn</item>
+        <item name="colorOnTertiary">@color/horizon_on_accent</item>
+        <item name="colorSurface">@color/horizon_surface</item>
+        <item name="colorSurfaceVariant">@color/horizon_surface_high</item>
+        <item name="colorSurfaceContainerLowest">@color/horizon_surface_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/horizon_surface_low</item>
+        <item name="colorSurfaceContainer">@color/horizon_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/horizon_surface_high</item>
+        <item name="colorSurfaceContainerHighest">@color/horizon_surface_highest</item>
+        <item name="colorSurfaceInverse">@color/horizon_text</item>
+        <item name="colorOnSurfaceInverse">@color/horizon_bg</item>
+        <item name="colorOnSurface">@color/horizon_text</item>
+        <item name="colorOnSurfaceVariant">@color/horizon_text_soft</item>
+        <item name="colorOnBackground">@color/horizon_text</item>
+        <item name="colorOutline">@color/horizon_outline</item>
+        <item name="colorOutlineVariant">@color/horizon_outline</item>
+        <item name="colorError">@color/bear</item>
+        <item name="android:colorBackground">@color/horizon_bg</item>
+        <item name="android:windowBackground">@color/horizon_bg</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.ShareScan.Horizon.BottomSheetDialog</item>
+        <item name="scanCard">@color/horizon_surface</item>
+        <item name="scanCardStroke">@color/horizon_outline</item>
+        <item name="scanSheet">@color/horizon_surface</item>
+        <item name="scanTrack">@color/horizon_track</item>
+        <item name="scanHeroBackground">@drawable/bg_hero_horizon</item>
+        <item name="scanHeroArt">@null</item>
+        <item name="scanLogoBackground">@drawable/bg_logo_horizon</item>
+        <item name="materialSwitchStyle">@style/Widget.ShareScan.Switch</item>
+        <item name="materialButtonStyle">@style/Widget.ShareScan.Button</item>
+        <item name="imageButtonStyle">@style/Widget.ShareScan.ImageButton</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.ShareScan.Dialog</item>
+    </style>
+
+    <!-- Horizon's sheets: opaque in the theme's surface, no frosting behind them, edge to edge like the others. -->
+    <style name="ThemeOverlay.ShareScan.Horizon.BottomSheetDialog" parent="ThemeOverlay.ShareScan.BottomSheetDialog">
+        <item name="android:windowBlurBehindEnabled" tools:targetApi="31">false</item>
+        <item name="bottomSheetStyle">@style/Widget.ShareScan.Horizon.BottomSheet</item>
+    </style>
+
+    <style name="Widget.ShareScan.Horizon.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">?attr/colorSurface</item>
+    </style>
+
+    <!-- बाज़ार and Order Block on Horizon: the terminal's colours, which values-notnight/ turns light by day. -->
+    <style name="Theme.ShareScan.Horizon.Terminal">
+        <item name="android:windowBackground">@color/terminal_bg</item>
+        <item name="android:colorBackground">@color/terminal_bg</item>
+        <item name="colorSurface">@color/terminal_card</item>
+        <item name="colorSurfaceContainer">@color/terminal_card</item>
+        <item name="colorPrimary">@color/terminal_teal</item>
+        <item name="colorOnSurface">@color/terminal_text</item>
+        <item name="colorOnSurfaceVariant">@color/terminal_muted</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.ShareScan.Horizon.TerminalSheet</item>
+    </style>
+
+    <style name="ThemeOverlay.ShareScan.Horizon.TerminalSheet" parent="ThemeOverlay.ShareScan.TerminalSheet">
+        <item name="bottomSheetStyle">@style/Widget.ShareScan.TerminalSheet</item>
+    </style>
+</resources>

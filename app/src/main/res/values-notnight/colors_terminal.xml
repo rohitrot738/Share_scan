@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- बाज़ार and Order Block on Horizon by day (values/colors_terminal.xml stays their look in every other case). -->
+<resources>
+    <color name="terminal_bg">#F7F7FA</color>
+    <color name="terminal_card">#FFFFFF</color>
+    <color name="terminal_line">#DAD8E3</color>
+    <color name="terminal_bull">#0E8A4F</color>
+    <color name="terminal_bear">#C62F45</color>
+    <color name="terminal_teal">#0F7C72</color>
+    <color name="terminal_amber">#9A6200</color>
+    <color name="terminal_text">#16151F</color>
+    <color name="terminal_muted">#5A5868</color>
+    <color name="terminal_blue">#2453C8</color>
+</resources>

@@ -1,6 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Horizon (BackgroundChoice.HORIZON): its picture in Background चुनें, a day over a night; the same at any hour. -->
+<!--
+    Horizon (BackgroundChoice.HORIZON, styles_horizon.xml) by night; its day colours are in values-notnight/, which
+    only Horizon by day reads (the Milky Way and Space Glass force night). Share Scan's own violet as the accent.
+-->
 <resources>
+    <color name="horizon_bg">#0F1117</color>
+    <color name="horizon_surface">#171A22</color>
+    <color name="horizon_surface_lowest">#0B0D12</color>
+    <color name="horizon_surface_low">#13151C</color>
+    <color name="horizon_surface_high">#20232D</color>
+    <color name="horizon_surface_highest">#2A2D38</color>
+    <color name="horizon_text">#ECEBF3</color>
+    <color name="horizon_text_soft">#A3A1B3</color>
+    <color name="horizon_outline">#2C2F3A</color>
+    <color name="horizon_accent">#A78BFA</color>
+    <color name="horizon_on_accent">#1B0B45</color>
+    <color name="horizon_accent_container">#3B2381</color>
+    <color name="horizon_on_accent_container">#EDE9FE</color>
+    <color name="horizon_primary_inverse">#5B3FD0</color>
+    <color name="horizon_track">#2A2D38</color>
+    <!-- Its picture in Background चुनें, a day over a night; the same at any hour. -->
     <color name="horizon_preview_day">#F7F7FA</color>
     <color name="horizon_preview_night">#0F1117</color>
     <color name="horizon_preview_line">#A78BFA</color>

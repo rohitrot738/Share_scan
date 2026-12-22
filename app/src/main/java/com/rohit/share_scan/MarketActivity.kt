@@ -2,15 +2,12 @@ package com.rohit.share_scan
 
 import android.content.Context
 import android.content.Intent
-import android.graphics.Color
 import android.graphics.Typeface
 import android.os.Bundle
 import android.text.SpannableStringBuilder
 import android.text.Spanned
 import android.text.style.ForegroundColorSpan
 import android.text.style.StyleSpan
-import androidx.activity.SystemBarStyle
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
@@ -50,7 +47,10 @@ class MarketActivity : AppCompatActivity() {
     private var market = MarketSnapshot.EMPTY
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        enableEdgeToEdge(SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(Color.TRANSPARENT))
+        // Horizon brings its own day or night; every other look keeps the dark terminal.
+        val settings = AppSettings(this)
+        settings.terminalStyle()?.let(::setTheme)
+        terminalEdgeToEdge(settings)
         super.onCreate(savedInstanceState)
         ui = ActivityMarketBinding.inflate(layoutInflater)
         setContentView(ui.root)

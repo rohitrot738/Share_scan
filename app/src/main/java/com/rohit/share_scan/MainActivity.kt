@@ -178,10 +178,10 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         // The picked theme has to be in place before any view (or the window background) is created.
         settings = AppSettings(this)
-        setTheme(settings.theme.style)
+        setTheme(settings.themeStyle())
         // The glass mode goes over the theme: cards, sheets, chips and switches read their glass from it. Glass
-        // switched off lays flat, solid surfaces over it instead.
-        theme.applyStyle(if (settings.glassEnabled) settings.glassStyle.overlay else GLASS_OFF_OVERLAY, true)
+        // switched off, or Horizon, lays flat, solid surfaces over it instead.
+        theme.applyStyle(if (settings.background.wearsGlass(settings.glassEnabled)) settings.glassStyle.overlay else GLASS_OFF_OVERLAY, true)
         // The picked font over all of it; the phone's own lays nothing.
         settings.font.overlay?.let {
             theme.applyStyle(R.style.ThemeOverlay_ShareScan_Font, true)
@@ -200,7 +200,8 @@ class MainActivity : AppCompatActivity() {
         // Glass's grid and price line behind the compact table. Either wears the theme's colours; the hidden view never
         // bakes or animates.
         compact = settings.background.compact
-        ui.galaxySky.isVisible = !compact
+        // Horizon has no sky at all: its plain day or night is the window's own background.
+        ui.galaxySky.isVisible = !compact && !settings.background.plain
         ui.spaceSky.isVisible = compact
         // Menu → Layout draws the list on either background; its cards wear the background's glass or flat look.
         listStyle = settings.listLayout.style(settings.background)
@@ -228,7 +229,7 @@ class MainActivity : AppCompatActivity() {
         ui.emptyCircle.wearChipGlass(null, tintBoost = 2f)
         // Frosted glass: the Milky Way behind the scan board is drawn blurred, and follows the board as the bar scrolls.
         // Space Glass's compact table keeps the board in its scan panel, off the screen behind it.
-        if (settings.glassEnabled && !compact) {
+        if (settings.background.wearsGlass(settings.glassEnabled) && !compact) {
             val glass = settings.glassStyle
             ui.galaxySky.frost(ui.hero, glass.heroFrost, glass.heroShade, HERO_CORNER_DP * resources.displayMetrics.density)
         }

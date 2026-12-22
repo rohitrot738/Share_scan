@@ -3,13 +3,10 @@ package com.rohit.share_scan
 import android.content.Context
 import android.content.Intent
 import android.graphics.Canvas
-import android.graphics.Color
 import android.graphics.Paint
 import android.os.Bundle
 import android.util.AttributeSet
 import android.view.View
-import androidx.activity.SystemBarStyle
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
@@ -46,7 +43,10 @@ class OrderBlockActivity : AppCompatActivity() {
     private val bearish = OrderBlockBoardAdapter(::open)
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        enableEdgeToEdge(SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(Color.TRANSPARENT))
+        // Horizon brings its own day or night; every other look keeps the dark terminal.
+        val settings = AppSettings(this)
+        settings.terminalStyle()?.let(::setTheme)
+        terminalEdgeToEdge(settings)
         super.onCreate(savedInstanceState)
         ui = ActivityOrderBlockBinding.inflate(layoutInflater)
         setContentView(ui.root)
