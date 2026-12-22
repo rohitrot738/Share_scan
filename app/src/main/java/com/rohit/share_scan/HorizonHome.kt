@@ -129,17 +129,17 @@ internal class HorizonHome(
             )
             ScanPhase.LOADING -> activity.getString(R.string.pill_loading)
             ScanPhase.SCANNING -> activity.getString(
-                if (short) R.string.horizon_scanning else R.string.pill_scanning, state.percent, count(state.done), count(state.total),
+                if (short) R.string.home_scan_progress else R.string.pill_scanning, state.percent, count(state.done), count(state.total),
             )
             ScanPhase.DONE -> if (state.stopped) {
                 activity.getString(
-                    if (short) R.string.horizon_stopped else R.string.pill_stopped, state.percent, count(state.done), count(state.total),
+                    if (short) R.string.home_scan_stopped else R.string.pill_stopped, state.percent, count(state.done), count(state.total),
                 )
             } else {
                 val checked = if (state.total > 0) state.total else state.results.size + state.unscanned.size
                 val picked = if (support) state.supportStocks.size else state.visible.count { !it.unscanned }
                 val at = activity.whenScanned(state.savedAt)
-                if (short) activity.getString(R.string.horizon_picked, count(picked), at)
+                if (short) activity.getString(R.string.home_scan_picked, count(picked), at)
                 else activity.getString(R.string.scan_summary, count(checked), count(picked), at)
             }
             ScanPhase.FAILED -> activity.getString(R.string.pill_failed)
