@@ -129,8 +129,12 @@
                     android:contentDescription="@string/settings_product_icons" />
             </LinearLayout>
 
-            <!-- Glass mode: picking one re-creates the screen in it, so the line under the chips describes the current one. -->
+            <!--
+                Glass mode: picking one re-creates the screen in it, so the line under the chips describes the current one.
+                Hidden with Horizon, which never wears glass.
+            -->
             <TextView
+                android:id="@+id/settingGlassSection"
                 style="@style/SettingsSection"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -171,6 +175,7 @@
             </LinearLayout>
 
             <TextView
+                android:id="@+id/settingGlassBody"
                 style="@style/SettingsRowBody"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

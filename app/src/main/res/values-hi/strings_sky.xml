@@ -9,4 +9,10 @@
     <string name="background_space_glass_body">तैरती रोशनियाँ, चलती ट्रेडिंग ग्रिड और चार्ट-रेखा • सघन तालिका वाला रूप</string>
     <string name="background_horizon">Horizon</string>
     <string name="background_horizon_body">दिन में सफ़ेद, रात में गहरा • नीचे पट्टी वाला साफ़ रूप</string>
+    <!-- 🎨 रूप-रंग → दिन या रात, shown in place of थीम while Horizon is picked (DayNightSheet). -->
+    <string name="daynight_title">दिन या रात</string>
+    <string name="daynight_phone">फ़ोन के हिसाब से</string>
+    <string name="daynight_day">हमेशा दिन</string>
+    <string name="daynight_night">हमेशा रात</string>
+    <string name="daynight_body">Horizon का रंग: फ़ोन के हिसाब से, हमेशा दिन या हमेशा रात</string>
 </resources>

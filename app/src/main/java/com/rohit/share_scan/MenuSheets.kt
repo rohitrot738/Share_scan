@@ -33,6 +33,7 @@ import androidx.lifecycle.lifecycleScope
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.chip.Chip
+import com.google.android.material.chip.ChipGroup
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.rohit.share_scan.databinding.ItemMenuBinding
@@ -313,7 +314,8 @@ class LookSheet(
     private val onPick: (Look) -> Unit,
     private val onBack: () -> Unit,
 ) {
-    enum class Look { TEXT, THEME, BACKGROUND, LAYOUT }
+    /** [DAY_NIGHT] takes [THEME]'s place while Horizon is picked: Horizon has its own colours, by day and by night. */
+    enum class Look { TEXT, THEME, DAY_NIGHT, BACKGROUND, LAYOUT }
 
     fun show(): BottomSheetDialog {
         val ui = SheetLookBinding.inflate(activity.layoutInflater).also { it.sheetTopBar.sheetTitle.setText(R.string.look_title) }
@@ -369,11 +371,17 @@ class LookSheet(
                 FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT),
             )
         }
-        add(Look.THEME, R.string.menu_theme, activity.getString(R.string.menu_theme_body, activity.getString(theme.title))) {
-            val (hero, logo, _) = theme.preview
-            themePreview.setBackgroundResource(hero)
-            themeLogo.setBackgroundResource(logo)
-            themeLogo.isVisible = true
+        if (settings.background.plain) {
+            add(Look.DAY_NIGHT, R.string.daynight_title, activity.getString(R.string.menu_theme_body, activity.getString(settings.dayNight.label))) {
+                themePreview.background = BackgroundPreview(activity, theme, height).of(BackgroundChoice.HORIZON)
+            }
+        } else {
+            add(Look.THEME, R.string.menu_theme, activity.getString(R.string.menu_theme_body, activity.getString(theme.title))) {
+                val (hero, logo, _) = theme.preview
+                themePreview.setBackgroundResource(hero)
+                themeLogo.setBackgroundResource(logo)
+                themeLogo.isVisible = true
+            }
         }
         add(Look.BACKGROUND, R.string.menu_background, activity.getString(R.string.menu_theme_body, activity.getString(settings.background.title))) {
             themePreview.background = BackgroundPreview(activity, theme, height).of(settings.background)
@@ -450,6 +458,8 @@ class SettingsSheet(
             actions.skyAnimationChanged(on)
         }
         ui.settingSkyRow.setOnClickListener { ui.settingSky.toggle() }
+        // Horizon has no sky and never wears glass, so neither setting shows while it is picked.
+        ui.settingSkyRow.isVisible = !settings.background.plain
         ui.settingProductIcons.isChecked = settings.productIcons
         ui.settingProductIcons.setOnCheckedChangeListener { _, on ->
             settings.productIcons = on
@@ -478,6 +488,10 @@ class SettingsSheet(
         ui.settingGlassOn.isChecked = glassOn
         ui.settingGlassOn.setOnCheckedChangeListener { _, on -> actions.glassEnabledChanged(on) }
         ui.settingGlassRow.setOnClickListener { ui.settingGlassOn.toggle() }
+        ui.settingGlassRow.isVisible = !settings.background.plain
+        listOf(ui.settingGlassSection, ui.settingGlassBody, ui.settingGlass, ui.settingGlassCurrent).forEach {
+            it.isVisible = ui.settingGlassRow.isVisible
+        }
         val glass = settings.glassStyle
         ui.settingGlassCurrent.setText(if (glassOn) glass.body else R.string.glass_off_body)
         GlassStyle.entries.forEach { style ->
@@ -570,9 +584,9 @@ class ThemeSheet(
 }
 
 /**
- * The two backgrounds side by side, each a still of itself in the theme's colours: the Milky Way (with the cards) and
- * Space Glass (with the compact table). Picking one hands it to [onPick], which re-creates the screen; the theme
- * stays.
+ * The backgrounds, two to a row, each a still of itself in the theme's colours: the Milky Way (with the cards) and
+ * Space Glass (with the compact table), then Horizon (white by day, dark by night) on its own, centred. Picking one
+ * hands it to [onPick], which re-creates the screen; the theme stays.
  */
 class BackgroundSheet(
     private val activity: AppCompatActivity,
@@ -591,30 +605,37 @@ class BackgroundSheet(
         val corner = activity.resources.getDimension(R.dimen.background_preview_corner)
         val accent = color(theme.preview.third)
         lateinit var dialog: BottomSheetDialog
-        val row = LinearLayout(activity).apply { orientation = LinearLayout.HORIZONTAL }
-        ui.themeGrid.addView(row)
-        BackgroundChoice.entries.forEach { choice ->
-            val card = ItemThemeBinding.inflate(activity.layoutInflater, row, true)
-            card.themePreview.background = previews.of(choice)
-            card.themePreview.layoutParams.height = previewHeight
-            card.themePreview.outlineProvider = object : ViewOutlineProvider() {
-                override fun getOutline(view: View, outline: Outline) = outline.setRoundRect(0, 0, view.width, view.height, corner)
+        BackgroundChoice.entries.chunked(2).forEach { pair ->
+            // Every row is two cards wide, so the one under the others keeps their width.
+            val row = LinearLayout(activity).apply {
+                orientation = LinearLayout.HORIZONTAL
+                weightSum = 2f
+                gravity = Gravity.CENTER_HORIZONTAL
             }
-            card.themePreview.clipToOutline = true
-            card.themeLogo.isVisible = false
-            card.themeAccent.backgroundTintList = ColorStateList.valueOf(accent)
-            card.themeName.setText(choice.title)
-            card.themeBody.setText(choice.body)
-            val selected = choice == current
-            card.themeCheck.isVisible = selected
-            card.root.strokeWidth = activity.resources.getDimensionPixelSize(
-                if (selected) R.dimen.theme_card_stroke_selected else R.dimen.theme_card_stroke,
-            )
-            if (selected) card.root.setStrokeColor(ColorStateList.valueOf(accent))
-            card.root.contentDescription = activity.getString(choice.title) + ", " + activity.getString(choice.body)
-            card.root.setOnClickListener {
-                dialog.dismiss()
-                if (choice != current) onPick(choice)
+            ui.themeGrid.addView(row)
+            pair.forEach { choice ->
+                val card = ItemThemeBinding.inflate(activity.layoutInflater, row, true)
+                card.themePreview.background = previews.of(choice)
+                card.themePreview.layoutParams.height = previewHeight
+                card.themePreview.outlineProvider = object : ViewOutlineProvider() {
+                    override fun getOutline(view: View, outline: Outline) = outline.setRoundRect(0, 0, view.width, view.height, corner)
+                }
+                card.themePreview.clipToOutline = true
+                card.themeLogo.isVisible = false
+                card.themeAccent.backgroundTintList = ColorStateList.valueOf(accent)
+                card.themeName.setText(choice.title)
+                card.themeBody.setText(choice.body)
+                val selected = choice == current
+                card.themeCheck.isVisible = selected
+                card.root.strokeWidth = activity.resources.getDimensionPixelSize(
+                    if (selected) R.dimen.theme_card_stroke_selected else R.dimen.theme_card_stroke,
+                )
+                if (selected) card.root.setStrokeColor(ColorStateList.valueOf(accent))
+                card.root.contentDescription = activity.getString(choice.title) + ", " + activity.getString(choice.body)
+                card.root.setOnClickListener {
+                    dialog.dismiss()
+                    if (choice != current) onPick(choice)
+                }
             }
         }
         dialog = activity.showSheet(ui.root, ui.sheetTopBar, onBack)
@@ -622,6 +643,48 @@ class BackgroundSheet(
     }
 
     private fun color(@ColorRes id: Int) = ContextCompat.getColor(activity, id)
+}
+
+/**
+ * Horizon's दिन या रात: फ़ोन के हिसाब से (the phone's own dark theme), हमेशा दिन or हमेशा रात, as three choice chips.
+ * Picking one hands it to [onPick], which sets the night mode and re-creates the screen; ← goes back to रूप-रंग.
+ */
+class DayNightSheet(
+    private val activity: AppCompatActivity,
+    private val current: DayNight,
+    private val onPick: (DayNight) -> Unit,
+    private val onBack: () -> Unit,
+) {
+    fun show(): BottomSheetDialog {
+        val ui = SheetThemeBinding.inflate(activity.layoutInflater)
+        ui.sheetTopBar.sheetTitle.setText(R.string.daynight_title)
+        ui.themeSubtitle.setText(R.string.daynight_body)
+        lateinit var dialog: BottomSheetDialog
+        val choices = ChipGroup(activity).apply {
+            isSingleSelection = true
+            isSelectionRequired = true
+            val gap = (8 * activity.resources.displayMetrics.density).roundToInt()
+            setPadding(gap, 0, gap, 0)
+        }
+        ui.themeGrid.addView(choices)
+        listOf(R.string.daynight_phone to DayNight.PHONE, R.string.daynight_day to DayNight.DAY, R.string.daynight_night to DayNight.NIGHT)
+            .forEach { (title, choice) ->
+                val chip = activity.layoutInflater.inflate(R.layout.chip_choice, choices, false) as Chip
+                chip.id = View.generateViewId()
+                chip.setText(title)
+                chip.isCheckable = true
+                chip.isChecked = choice == current
+                chip.setOnCheckedChangeListener { _, checked ->
+                    if (checked && choice != current) {
+                        dialog.dismiss()
+                        onPick(choice)
+                    }
+                }
+                choices.addView(chip)
+            }
+        dialog = activity.showSheet(ui.root, ui.sheetTopBar, onBack)
+        return dialog
+    }
 }
 
 /**

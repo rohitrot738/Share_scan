@@ -9,4 +9,10 @@
     <string name="background_space_glass_body">Floating lights, a moving trading grid and a chart line • the compact table layout</string>
     <string name="background_horizon">Horizon</string>
     <string name="background_horizon_body">White by day, dark by night • a clean list with a bar at the bottom</string>
+    <!-- 🎨 रूप-रंग → दिन या रात, shown in place of थीम while Horizon is picked (DayNightSheet). -->
+    <string name="daynight_title">Day or night</string>
+    <string name="daynight_phone">Follow the phone</string>
+    <string name="daynight_day">Always day</string>
+    <string name="daynight_night">Always night</string>
+    <string name="daynight_body">Horizon\'s colours: follow the phone, always day or always night</string>
 </resources>

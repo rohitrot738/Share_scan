@@ -1500,6 +1500,7 @@ class MainActivity : AppCompatActivity() {
         when (look) {
             LookSheet.Look.TEXT -> showMenuSheet { TextSheet(this, settings, ::applyFont, ::openLook).show() }
             LookSheet.Look.THEME -> showMenuSheet { ThemeSheet(this, settings.theme, ::applyTheme, ::openLook).show() }
+            LookSheet.Look.DAY_NIGHT -> showMenuSheet { DayNightSheet(this, settings.dayNight, ::applyDayNight, ::openLook).show() }
             LookSheet.Look.BACKGROUND -> showMenuSheet {
                 BackgroundSheet(this, settings.theme, settings.background, ::applyBackground, ::openLook).show()
             }
@@ -1686,10 +1687,16 @@ class MainActivity : AppCompatActivity() {
         recreate()
     }
 
-    /** The background and the layout that comes with it; the theme's colours stay. */
+    /** The background and the layout that comes with it; the theme's colours stay. Horizon brings its day or night. */
     private fun applyBackground(background: BackgroundChoice) {
         settings.background = background
-        recreate()
+        applyLook(settings)
+    }
+
+    /** Horizon's दिन या रात: the night mode follows it at once. */
+    private fun applyDayNight(dayNight: DayNight) {
+        settings.dayNight = dayNight
+        applyLook(settings)
     }
 
     /** The app's font, through the theme: the screen is re-created in it. */
