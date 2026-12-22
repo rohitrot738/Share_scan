@@ -95,13 +95,13 @@
     <string name="scan_sector_note_missing">सेक्टर सूची अभी नहीं है — सभी शेयर \"अन्य\" में गिने जाएँगे</string>
 
     <string name="menu_orderflow">फुटप्रिंट और ऑर्डर फ्लो</string>
-    <string name="menu_orderflow_body">इम्पोर्ट किए गए ट्रेड • Bid × Ask वॉल्यूम, Delta, POC और शेयरों की रैंकिंग</string>
+    <string name="menu_orderflow_body">Angel One से लाइव फुटप्रिंट • Bid × Ask वॉल्यूम, Delta, POC; CSV file भी</string>
     <string name="orderflow_title">फुटप्रिंट और ऑर्डर फ्लो</string>
-    <string name="orderflow_subtitle">सिर्फ़ स्पष्ट Buy/Sell aggressor वाले executed trades • अभी NSE का लाइव feed जुड़ा नहीं है</string>
+    <string name="orderflow_subtitle">हर भाव पर ख़रीद और बिक्री: Angel One से लाइव, या आपकी CSV file से</string>
     <string name="orderflow_import">Normalized CSV इम्पोर्ट करें</string>
     <string name="orderflow_tab_footprint">फुटप्रिंट चार्ट</string>
     <string name="orderflow_tab_scanner">ऑर्डर फ्लो स्कैनर</string>
-    <string name="orderflow_feed_unavailable">NSE का वास्तविक लाइव order/trade feed अभी सेट नहीं है। कोई लाइव या नकली market data नहीं दिखाया जा रहा। अपने licensed vendor की normalized executed-trade CSV इम्पोर्ट करें।</string>
+    <string name="orderflow_feed_unavailable">अभी कोई CSV file नहीं ली गई। अपने licensed vendor की executed trades वाली normalized CSV इम्पोर्ट करें; यहाँ कोई नकली data नहीं दिखाया जाता।</string>
     <string name="orderflow_loaded">फ़ाइल: %1$s • %2$d शेयर • %3$d unique trades</string>
     <string name="orderflow_empty_title">अभी कोई trade data लोड नहीं है</string>
     <string name="orderflow_empty_body">हर trade में symbol, timezone वाला timestamp, price, पूरी संख्या में quantity और स्पष्ट aggressor (buy/sell) होना चाहिए। OHLCV से असली bid/ask footprint नहीं बनता।</string>
@@ -110,6 +110,15 @@
     <string name="orderflow_chart_note">हर कैंडल के बाएँ लाल खाने Bid पर हुई बिक्री, दाएँ हरे खाने Ask पर हुई ख़रीद (इम्पोर्ट की गई फ़ाइल के सौदे); रंग जितना गहरा, वॉल्यूम उतना ज़्यादा। पीला डिब्बा POC है। ऊपर Vol, Δ और Cum Δ।</string>
     <string name="orderflow_scanner_source">रैंकिंग सिर्फ़ इम्पोर्ट की गई file के शेयरों और उनके आख़िरी 1-minute bar की है; यह सभी NSE शेयरों का live scan नहीं है।</string>
     <string name="orderflow_import_error">CSV इम्पोर्ट नहीं हुई: %1$s</string>
+    <string name="orderflow_live_title">लाइव फुटप्रिंट · Angel One</string>
+    <string name="orderflow_live_pick">किसी शेयर को दबाएँ: उसका फुटप्रिंट Angel One से लाइव बनेगा, यानी हर भाव पर कितनी ख़रीद और कितनी बिक्री हुई।</string>
+    <string name="orderflow_live_closed">Angel One जुड़ा है। बाज़ार अभी बंद है: लाइव फुटप्रिंट 9:15 से 3:30 तक बनेगा; अभी शेयर दबाने पर कैंडल से बना अनुमान दिखेगा।</string>
+    <string name="orderflow_live_no_keys">लाइव फुटप्रिंट के लिए अपनी Angel One कुंजियाँ जोड़ें। तब तक शेयर दबाने पर कैंडल से बना अनुमान दिखेगा।</string>
+    <string name="orderflow_live_add_keys">Angel One जोड़ें</string>
+    <string name="orderflow_live_starred">⭐ वॉचलिस्ट</string>
+    <string name="orderflow_live_top">स्कैन के टॉप 20</string>
+    <string name="orderflow_live_none">अभी कोई शेयर नहीं: पहले स्कैन चलाएँ या किसी शेयर पर ⭐ लगाएँ।</string>
+    <string name="orderflow_csv_title">CSV file से</string>
     <string name="detail_chart_today">आज</string>
     <string name="detail_chart_months">3 महीने</string>
     <string name="detail_chart_today_period">आज %1$s</string>

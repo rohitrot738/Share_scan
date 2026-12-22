@@ -95,13 +95,13 @@
     <string name="scan_sector_note_missing">No sector list yet — all stocks will count as \"Other\"</string>
 
     <string name="menu_orderflow">Footprint &amp; Order Flow</string>
-    <string name="menu_orderflow_body">Imported executed trades • bid × ask volume, delta, POC and symbol ranking</string>
+    <string name="menu_orderflow_body">Live footprint from Angel One • bid × ask volume, delta, POC; CSV files too</string>
     <string name="orderflow_title">Footprint &amp; Order Flow</string>
-    <string name="orderflow_subtitle">Executed trades with explicit buy/sell aggressor only • live NSE feed is not connected yet</string>
+    <string name="orderflow_subtitle">Buying and selling at each price: live from Angel One, or from your CSV file</string>
     <string name="orderflow_import">Import normalized CSV</string>
     <string name="orderflow_tab_footprint">Footprint Chart</string>
     <string name="orderflow_tab_scanner">Order Flow Scanner</string>
-    <string name="orderflow_feed_unavailable">The real NSE live order/trade feed is not configured. No live or fabricated market data is shown. Import a normalized executed-trade CSV from your licensed vendor.</string>
+    <string name="orderflow_feed_unavailable">No CSV file loaded yet. Import a normalized executed-trade CSV from your licensed vendor; no made-up data is shown here.</string>
     <string name="orderflow_loaded">File: %1$s • %2$d symbols • %3$d unique trades</string>
     <string name="orderflow_empty_title">No trade data loaded yet</string>
     <string name="orderflow_empty_body">Each trade must include symbol, timezone-aware timestamp, price, whole-number quantity and an explicit aggressor (buy/sell). OHLCV cannot produce a true bid/ask footprint.</string>
@@ -110,6 +110,15 @@
     <string name="orderflow_chart_note">On each candle the red cells on the left are selling at the bid, the green cells on the right buying at the ask (the imported file\'s executed trades); the deeper the colour, the more volume. The yellow box is the POC. On top: Vol, Δ and Cum Δ.</string>
     <string name="orderflow_scanner_source">Ranking covers only symbols in the imported file and their latest 1-minute bar; it is not a live scan of all NSE shares.</string>
     <string name="orderflow_import_error">CSV import failed: %1$s</string>
+    <string name="orderflow_live_title">Live footprint · Angel One</string>
+    <string name="orderflow_live_pick">Tap a share: its footprint builds live from Angel One, showing how much was bought and sold at each price.</string>
+    <string name="orderflow_live_closed">Angel One is connected. The market is shut: the live footprint builds from 9:15 to 3:30; until then a share shows an estimate from its candles.</string>
+    <string name="orderflow_live_no_keys">Add your Angel One keys for the live footprint. Until then a share shows an estimate from its candles.</string>
+    <string name="orderflow_live_add_keys">Add Angel One</string>
+    <string name="orderflow_live_starred">⭐ Watchlist</string>
+    <string name="orderflow_live_top">Top 20 of the scan</string>
+    <string name="orderflow_live_none">No shares yet: run a scan or star a share.</string>
+    <string name="orderflow_csv_title">From a CSV file</string>
     <string name="detail_chart_today">Today</string>
     <string name="detail_chart_months">3 months</string>
     <string name="detail_chart_today_period">Today %1$s</string>
