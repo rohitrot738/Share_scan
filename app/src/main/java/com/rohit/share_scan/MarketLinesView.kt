@@ -151,7 +151,7 @@ class MarketLinesView @JvmOverloads constructor(
     private val tagPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         typeface = monoBold
         textSize = sp(10f)
-        color = Color.WHITE
+        color = textColor
         fontFeatureSettings = "tnum"
     }
     private val pillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -445,7 +445,7 @@ class MarketLinesView @JvmOverloads constructor(
 
         shimmerWidth = (nowX - plotLeft) * 0.16f
         shimmerPaint.shader = LinearGradient(0f, 0f, shimmerWidth, 0f,
-            intArrayOf(Color.TRANSPARENT, ColorUtils.setAlphaComponent(Color.WHITE, 0x22), Color.TRANSPARENT), null, Shader.TileMode.CLAMP)
+            intArrayOf(Color.TRANSPARENT, ColorUtils.setAlphaComponent(glow, 0x22), Color.TRANSPARENT), null, Shader.TileMode.CLAMP)
     }
 
     /** [line] as a path in the plot. */
@@ -596,7 +596,7 @@ class MarketLinesView @JvmOverloads constructor(
                     val at = p - tail * 0.012f
                     if (at < 0f) continue
                     measure.getPosTan(at * length, position, null)
-                    sparkPaint.color = ColorUtils.setAlphaComponent(if (tail == 0) Color.WHITE else flowColors[i], 0xF0 - tail * 0x50)
+                    sparkPaint.color = ColorUtils.setAlphaComponent(if (tail == 0) glow else flowColors[i], 0xF0 - tail * 0x50)
                     canvas.drawCircle(position[0], position[1], dp(if (tail == 0) 2f else 1.5f), sparkPaint)
                 }
             }
@@ -606,10 +606,10 @@ class MarketLinesView @JvmOverloads constructor(
         // Now.
         val pulse = if (loops) 0.5f + 0.5f * sin(2 * PI * (t % PULSE_MS) / PULSE_MS).toFloat() else 0.6f
         nowPaint.strokeWidth = dp(5f)
-        nowPaint.color = ColorUtils.setAlphaComponent(Color.WHITE, (0x30 * pulse).toInt())
+        nowPaint.color = ColorUtils.setAlphaComponent(glow, (0x30 * pulse).toInt())
         canvas.drawLine(nowX, plotTop - dp(4f), nowX, plotBottom + dp(4f), nowPaint)
         nowPaint.strokeWidth = dp(1f)
-        nowPaint.color = ColorUtils.setAlphaComponent(Color.WHITE, 0xD8)
+        nowPaint.color = ColorUtils.setAlphaComponent(glow, 0xD8)
         canvas.drawLine(nowX, plotTop - dp(4f), nowX, plotBottom + dp(4f), nowPaint)
 
         drawTags(canvas, intro)
@@ -663,19 +663,19 @@ class MarketLinesView @JvmOverloads constructor(
         val fade = if (animationsOn) 1f - 0.6f * ((t - pickedAt).toFloat() / PICK_FADE_MS).coerceIn(0f, 1f) else 1f
         pickedPath?.let { path ->
             pickPaint.strokeWidth = dp(6f)
-            pickPaint.color = ColorUtils.setAlphaComponent(Color.WHITE, (0x48 * fade).toInt())
+            pickPaint.color = ColorUtils.setAlphaComponent(glow, (0x48 * fade).toInt())
             canvas.drawPath(path, pickPaint)
             pickPaint.strokeWidth = dp(2f)
-            pickPaint.color = ColorUtils.setAlphaComponent(Color.WHITE, (0xF0 * fade).toInt())
+            pickPaint.color = ColorUtils.setAlphaComponent(glow, (0xF0 * fade).toInt())
             canvas.drawPath(path, pickPaint)
         }
         val row = pickedRow
         if (row in rowYs.indices) {
             val y = rowYs[row]
             val half = max(rowThickness, dp(2f)) / 2f
-            barPaint.color = ColorUtils.setAlphaComponent(Color.WHITE, (0x48 * fade).toInt())
+            barPaint.color = ColorUtils.setAlphaComponent(glow, (0x48 * fade).toInt())
             canvas.drawRect(panelLeft, y - half - dp(2f), panelRight, y + half + dp(2f), barPaint)
-            barPaint.color = ColorUtils.setAlphaComponent(Color.WHITE, (0xF0 * fade).toInt())
+            barPaint.color = ColorUtils.setAlphaComponent(glow, (0xF0 * fade).toInt())
             canvas.drawRect(panelLeft, y - half, panelLeft + max(rowLengths[row], dp(6f)), y + half, barPaint)
         }
         // The tag: above the finger on a line, left of the now-line beside a bar; kept inside the plot.
@@ -734,7 +734,7 @@ class MarketLinesView @JvmOverloads constructor(
             val x = rect.left + ((a + t / 9_000f * (0.4f + b)) % 1f) * rect.width()
             val y = rect.top + rect.height() * (0.15f + 0.7f * b)
             val twinkle = abs(sin(2 * PI * ((t + k * 433L) % 1_800L) / 1_800L)).toFloat()
-            sparkPaint.color = ColorUtils.setAlphaComponent(Color.WHITE, (0xE0 * twinkle).toInt())
+            sparkPaint.color = ColorUtils.setAlphaComponent(glow, (0xE0 * twinkle).toInt())
             canvas.drawCircle(x, y, dp(1.3f), sparkPaint)
         }
     }

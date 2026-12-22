@@ -90,7 +90,7 @@ class StrengthBarView @JvmOverloads constructor(
         val band = h * GLINT_BAND
         glintPaint.shader = LinearGradient(
             0f, 0f, band, 0f,
-            intArrayOf(Color.TRANSPARENT, ColorUtils.setAlphaComponent(Color.WHITE, 0x99), Color.TRANSPARENT),
+            intArrayOf(Color.TRANSPARENT, ColorUtils.setAlphaComponent(context.scanInk(), 0x99), Color.TRANSPARENT),
             floatArrayOf(0f, 0.5f, 1f),
             Shader.TileMode.CLAMP,
         )

@@ -631,7 +631,7 @@ class StockAdapter(
         fun color(id: Int) = ContextCompat.getColor(context, id)
         group.removeAllViews()
         if (!stock.charted) return
-        val muted = if (flat) Color.WHITE.withAlpha(0.06f) else color(R.color.neutral_container)
+        val muted = if (flat) context.scanInk().withAlpha(0.06f) else color(R.color.neutral_container)
         fun capsule(text: String, tone: Int = R.color.text_secondary, container: Int? = null) {
             val view = TextView(context, null, 0, R.style.Pill).apply {
                 this.text = text

@@ -266,7 +266,7 @@ class FilterSheet(
                 // The flat look's pill: the accent once a range is set, a faint grey while any value goes.
                 val accent = activity.flatAccent()
                 row.metricRange.backgroundTintList =
-                    ColorStateList.valueOf(if (active) accent.withAlpha(0.18f) else Color.WHITE.withAlpha(0.06f))
+                    ColorStateList.valueOf(if (active) accent.withAlpha(0.18f) else activity.scanInk().withAlpha(0.06f))
                 row.metricRange.setTextColor(if (active) accent else activity.flatMuted())
                 continue
             }

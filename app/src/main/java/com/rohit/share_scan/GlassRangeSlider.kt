@@ -56,9 +56,9 @@ class GlassRangeSlider @JvmOverloads constructor(
      */
     fun wearFlat() {
         val accent = context.flatAccent()
-        channel = context.flatCapsule(Color.WHITE.withAlpha(0.1f), Color.TRANSPARENT, 0f)
+        channel = context.flatCapsule(context.scanInk().withAlpha(0.1f), Color.TRANSPARENT, 0f)
         range = context.flatCapsule(accent, Color.TRANSPARENT, 0f)
-        bead = context.flatCapsule(Color.WHITE, accent, FLAT_BEAD_RIM_DP)
+        bead = context.flatCapsule(Color.WHITE, accent, FLAT_BEAD_RIM_DP) // stays white: a white bead ringed in the accent
         rangeInset = 0f
         setTrackHeight(dp(FLAT_TRACK_DP))
         setThumbWidth(dp(FLAT_BEAD_DP))
@@ -144,9 +144,9 @@ class GlassRangeSlider @JvmOverloads constructor(
         const val GESTURE_GUARD_DP = 8f
 
         /** A bead's base: a little white under its glass, so it stands out from the accent range it sits on. */
-        const val BEAD_SURFACE = 0x40FFFFFF
+        const val BEAD_SURFACE = 0x40FFFFFF // stays white: the glass bead, never on Horizon
 
         /** The press halo: a faint white glow. */
-        const val HALO = 0x26FFFFFF
+        const val HALO = 0x26FFFFFF // stays white: the glass bead's halo, never on Horizon
     }
 }

@@ -194,7 +194,7 @@ internal class FootprintCanvasView(context: Context) : View(context) {
         cell.color = color
         cell.alpha = (28 + 200 * strength).toInt().coerceIn(28, 228)
         canvas.drawRect(rect, cell)
-        label.color = if (strength > 0.45f) Color.WHITE else primary
+        label.color = if (strength > 0.45f) Color.WHITE else primary // on a coloured fill
         canvas.drawText(compact(volume), rect.centerX(), rect.centerY() + label.textSize * 0.35f, label)
     }
 

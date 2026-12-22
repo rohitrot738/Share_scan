@@ -30,7 +30,14 @@ import kotlin.math.roundToInt
  */
 
 /** Whether the app wears the flat look: the Space Glass background (Menu → Background); the Milky Way's is glass. */
-internal val Context.wearsFlat: Boolean get() = AppSettings(this).background.compact
+internal val Context.wearsFlat: Boolean get() = AppSettings(this).background.let { background -> background.compact || background.plain }
+
+/**
+ * Lines, rims and faint fills drawn over a surface: the theme's scanInk, white in the dark looks (so they draw as
+ * before) and Horizon's text colour, which shows on white by day.
+ */
+@ColorInt
+internal fun Context.scanInk(): Int = attrColor(R.attr.scanInk)
 
 @ColorInt
 internal fun Int.withAlpha(fraction: Float): Int = ColorUtils.setAlphaComponent(this, (fraction * 255).roundToInt())
@@ -48,7 +55,7 @@ internal fun Context.flatAccent(): Int = attrColor(androidx.appcompat.R.attr.col
 internal fun Context.flatMuted(): Int = attrColor(com.google.android.material.R.attr.colorOnSurfaceVariant)
 
 @ColorInt
-private fun Context.attrColor(@AttrRes attr: Int): Int = MaterialColors.getColor(this, attr, Color.WHITE)
+private fun Context.attrColor(@AttrRes attr: Int): Int = MaterialColors.getColor(this, attr, Color.WHITE) // stays white: a fallback
 
 /** A capsule (the corners clamp to half the height) filled with [fill] and ringed in [rim]. */
 internal fun Context.flatCapsule(@ColorInt fill: Int, @ColorInt rim: Int, rimDp: Float): GradientDrawable =
@@ -64,7 +71,7 @@ internal fun Context.flatCard(radiusDp: Float = 16f): Drawable = GradientDrawabl
     val dp = resources.displayMetrics.density
     cornerRadius = radiusDp * dp
     setColor(attrColor(com.google.android.material.R.attr.colorSurfaceContainer))
-    setStroke(dp.roundToInt(), Color.WHITE.withAlpha(FLAT_RIM))
+    setStroke(dp.roundToInt(), scanInk().withAlpha(FLAT_RIM))
 }
 
 /**
@@ -77,7 +84,7 @@ internal fun Chip.wearFlat(accented: Boolean) {
     val muted = context.flatMuted()
     val text = ContextCompat.getColor(context, R.color.text_primary)
     foreground = null
-    chipBackgroundColor = checkedOr(accent.withAlpha(0.18f), Color.WHITE.withAlpha(0.04f))
+    chipBackgroundColor = checkedOr(accent.withAlpha(0.18f), context.scanInk().withAlpha(0.04f))
     chipStrokeWidth = 1.2f * resources.displayMetrics.density
     isCheckedIconVisible = false
     if (accented) {
@@ -99,7 +106,7 @@ internal fun MaterialButton.wearFlatToggle() {
     setTag(R.id.flat_dressed, true)
     val accent = context.flatAccent()
     val muted = context.flatMuted()
-    backgroundTintList = checkedOr(accent.withAlpha(0.18f), Color.WHITE.withAlpha(0.04f))
+    backgroundTintList = checkedOr(accent.withAlpha(0.18f), context.scanInk().withAlpha(0.04f))
     strokeColor = checkedOr(accent.withAlpha(0.85f), muted.withAlpha(0.45f))
     strokeWidth = (1.2f * resources.displayMetrics.density).roundToInt()
     setTextColor(checkedOr(ContextCompat.getColor(context, R.color.text_primary), muted))
@@ -135,7 +142,7 @@ internal fun MaterialSwitch.wearFlatSwitch() {
     val pressed = android.R.attr.state_pressed
     trackDrawable = StateListDrawable().apply {
         addState(intArrayOf(checked), track(accent.withAlpha(0.45f), accent.withAlpha(0.9f)))
-        addState(intArrayOf(), track(Color.WHITE.withAlpha(0.04f), muted.withAlpha(0.6f)))
+        addState(intArrayOf(), track(context.scanInk().withAlpha(0.04f), muted.withAlpha(0.6f)))
     }
     trackTintList = null
     trackDecorationDrawable = null
@@ -174,7 +181,7 @@ internal fun View.keepFlat() {
 /** A card as a plain one with a hairline rim, in place of its see-through glass. */
 internal fun MaterialCardView.wearFlat() {
     setCardBackgroundColor(MaterialColors.getColor(this, com.google.android.material.R.attr.colorSurfaceContainer))
-    strokeColor = Color.WHITE.withAlpha(FLAT_RIM)
+    strokeColor = context.scanInk().withAlpha(FLAT_RIM)
     strokeWidth = resources.displayMetrics.density.roundToInt()
     radius = 16 * resources.displayMetrics.density
 }

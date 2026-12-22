@@ -76,6 +76,8 @@ class OrderBlockChartView @JvmOverloads constructor(
     @ColorInt private val muted = ContextCompat.getColor(context, R.color.terminal_muted)
     @ColorInt private val card = ContextCompat.getColor(context, R.color.terminal_card)
     @ColorInt private val ink = ContextCompat.getColor(context, R.color.terminal_bg)
+    /** Shimmer, sparks and flashes: white on the dark terminal, Horizon's text colour by day ([scanInk]). */
+    @ColorInt private val glow = context.scanInk()
 
     // Geometry, built in layoutChart().
     private var plotLeft = 0f
@@ -426,7 +428,7 @@ class OrderBlockChartView @JvmOverloads constructor(
             shimmerBand = max(dp(40f), zoneRect.width() * 0.25f)
             shimmerPaint.shader = LinearGradient(
                 0f, 0f, shimmerBand, 0f,
-                intArrayOf(Color.TRANSPARENT, ColorUtils.setAlphaComponent(Color.WHITE, 0x38), Color.TRANSPARENT),
+                intArrayOf(Color.TRANSPARENT, ColorUtils.setAlphaComponent(glow, 0x38), Color.TRANSPARENT),
                 floatArrayOf(0f, 0.5f, 1f),
                 Shader.TileMode.CLAMP,
             )
@@ -565,7 +567,7 @@ class OrderBlockChartView @JvmOverloads constructor(
             }
             sparkPaint.color = ColorUtils.setAlphaComponent(amber, (fade * 0x55).toInt())
             canvas.drawCircle(x, liquidityY, dp(5f), sparkPaint)
-            sparkPaint.color = ColorUtils.setAlphaComponent(ColorUtils.blendARGB(amber, Color.WHITE, 0.6f), (fade * 255).toInt())
+            sparkPaint.color = ColorUtils.setAlphaComponent(ColorUtils.blendARGB(amber, glow, 0.6f), (fade * 255).toInt())
             canvas.drawCircle(x, liquidityY, dp(2f), sparkPaint)
         }
 
@@ -588,7 +590,7 @@ class OrderBlockChartView @JvmOverloads constructor(
         dotPaint.color = tagColor
         canvas.drawCircle(dotX, dotY, dp(3.5f), dotPaint)
         pillPaint.color = if (flashRunning(now)) {
-            val flash = ColorUtils.blendARGB(if (flashUp) bull else bear, Color.WHITE, 0.35f)
+            val flash = ColorUtils.blendARGB(if (flashUp) bull else bear, glow, 0.35f)
             ColorUtils.blendARGB(flash, tagColor, (now - flashAt).toFloat() / FLASH_MS)
         } else {
             tagColor

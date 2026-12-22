@@ -133,6 +133,8 @@ class MainActivity : AppCompatActivity() {
      * read when the screen is created. The list itself is drawn in [listStyle].
      */
     private var compact = false
+    /** The plain look's cards, chips and sliders in place of the glass: Space Glass's table and Horizon. */
+    private val flat: Boolean get() = compact || settings.background.plain
     /** How the list draws its stocks: Menu → Layout's pick, or the background's own (cards, or the compact table). */
     private var listStyle = ItemStyle.CARD
     /** Room on either side of the list beyond the system bars': the bento grid's tiles keep their gutter. */
@@ -206,7 +208,7 @@ class MainActivity : AppCompatActivity() {
         // Menu → Layout draws the list on either background; its cards wear the background's glass or flat look.
         listStyle = settings.listLayout.style(settings.background)
         adapter.style = listStyle
-        adapter.flat = compact
+        adapter.flat = flat
         adapter.productIcons = settings.productIcons
         if (listStyle == ItemStyle.BENTO) {
             ui.results.layoutManager = GridLayoutManager(this, BENTO_COLUMNS)
@@ -285,10 +287,10 @@ class MainActivity : AppCompatActivity() {
                     state.supportReached.map { it.stock },
                     ScanFilters(limit = 0),
                     scan::setSupportFilters,
-                    flat = compact,
+                    flat = flat,
                 )
             } else {
-                FilterSheet(this, state, state.filters, state.results, ScanFilters(), scan::setFilters, flat = compact)
+                FilterSheet(this, state, state.filters, state.results, ScanFilters(), scan::setFilters, flat = flat)
             }.show()
         }
         // The sort chip, or its ▾, opens the sorts in a drop-down.
@@ -843,7 +845,7 @@ class MainActivity : AppCompatActivity() {
         ui.progressRing.indicatorSize = px(60)
         ui.progressRing.trackThickness = px(5)
         ui.progressRing.setIndicatorColor(accent)
-        ui.progressRing.trackColor = Color.WHITE.withAlpha(0.1f)
+        ui.progressRing.trackColor = scanInk().withAlpha(0.1f)
         ui.ringIcon.updateLayoutParams<ViewGroup.LayoutParams> {
             width = px(24)
             height = px(24)
@@ -1419,7 +1421,7 @@ class MainActivity : AppCompatActivity() {
                 state.activeFilters.sectors,
                 ::pickSector,
                 if (fromMenu) ::openMenu else null,
-                flat = compact,
+                flat = flat,
             ).show()
         }
         if (fromMenu) {

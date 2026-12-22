@@ -34,6 +34,8 @@ abstract class TickingView @JvmOverloads constructor(
     @ColorInt protected val muted = ContextCompat.getColor(context, R.color.terminal_muted)
     @ColorInt protected val cardColor = ContextCompat.getColor(context, R.color.terminal_card)
     @ColorInt protected val ink = ContextCompat.getColor(context, R.color.terminal_bg)
+    /** Glows, sparks and the now-line: white on the dark terminal, Horizon's text colour by day ([scanInk]). */
+    @ColorInt protected val glow = context.scanInk()
     @ColorInt protected val textColor = ContextCompat.getColor(context, R.color.terminal_text)
     @ColorInt protected val blue = ContextCompat.getColor(context, R.color.terminal_blue)
 
