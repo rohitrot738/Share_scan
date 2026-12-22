@@ -123,7 +123,14 @@ internal fun MaterialSwitch.wearFlatSwitch() {
     val dp = resources.displayMetrics.density
     val accent = context.flatAccent()
     val muted = context.flatMuted()
-    val white = ContextCompat.getColor(context, R.color.text_primary)
+    // Horizon's switch is the usual one: a solid accent track and a bead in the colour on it (white by day); Space Glass
+    // keeps its see-through track and a bead in the text colour.
+    val plain = AppSettings(context).background.plain
+    val white = if (plain) {
+        context.attrColor(com.google.android.material.R.attr.colorOnPrimary)
+    } else {
+        ContextCompat.getColor(context, R.color.text_primary)
+    }
     fun track(@ColorInt fill: Int, @ColorInt rim: Int) = GradientDrawable().apply {
         cornerRadius = 100 * dp
         setSize((52 * dp).roundToInt(), (32 * dp).roundToInt())
@@ -141,7 +148,7 @@ internal fun MaterialSwitch.wearFlatSwitch() {
     val checked = android.R.attr.state_checked
     val pressed = android.R.attr.state_pressed
     trackDrawable = StateListDrawable().apply {
-        addState(intArrayOf(checked), track(accent.withAlpha(0.45f), accent.withAlpha(0.9f)))
+        addState(intArrayOf(checked), if (plain) track(accent, accent) else track(accent.withAlpha(0.45f), accent.withAlpha(0.9f)))
         addState(intArrayOf(), track(context.scanInk().withAlpha(0.04f), muted.withAlpha(0.6f)))
     }
     trackTintList = null

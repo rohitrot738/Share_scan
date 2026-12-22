@@ -295,7 +295,9 @@ class MenuSheet(
         add(Entry.ANGEL_ONE, R.drawable.ic_link, R.string.menu_angel, angel)
         group(R.string.menu_group_app)
         add(Entry.SETTINGS, R.drawable.ic_settings, R.string.menu_settings, activity.getString(R.string.menu_settings_body))
-        add(Entry.LOOK, R.drawable.ic_palette, R.string.menu_look, activity.getString(R.string.menu_look_body, activity.getString(settings.theme.title)))
+        // Horizon has its own colours: the entry names it rather than the colour theme picked for the other two.
+        val look = if (settings.background.plain) settings.background.title else settings.theme.title
+        add(Entry.LOOK, R.drawable.ic_palette, R.string.menu_look, activity.getString(R.string.menu_look_body, activity.getString(look)))
         add(Entry.ABOUT, R.drawable.ic_info, R.string.menu_about, activity.getString(R.string.menu_about_body))
         dialog = activity.showSheet(ui.root, ui.sheetTopBar)
         return dialog

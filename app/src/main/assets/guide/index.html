@@ -1,7 +1,8 @@
 <!doctype html>
 <!-- The beginner's guide shown in the app (Menu → शुरुआती गाइड, GuideSheet), the same as the published guide page.
-     The app is always dark, so the page is too. -->
-<html lang="hi" data-theme="dark">
+     It follows the app's colours: WebView answers prefers-color-scheme from the app's theme, so the page is dark in
+     Galaxy and Space Glass and light or dark with Horizon's day or night (HorizonPagesTest). -->
+<html lang="hi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -206,6 +207,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
         <li><a href="#jumps">🔍 उछाल की जाँच और 🚀 उछाल शुरू</a></li>
         <li><a href="#angel">🔗 Angel One से live भाव, Bid/Ask और order flow</a></li>
         <li><a href="#menu">Menu की हर चीज़</a></li>
+        <li><a href="#horizon">🌅 Horizon: दिन और रात वाला रूप</a></li>
         <li><a href="#routine">रोज़ का आसान तरीका</a></li>
         <li><a href="#glossary">शब्दकोश</a></li>
         <li><a href="#faq">आम सवाल</a></li>
@@ -264,10 +266,11 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
       <div class="lesson-head"><span class="n">2</span><div><h2>पहला scan</h2><p>Scan ही app का दिल है: बाज़ार के हज़ारों stocks को जाँचकर सबसे अच्छे ऊपर लाना।</p></div></div>
       <div class="cols has-shot">
         <div>
-          <p>App के दो रूप (background) हैं, और दोनों में scan शुरू करने की जगह अलग है:</p>
+          <p>App के तीन रूप (background) हैं, और तीनों में scan शुरू करने की जगह अलग है:</p>
           <ul>
             <li><b>Galaxy</b> (पहले से चालू): ऊपर बड़ा "scan बोर्ड" है। उसमें <span class="ui">SCAN</span> दबाएँ।</li>
             <li><b>Space Glass</b> (compact table): ऊपर की पतली header में हरी pill है, जैसे "SCAN 100% • 2,623 STOCKS"। उसे दबाएँ, एक panel खुलेगा, उसमें <span class="ui">SCAN</span> दबाएँ।</li>
+            <li><b>Horizon</b> (दिन में सफ़ेद, रात में गहरा): list के ऊपर scan की एक line है, उसके दाएँ <span class="ui">SCAN</span> बटन। Line को दबाएँ तो पाँच tiles और scan बोर्ड वाला panel खुलता है (भाग 23)।</li>
           </ul>
           <p>Scan बोर्ड के ठीक ऊपर (Space Glass में panel में) एक कतार में <b>पाँच बराबर tiles</b> हैं, हर एक पर ऊपर अपना छोटा निशान और नीचे नाम। पाँचों हमेशा screen पर रहते हैं, कतार को खिसकाना नहीं पड़ता। पहले दो scan की तरह हैं (जो चुना है उसका tile रंग से भरा दिखता है), बाक़ी तीन अपनी अलग screen खोलते हैं:</p>
           <ul>
@@ -1306,7 +1309,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
     </section>
 
     <section class="lesson" id="menu">
-      <div class="lesson-head"><span class="n">22</span><div><h2>Menu की हर चीज़</h2><p>ऊपर दाएँ ≡ बटन।</p></div></div>
+      <div class="lesson-head"><span class="n">22</span><div><h2>Menu की हर चीज़</h2><p>ऊपर दाएँ ≡ बटन; Horizon रूप में नीचे की पट्टी का आख़िरी खाना <span class="ui">Menu</span>।</p></div></div>
       <div class="cols has-shot">
         <div>
           <p>Menu चार हिस्सों में है, हर हिस्से का नाम ऊपर छोटे रंगीन अक्षरों में: <b>शुरुआत</b>, <b>Scan और trading</b>, <b>बाज़ार का data</b> और <b>App</b>। कुल 15 entries।</p>
@@ -1340,8 +1343,8 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
             <li><b>सेटिंग्स</b>: scan के दौरान screen ऑन, आसमान का animation, ग्लास मोड और उसके styles, products के icon, chart कहाँ खुले (TradingView, Chartink, Google Finance, Screener, Groww, Angel One, Zerodha), और डेटा: watchlist साफ़ करना, filters reset, NEW/▲▼ history साफ़।</li>
             <li><b>रूप-रंग</b>: app कैसा दिखे, चार चीज़ें एक जगह, चार बड़े cards में (दो-दो की कतार)। हर card पर अभी वाले चुनाव की छोटी तस्वीर है और नीचे लिखा रहता है कि अभी क्या चुना है (जैसे "अभी: Galaxy")। हर card दबाने पर उसका अपना पन्ना खुलता है:<ul>
               <li><b>भाषा और Font</b>: 3 भाषाएँ (Hinglish, हिन्दी, English) और 7 fonts। Hinglish में हिन्दी के साथ बाज़ार के आम English शब्द (breakout, target, stop) वैसे ही रहते हैं; हिन्दी में सब देवनागरी में; English में सब English में।</li>
-              <li><b>थीम</b>: 10 से ज़्यादा रंग (Galaxy, Nebula, Aurora, Midnight, Sunset, Ocean, Emerald, Mars, Royal Gold, Frost…)।</li>
-              <li><b>Background</b>: Galaxy (बड़े cards, आकाशगंगा) या Space Glass (compact table, नीचे तैरती bar)। Space Glass में हर जगह के chips, on/off switches (सेटिंग्स, Paper Trading, स्कैन, trade window, stock detail) और BUY/SELL, MIS/CNC जैसे बटन भी सादे outline वाले हो जाते हैं, थीम के रंग में; Galaxy में सब glass वाले।</li>
+              <li><b>थीम</b>: 10 से ज़्यादा रंग (Galaxy, Nebula, Aurora, Midnight, Sunset, Ocean, Emerald, Mars, Royal Gold, Frost…)। Horizon के अपने रंग हैं, इसलिए Horizon पर इस card की जगह <b>दिन या रात</b> आता है (भाग 23)।</li>
+              <li><b>Background</b>: Galaxy (बड़े cards, आकाशगंगा), Space Glass (compact table, नीचे तैरती bar) या Horizon (दिन में सफ़ेद, रात में गहरा, नीचे पाँच खानों की पट्टी और पतली lines की list, भाग 23)। Space Glass में हर जगह के chips, on/off switches (सेटिंग्स, Paper Trading, स्कैन, trade window, stock detail) और BUY/SELL, MIS/CNC जैसे बटन भी सादे outline वाले हो जाते हैं, थीम के रंग में; Galaxy में सब glass वाले।</li>
               <li><b>Layout</b>: Background वाला, Accordion (पतली line, दबाने पर खुलती), Bento grid (दो कतारों में tiles), Swipe cards (बाएँ खींचें तो ★ और Chart)।</li>
             </ul></li>
             <li><b>App के बारे में</b>: version, असली copy है या नहीं, और उसके ठीक नीचे एक लाइन में दो बटन: <span class="ui">Update देखें</span> (GitHub पर नया version अभी खोजें) और <span class="ui">App शेयर करें</span> (दोस्तों को download link)। फिर क्या नया है, GitHub पर सारे versions, data कहाँ से, disclaimer, गोपनीयता नीति, नियम और शर्तें।</li>
@@ -1389,9 +1392,69 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
       </div>
     </section>
 
+    <!-- 23 -->
+    <section class="lesson" id="horizon">
+      <div class="lesson-head"><span class="n">23</span><div><h2>🌅 Horizon: दिन और रात वाला रूप</h2><p>App का तीसरा रूप: दिन में सफ़ेद, रात में गहरा, न आसमान, न glass, न चमक। नीचे पाँच खानों की पट्टी, और main screen एक साफ़ list जिसमें हर शेयर एक पतली line।</p></div></div>
+      <div class="cols has-shot">
+        <div>
+          <h3>Horizon कैसे चुनें</h3>
+          <ol>
+            <li>ऊपर दाएँ ≡ दबाकर Menu खोलें, सबसे नीचे <b>App</b> वाले हिस्से में <span class="ui">रूप-रंग</span> दबाएँ।</li>
+            <li><span class="ui">Background</span> वाला card दबाएँ, फिर <span class="ui">Horizon</span>। Screen एक पल में नए रूप में खुलती है।</li>
+            <li>अब रूप-रंग में <span class="ui">थीम</span> की जगह <span class="ui">दिन या रात</span> वाला card दिखता है। उसमें तीन चुनाव हैं: <b>फ़ोन के हिसाब से</b> (पहले से चालू: phone की Settings में dark mode चालू हो तो रात वाला गहरा रूप, बंद हो तो दिन वाला सफ़ेद), <b>हमेशा दिन</b> और <b>हमेशा रात</b>। यह गाइड, गोपनीयता नीति और नियम-शर्तें भी इसी के साथ दिन में उजले और रात में गहरे खुलते हैं।</li>
+            <li>वापस पुराने रूप में जाना हो तो यही रास्ता: <span class="ui">Menu</span> → <span class="ui">रूप-रंग</span> → <span class="ui">Background</span> → <span class="ui">Galaxy</span> या <span class="ui">Space Glass</span>। आपका scan, watchlist और filters वैसे ही रहते हैं।</li>
+          </ol>
+          <h3>नीचे की पट्टी: पाँच खाने</h3>
+          <p>Horizon में screen के सबसे नीचे एक पट्टी है, जो main screen, बाज़ार और Order Block तीनों पर एक ही जगह रहती है। जिस खाने में आप हैं, वह रंग से उभरा दिखता है।</p>
+          <ul>
+            <li><b>स्कैन</b>: main screen, यानी scan और शेयरों की list।</li>
+            <li><b>बाज़ार</b>: पूरा F&amp;O बाज़ार एक आड़ी screen पर (भाग 18)।</li>
+            <li><b>Order Block</b>: आज किस शेयर ने एक तरफ़ सबसे ज़ोर की चाल पकड़ी (भाग 17)।</li>
+            <li><b>संभावना</b>: अगले दिन के नाम (भाग 19)।</li>
+            <li><b>Menu</b>: वही Menu जो दूसरे रूपों में ऊपर ≡ से खुलता है (भाग 22)।</li>
+          </ul>
+          <p>Phone आड़ा करें तो यही पाँच खाने screen के बाईं ओर एक खड़ी पट्टी में आ जाते हैं, ताकि list और chart को पूरी चौड़ाई मिले।</p>
+          <h3>Main screen, ऊपर से नीचे</h3>
+          <ol>
+            <li><b>ऊपर की line</b>: Share Scan का नाम, फिर 🔍 खोज (symbol या नाम से शेयर ढूँढें) और Paper Trading का बटन।</li>
+            <li><b>NIFTY 50 की line</b>: पिछले scan में Nifty 50 का बंद भाव और उससे पिछले दिन के मुकाबले बदलाव, बढ़ा हो तो हरा, घटा हो तो लाल।</li>
+            <li><b>Breakout और Support</b>: दो chips। जो दबाएँ, list वैसी हो जाती है (भाग 2)।</li>
+            <li><b>Scan की line</b>: तीन बातें एक line में, जैसे "2,657 जाँचे · 2,629 चुने · आज 12:02": कितने शेयर जाँचे, उनमें से कितने list में आए (आपके filters के हिसाब से; जिन शेयरों का data नहीं मिला, वे नहीं गिने जाते), और scan कब हुआ। दाएँ <span class="ui">SCAN</span> बटन (scan चलते समय <span class="ui">रोकें</span>, हो जाने पर <span class="ui">दोबारा स्कैन करें</span>), और scan हो चुका हो तो छोटा 🗑 बटन। Scan चलते समय line के नीचे एक पतली line बाएँ से दाएँ भरती है। Scan की line में लिखे अंकों को दबाएँ तो वही panel खुलता है जिसमें पाँच tiles और पूरा scan बोर्ड है।</li>
+            <li><b>औज़ारों की line</b>: क्रम का बटन (जैसे <span class="ui">Score ↓</span>), <span class="ui">Filters</span> (कितने filters लगे हैं, जैसे "Filters · 2") और ★ (दबाएँ तो Watchlist)। List नीचे खिसकाने पर ऊपर की बाक़ी lines चली जाती हैं, पर यह line ऊपर टिकी रहती है।</li>
+            <li><b>लगे हुए filters</b>: जो filter लगा है, वह इस line के नीचे एक छोटे chip में दिखता है, जैसे "Price ₹100–₹5,000"। Chip का ✕ दबाएँ तो वही filter हट जाता है; chip दबाएँ तो Filters खुलता है।</li>
+          </ol>
+          <div class="callout tip"><b>सेक्टर और Support की दूरी कहाँ?</b>Horizon में ये दोनों अब <span class="ui">Filters</span> के सबसे ऊपर हैं: पहले <b>सेक्टर</b> (दबाएँ तो सेक्टर वाला पन्ना), और Support scan में उसके नीचे <b>सपोर्ट से कितनी दूर</b> के chips (कोई भी दूरी, 5%, 10%, 20% तक पास)।</div>
+          <h3>List की हर line में चार बातें</h3>
+          <ul>
+            <li>बाएँ ऊपर शेयर का <b>नाम</b> (symbol), बड़े अक्षरों में। Watchlist में हो तो उसके पास छोटा पीला ★।</li>
+            <li>उसके नीचे <b>exchange और score</b>, जैसे "NSE · Score 78.4"।</li>
+            <li>दाएँ ऊपर आज का <b>भाव</b>।</li>
+            <li>उसके नीचे <b>आज का बदलाव</b>, बढ़ा हो तो हरे में "+2.40%", घटा हो तो लाल में "−1.20%"; scan में आज का बदलाव न मिला हो तो "—"।</li>
+          </ul>
+          <p>Line दबाएँ तो शेयर का पूरा पन्ना खुलता है। Line को दबाकर रखें तो शेयर watchlist में जुड़ जाता है (दोबारा दबाकर रखें तो हट जाता है)। Rank, RVOL और 5 दिन का बदलाव शेयर के पन्ने में हैं। कोई और रूप चाहिए तो <span class="ui">रूप-रंग</span> → <span class="ui">Layout</span> में Accordion, Bento या Swipe भी Horizon पर चलते हैं।</p>
+          <h3>शेयर का पन्ना</h3>
+          <p>Horizon में शेयर का पन्ना किसी शेयर के पन्ने जैसा पढ़ा जाता है: ऊपर नाम और उतना ही बड़ा भाव, और उसके दाएँ ★ (watchlist में जोड़ें या हटाएँ)। नीचे क्रम से:</p>
+          <ol>
+            <li><b>Chart</b>, आज या 3 महीने का।</li>
+            <li><b>Range की पट्टी</b>: एक पतली पट्टी, बाएँ सिरे पर 10 दिन का सबसे नीचा भाव (low), दाएँ सिरे पर 20 दिन का सबसे ऊँचा (high), और बीच में एक बिंदु जहाँ आज का भाव है। बिंदु दाएँ सिरे के जितना पास, शेयर अपने हाल के ऊँचे भाव के उतना पास।</li>
+            <li><b>Score</b> और उसके हिस्से (भाग 4)।</li>
+            <li><b>मुख्य आँकड़े</b>, दो-दो की कतार में।</li>
+            <li><b>R/S</b> (भाग 8), फिर company के <b>products</b>।</li>
+          </ol>
+          <div class="callout tip"><b>उदाहरण</b>22 दिसंबर को दोपहर 12:02 के scan के बाद scan की line में "2,657 जाँचे · 2,629 चुने · आज 12:02" दिखा: 2,657 शेयर जाँचे गए, 28 का data नहीं मिला, बाक़ी 2,629 list में आए। सबसे ऊपर की line थी <b>CYIENT</b>, नीचे "NSE · Score 93.7", दाएँ भाव ₹1,491.00 और हरे में +1.79%। Line दबाई तो पन्ना खुला: बड़ा भाव ₹1,489.90 (यह live भाव है, इसलिए scan वाले भाव से थोड़ा अलग), range की पट्टी पर बाएँ "10 दिन का low ₹1,395.00" और दाएँ "20 दिन का high ₹1,483.50"। Scan का भाव ₹1,491.00 पिछले 20 दिन के सबसे ऊँचे भाव से भी ऊपर था, इसलिए बिंदु पट्टी के बिल्कुल दाएँ सिरे पर दिखा। इसका मतलब बस इतना है कि शेयर अपने हाल के ऊँचे भाव के पार है; खरीदने से पहले score के हिस्से, trade plan और stop-loss ज़रूर देखें।</div>
+          <div class="callout warn"><b>सावधानी</b>NIFTY 50 की line live नहीं है: वह पिछले scan के समय का Nifty का बंद भाव और बदलाव है। Scan सुबह 10 बजे हुआ हो, तो दोपहर 2 बजे भी वही अंक दिखेंगे; नया अंक नए scan के साथ आता है। Range की पट्टी भी scan के भाव से बनती है। और रंग बदलने से कुछ नहीं बदलता: score, filters और सलाह न होने वाली बात तीनों रूपों में एक जैसी है।</div>
+        </div>
+        <div class="shots">
+          <figure><img src="img/horizon-day.jpg" alt="Horizon दिन में: सफ़ेद screen पर ऊपर NIFTY 50 25,371.35 −0.75%, Breakout और Support के chips, 2,657 जाँचे · 2,629 चुने · आज 12:02 और दोबारा स्कैन करें का बटन, फिर Score ↓ और Filters, और CYIENT, ACUTAAS, LTTS जैसी पतली lines; नीचे स्कैन, बाज़ार, Order Block, संभावना और Menu की पट्टी" loading="lazy" width="360" height="800"><figcaption>Horizon दिन में: NIFTY 50 की line, Breakout और Support, scan की line, औज़ारों की line, पतली lines की list और नीचे पाँच खानों की पट्टी।</figcaption></figure>
+          <figure><img src="img/horizon-night.jpg" alt="Horizon रात में: गहरी screen पर वही lines, NIFTY 50 25,352.85 −0.82%, 2,657 जाँचे · 2,629 चुने · आज 12:08, और list में CYIENT, ACUTAAS, LTTS, फिर PARAS और AVALON के पास छोटा पीला ★" loading="lazy" width="360" height="800"><figcaption>वही screen रात में: गहरी सतह, वही बनावट।</figcaption></figure>
+          <figure><img src="img/horizon-detail.jpg" alt="Horizon में CYIENT का पन्ना: बड़ा भाव ₹1,489.90, पास में ★, STRONG 93.6 / 100, आज का chart, और range की पट्टी पर 10 दिन का low ₹1,395.00 और 20 दिन का high ₹1,483.50" loading="lazy" width="360" height="800"><figcaption>Horizon में शेयर का पन्ना: नाम, भाव और ★, सबसे पहले chart, फिर range की पट्टी।</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
     <!-- 17 -->
     <section class="lesson" id="routine">
-      <div class="lesson-head"><span class="n">23</span><div><h2>रोज़ का आसान तरीका</h2><p>शुरुआत करने वाले के लिए एक सीधा रोज़ का क्रम।</p></div></div>
+      <div class="lesson-head"><span class="n">24</span><div><h2>रोज़ का आसान तरीका</h2><p>शुरुआत करने वाले के लिए एक सीधा रोज़ का क्रम।</p></div></div>
       <div class="routine">
         <div><span class="t">8:00–9:15</span><p>Watchlist की ख़बरें देखें। Events (नतीजे, dividend) की तारीख़ें नोट करें।</p></div>
         <div><span class="t">9:15–9:30</span><p>कुछ न करें। Opening range बनने दें; पहले 15 मिनट सबसे ज़्यादा उछाल वाले होते हैं।</p></div>
@@ -1405,7 +1468,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
 
     <!-- 18 -->
     <section class="lesson" id="glossary">
-      <div class="lesson-head"><span class="n">24</span><div><h2>शब्दकोश</h2><p>App में आने वाले शब्द, आसान भाषा में।</p></div></div>
+      <div class="lesson-head"><span class="n">25</span><div><h2>शब्दकोश</h2><p>App में आने वाले शब्द, आसान भाषा में।</p></div></div>
       <dl class="terms">
         <div><dt>Breakout</dt><dd>भाव का किसी पुराने ऊँचे स्तर (जैसे 20 दिन का high) के ऊपर निकलना।</dd></div>
         <div><dt>Support (सहारा)</dt><dd>वह भाव जहाँ बार-बार गिरकर भी stock रुक जाता है, जैसे फ़र्श।</dd></div>
@@ -1508,12 +1571,14 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
         <div><dt>Drawdown</dt><dd>सबसे ऊँचे स्तर से account की सबसे बड़ी गिरावट।</dd></div>
         <div><dt>Breakeven</dt><dd>वह भाव जिस पर बेचें तो लेने-बेचने के charges मिलाकर न फ़ायदा, न नुकसान।</dd></div>
         <div><dt>STT</dt><dd>Securities Transaction Tax, सरकार का हर सौदे पर tax।</dd></div>
+        <div><dt>नीचे की पट्टी</dt><dd>Horizon रूप में screen के सबसे नीचे पाँच खानों वाली पट्टी: स्कैन, बाज़ार, Order Block, संभावना और Menu। Phone आड़ा हो तो यह बाईं ओर खड़ी हो जाती है।</dd></div>
+        <div><dt>दिन/रात रूप</dt><dd>Horizon के दो रंग: दिन में सफ़ेद सतह और गहरे अक्षर, रात में गहरी सतह और हल्के अक्षर। रूप-रंग → दिन या रात में phone के हिसाब से, हमेशा दिन या हमेशा रात चुनें।</dd></div>
       </dl>
     </section>
 
     <!-- 19 -->
     <section class="lesson" id="faq">
-      <div class="lesson-head"><span class="n">25</span><div><h2>आम सवाल</h2><p>जो बातें अक्सर पूछी जाती हैं।</p></div></div>
+      <div class="lesson-head"><span class="n">26</span><div><h2>आम सवाल</h2><p>जो बातें अक्सर पूछी जाती हैं।</p></div></div>
       <div class="faq">
         <div><h3>Scan बहुत धीमा है या रुक जाता है।</h3><p>Internet देखें। BSE और SME भी चालू हों तो scan लंबा होता है; <span class="ui">Menu</span> → <span class="ui">स्कैन</span> में सिर्फ़ NSE रखें। Screen बंद होने पर भी scan notification के साथ चलता है।</p></div>
         <div><h3>"कोई stock match नहीं हुआ" लिखा आता है।</h3><p>Filters बहुत कड़े हैं। <span class="ui">Filters</span> → <span class="ui">Reset</span> करें, या sector filter हटाएँ।</p></div>
@@ -1583,6 +1648,10 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
         <div><h3>Clear scan वाला बड़ा बटन कहाँ गया?</h3><p>अब वह <span class="ui">SCAN</span> बटन के दाएँ एक छोटा 🗑 बटन है, उसी line में। Scan पूरा होने के बाद ही दिखता है, और दबाने पर app पहले पूछता है (भाग 2)।</p></div>
         <div><h3>Order Block और बाज़ार के chips ढूँढने के लिए कतार खिसकानी पड़ती थी। अब?</h3><p>अब scan बोर्ड के ऊपर पाँच बराबर tiles हैं: Breakout, Support, Order Block, बाज़ार और संभावना। पाँचों हमेशा screen पर, कुछ खिसकाना नहीं (भाग 2)।</p></div>
         <div><h3>पन्ने का बड़ा नाम और उसके नीचे की समझाने वाली line कहाँ गई?</h3><p>नाम अब ऊपर की पट्टी में ← और ✕ के बीच है, और समझाने वाली line page के सबसे ऊपर, पहली चीज़ के ठीक पहले; page ऊपर खिसकाएँ तो वह भी खिसक जाती है ताकि list को पूरी जगह मिले (भाग 22)।</p></div>
+        <div><h3>Horizon में Watchlist कहाँ है?</h3><p>List के ऊपर औज़ारों की line में आख़िरी ★ बटन दबाएँ: Watchlist का पन्ना खुलता है। किसी शेयर को जोड़ना हो तो list में उसकी line दबाकर रखें, या शेयर के पन्ने में ऊपर ★ दबाएँ।</p></div>
+        <div><h3>Horizon में सेक्टर वाला chip कहाँ गया?</h3><p>सेक्टर अब <span class="ui">Filters</span> के सबसे ऊपर है। Filters दबाएँ, सबसे ऊपर सेक्टर वाला बटन दबाएँ और सेक्टर चुनें। चुना हुआ सेक्टर list के ऊपर एक chip में दिखता है; उसका ✕ दबाएँ तो हट जाता है। Support scan की दूरी भी Filters में सेक्टर के ठीक नीचे है।</p></div>
+        <div><h3>Horizon में Order Block, बाज़ार और संभावना के tiles कहाँ हैं?</h3><p>नीचे की पट्टी में: दूसरा खाना बाज़ार, तीसरा Order Block, चौथा संभावना। पाँचों tiles scan की line दबाने पर खुलने वाले panel में भी हैं।</p></div>
+        <div><h3>Horizon से वापस Galaxy या Space Glass पर कैसे जाऊँ?</h3><p>नीचे की पट्टी में <span class="ui">Menu</span> → <span class="ui">रूप-रंग</span> → <span class="ui">Background</span> → <span class="ui">Galaxy</span> (या <span class="ui">Space Glass</span>)। Scan, watchlist और filters वैसे ही रहते हैं, बस रूप बदलता है।</p></div>
         <div><h3>STRONG stock ख़रीदें तो फ़ायदा पक्का?</h3><p>नहीं। Score सिर्फ़ बताता है कि setup अच्छा दिखता है। हर trade में stop-loss रखें, 1% से ज़्यादा जोखिम न लें, और पहले Paper Trading से परखें।</p></div>
       </div>
     </section>

@@ -237,44 +237,43 @@ LOGCAT_PID=$!
 adb shell am start -W -n "$PKG/.MainActivity" > /dev/null; sleep 20
 close_warning
 
-echo "--- Horizon by day, before a scan" >> "$LOG"
-look Background "Horizon" d00-empty
-tap id horizonScan; sleep 25; shot d00-scanning
-wait_scan
-every_screen d
+# Run 4: only the screens the review fixed (run 3 shot every screen): Horizon's switches by day and night, the
+# Menu's look entry, the guide and the privacy page following day and night, and Galaxy / Space Glass unchanged.
+privacy() {
+  open_menu; for k in 1 2 3 4 5; do center text "App के बारे में" > /dev/null && break; up; done
+  tap text "App के बारे में" || return 0; sleep 4
+  for k in 1 2 3 4 5 6 7 8; do center text "🔒 गोपनीयता नीति" > /dev/null && break; up; done
+  tap text "🔒 गोपनीयता नीति" && { sleep 5; unstall; shot "$1"; }
+  home
+}
+fixes() {
+  local p=$1
+  echo "=== the $p fixes" >> "$LOG"
+  # The scan line's own words open the board (its middle is the SCAN button, which run 3 hit by mistake).
+  home; tap id scanSummary && { sleep 3; shot ${p}02-panel-1; up; shot ${p}02-panel-2; }
+  home
+  entry "स्कैन" ${p}23-scan 0
+  entry "सेटिंग्स" ${p}32-settings 0
+  open_menu; for k in 1 2 3 4 5; do up; done; shot ${p}14-menu-3; home
+  entry "शुरुआती गाइड" ${p}21-guide 1
+  privacy ${p}36-privacy
+}
+
+echo "--- Horizon by day" >> "$LOG"
+look Background "Horizon" d00-home
+fixes d
 
 echo "--- Horizon by night" >> "$LOG"
 night yes
-every_screen n
-
-echo "--- sideways, by day" >> "$LOG"
+fixes n
 night no
-turn 1
-home; shot l01-home; adb shell input swipe 1200 900 1200 300 700; sleep 2; shot l01-home-list
-adb shell input swipe 1200 300 1200 900 500; sleep 1
-tap id cleanSymbol && { sleep 6; unstall; shot l02-detail-1; adb shell input swipe 1200 900 1200 300 700; sleep 2; shot l02-detail-2; }
-home
-tap id nav_market && { sleep 10; unstall; shot l03-market; tap id nav_order_block && { sleep 10; unstall; shot l04-order-block; }; }
-main
-tap id nav_menu && { sleep 3; shot l05-menu; }
-home
-turn 0
-
-echo "--- English and Hindi" >> "$LOG"
-speak en
-home; shot e01-en-home; up; tap id cleanSymbol && { sleep 6; unstall; shot e02-en-detail; }
-home
-speak hi
-home; shot e03-hi-home; up; tap id cleanSymbol && { sleep 6; unstall; shot e04-hi-detail; }
-home
-speak hi-Latn
 
 echo "--- Galaxy and Space Glass, unchanged" >> "$LOG"
 look Background "Galaxy" g01-galaxy
-up; tap id symbol || tap id price; sleep 6; unstall; shot g02-galaxy-detail
-home
+entry "शुरुआती गाइड" g05-galaxy-guide 0
+privacy g06-galaxy-privacy
 look Background "Space Glass" g03-space-glass
-tap id rowSymbol; sleep 6; unstall; shot g04-space-glass-detail
-home
+entry "सेटिंग्स" g07-space-glass-settings 0
+entry "शुरुआती गाइड" g08-space-glass-guide 0
 
 finish
