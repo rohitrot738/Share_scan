@@ -3,7 +3,7 @@ Success
 --- Menu → Footprint और Order Flow
   tapped nav_menu
   tapped Footprint और Order Flow
-  d01-orderflow-empty-1 (18:41:54 IST):
+  d01-orderflow-empty-1 (19:39:28 IST):
     Footprint और Order Flow
     हर भाव पर ख़रीद और बिक्री: Angel One से live, या आपकी CSV file से
     Live footprint · Angel One
@@ -18,7 +18,7 @@ Success
     अभी कोई trade data लोड नहीं है
     Import में हर trade का symbol, timezone वाला timestamp, price, whole-number quantity और स्पष्ट aggressor (buy/sell) होना ज़रूरी है। OHLCV से असली bid/ask footpr
     CSV columns: symbol,timestamp,price,quantity,aggressor,trade_id
-  d00-home-ready (18:42:22 IST):
+  d00-home-ready (19:39:57 IST):
     स्कैन
     बाज़ार
     Order Block
@@ -35,8 +35,8 @@ Success
 --- the scan, its icon beside Breakout and Support
   tapped horizonScan
   (ui dump failed)
-  d00-home-scanning (18:43:42 IST):
-  d01-home-done (19:09:09 IST):
+  d00-home-scanning (19:41:15 IST):
+  d01-home-done (20:06:52 IST):
     स्कैन
     बाज़ार
     Order Block
@@ -46,7 +46,7 @@ Success
     NIFTY 50 25,465.20 −0.38%
     Breakout
     Support
-    2,629 चुने / आज 18:43
+    2,611 चुने / आज 19:41
     Score ↓
     Filters
     CYIENT
@@ -77,10 +77,6 @@ Success
     NSE · Score 87.9
     ₹1,581.50
     +5.26%
-    TONBO
-    NSE · Score 87.5
-    ₹1,897.70
-    +9.86%
     SYNCOMF
     NSE · Score 86.9
     ₹30.70
@@ -97,8 +93,12 @@ Success
     NSE · Score 85.5
     ₹956.35
     +2.15%
+    TALBROAUTO
+    NSE · Score 85.4
+    ₹448.20
+    +15.28%
 --- a 360 dp wide phone
-  d01-home-360 (19:09:31 IST):
+  d01-home-360 (20:07:14 IST):
     स्कैन
     बाज़ार
     Order Block
@@ -108,7 +108,7 @@ Success
     NIFTY 50 25,465.20 −0.38%
     Breakout
     Support
-    2,629 चुने / आज 18:43
+    2,611 चुने / आज 19:41
     Score ↓
     Filters
     CYIENT
@@ -139,10 +139,6 @@ Success
     NSE · Score 87.9
     ₹1,581.50
     +5.26%
-    TONBO
-    NSE · Score 87.5
-    ₹1,897.70
-    +9.86%
     SYNCOMF
     NSE · Score 86.9
     ₹30.70
@@ -151,8 +147,12 @@ Success
     NSE · Score 86.0
     ₹175.40
     +6.75%
+    DIVISLAB
+    NSE · Score 85.8
+    ₹12,924.00
+    +2.57%
 --- night
-  n01-home (19:10:29 IST):
+  n01-home (20:08:12 IST):
     स्कैन
     बाज़ार
     Order Block
@@ -162,7 +162,7 @@ Success
     NIFTY 50 25,465.20 −0.38%
     Breakout
     Support
-    2,629 चुने / आज 18:43
+    2,611 चुने / आज 19:41
     Score ↓
     Filters
     CYIENT
@@ -193,10 +193,6 @@ Success
     NSE · Score 87.9
     ₹1,581.50
     +5.26%
-    TONBO
-    NSE · Score 87.5
-    ₹1,897.70
-    +9.86%
     SYNCOMF
     NSE · Score 86.9
     ₹30.70
@@ -213,11 +209,15 @@ Success
     NSE · Score 85.5
     ₹956.35
     +2.15%
+    TALBROAUTO
+    NSE · Score 85.4
+    ₹448.20
+    +15.28%
 --- three shares starred
 --- Menu → Footprint और Order Flow
   tapped nav_menu
   tapped Footprint और Order Flow
-  d02-orderflow-1 (19:12:02 IST):
+  d02-orderflow-1 (20:09:45 IST):
     Footprint और Order Flow
     हर भाव पर ख़रीद और बिक्री: Angel One से live, या आपकी CSV file से
     Live footprint · Angel One
@@ -239,7 +239,7 @@ Success
     Order Flow Scanner
     अभी कोई trade data लोड नहीं है
     Import में हर trade का symbol, timezone वाला timestamp, price, whole-number quantity और स्पष्ट aggressor (buy/sell) होना ज़रूरी है। OHLCV से असली bid/ask footpr
-  d02-orderflow-2 (19:12:09 IST):
+  d02-orderflow-2 (20:09:51 IST):
     Footprint और Order Flow
     Live footprint के लिए अपनी Angel One कुंजियाँ जोड़ें। तब तक शेयर दबाने पर candles से बना अनुमान दिखेगा।
     Angel One जोड़ें
@@ -263,7 +263,7 @@ Success
   tapped nav_menu
   tapped Footprint और Order Flow
   tapped the first share under ⭐ Watchlist
-  d03-share-orderflow (19:13:17 IST):
+  d03-share-orderflow (20:10:58 IST):
     NSE · EQUITY
     CYIENT
     Cyient · Information Technology
@@ -272,7 +272,7 @@ Success
     STRONG
     93.0 / 100
     जानकारी
-    खबरें · 23
+    खबरें · 26
     Order Flow
     CYIENT · Order Flow
     अनुमान: Yahoo की 1-minute candles से बना, असली exchange order flow नहीं
@@ -291,7 +291,7 @@ Success
   could not find nav_menu
   tapped menuButton
   tapped Footprint और Order Flow
-  g04-orderflow-1 (19:14:49 IST):
+  g04-orderflow-1 (20:12:29 IST):
     Footprint और Order Flow
     हर भाव पर ख़रीद और बिक्री: Angel One से live, या आपकी CSV file से
     Live footprint · Angel One
@@ -318,7 +318,7 @@ Success
   could not find nav_menu
   tapped menuButton
   tapped फुटप्रिंट और ऑर्डर फ्लो
-  g05-orderflow-hi-1 (19:16:02 IST):
+  g05-orderflow-hi-1 (20:13:41 IST):
     फुटप्रिंट और ऑर्डर फ्लो
     हर भाव पर ख़रीद और बिक्री: Angel One से लाइव, या आपकी CSV file से
     लाइव फुटप्रिंट · Angel One
@@ -340,4 +340,4 @@ Success
     ऑर्डर फ्लो स्कैनर
     अभी कोई trade data लोड नहीं है
     हर trade में symbol, timezone वाला timestamp, price, पूरी संख्या में quantity और स्पष्ट aggressor (buy/sell) होना चाहिए। OHLCV से असली bid/ask footprint नहीं बन
-done at 19:16:20 IST
+done at 20:14:00 IST
