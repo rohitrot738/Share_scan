@@ -1,0 +1,343 @@
+Success
+--- Horizon by day: before any scan
+--- Menu → Footprint और Order Flow
+  tapped nav_menu
+  tapped Footprint और Order Flow
+  d01-orderflow-empty-1 (18:41:54 IST):
+    Footprint और Order Flow
+    हर भाव पर ख़रीद और बिक्री: Angel One से live, या आपकी CSV file से
+    Live footprint · Angel One
+    Live footprint के लिए अपनी Angel One कुंजियाँ जोड़ें। तब तक शेयर दबाने पर candles से बना अनुमान दिखेगा।
+    Angel One जोड़ें
+    अभी कोई शेयर नहीं: पहले scan चलाएँ या किसी शेयर पर ⭐ लगाएँ।
+    CSV file से
+    Normalized CSV import करें
+    अभी कोई CSV file नहीं ली गई। अपने licensed vendor की executed trades वाली normalized CSV import करें; यहाँ कोई नकली data नहीं दिखाया जाता।
+    Footprint Chart
+    Order Flow Scanner
+    अभी कोई trade data लोड नहीं है
+    Import में हर trade का symbol, timezone वाला timestamp, price, whole-number quantity और स्पष्ट aggressor (buy/sell) होना ज़रूरी है। OHLCV से असली bid/ask footpr
+    CSV columns: symbol,timestamp,price,quantity,aggressor,trade_id
+  d00-home-ready (18:42:22 IST):
+    स्कैन
+    बाज़ार
+    Order Block
+    संभावना
+    Menu
+    Share Scan
+    Breakout
+    Support
+    स्कैन के लिए तैयार
+    Score ↓
+    Filters
+    अभी कोई नतीजा नहीं
+    ऊपर का बटन दबाएँ — स्कैन पूरा होते ही top candidates score के हिसाब से यहाँ दिखेंगे।
+--- the scan, its icon beside Breakout and Support
+  tapped horizonScan
+  (ui dump failed)
+  d00-home-scanning (18:43:42 IST):
+  d01-home-done (19:09:09 IST):
+    स्कैन
+    बाज़ार
+    Order Block
+    संभावना
+    Menu
+    Share Scan
+    NIFTY 50 25,465.20 −0.38%
+    Breakout
+    Support
+    2,629 चुने / आज 18:43
+    Score ↓
+    Filters
+    CYIENT
+    NSE · Score 93.0
+    ₹1,494.80
+    +2.05%
+    LTTS
+    NSE · Score 91.9
+    ₹4,709.80
+    +4.46%
+    LAURUSLABS
+    NSE · Score 91.8
+    ₹2,860.00
+    +6.30%
+    ACUTAAS
+    NSE · Score 89.7
+    ₹4,443.50
+    +2.01%
+    PARAS
+    NSE · Score 89.3
+    ₹1,642.00
+    +1.77%
+    AVALON
+    NSE · Score 88.9
+    ₹2,346.80
+    +2.95%
+    KRISHNADEF
+    NSE · Score 87.9
+    ₹1,581.50
+    +5.26%
+    TONBO
+    NSE · Score 87.5
+    ₹1,897.70
+    +9.86%
+    SYNCOMF
+    NSE · Score 86.9
+    ₹30.70
+    +5.14%
+    HALDYNGL
+    NSE · Score 86.0
+    ₹175.40
+    +6.75%
+    DIVISLAB
+    NSE · Score 85.8
+    ₹12,924.00
+    +2.57%
+    AKUMS
+    NSE · Score 85.5
+    ₹956.35
+    +2.15%
+--- a 360 dp wide phone
+  d01-home-360 (19:09:31 IST):
+    स्कैन
+    बाज़ार
+    Order Block
+    संभावना
+    Menu
+    Share Scan
+    NIFTY 50 25,465.20 −0.38%
+    Breakout
+    Support
+    2,629 चुने / आज 18:43
+    Score ↓
+    Filters
+    CYIENT
+    NSE · Score 93.0
+    ₹1,494.80
+    +2.05%
+    LTTS
+    NSE · Score 91.9
+    ₹4,709.80
+    +4.46%
+    LAURUSLABS
+    NSE · Score 91.8
+    ₹2,860.00
+    +6.30%
+    ACUTAAS
+    NSE · Score 89.7
+    ₹4,443.50
+    +2.01%
+    PARAS
+    NSE · Score 89.3
+    ₹1,642.00
+    +1.77%
+    AVALON
+    NSE · Score 88.9
+    ₹2,346.80
+    +2.95%
+    KRISHNADEF
+    NSE · Score 87.9
+    ₹1,581.50
+    +5.26%
+    TONBO
+    NSE · Score 87.5
+    ₹1,897.70
+    +9.86%
+    SYNCOMF
+    NSE · Score 86.9
+    ₹30.70
+    +5.14%
+    HALDYNGL
+    NSE · Score 86.0
+    ₹175.40
+    +6.75%
+--- night
+  n01-home (19:10:29 IST):
+    स्कैन
+    बाज़ार
+    Order Block
+    संभावना
+    Menu
+    Share Scan
+    NIFTY 50 25,465.20 −0.38%
+    Breakout
+    Support
+    2,629 चुने / आज 18:43
+    Score ↓
+    Filters
+    CYIENT
+    NSE · Score 93.0
+    ₹1,494.80
+    +2.05%
+    LTTS
+    NSE · Score 91.9
+    ₹4,709.80
+    +4.46%
+    LAURUSLABS
+    NSE · Score 91.8
+    ₹2,860.00
+    +6.30%
+    ACUTAAS
+    NSE · Score 89.7
+    ₹4,443.50
+    +2.01%
+    PARAS
+    NSE · Score 89.3
+    ₹1,642.00
+    +1.77%
+    AVALON
+    NSE · Score 88.9
+    ₹2,346.80
+    +2.95%
+    KRISHNADEF
+    NSE · Score 87.9
+    ₹1,581.50
+    +5.26%
+    TONBO
+    NSE · Score 87.5
+    ₹1,897.70
+    +9.86%
+    SYNCOMF
+    NSE · Score 86.9
+    ₹30.70
+    +5.14%
+    HALDYNGL
+    NSE · Score 86.0
+    ₹175.40
+    +6.75%
+    DIVISLAB
+    NSE · Score 85.8
+    ₹12,924.00
+    +2.57%
+    AKUMS
+    NSE · Score 85.5
+    ₹956.35
+    +2.15%
+--- three shares starred
+--- Menu → Footprint और Order Flow
+  tapped nav_menu
+  tapped Footprint और Order Flow
+  d02-orderflow-1 (19:12:02 IST):
+    Footprint और Order Flow
+    हर भाव पर ख़रीद और बिक्री: Angel One से live, या आपकी CSV file से
+    Live footprint · Angel One
+    Live footprint के लिए अपनी Angel One कुंजियाँ जोड़ें। तब तक शेयर दबाने पर candles से बना अनुमान दिखेगा।
+    Angel One जोड़ें
+    ⭐ Watchlist
+    CYIENT
+    LAURUSLABS
+    LTTS
+    Scan के top 20
+    ACUTAAS
+    PARAS
+    AVALON
+    KRISHNADEF
+    CSV file से
+    Normalized CSV import करें
+    अभी कोई CSV file नहीं ली गई। अपने licensed vendor की executed trades वाली normalized CSV import करें; यहाँ कोई नकली data नहीं दिखाया जाता।
+    Footprint Chart
+    Order Flow Scanner
+    अभी कोई trade data लोड नहीं है
+    Import में हर trade का symbol, timezone वाला timestamp, price, whole-number quantity और स्पष्ट aggressor (buy/sell) होना ज़रूरी है। OHLCV से असली bid/ask footpr
+  d02-orderflow-2 (19:12:09 IST):
+    Footprint और Order Flow
+    Live footprint के लिए अपनी Angel One कुंजियाँ जोड़ें। तब तक शेयर दबाने पर candles से बना अनुमान दिखेगा।
+    Angel One जोड़ें
+    ⭐ Watchlist
+    CYIENT
+    LAURUSLABS
+    LTTS
+    Scan के top 20
+    ACUTAAS
+    PARAS
+    AVALON
+    KRISHNADEF
+    CSV file से
+    Normalized CSV import करें
+    अभी कोई CSV file नहीं ली गई। अपने licensed vendor की executed trades वाली normalized CSV import करें; यहाँ कोई नकली data नहीं दिखाया जाता।
+    Footprint Chart
+    Order Flow Scanner
+    अभी कोई trade data लोड नहीं है
+    Import में हर trade का symbol, timezone वाला timestamp, price, whole-number quantity और स्पष्ट aggressor (buy/sell) होना ज़रूरी है। OHLCV से असली bid/ask footpr
+    CSV columns: symbol,timestamp,price,quantity,aggressor,trade_id
+  tapped nav_menu
+  tapped Footprint और Order Flow
+  tapped the first share under ⭐ Watchlist
+  d03-share-orderflow (19:13:17 IST):
+    NSE · EQUITY
+    CYIENT
+    Cyient · Information Technology
+    ₹1,494.80
+    ▲ 2.05% आज · ▲ 5.98% 5D
+    STRONG
+    93.0 / 100
+    जानकारी
+    खबरें · 23
+    Order Flow
+    CYIENT · Order Flow
+    अनुमान: Yahoo की 1-minute candles से बना, असली exchange order flow नहीं
+    Menu → Angel One में अपनी keys जोड़ें, तो बाज़ार के समय यहाँ असली live footprint दिखेगा।
+    1 मिनट
+    3 मिनट
+    5 मिनट
+    15 मिनट
+    15:25 की candle · Volume 13.6K · Delta −7.1K · Cum Δ −2.3K · POC ₹1500.00
+    चार्ट
+    Groww
+    Angel One
+    Zerodha
+--- Galaxy
+--- Menu → Footprint और Order Flow
+  could not find nav_menu
+  tapped menuButton
+  tapped Footprint और Order Flow
+  g04-orderflow-1 (19:14:49 IST):
+    Footprint और Order Flow
+    हर भाव पर ख़रीद और बिक्री: Angel One से live, या आपकी CSV file से
+    Live footprint · Angel One
+    Live footprint के लिए अपनी Angel One कुंजियाँ जोड़ें। तब तक शेयर दबाने पर candles से बना अनुमान दिखेगा।
+    Angel One जोड़ें
+    ⭐ Watchlist
+    CYIENT
+    LAURUSLABS
+    LTTS
+    Scan के top 20
+    ACUTAAS
+    PARAS
+    AVALON
+    KRISHNADEF
+    CSV file से
+    Normalized CSV import करें
+    अभी कोई CSV file नहीं ली गई। अपने licensed vendor की executed trades वाली normalized CSV import करें; यहाँ कोई नकली data नहीं दिखाया जाता।
+    Footprint Chart
+    Order Flow Scanner
+    अभी कोई trade data लोड नहीं है
+    Import में हर trade का symbol, timezone वाला timestamp, price, whole-number quantity और स्पष्ट aggressor (buy/sell) होना ज़रूरी है। OHLCV से असली bid/ask footpr
+--- Hindi
+--- Menu → फुटप्रिंट और ऑर्डर फ्लो
+  could not find nav_menu
+  tapped menuButton
+  tapped फुटप्रिंट और ऑर्डर फ्लो
+  g05-orderflow-hi-1 (19:16:02 IST):
+    फुटप्रिंट और ऑर्डर फ्लो
+    हर भाव पर ख़रीद और बिक्री: Angel One से लाइव, या आपकी CSV file से
+    लाइव फुटप्रिंट · Angel One
+    लाइव फुटप्रिंट के लिए अपनी Angel One कुंजियाँ जोड़ें। तब तक शेयर दबाने पर कैंडल से बना अनुमान दिखेगा।
+    Angel One जोड़ें
+    ⭐ वॉचलिस्ट
+    CYIENT
+    LAURUSLABS
+    LTTS
+    स्कैन के टॉप 20
+    ACUTAAS
+    PARAS
+    AVALON
+    KRISHNADEF
+    CSV file से
+    Normalized CSV इम्पोर्ट करें
+    अभी कोई CSV file नहीं ली गई। अपने licensed vendor की executed trades वाली normalized CSV इम्पोर्ट करें; यहाँ कोई नकली data नहीं दिखाया जाता।
+    फुटप्रिंट चार्ट
+    ऑर्डर फ्लो स्कैनर
+    अभी कोई trade data लोड नहीं है
+    हर trade में symbol, timezone वाला timestamp, price, पूरी संख्या में quantity और स्पष्ट aggressor (buy/sell) होना चाहिए। OHLCV से असली bid/ask footprint नहीं बन
+done at 19:16:20 IST
