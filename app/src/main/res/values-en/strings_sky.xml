@@ -7,4 +7,6 @@
     <string name="background_galaxy_body">The Milky Way, twinkling and shooting stars • the big cards layout</string>
     <string name="background_space_glass">Space Glass</string>
     <string name="background_space_glass_body">Floating lights, a moving trading grid and a chart line • the compact table layout</string>
+    <string name="background_horizon">Horizon</string>
+    <string name="background_horizon_body">White by day, dark by night • a clean list with a bar at the bottom</string>
 </resources>

@@ -8,5 +8,7 @@
     <string name="background_galaxy_body">आकाशगंगा, टिमटिमाते और टूटते तारे • बड़े cards वाला layout</string>
     <string name="background_space_glass">Space Glass</string>
     <string name="background_space_glass_body">तैरती रोशनियाँ, चलती trading grid और chart-line • compact table वाला layout</string>
+    <string name="background_horizon">Horizon</string>
+    <string name="background_horizon_body">दिन में सफ़ेद, रात में गहरा • नीचे पट्टी वाला साफ़ layout</string>
 
 </resources>

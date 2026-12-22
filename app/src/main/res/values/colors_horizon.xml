@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Horizon (BackgroundChoice.HORIZON): its picture in Background चुनें, a day over a night; the same at any hour. -->
+<resources>
+    <color name="horizon_preview_day">#F7F7FA</color>
+    <color name="horizon_preview_night">#0F1117</color>
+    <color name="horizon_preview_line">#A78BFA</color>
+</resources>

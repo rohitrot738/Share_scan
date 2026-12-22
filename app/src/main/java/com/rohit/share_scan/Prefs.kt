@@ -33,6 +33,8 @@ object Prefs {
 
     /** [BackgroundChoice.key] of the picked background, which brings its layout; until one is picked, [COMPACT_LIST]. */
     const val BACKGROUND = "background"
+    /** [DayNight.key]: Horizon's colours, the phone's own until one is picked. */
+    const val DAY_NIGHT = "day_night"
 
     /** [ListLayout.key] of how the home list draws its stocks; missing is the background's own. */
     const val LIST_LAYOUT = "list_layout"

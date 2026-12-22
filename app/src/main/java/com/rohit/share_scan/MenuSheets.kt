@@ -88,6 +88,7 @@ val BackgroundChoice.title: Int
     get() = when (this) {
         BackgroundChoice.GALAXY -> R.string.background_galaxy
         BackgroundChoice.SPACE_GLASS -> R.string.background_space_glass
+        BackgroundChoice.HORIZON -> R.string.background_horizon
     }
 
 @get:StringRes
@@ -95,6 +96,7 @@ private val BackgroundChoice.body: Int
     get() = when (this) {
         BackgroundChoice.GALAXY -> R.string.background_galaxy_body
         BackgroundChoice.SPACE_GLASS -> R.string.background_space_glass_body
+        BackgroundChoice.HORIZON -> R.string.background_horizon_body
     }
 
 @get:StringRes
@@ -635,6 +637,7 @@ internal class BackgroundPreview(
     fun of(choice: BackgroundChoice): Drawable = when (choice) {
         BackgroundChoice.GALAXY -> galaxyPreview()
         BackgroundChoice.SPACE_GLASS -> spaceGlassPreview()
+        BackgroundChoice.HORIZON -> horizonPreview()
     }
 
     /** The Milky Way in the theme's sky: deep space, the band from lower left to upper right, a nebula, its core, stars. */
@@ -675,6 +678,14 @@ internal class BackgroundPreview(
                 AppCompatResources.getDrawable(activity, R.drawable.preview_space_glass)!!,
             ),
         )
+    }
+
+    /** Horizon: a white day over a dark night, with the accent's line where they meet. */
+    private fun horizonPreview(): Drawable {
+        val accent = ContextCompat.getColor(activity, R.color.horizon_preview_line)
+        val day = ContextCompat.getColor(activity, R.color.horizon_preview_day)
+        val night = ContextCompat.getColor(activity, R.color.horizon_preview_night)
+        return GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(day, day, accent, night, night))
     }
 
     /** A soft round light of [color] round ([x], [y]), as fractions of the preview, fading out by [radius] heights. */
