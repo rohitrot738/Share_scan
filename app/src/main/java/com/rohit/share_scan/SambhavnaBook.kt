@@ -30,14 +30,20 @@ class SambhavnaBook(
     /** 🚀 उछाल शुरू's morning table; null when the job had none. */
     val early: EarlyBook? = null,
 ) {
-    /** The targets, in the order the screen shows them (jumps first, as the approved screen has them). */
-    enum class Kind(val id: String) {
+    /**
+     * The targets, in the order the screen shows them (jumps first, as the approved screen has them), then the falls
+     * (गिरावट): shares likely to fall, sold at the next open, their "gain" the fall from that sale.
+     */
+    enum class Kind(val id: String, val fall: Boolean = false) {
         SPIKE1("spike1"),
         JUMP5("jump5"),
         SPIKE5("spike5"),
         DAY("day"),
         SWING("swing"),
         MONTH("month"),
+        FALL1("fall1", fall = true),
+        FALL5("fall5", fall = true),
+        FALL20("fall20", fall = true),
         ;
 
         companion object {
@@ -192,8 +198,11 @@ class SambhavnaBook(
     fun of(symbol: String): List<Pair<Target, Pick>> =
         shown.mapNotNull { t -> t.picks.firstOrNull { it.symbol == symbol }?.let { t to it } }
 
-    /** The name a list card marks: the one whose like closes did best. */
-    fun best(symbol: String): Pair<Target, Pick>? = of(symbol).maxByOrNull { it.second.pastHit }
+    /** The rise a list card marks with 🎯: the one whose like closes did best. */
+    fun best(symbol: String): Pair<Target, Pick>? = of(symbol).filter { !it.first.kind.fall }.maxByOrNull { it.second.pastHit }
+
+    /** The fall a list card warns of with 📉: the one whose like closes did best; null when no fall names the share. */
+    fun fall(symbol: String): Pair<Target, Pick>? = of(symbol).filter { it.first.kind.fall }.maxByOrNull { it.second.pastHit }
 
     companion object {
         val EMPTY = SambhavnaBook(null, null, null, emptyList())

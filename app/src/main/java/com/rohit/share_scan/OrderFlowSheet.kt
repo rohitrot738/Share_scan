@@ -14,12 +14,19 @@ import com.rohit.share_scan.databinding.SheetListBinding
 import java.util.Locale
 import kotlin.math.abs
 
-/** Footprint and order-flow views over a user-imported normalized trade file. No live feed is implied. */
+/**
+ * Menu → Footprint और Order Flow. On top, the shares whose live footprint Angel One draws ([live], [FootprintPicks]):
+ * a tap opens the share's page on its Order Flow tab, which in market hours takes Angel One's feed (or, without keys,
+ * says where to add them, [onAngel]). Below, the footprint and order-flow views over a user-imported trade file.
+ */
 internal class OrderFlowSheet(
     private val activity: AppCompatActivity,
     private val dataset: OrderFlowDataset?,
     private val onImport: () -> Unit,
     private val onBack: (() -> Unit)?,
+    private val live: FootprintPicks.Groups<ScanResult> = FootprintPicks.Groups(emptyList(), emptyList()),
+    private val onPick: (ScanResult) -> Unit = {},
+    private val onAngel: () -> Unit = {},
 ) {
     private val ui = SheetListBinding.inflate(activity.layoutInflater)
     private var scannerTab = false
@@ -35,6 +42,8 @@ internal class OrderFlowSheet(
     private fun render() {
         val content = ui.listItems
         content.removeAllViews()
+        renderLive(content)
+        content.addView(text(activity.getString(R.string.orderflow_csv_title), 16f, true), matchWrap())
         val actions = row()
         actions.addView(button(activity.getString(R.string.orderflow_import), onImport))
         content.addView(actions, matchWrap())
@@ -60,6 +69,37 @@ internal class OrderFlowSheet(
             return
         }
         if (scannerTab) renderScanner(content) else renderFootprint(content)
+    }
+
+    /** The live part: what Angel One gives now, and the starred shares and the scan's top as buttons. */
+    private fun renderLive(content: LinearLayout) {
+        content.addView(text(activity.getString(R.string.orderflow_live_title), 16f, true), matchWrap())
+        val keys = AngelVault.isSaved(activity)
+        val status = when {
+            !keys -> R.string.orderflow_live_no_keys
+            MarketClock.isOpen(MarketClock.now()) -> R.string.orderflow_live_pick
+            else -> R.string.orderflow_live_closed
+        }
+        content.addView(text(activity.getString(status), 13f), matchWrap())
+        if (!keys) {
+            val add = row()
+            add.addView(button(activity.getString(R.string.orderflow_live_add_keys), onAngel))
+            content.addView(add, matchWrap())
+        }
+        fun group(title: Int, shares: List<ScanResult>) {
+            if (shares.isEmpty()) return
+            content.addView(text(activity.getString(title), 13f, true), matchWrap())
+            val scroll = HorizontalScrollView(activity).apply { isHorizontalScrollBarEnabled = false }
+            val choices = row()
+            shares.forEach { stock -> choices.addView(button(stock.symbol, { onPick(stock) })) }
+            scroll.addView(choices)
+            content.addView(scroll, matchWrap())
+        }
+        group(R.string.orderflow_live_starred, live.starred)
+        group(R.string.orderflow_live_top, live.top)
+        if (live.starred.isEmpty() && live.top.isEmpty()) {
+            content.addView(text(activity.getString(R.string.orderflow_live_none), 13f), matchWrap())
+        }
     }
 
     private fun renderFootprint(content: LinearLayout) {

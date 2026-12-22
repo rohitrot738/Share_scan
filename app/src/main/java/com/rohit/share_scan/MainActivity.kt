@@ -1677,13 +1677,27 @@ class MainActivity : AppCompatActivity() {
         showMenuSheet { SambhavnaSheet(this, scan.uiState.value.sambhavna, ::openBigMoneyShare, scan::setSambhavna).show() }
     }
 
+    /**
+     * Menu → Footprint और Order Flow: the starred shares and the scan's top 20 (best score first), each opening its page
+     * on the Order Flow tab, live from Angel One in market hours; and the CSV views.
+     */
     private fun openOrderFlow(fromMenu: Boolean) {
+        val state = scan.uiState.value
+        val live = FootprintPicks.of(
+            state.results.sortedByDescending { it.score } + state.watchExtras,
+            state.watchlist,
+            { it.symbol },
+            { it.market == Market.NSE && it.charted },
+        )
         showMenuSheet {
             OrderFlowSheet(
                 this,
                 orderFlowDataset,
                 { orderFlowPicker.launch(arrayOf("text/*", "application/csv", "application/vnd.ms-excel")) },
                 if (fromMenu) ::openMenu else null,
+                live,
+                onPick = { openChart(it, onOrderFlow = true) },
+                onAngel = { showMenuSheet { AngelOneSheet(this, ::openMenu).show() } },
             ).show()
         }
     }

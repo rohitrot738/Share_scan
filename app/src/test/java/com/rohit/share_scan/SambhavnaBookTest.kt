@@ -104,6 +104,28 @@ class SambhavnaBookTest {
         assertEquals(1, book.count)
     }
 
+    private val fallSample = sample.replace(
+        """{"id":"someday",""",
+        """{"id":"fall1","target":0.05,"sessions":1,"top":3,"floor":0.0,"hidden":null,
+          "check":{"named":120,"hit":0.7,"rest_up":0.5,"lost":0.15,"locked":0.01,"mean":0.03,"evenings":252,"random":0.1,"windows":[],"passes":true},
+          "record":null,
+          "picks":[{"symbol":"ABCD","market":"NSE","close":412.3,"chance":0.8,"past":{"named":60,"hit":0.95},"why":[]}]},
+         {"id":"someday",""",
+    )
+
+    @Test
+    fun aFallIsMarkedApartFromTheRises() {
+        val book = SambhavnaBook.parse(fallSample)
+        assertEquals(listOf(Kind.DAY, Kind.SWING, Kind.MONTH, Kind.FALL1), book.tabs.map { it.kind })
+        assertEquals(listOf(Kind.FALL1, Kind.FALL5, Kind.FALL20), Kind.entries.filter { it.fall })
+        assertEquals(listOf("fall1", "fall5", "fall20"), listOf(Kind.FALL1, Kind.FALL5, Kind.FALL20).map { it.id })
+        // The list card's 🎯 is the best rise; a fall is told on its own, however well its like closes did.
+        assertEquals(Kind.SWING, book.best("ABCD")!!.first.kind)
+        assertEquals(Kind.FALL1, book.fall("ABCD")!!.first.kind)
+        assertNull(book.fall("EFGH"))
+        assertNull(SambhavnaBook.parse(sample).fall("ABCD"))
+    }
+
     @Test
     fun aSharesNamesAcrossTheShownTargets() {
         val book = SambhavnaBook.parse(sample)

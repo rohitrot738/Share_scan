@@ -15,6 +15,9 @@ object SambhavnaText {
             Kind.DAY -> R.string.sambhavna_tab_day
             Kind.SWING -> R.string.sambhavna_tab_swing
             Kind.MONTH -> R.string.sambhavna_tab_month
+            Kind.FALL1 -> R.string.sambhavna_tab_fall1
+            Kind.FALL5 -> R.string.sambhavna_tab_fall5
+            Kind.FALL20 -> R.string.sambhavna_tab_fall20
         },
     )
 
@@ -26,6 +29,9 @@ object SambhavnaText {
             Kind.DAY -> R.string.sambhavna_in_day
             Kind.SWING -> R.string.sambhavna_in_swing
             Kind.MONTH -> R.string.sambhavna_in_month
+            Kind.FALL1 -> R.string.sambhavna_in_fall1
+            Kind.FALL5 -> R.string.sambhavna_in_fall5
+            Kind.FALL20 -> R.string.sambhavna_in_fall20
         },
     )
 
@@ -37,6 +43,9 @@ object SambhavnaText {
             Kind.DAY -> R.string.sambhavna_body_day
             Kind.SWING -> R.string.sambhavna_body_swing
             Kind.MONTH -> R.string.sambhavna_body_month
+            Kind.FALL1 -> R.string.sambhavna_body_fall1
+            Kind.FALL5 -> R.string.sambhavna_body_fall5
+            Kind.FALL20 -> R.string.sambhavna_body_fall20
         },
     )
 
@@ -44,8 +53,12 @@ object SambhavnaText {
 
     private fun signed(value: Double): String = SambhavnaNumbers.signed(value)
 
-    /** The target's price from the close the share was named at: about, since it is counted from the next open. */
-    fun targetPrice(pick: SambhavnaBook.Pick, target: SambhavnaBook.Target): String = StockFormat.price(pick.close * (1 + target.gain))
+    /**
+     * The target's price from the close the share was named at: about, since it is counted from the next open; a fall's
+     * is under the close by its target.
+     */
+    fun targetPrice(pick: SambhavnaBook.Pick, target: SambhavnaBook.Target): String =
+        StockFormat.price(pick.close * (1 + if (target.kind.fall) -target.gain else target.gain))
 
     fun reason(context: Context, reason: SambhavnaBook.Reason): String? = when (reason.code) {
         "spikes60" -> context.getString(R.string.sambhavna_why_spikes60, reason.value.toInt())
@@ -153,15 +166,20 @@ object SambhavnaText {
     fun why(context: Context, pick: SambhavnaBook.Pick): String =
         pick.why.mapNotNull { reason(context, it) }.ifEmpty { listOf(context.getString(R.string.sambhavna_why_none)) }.joinToString(", ")
 
-    /** The list card's mark: "🎯 4 हफ़्ते 5% · 68%", the share's best name today; null when it has none. */
-    fun mark(context: Context, book: SambhavnaBook, symbol: String): String? =
-        book.best(symbol)?.let { (target, pick) -> context.getString(R.string.sambhavna_mark, tab(context, target.kind), pct(pick.pastHit)) }
+    /**
+     * The list card's mark: "📉 कल 5% गिरावट · 72%" when a fall names the share (first, as a holder would sell), and
+     * "🎯 4 हफ़्ते 5% · 68%", its best rise; null when it has neither.
+     */
+    fun mark(context: Context, book: SambhavnaBook, symbol: String): String? = listOfNotNull(
+        book.fall(symbol)?.let { (target, pick) -> context.getString(R.string.sambhavna_mark_fall, tab(context, target.kind), pct(pick.pastHit)) },
+        book.best(symbol)?.let { (target, pick) -> context.getString(R.string.sambhavna_mark, tab(context, target.kind), pct(pick.pastHit)) },
+    ).takeIf { it.isNotEmpty() }?.joinToString("  ")
 
     /** The detail's lines, one per shown target naming the share; null when none does. */
     fun detail(context: Context, book: SambhavnaBook, symbol: String): String? =
         book.of(symbol).takeIf { it.isNotEmpty() }?.joinToString("\n") { (target, pick) ->
             context.getString(
-                R.string.sambhavna_detail,
+                if (target.kind.fall) R.string.sambhavna_detail_fall else R.string.sambhavna_detail,
                 tab(context, target.kind),
                 pct(pick.pastHit),
                 targetPrice(pick, target),

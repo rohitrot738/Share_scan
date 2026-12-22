@@ -85,10 +85,16 @@ TARGETS = {
     "spike1": (lambda d: d.n_o2h1, lambda d: d.n_o2c1, 0.08, 1, Rule(top=1)),
     "month": (lambda d: from_open(d.n_high125, d), lambda d: from_open(d.n_close125, d), 0.20, 125, Rule(top=1)),
     "jump5": (lambda d: d.n_o2h1, lambda d: d.n_o2c1, 0.05, 1, Rule(top=0, signs=True)),
+    # गिरावट: shares likely to fall, sold at the next session's open. "Gain" is the fall from that sale: how far under
+    # it the lowest price went, and how far under it the share ended (under 0: it ended over the sale, which cost).
+    "fall1": (lambda d: -from_open(d.n_low1, d), lambda d: -d.n_o2c1, 0.05, 1, Rule(top=3)),
+    "fall5": (lambda d: -from_open(d.n_low5, d), lambda d: -from_open(d.n_close5, d), 0.08, 5, Rule(top=5, floor=0.7)),
+    "fall20": (lambda d: -from_open(d.n_low20, d), lambda d: -from_open(d.n_close20, d), 0.10, 20, Rule(top=3, floor=0.8)),
 }
-ORDER = ["day", "swing", "spike5", "spike1", "month", "jump5"]
+ORDER = ["day", "swing", "spike5", "spike1", "month", "jump5", "fall1", "fall5", "fall20"]
+FALLS = {"fall1", "fall5", "fall20"}
 OUTCOMES = {"n_open1", "n_high1", "n_low1", "n_close1", "n_o2h1", "n_o2c1", "n_high5", "n_spike5", "n_close5",
-            "n_high20", "n_close20", "n_high125", "n_close125"}
+            "n_high20", "n_close20", "n_high125", "n_close125", "n_low5", "n_low20"}
 NOT_FEATURES = OUTCOMES | {"symbol", "market", "sector", "day", "mask", "locked", "best", "end", "p", "p_raw"}
 # The reasons a card can give, each with how it stands out: "high" values, "low" ones, or the trend's two together.
 WHY = [("spikes60", "high"), ("since_spike", "low"), ("range", "high"), ("vol5_50", "high"), ("chg5", "high"),
@@ -98,6 +104,16 @@ WHY = [("spikes60", "high"), ("since_spike", "low"), ("range", "high"), ("vol5_5
 def locked(d):
     """Locked all the next session at its upper limit: nobody could buy it at the open."""
     return ((d.n_high1 - d.n_low1).abs() < 1e-6) & (d.n_open1 > 0)
+
+
+def locked_down(d):
+    """Locked all the next session at its lower limit: nobody would buy it from a seller at the open."""
+    return ((d.n_high1 - d.n_low1).abs() < 1e-6) & (d.n_open1 < 0)
+
+
+def locked_for(d, tid):
+    """The closes [tid] cannot act on: a fall's could not be sold, a rise's could not be bought."""
+    return locked_down(d) if tid in FALLS else d.locked
 
 
 def name(d, rule, added=()):
@@ -290,7 +306,8 @@ def model():
 def with_outcome(d, tid):
     best_of, end_of, _, _, _ = TARGETS[tid]
     known = d[best_of(d).notna() & d.n_open1.notna()]
-    return known.assign(best=best_of(known).astype(np.float32), end=end_of(known).astype(np.float32))
+    return known.assign(best=best_of(known).astype(np.float32), end=end_of(known).astype(np.float32),
+                        locked=locked_for(known, tid).astype(bool))
 
 
 def fit(train, feats, target):
@@ -536,7 +553,7 @@ def update_record(record, d):
         if pd.isna(best) or pd.isna(end) or pd.isna(r.n_open1.iloc[0]):
             out.append(e)
             continue
-        if bool(r.locked.iloc[0]):
+        if bool(locked_for(r, e["target"]).iloc[0]):
             out.append({**e, "result": "locked"})
         elif best >= target:
             out.append({**e, "result": "hit", "gain": target})

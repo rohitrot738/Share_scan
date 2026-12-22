@@ -171,6 +171,8 @@ private val HEADER = listOf(
     // What came after: next day (from the close, and open to high/close), and the best high and the close later on.
     "n_open1", "n_high1", "n_low1", "n_close1", "n_o2h1", "n_o2c1",
     "n_high5", "n_spike5", "n_close5", "n_high20", "n_close20", "n_high125", "n_close125",
+    // And the lowest low later on, for the falls (गिरावट).
+    "n_low5", "n_low20",
 )
 
 private fun f(v: Double?): String = when {
@@ -231,6 +233,12 @@ private fun rows(listing: Listing, sector: String, chart: Chart): Pair<String, B
             for (d in t + 1..t + k) best = max(best, chart.high[d])
             return best / price - 1.0
         }
+        fun worstLow(k: Int): Double {
+            if (t + k >= n) return Double.NaN
+            var worst = Double.MAX_VALUE
+            for (d in t + 1..t + k) worst = min(worst, chart.low[d])
+            return worst / price - 1.0
+        }
         fun bestSpike(k: Int): Double {
             if (t + k >= n) return Double.NaN
             var best = -1.0
@@ -253,6 +261,7 @@ private fun rows(listing: Listing, sector: String, chart: Chart): Pair<String, B
             f(ahead(1) { c[it] / price - 1 }), f(ahead(1) { chart.high[it] / chart.open[it] - 1 }), f(ahead(1) { c[it] / chart.open[it] - 1 }),
             f(bestHigh(5)), f(bestSpike(5)), f(ahead(5) { c[it] / price - 1 }),
             f(bestHigh(20)), f(ahead(20) { c[it] / price - 1 }), f(bestHigh(125)), f(ahead(125) { c[it] / price - 1 }),
+            f(worstLow(5)), f(worstLow(20)),
         )
         out.append(values.joinToString(",")).append('\n')
         if (t == n - 1) latest = true

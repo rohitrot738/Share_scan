@@ -30,6 +30,22 @@
     <string name="sambhavna_body_day" formatted="false">इंट्राडे: अगले दिन खुलते ही खरीदें और तुरंत खुलने के भाव से 1% ऊपर बेचने का ऑर्डर लगा दें; उस दिन 1% न मिले तो 3:15 तक बेच दें। ध्यान: जो 1% तक नहीं पहुँचते, उनमें नुकसान अक्सर 1% से कहीं बड़ा होता है; नीचे जाँच का औसत नतीजा देखें।</string>
     <string name="sambhavna_body_swing" formatted="false">अगले दिन खुलते ही खरीदें; 20 कारोबारी दिनों में खुलने के भाव से 5% ऊपर बेचें, न पहुँचे तो 20वें दिन बेच दें।</string>
     <string name="sambhavna_body_month" formatted="false">अगले दिन खुलते ही खरीदें; 125 कारोबारी दिनों में खुलने के भाव से 20% ऊपर बेचें, न पहुँचे तो उस दिन बेच दें।</string>
+    <!-- गिरावट: shares likely to fall, sold at the next open (fall1, fall5, fall20) -->
+    <string name="sambhavna_tab_fall1" formatted="false">कल 5% गिरावट</string>
+    <string name="sambhavna_tab_fall5" formatted="false">5 दिन में 8% गिरावट</string>
+    <string name="sambhavna_tab_fall20" formatted="false">4 हफ़्ते 10% गिरावट</string>
+    <string name="sambhavna_in_fall1">उसी दिन</string>
+    <string name="sambhavna_in_fall5">5 कारोबारी दिनों में</string>
+    <string name="sambhavna_in_fall20">4 हफ़्ते (20 कारोबारी दिन) में</string>
+    <string name="sambhavna_body_fall1" formatted="false">जिनके पास यह शेयर है, उनके लिए: अगले दिन खुलते ही बेचें। गिनती खुलने के भाव से है: उसी दिन भाव 5% नीचे गया तो लक्ष्य तक पहुँचा माना जाता है। नीचे \"नुकसान में बंद\" का मतलब: शेयर आपके बेचने के भाव से ऊपर बंद हुआ, यानी बेचना महँगा पड़ा।</string>
+    <string name="sambhavna_body_fall5" formatted="false">जिनके पास यह शेयर है, उनके लिए: अगले दिन खुलते ही बेचें। 5 कारोबारी दिनों में भाव खुलने के भाव से 8% नीचे गया तो लक्ष्य तक पहुँचा माना जाता है। \"नुकसान में बंद\" = 5वें दिन शेयर आपके बेचने के भाव से ऊपर बंद हुआ, यानी बेचना महँगा पड़ा।</string>
+    <string name="sambhavna_body_fall20" formatted="false">जिनके पास यह शेयर है, उनके लिए: अगले दिन खुलते ही बेचें। 20 कारोबारी दिनों में भाव खुलने के भाव से 10% नीचे गया तो लक्ष्य तक पहुँचा माना जाता है। \"नुकसान में बंद\" = 20वें दिन शेयर आपके बेचने के भाव से ऊपर बंद हुआ, यानी बेचना महँगा पड़ा।</string>
+    <string name="sambhavna_mark_fall">📉 %1$s · %2$s</string>
+    <string name="sambhavna_clean_fall">📉 गिरावट</string>
+    <string name="sambhavna_detail_fall">📉 संभावना: %1$s · चांस %2$s · ≈ ₹%3$s तक गिर सकता है %4$s</string>
+    <string name="sambhavna_card_target_fall">≈ ₹%1$s तक (बेचने के भाव से −%2$s) · %3$s</string>
+    <string name="sambhavna_card_rest_fall">उतना न गिरा तो भी बेचने के भाव से नीचे बंद: %1$s</string>
+    <string name="sambhavna_record_locked_fall">%1$s नाम लोअर सर्किट में बंद रहने से बेचे ही नहीं जा सके</string>
     <string name="sambhavna_check">जाँच: पिछले 2 साल के 4 दौर, जो सीखने ने पहले कभी नहीं देखे थे। %1$d नाम में से %2$s लक्ष्य तक पहुँचे, %3$s नुकसान में बंद हुए। कोई भी शेयर चुनते तो %4$s पहुँचते। एक सौदे का औसत नतीजा: %5$s।</string>
     <string name="sambhavna_held">इनकी जाँच इस बार नहीं हो पाई, इसलिए इनका tab नहीं: %1$s</string>
     <string name="sambhavna_tab_held">⚠ %1$s</string>

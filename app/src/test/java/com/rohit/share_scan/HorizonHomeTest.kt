@@ -70,6 +70,27 @@ class HorizonHomeTest {
     }
 
     @Test
+    fun theScanSitsBesideBreakoutAndSupportAsIcons() {
+        // One line less above the list: the counts, the scan and 🗑 share the line of Breakout and Support.
+        fun parentOf(id: String) = (byId(id)!!.parentNode as Element).getAttributeNS(android, "id")
+        assertEquals("the scan line is in the modes' line", parentOf("horizonModes"), parentOf("scanLine"))
+        assertEquals("@+id/modeLine", parentOf("scanLine"))
+        listOf("horizonScan", "horizonClear").forEach { id ->
+            val button = byId(id)!!
+            assertTrue("$id is an icon button", button.getAttribute("style").contains("IconButton"))
+            assertEquals("$id carries no words", "", button.getAttributeNS(android, "text"))
+            assertTrue("$id has a drawn icon", button.getAttributeNS(app, "icon").startsWith("@drawable/ic_"))
+        }
+        val summary = byId("scanSummary")!!
+        assertEquals("the counts take the small size", "12sp", summary.getAttributeNS(android, "textSize"))
+        // A 360 dp phone squeezed "2,629 चुने" to "2,629 / चुने…" and lost the time: there the counts shrink to fit.
+        assertEquals("uniform", summary.getAttributeNS(android, "autoSizeTextType"))
+        assertEquals("10sp", summary.getAttributeNS(android, "autoSizeMinTextSize"))
+        assertEquals("12sp", summary.getAttributeNS(android, "autoSizeMaxTextSize"))
+        assertEquals("a fixed height to size within", "48dp", summary.getAttributeNS(android, "layout_height"))
+    }
+
+    @Test
     fun homeHorizonDrawsIcons() {
         listOf("sortButton", "filtersButton", "starToggle").forEach { id ->
             val element = byId(id)!!

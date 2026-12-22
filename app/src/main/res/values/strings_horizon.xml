@@ -3,6 +3,9 @@
 <resources>
     <string name="nifty_line">NIFTY 50  %1$s  %2$s</string>
     <string name="scan_summary">%1$s जाँचे · %2$s चुने · %3$s</string>
+    <string name="home_scan_picked">%1$s चुने\n%2$s</string>
+    <string name="home_scan_progress">स्कैन %1$d%%\n%2$s/%3$s</string>
+    <string name="home_scan_stopped">रुका %1$d%%\n%2$s/%3$s</string>
     <string name="star_toggle">सिर्फ़ Watchlist के shares</string>
     <string name="filters_reach">Floor से कितनी दूर</string>
     <string name="filter_chip_remove">%1$s हटाएँ</string>

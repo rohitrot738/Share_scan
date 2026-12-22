@@ -371,11 +371,19 @@ class SambhavnaSheet(
         val card = ItemHelpBinding.inflate(activity.layoutInflater, ui.listItems, true)
         val title = activity.getString(R.string.sambhavna_card_title, pick.symbol, StockFormat.price(pick.close), SambhavnaText.pct(pick.pastHit))
         card.helpTitle.text = number?.let { activity.getString(R.string.sambhavna_card_numbered, it, title) } ?: title
-        card.helpTitle.setTextColor(ContextCompat.getColor(activity, if (target.held) R.color.warn else R.color.bull))
+        val fall = target.kind.fall
+        card.helpTitle.setTextColor(ContextCompat.getColor(activity, if (target.held) R.color.warn else if (fall) R.color.bear else R.color.bull))
         val gain = SambhavnaText.pct(target.gain)
         val lines = listOfNotNull(
-            activity.getString(R.string.sambhavna_card_target, SambhavnaText.targetPrice(pick, target), gain, SambhavnaText.within(activity, target.kind)),
-            target.check?.restUp?.let { activity.getString(R.string.sambhavna_card_rest, SambhavnaText.pct(it)) },
+            activity.getString(
+                if (fall) R.string.sambhavna_card_target_fall else R.string.sambhavna_card_target,
+                SambhavnaText.targetPrice(pick, target),
+                gain,
+                SambhavnaText.within(activity, target.kind),
+            ),
+            target.check?.restUp?.let {
+                activity.getString(if (fall) R.string.sambhavna_card_rest_fall else R.string.sambhavna_card_rest, SambhavnaText.pct(it))
+            },
             activity.getString(R.string.sambhavna_card_why, SambhavnaText.why(activity, pick)),
             activity.getString(
                 R.string.sambhavna_card_past,
@@ -403,7 +411,8 @@ class SambhavnaSheet(
             )
         }
         r.locked?.takeIf { it > 0 }?.let {
-            text(activity.getString(R.string.sambhavna_record_locked, SambhavnaText.pct(it)), R.color.text_secondary, 12f, top = 2)
+            val locked = if (target.kind.fall) R.string.sambhavna_record_locked_fall else R.string.sambhavna_record_locked
+            text(activity.getString(locked, SambhavnaText.pct(it)), R.color.text_secondary, 12f, top = 2)
         }
         r.pending?.takeIf { it > 0 }?.let {
             text(activity.getString(R.string.sambhavna_record_pending, it), R.color.text_secondary, 12f, top = 2)

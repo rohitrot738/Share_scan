@@ -30,6 +30,22 @@
     <string name="sambhavna_body_day" formatted="false">Intraday: buy at the next day\'s open and at once place a sell order 1% above the open; if 1% does not come that day, sell by 3:15. Note: the ones that miss 1% often lose much more than 1%; see the average trade in the check below.</string>
     <string name="sambhavna_body_swing" formatted="false">Buy at the next day\'s open; sell 5% above the open within 20 trading days, or on the 20th day if it does not get there.</string>
     <string name="sambhavna_body_month" formatted="false">Buy at the next day\'s open; sell 20% above the open within 125 trading days, or on that day if it does not get there.</string>
+    <!-- गिरावट: shares likely to fall, sold at the next open (fall1, fall5, fall20) -->
+    <string name="sambhavna_tab_fall1" formatted="false">5% fall tomorrow</string>
+    <string name="sambhavna_tab_fall5" formatted="false">8% fall in 5 days</string>
+    <string name="sambhavna_tab_fall20" formatted="false">10% fall in 4 weeks</string>
+    <string name="sambhavna_in_fall1">the same day</string>
+    <string name="sambhavna_in_fall5">within 5 trading days</string>
+    <string name="sambhavna_in_fall20">within 4 weeks (20 trading days)</string>
+    <string name="sambhavna_body_fall1" formatted="false">For those who hold the share: sell at the next day\'s open. It counts from the open: a fall of 5% below it the same day reaches the target. \"Closed at a loss\" below means the share closed above your sale, so selling cost you.</string>
+    <string name="sambhavna_body_fall5" formatted="false">For those who hold the share: sell at the next day\'s open. A fall of 8% below the open within 5 trading days reaches the target. \"Closed at a loss\" means the share closed above your sale on the 5th day, so selling cost you.</string>
+    <string name="sambhavna_body_fall20" formatted="false">For those who hold the share: sell at the next day\'s open. A fall of 10% below the open within 20 trading days reaches the target. \"Closed at a loss\" means the share closed above your sale on the 20th day, so selling cost you.</string>
+    <string name="sambhavna_mark_fall">📉 %1$s · %2$s</string>
+    <string name="sambhavna_clean_fall">📉 fall</string>
+    <string name="sambhavna_detail_fall">📉 Likely faller: %1$s · chance %2$s · down to ≈ ₹%3$s %4$s</string>
+    <string name="sambhavna_card_target_fall">Down to ≈ ₹%1$s (−%2$s from the sale at the open) · %3$s</string>
+    <string name="sambhavna_card_rest_fall">Closed under the sale anyway when it fell less: %1$s</string>
+    <string name="sambhavna_record_locked_fall">%1$s of names could not be sold, locked at the lower circuit</string>
     <string name="sambhavna_check">Check: 4 periods of the past 2 years that the learning had never seen. Of %1$d names, %2$s reached the target and %3$s closed at a loss. Any share picked at random: %4$s reached it. The average trade: %5$s.</string>
     <string name="sambhavna_held">No tab for these, as their check could not be run this time: %1$s</string>
     <string name="sambhavna_tab_held">⚠ %1$s</string>
