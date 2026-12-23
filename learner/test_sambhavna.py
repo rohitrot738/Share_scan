@@ -454,6 +454,28 @@ class Quiet(unittest.TestCase):
         self.assertGreater(c["pool"]["named"], c["named"])  # the surest 5 of the quiet ones
         self.assertGreater(c["hit"], c["pool"]["hit"])
 
+    def test_the_blue_is_learned_by_the_quiet_target_alone(self):
+        feats = ["chg5", "spikes60"] + s.BLUE
+        self.assertEqual(s.feats_for("quiet5", feats), feats)  # learns on the blue, tells on the red
+        for tid in ("day", "jump5", "spike1", "fall1"):
+            self.assertEqual(s.feats_for(tid, feats), ["chg5", "spikes60"])  # the other tabs learn as before
+
+    def test_the_rows_carry_the_blue(self):
+        here = os.path.dirname(os.path.abspath(__file__))
+        source = open(os.path.join(here, "SambhavnaRows.kt"), encoding="utf-8").read()
+        start = source.index("private val HEADER")
+        header = source[start:source.index("\n)", start)]
+        for code in s.BLUE:
+            self.assertIn(f'"{code}"', header)
+
+    def test_a_quiet_card_tells_of_its_blue(self):
+        today = frame([{"symbol": f"S{i}", "blue_days": 10 + i, "blue_w20": 0.20 - i / 100, "blue_pos": i / 10,
+                        "spikes60": 0, "since_spike": 999, "vol5_50": 1.0} for i in range(10)])
+        row = today.iloc[9]
+        reasons = s.why(today, row, codes=s.QUIET_WHY)
+        self.assertEqual([c for c, _ in reasons], ["blue_days", "blue_w20", "blue_pos"])
+        self.assertEqual(reasons[0][1], 19)
+
     def test_the_quiet_entry_carries_its_pool_and_signs(self):
         checks = {"quiet5": {"named": 500, "hit": 0.2, "lost": 0.5, "passes": False, "windows": [], "buckets": [],
                              "pool": {"named": 90000, "hit": 0.04, "lost": 0.6}}}

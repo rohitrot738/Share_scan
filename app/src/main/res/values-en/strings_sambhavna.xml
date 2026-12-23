@@ -28,7 +28,7 @@
     <string name="sambhavna_in_month">within 6 months (125 trading days)</string>
     <string name="sambhavna_body_spike1" formatted="false">Buy at the next day\'s open and sell 8% above the open the same day; if it does not get there, sell by 3:15.</string>
     <string name="sambhavna_body_jump5" formatted="false">These are all the shares carrying every sign listed below. Buy at the next day\'s open and sell 5% above the open the same day; if it does not get there, sell by 3:15. Note: of such shares only about 1 in 4 or 5 touches 5%, and more than half close at a loss. This list is for sifting: the names at the top are the surer ones by the learning, and every week the learning tests new signs to make the list shorter.</string>
-    <string name="sambhavna_body_quiet5" formatted="false">These shares are quiet today: they moved under 2% on the day and under 5% over 5 days, the day\'s span was under 4% of the price and volume under 1.2 times its 50-day average. The learning learns only from quiet shares like these which of them rose 8% over the next 5 trading days, and names the surest 5 each day: before the jump, not after it. Buy at the next day\'s open; sell 8% above the open within 5 trading days, or on the 5th day if it does not get there. Note: a quiet share usually jumps on news nobody could see coming, so most names will not jump. Put money in only after reading the check\'s figures below.</string>
+    <string name="sambhavna_body_quiet5" formatted="false">These shares are quiet today: they moved under 2% on the day and under 5% over 5 days, the day\'s span was under 4% of the price and volume under 1.2 times its 50-day average. The learning learns from the long stretch before (the blue on a chart): how many days the price kept within a 15% band, the 20- and 60-day span, that stretch\'s volume and where the price sits in it; and it names on the quiet day (the red), not after the jump. Every evening it judges every share trading over ₹50 lakh a day, and names the surest 5. Buy at the next day\'s open; sell 8% above the open within 5 trading days, or on the 5th day if it does not get there. Note: a quiet share usually jumps on news nobody could see coming, so most names will not jump. Put money in only after reading the check\'s figures below.</string>
     <string name="sambhavna_body_spike5" formatted="false">Buy at the next day\'s open; sell 8% above the open within 5 trading days, or on the 5th day if it does not get there.</string>
     <string name="sambhavna_body_day" formatted="false">Intraday: buy at the next day\'s open and at once place a sell order 1% above the open; if 1% does not come that day, sell by 3:15. Note: the ones that miss 1% often lose much more than 1%; see the average trade in the check below.</string>
     <string name="sambhavna_body_swing" formatted="false">Buy at the next day\'s open; sell 5% above the open within 20 trading days, or on the 20th day if it does not get there.</string>
@@ -134,6 +134,9 @@
     <string name="sambhavna_why_vol5_50">5-day volume %1$s× its 50-day average</string>
     <string name="sambhavna_why_chg5">%1$s in 5 days</string>
     <string name="sambhavna_why_chg20">%1$s in 20 days</string>
+    <string name="sambhavna_why_blue_days">%1$d days within a 15%% band</string>
+    <string name="sambhavna_why_blue_w20">20-day span only %1$s</string>
+    <string name="sambhavna_why_blue_pos">near the top of its 20-day span (%1$s)</string>
     <string name="sambhavna_why_trend">above its 20- and 50-day averages</string>
     <string name="sambhavna_why_none">many small things together; none stands out</string>
 

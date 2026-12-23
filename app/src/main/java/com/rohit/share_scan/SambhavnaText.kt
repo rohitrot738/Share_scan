@@ -75,6 +75,10 @@ object SambhavnaText {
         "chg5" -> context.getString(R.string.sambhavna_why_chg5, signed(reason.value))
         "chg20" -> context.getString(R.string.sambhavna_why_chg20, signed(reason.value))
         "trend" -> context.getString(R.string.sambhavna_why_trend)
+        // उछाल से पहले's blue: the stretch before the quiet day.
+        "blue_days" -> context.getString(R.string.sambhavna_why_blue_days, reason.value.toInt())
+        "blue_w20" -> context.getString(R.string.sambhavna_why_blue_w20, String.format(Locale.US, "%.1f%%", reason.value * 100))
+        "blue_pos" -> context.getString(R.string.sambhavna_why_blue_pos, String.format(Locale.US, "%.0f%%", reason.value * 100))
         else -> null
     }
 

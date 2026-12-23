@@ -20,7 +20,9 @@
 # yellow one at the top of a run): a close is quiet when that session it moved under 2% either way, under 5% over five
 # sessions, its high-low span was under 4% of the price and its volume under 1.2 times its 50-session average (QUIET).
 # It learns only from quiet closes which of them rose 8% over the next open within five sessions, and names the surest
-# five quiet shares an evening.
+# five quiet shares an evening. It alone also learns from the stretch before (the blue on the chart: BLUE, how long the
+# price kept within a 15% band, the span of the last 20 and 60 sessions, their volume and where the close sits in them),
+# so it learns on the blue and tells on the red. Every share the rows builder reads is judged, not one.
 #
 # "कल 5% उछाल" (jump5) is named by signs, not by the surest few: every share carrying the user's four signs of a coming
 # jump (learner/signs.py BASE) and any the weekly sign search added, ordered by the learning, which for it learns only
@@ -114,6 +116,13 @@ NOT_FEATURES = OUTCOMES | {"symbol", "market", "sector", "day", "mask", "locked"
 # The reasons a card can give, each with how it stands out: "high" values, "low" ones, or the trend's two together.
 WHY = [("spikes60", "high"), ("since_spike", "low"), ("range", "high"), ("vol5_50", "high"), ("chg5", "high"),
        ("chg20", "high"), ("trend", "trend")]
+# The blue (learner/SambhavnaRows.kt): the stretch before a quiet close, learned from by the quiet target alone, so the
+# other tabs learn as they did. Sessions the close kept within a 15% band, the high-low span of the last 20 and 60
+# sessions over the price, 20-session volume over 50, and where the close sits in the 20-session span (0 low, 1 high).
+BLUE = ["blue_days", "blue_w20", "blue_w60", "blue_vol", "blue_pos"]
+# A quiet card's reasons: its blue first.
+QUIET_WHY = [("blue_days", "high"), ("blue_w20", "low"), ("blue_pos", "high"), ("spikes60", "high"),
+             ("since_spike", "low"), ("vol5_50", "high")]
 
 
 def locked(d):
@@ -213,11 +222,12 @@ def past(buckets, p, whole):
     return {"named": whole["named"], "hit": whole["hit"]}
 
 
-def why(today, row, most=3):
-    """Up to [most] plain reasons, codes with values, where [row] stands out among [today]'s rows."""
+def why(today, row, most=3, codes=None):
+    """Up to [most] plain reasons, codes with values, where [row] stands out among [today]'s rows; from [codes]
+    (code, way) pairs, WHY when not given."""
     out = []
     n = len(today)
-    for code, way in WHY:
+    for code, way in codes or WHY:
         if len(out) >= most:
             break
         if way == "trend":
@@ -323,6 +333,11 @@ def features(d):
     return [c for c in d.columns if c not in NOT_FEATURES]
 
 
+def feats_for(tid, feats):
+    """The features [tid] learns from: a quiet rule's take the blue too, every other's leave it out."""
+    return list(feats) if TARGETS[tid][4].quiet else [f for f in feats if f not in BLUE]
+
+
 def model():
     from sklearn.ensemble import HistGradientBoostingClassifier
     return HistGradientBoostingClassifier(max_iter=400, learning_rate=0.05, max_leaf_nodes=31, min_samples_leaf=200,
@@ -370,6 +385,7 @@ def check(d, tid, feats, log=print, fit_with=None):
     news numbers its search could use ("events")."""
     fit_with = fit_with or fit
     _, _, target, ahead, rule = TARGETS[tid]
+    feats = feats_for(tid, feats)
     k = with_outcome(d, tid)
     days = np.sort(k["day"].unique())
     tested, named, windows, pools, tops = [], [], [], [], []
@@ -437,7 +453,7 @@ def chance_today(d, tid, feats):
     _, _, target, _, rule = TARGETS[tid]
     k = pool_of(with_outcome(d, tid), rule)
     today = d[d.day == d.day.max()]
-    return today.assign(p=fit(k, feats, target)(today))
+    return today.assign(p=fit(k, feats_for(tid, feats), target)(today))
 
 
 def picks(d, tid, feats, checked, added=(), keep=None):
@@ -453,7 +469,7 @@ def picks(d, tid, feats, checked, added=(), keep=None):
         out.append({
             "symbol": row["symbol"], "market": row["market"], "close": round(close_of(row), 2),
             "chance": round(float(row["p"]), 3), "past": past(checked["buckets"], row["p"], checked),
-            "why": [[code, value] for code, value in why(today, row)],
+            "why": [[code, value] for code, value in why(today, row, codes=QUIET_WHY if rule.quiet else None)],
         })
     return out
 
