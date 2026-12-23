@@ -54,6 +54,31 @@ class IntradayTest {
     }
 
     @Test
+    fun fiveMinuteBarsReachTheEarlyCheckpoints() {
+        val (days, close, hv) = daily()
+        val bars = listOf(bar("09:15", 102.0, high = 102.5, volume = 100.0), bar("09:20", 102.6, high = 102.8, volume = 100.0))
+        val r = row(Intraday.lines("ABC", "NSE", days, close, hv.first, hv.second, bars, barMinutes = 5))
+        assertEquals("102.00", r["p5"])
+        assertEquals("102.60", r["p10"])
+        assertEquals("0.20000", r["pace10"])
+        assertEquals("1", r["cand10"])
+        // No 09:25 bar: 15 minutes and later are blank.
+        assertEquals("", r["p15"])
+        assertEquals("", r["p30"])
+    }
+
+    @Test
+    fun aCheckpointTheBarsDoNotEndOnIsBlank() {
+        val (days, close, hv) = daily()
+        val r = row(Intraday.lines("ABC", "NSE", days, close, hv.first, hv.second, listOf(bar("09:15", 102.0), bar("09:30", 103.0))))
+        assertEquals("", r["p5"])
+        assertEquals("", r["p10"])
+        assertEquals("102.00", r["p15"])
+        assertEquals("", r["p20"])
+        assertEquals("103.00", r["p30"])
+    }
+
+    @Test
     fun sessionWithoutOpeningBarIsSkipped() {
         val (days, close, hv) = daily()
         val bars = listOf(bar("09:30", 103.0), bar("09:45", 103.0))

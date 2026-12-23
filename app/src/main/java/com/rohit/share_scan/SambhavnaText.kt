@@ -123,6 +123,26 @@ object SambhavnaText {
         "deal_net5" to R.string.sambhavna_sign_deal_net5,
     )
 
+    /** A candle's name: "1 घंटा", "1 हफ़्ता", "सब candle साथ"; [frame] as given for one the app does not know. */
+    fun candle(context: Context, frame: String): String = CANDLE_NAMES[frame]?.let(context::getString) ?: frame
+
+    private val CANDLE_NAMES = mapOf(
+        "m1" to R.string.candle_m1, "m3" to R.string.candle_m3, "m5" to R.string.candle_m5, "m10" to R.string.candle_m10,
+        "m15" to R.string.candle_m15, "m30" to R.string.candle_m30, "h1" to R.string.candle_h1, "h4" to R.string.candle_h4,
+        "w1" to R.string.candle_w1, "all" to R.string.candle_all,
+    )
+
+    private val CANDLE_MEASURES = mapOf(
+        "trend" to R.string.candle_trend, "span" to R.string.candle_span, "vol" to R.string.candle_vol,
+        "pos" to R.string.candle_pos, "last" to R.string.candle_last,
+    )
+
+    /** What [code] is called: its own words, or a candle's measure ("1 घंटा candle: 20 candle के औसत से भाव"). */
+    private fun label(context: Context, code: String): String? = LABELS[code]?.let(context::getString)
+        ?: SambhavnaSigns.candle(code)?.let { (frame, measure) ->
+            context.getString(R.string.candle_measure, candle(context, frame), context.getString(CANDLE_MEASURES.getValue(measure)))
+        }
+
     /**
      * [value] of [code] with its unit: "3 बार", "1.5 गुना", "+4.1%", "₹2.5 करोड़ की शुद्ध ख़रीद"; "कोई नहीं" when no 8% jump
      * fell in 60 days.
@@ -144,7 +164,7 @@ object SambhavnaText {
 
     /** "60 दिन में 8% से ज़्यादा उछाल: कम से कम 3 बार"; an added sign also says the day it came in. */
     fun sign(context: Context, sign: SambhavnaBook.Sign, withDay: Boolean = true): String? {
-        val label = LABELS[sign.code]?.let(context::getString) ?: return null
+        val label = label(context, sign.code) ?: return null
         val value = amount(context, sign.code, sign.value) ?: return null
         // "At most a net buying of −₹1 crore" is said "at least a net sale of ₹1 crore".
         val atLeast = sign.atLeast != SambhavnaSigns.netSell(sign.code, sign.value)
@@ -159,7 +179,7 @@ object SambhavnaText {
 
     /** "5 दिन का बदलाव: इनमें +4.1%, बाक़ी में +0.3%"; a filing count as the share with one or more. */
     fun common(context: Context, common: SambhavnaBook.Common): String? {
-        val label = LABELS[common.code]?.let(context::getString) ?: return null
+        val label = label(context, common.code) ?: return null
         if (common.share) {
             return context.getString(
                 R.string.sambhavna_common_share_line, label, SambhavnaSigns.share(common.risers), SambhavnaSigns.share(common.rest),

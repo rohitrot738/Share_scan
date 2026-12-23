@@ -34,10 +34,26 @@ object SambhavnaSigns {
     /** since_spike when no 8% jump fell in the 60 sessions. */
     private const val NO_SPIKE = 999.0
 
-    /** Every code the screen can say; a sign of any other is counted, not shown. */
-    val KNOWN: Set<String> = COUNTS + SIGNED + SPREADS + SHARES + ONE_DECIMAL + WHOLE + NET
+    /** The candles the evening learns from besides the daily one (learner/frames.py), in the order the screen lists them. */
+    val CANDLES = listOf("w1", "h4", "h1", "m30", "m15", "m10", "m5", "m3", "m1")
 
-    fun unit(code: String): Unit = when (code) {
+    /** Each candle's five measures (learner/Frames.kt), and how each is written: as a change, a spread, a fold, a share. */
+    private val CANDLE_MEASURES = mapOf("trend" to "signed", "span" to "spread", "vol" to "fold", "pos" to "share", "last" to "signed")
+
+    /** "h1_trend" → ("h1", "trend"); null for any other code. */
+    fun candle(code: String): Pair<String, String>? {
+        val at = code.indexOf('_')
+        if (at < 0) return null
+        val frame = code.substring(0, at)
+        val measure = code.substring(at + 1)
+        return if (frame in CANDLES && measure in CANDLE_MEASURES) frame to measure else null
+    }
+
+    /** Every code the screen can say; a sign of any other is counted, not shown. */
+    val KNOWN: Set<String> = COUNTS + SIGNED + SPREADS + SHARES + ONE_DECIMAL + WHOLE + NET +
+        CANDLES.flatMap { f -> CANDLE_MEASURES.keys.map { "${f}_$it" } }
+
+    fun unit(code: String): Unit = if (candle(code)?.second == "vol") Unit.FOLD else when (code) {
         "spikes60" -> Unit.TIMES
         "since_spike", "up_streak" -> Unit.DAYS
         "vol1_50", "vol5_50", "deliv_20" -> Unit.FOLD
@@ -49,6 +65,14 @@ object SambhavnaSigns {
     /** [value] of [code] as the screen writes it, without its unit; null for a code it cannot say or no value. */
     fun number(code: String, value: Double): String? {
         if (!value.isFinite()) return null
+        candle(code)?.let { (_, measure) ->
+            return when (CANDLE_MEASURES[measure]) {
+                "signed" -> SambhavnaNumbers.signed(value)
+                "spread" -> String.format(Locale.US, "%.1f%%", value * 100)
+                "fold" -> String.format(Locale.US, "%.1f", value)
+                else -> String.format(Locale.US, "%.0f%%", value * 100)
+            }
+        }
         return when (code) {
             in COUNTS -> when {
                 code == "since_spike" && value >= NO_SPIKE -> null

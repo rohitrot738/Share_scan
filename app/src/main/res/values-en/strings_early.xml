@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_early_alerts">🚀 Jump starting alerts</string>
-    <string name="settings_early_alerts_body" formatted="false">From 9:45 to 12:45, when a share is 2–8% up and shares like it often went on to 8% that day (only while the table passes its check)</string>
+    <string name="settings_early_alerts_body" formatted="false">From 9:20 to 12:45, when a share is 2–8% up and shares like it often went on to 8% that day (only while the table passes its check)</string>
     <string name="notify_channel_early">🚀 Jump starting</string>
     <string name="notify_early_title">🚀 Jump starting: %1$d shares</string>
     <string name="notify_early_line">%1$s %2$s · of %3$s like it, %4$s reached 8%% that day</string>
@@ -31,16 +31,16 @@
     <string name="jumps_caution">Most big jumps come on that day\'s news (results, orders, deals) that nobody knows in the evening, so a small count here is no surprise; the morning 🚀 Jump starting notice tries to catch them as they move.</string>
 
     <string name="early_tab">🚀 Jump starting</string>
-    <string name="early_body">After each scan from 9:45 to 12:45: a share 2–8%% above the previous close is matched with shares like it in the last %1$d sessions of 15-minute data (as far up, volume coming as fast, as far from the day\'s high, a recent 8%% jump or not), counting how many of them went on to 8%% that day.</string>
+    <string name="early_body">After each scan from 9:20 to 12:45: a share 2–8%% above the previous close is matched with shares like it in the last %1$d sessions of 5-minute data (as far up, volume coming as fast, as far from the day\'s high, a recent 8%% jump or not), counting how many of them went on to 8%% that day.</string>
     <string name="early_base">Of all %1$s such moments, %2$s reached 8%% that day.</string>
     <string name="early_check">Check (the last %1$d sessions, not learned from): %2$d alerts, %3$s reached 8%% that day, mean result %4$s, %5$s closed at a loss.</string>
     <string name="early_held">⚠ The table did not pass its check: in the last %1$d sessions only %3$s of %2$d alerts reached 8%%, mean result %4$s (passing takes 30+ alerts, half reaching 8%%, a mean of +1%%). So no notice is sent; the list below is to look at only.</string>
     <string name="early_held_none">⚠ The table has found no group yet in which half or more reached 8%% with a mean result of +1%% or better. So the check on the last %1$d sessions made no alert at all (passing takes 30+), and no notice is sent; the list below is to look at only.</string>
     <string name="early_no_check">⚠ Too few sessions for the check yet (%1$d). No notice is sent until it passes.</string>
     <string name="early_stale">⚠ The table is from %1$s, more than 4 days old: notices are off.</string>
-    <string name="early_no_table">The morning table is not made yet. The evening job builds it, adding 15-minute data every day.</string>
+    <string name="early_no_table">The morning table is not made yet. The evening job builds it, adding 5-minute data every day.</string>
     <string name="early_today">2–8%% up in today\'s %1$s scan:</string>
-    <string name="early_none_today" formatted="false">No share 2–8% up in any scan from 9:45 to 12:45 today yet.</string>
+    <string name="early_none_today" formatted="false">No share 2–8% up in any scan from 9:20 to 12:45 today yet.</string>
     <string name="early_card_title">%1$s  %2$s</string>
     <string name="early_card_alert">🚀 %1$s  %2$s</string>
     <string name="early_card_now">At %1$d minutes: volume already %2$s times a usual day · %3$s</string>

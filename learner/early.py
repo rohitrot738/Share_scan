@@ -1,5 +1,6 @@
-# 🎯 संभावना's 🚀 उछाल शुरू: every market evening (.github/workflows/sambhavna.yml) keeps the 15-minute snapshots the
-# rows builder wrote (learner/Intraday.kt: per share and session, at 30, 45, 60, 90, 120 and 180 minutes after 09:15,
+# 🎯 संभावना's 🚀 उछाल शुरू: every market evening (.github/workflows/sambhavna.yml) keeps the 5-minute snapshots the
+# rows builder wrote (learner/Intraday.kt: per share and session, at 5, 10, 15, 20, 30, 45, 60, 90, 120 and 180 minutes
+# after 09:15 (sessions kept from before 23 Dec 2026 have 15-minute ones, from 30 minutes on),
 # how far the share had risen, how fast its volume was coming, how far under its high it stood) and learns from them
 # how shares already 2–8% up went on that day:
 #
@@ -13,7 +14,8 @@
 #   - a cell alerts when half or more of its candidates reached 8% and the mean result was +1% or more;
 #   - the check: cells learned on the first two thirds of the sessions, and the alerts they raise counted on the last
 #     third (a share once a day, at its first alert, as the phone tells of it); the phone notifies only when those
-#     alerts number 30 or more, half or more reached and they averaged +1% or more.
+#     alerts number 30 or more, half or more reached and they averaged +1% or more;
+#   - the table also tells how each checkpoint did ("times"): its candidates and the check's alerts raised at it.
 #
 #     python3 -I learner/early.py intraday.csv.gz sambhavna-intraday.csv.gz early.json
 #
@@ -27,7 +29,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-CHECKPOINTS = [30, 45, 60, 90, 120, 180]
+CHECKPOINTS = [5, 10, 15, 20, 30, 45, 60, 90, 120, 180]
 FIELDS = ("p", "rise", "pace", "off", "cand")
 KEEP = 400
 FROM = 0.02
@@ -66,6 +68,9 @@ def merge(store, fresh, keep=KEEP):
     d = pd.concat(parts, ignore_index=True).drop_duplicates(KEY, keep="first")
     days = np.sort(d.day.unique())[-keep:]
     d = d[d.day.isin(days)].copy()
+    for col in snapshot_columns():  # a store from before a checkpoint was added
+        if col not in d.columns:
+            d[col] = np.nan
     rises = d[[f"rise{k}" for k in CHECKPOINTS]].to_numpy(dtype=float)
     never = ~(np.nan_to_num(rises, nan=-1.0) >= FROM).any(axis=1)
     d.loc[never, snapshot_columns()] = np.nan
@@ -154,20 +159,42 @@ def alerting(table, c):
     return alert
 
 
-def check(c):
-    """Cells learned on the first two thirds of the sessions, their alerts counted on the last third: a share once a
-    session, at its first alert."""
+def check_alerts(c):
+    """The check's alerts: cells learned on the first two thirds of the sessions, their alerts raised on the last
+    third, a share once a session at its first alert. (alerts, sessions, cut); None under three sessions."""
     days = np.sort(c.day.unique())
     if len(days) < 3:
         return None
     cut = days[int(len(days) * 2 / 3)]
-    learn, test = c[c.day < cut], c[c.day >= cut].sort_values("k")
-    alerts = test[alerting(cells(learn), test)].drop_duplicates(KEY, keep="first")
+    learn, test = c[c.day < cut], c[c.day >= cut].sort_values("k", kind="stable")
+    return test[alerting(cells(learn), test)].drop_duplicates(KEY, keep="first"), days, cut
+
+
+def check(c):
+    """Cells learned on the first two thirds of the sessions, their alerts counted on the last third: a share once a
+    session, at its first alert."""
+    made = check_alerts(c)
+    if made is None:
+        return None
+    alerts, days, cut = made
     f = figures(alerts) or {"n": 0, "hit": None, "mean": None, "lost": None}
     passes = bool(f["n"] >= BAR_ALERTS and f["hit"] >= BAR_HIT and f["mean"] >= BAR_MEAN)
     return {"alerts": f["n"], "hit": f["hit"], "mean": f["mean"], "lost": f["lost"],
             "sessions": int(len(days) - int(len(days) * 2 / 3)), "from": iso(cut), "to": iso(days[-1]),
             "passes": passes}
+
+
+def times(c):
+    """Per checkpoint: its candidates' figures and the check's alerts raised at it, with how many of them reached."""
+    made = check_alerts(c)
+    alerts = made[0] if made is not None else c.iloc[0:0]
+    out = []
+    for k in CHECKPOINTS:
+        f = figures(c[c.k == k]) or {"n": 0, "hit": None, "mean": None, "lost": None}
+        a = alerts[alerts.k == k]
+        out.append({"k": k, **f, "alerts": int(len(a)),
+                    "alert_hit": round(float(a.reached.mean()), 4) if len(a) else None})
+    return out
 
 
 def iso(day):
@@ -189,7 +216,8 @@ def table(store):
     base = figures(c)
     return {"version": 1, "from": iso(days[0]), "to": iso(days[-1]), "sessions": int(len(days)),
             "checkpoints": CHECKPOINTS, "bands": BANDS, "min_cell": MIN_CELL, "from_rise": FROM, "jump": JUMP,
-            "base": {"n": base["n"], "hit": base["hit"], "mean": base["mean"]}, "check": check(c), "cells": out}
+            "base": {"n": base["n"], "hit": base["hit"], "mean": base["mean"]}, "check": check(c), "times": times(c),
+            "cells": out}
 
 
 def write_json(path, value):
@@ -207,7 +235,7 @@ def main(argv):
     store = read(store_path) if os.path.exists(store_path) else None
     merged = merge(store, fresh)
     if merged is None:
-        print("no 15-minute snapshots yet", flush=True)
+        print("no 5-minute snapshots yet", flush=True)
         return 0
     merged.to_csv(store_path + ".tmp.gz", index=False, float_format="%.5g", compression="gzip")
     os.replace(store_path + ".tmp.gz", store_path)

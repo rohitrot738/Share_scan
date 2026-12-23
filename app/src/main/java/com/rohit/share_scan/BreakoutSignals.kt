@@ -163,7 +163,36 @@ object BreakoutSignals {
         val factors: ScoreFactors? = null,
         /** While [live]: today's move for 🚀 उछाल शुरू ([EarlyMove]); null otherwise or for a thinly traded share. */
         val early: EarlyMove.Inputs? = null,
+        /** The weekly candle ([weekly]): RSI (14) of the weeks' closes; null under fifteen weeks. */
+        val weeklyRsi: Double? = null,
+        /** Each of the latest three weeks' lows above the week's before. */
+        val weeklyRisingLows: Boolean = false,
+        /** Where the latest close sits in the latest week's range: 0 at its low, 1 at its high. */
+        val weekClosePosition: Double = 0.5,
     )
+
+    /** The weekly candle at the latest close: [rsi], [risingLows] and [closePosition] of [Signals]. */
+    data class Weekly(val rsi: Double?, val risingLows: Boolean, val closePosition: Double)
+
+    /**
+     * The weeks of the candles: blocks of five sessions ending at the latest close (the newest week always whole, as
+     * the evening's learners count them, learner/Frames.kt), each with its high, low and last close.
+     */
+    fun weekly(close: DoubleArray, high: DoubleArray, low: DoubleArray): Weekly {
+        val n = minOf(close.size, high.size, low.size)
+        val weeks = n / WEEK_SESSIONS
+        if (weeks == 0) return Weekly(null, false, 0.5)
+        // Newest first.
+        val closes = DoubleArray(weeks) { j -> close[n - 1 - j * WEEK_SESSIONS] }
+        val lows = DoubleArray(weeks) { j -> lowest(low, n - (j + 1) * WEEK_SESSIONS, n - j * WEEK_SESSIONS) }
+        val top = highest(high, n - WEEK_SESSIONS, n)
+        val range = top - lows[0]
+        return Weekly(
+            rsi = Indicators.rsi(closes.reversedArray()),
+            risingLows = weeks >= 3 && lows[0] > lows[1] && lows[1] > lows[2],
+            closePosition = if (range > 0.0) (close[n - 1] - lows[0]) / range else 0.5,
+        )
+    }
 
     /**
      * Reads daily candles (oldest first) and scores them, or returns null when fewer than [MIN_SESSIONS] complete
@@ -371,6 +400,7 @@ object BreakoutSignals {
             ScorePart(ScoreKeys.SUPPORT, support?.strength ?: 0.0, SUPPORT_BONUS),
         )
         val total = parts.sumOf { it.value * it.weight }.coerceIn(0.0, 100.0)
+        val week = weekly(close, high, low)
         return Signals(
             price, traded[last], rvol, change5d, structure, total, parts, support = support,
             quietVolume = quiet, change20 = change20, medianTurnoverCr = medianTurnoverCr,
@@ -379,6 +409,9 @@ object BreakoutSignals {
             dayPosition = if (dayRange > 0.0) (price - low[last]) / dayRange else 0.5,
             calm = calm,
             factors = factors,
+            weeklyRsi = week.rsi,
+            weeklyRisingLows = week.risingLows,
+            weekClosePosition = week.closePosition,
         )
     }
 

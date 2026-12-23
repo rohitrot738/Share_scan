@@ -35,6 +35,12 @@
 # Every row also carries how its industry moved that session (sec_chg1, sec_up5, vs_sec) and, from the 15-minute store
 # learner/early.py keeps (--intraday), how the share traded in its last hour (lh_chg, lh_vol).
 #
+# The candles (learner/frames.py): next to the daily candle every row carries a week's (w1_...) and, from the store
+# (--frames-store), 1-, 3-, 5-, 10-, 15- and 30-minute and 1- and 4-hour ones. None joins the learning by itself: the
+# comparison (--compare, one candle a run, Saturday's check) judges each against the daily learning on the windows it
+# covers, and --compared keeps, per target, the one that helped most (sambhavna-frames.json); that target then learns
+# from it, its check included, and the jump target's sign search may use it. Each entry carries its table.
+#
 # 🔍 उछाल की जाँच ("jumps" in sambhavna.json): the latest session's shares that closed 8%+ over the close before, and
 # what the evening before knew of each: its "कल 8%" chance and rank as computed that evening (kept overnight in
 # sambhavna-jumps.json.gz, never computed again by a learning that has seen the jump), how many of the four jump signs it
@@ -56,6 +62,7 @@ import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import events as ev  # noqa: E402
+import frames as fr  # noqa: E402
 import signs as sg  # noqa: E402
 
 WINDOW = 63  # about three months of sessions
@@ -188,16 +195,16 @@ def rules():
             for tid, t in TARGETS.items()}
 
 
-def check_due(kept, session, forced, events=()):
-    """Whether to run the check tonight: asked to, none kept, over [CHECK_DAYS] old, or kept for other rules or other
-    news numbers ([events])."""
+def check_due(kept, session, forced, events=(), frames=None):
+    """Whether to run the check tonight: asked to, none kept, over [CHECK_DAYS] old, or kept for other rules, other
+    news numbers ([events]) or other kept candles ([frames])."""
     made = kept.get("made")
     if forced or made is None:
         return True
     if (datetime.date.fromisoformat(session) - datetime.date.fromisoformat(made)).days > CHECK_DAYS:
         return True
     return (set(kept.get("targets", {})) != set(ORDER) or kept.get("rules") != rules()
-            or sorted(kept.get("events") or []) != sorted(events))
+            or sorted(kept.get("events") or []) != sorted(events) or (kept.get("frames") or {}) != (frames or {}))
 
 
 def live_ok(record):
@@ -264,11 +271,13 @@ PERCENT = ("chg1", "chg5", "chg20", "atr_pct")
 SECTOR_MIN = 3  # shares of an industry in a session for its numbers to count
 
 
-def load(path, filings=None, market=None, intraday=None):
-    """The rows, with their industry's numbers, the news numbers of the stores given (learner/events.py) and the last
-    hour's from the 15-minute store ([intraday]); a number with no value on the latest session is left out, so
-    tonight's names never meet a blank the learning seldom saw."""
+def load(path, filings=None, market=None, intraday=None, frames_store=None):
+    """The rows, with their industry's numbers, the news numbers of the stores given (learner/events.py), the last
+    hour's from the 5-minute store ([intraday]) and the intraday candles' from theirs ([frames_store],
+    learner/frames.py); a news or last-hour number with no value on the latest session is left out, so tonight's names
+    never meet a blank the learning seldom saw (a candle's join only once compared)."""
     d = pd.read_csv(path, dtype={"symbol": str, "market": str, "sector": str})
+    d = fr.fill(d, frames_store)
     for c in PERCENT:
         if c in d.columns:
             d[c] = d[c] / 100
@@ -330,12 +339,17 @@ def prepare_outcomes(d):
 
 
 def features(d):
-    return [c for c in d.columns if c not in NOT_FEATURES]
+    """The daily learning's numbers: every column but the outcomes, the keys and the candles (learner/frames.py),
+    which join a target's learning only once its comparison keeps them."""
+    candles = set(fr.ALL_COLS)
+    return [c for c in d.columns if c not in NOT_FEATURES and c not in candles]
 
 
-def feats_for(tid, feats):
-    """The features [tid] learns from: a quiet rule's take the blue too, every other's leave it out."""
-    return list(feats) if TARGETS[tid][4].quiet else [f for f in feats if f not in BLUE]
+def feats_for(tid, feats, extra=()):
+    """The features [tid] learns from: a quiet rule's take the blue too, every other's leave it out; and the [extra]
+    columns, a kept candle's."""
+    base = list(feats) if TARGETS[tid][4].quiet else [f for f in feats if f not in BLUE]
+    return base + [c for c in extra if c not in base]
 
 
 def model():
@@ -378,14 +392,15 @@ def buckets_of(named, target):
     return out
 
 
-def check(d, tid, feats, log=print, fit_with=None):
+def check(d, tid, feats, log=print, fit_with=None, extra=(), cover=None):
     """The target's rule judged on [WINDOWS] three-month windows, each learned only from what came before it. A signs
     rule learns from the base signs' shares only, names each window by the signs searched for before it, and also
     judges the base signs alone ("pool") and the learning's first 10 an evening ("top10"); each window keeps the
-    news numbers its search could use ("events")."""
+    news numbers its search could use ("events"). With [extra] columns (a candle's) the learning and a signs rule's
+    search take them too; with [cover] (the sessions a candle covers) only the windows it can judge are run."""
     fit_with = fit_with or fit
     _, _, target, ahead, rule = TARGETS[tid]
-    feats = feats_for(tid, feats)
+    feats = feats_for(tid, feats, extra)
     k = with_outcome(d, tid)
     days = np.sort(k["day"].unique())
     tested, named, windows, pools, tops = [], [], [], [], []
@@ -395,12 +410,14 @@ def check(d, tid, feats, log=print, fit_with=None):
         train_end = start - ahead  # no training outcome reaches into the window
         if train_end < 250:
             break
+        if not fr.usable(days, start, end, train_end, cover):
+            continue
         test = k[(k.day >= days[start]) & (k.day <= days[end - 1])]
         train = k[k.day < days[train_end]]
         added = []
         train = pool_of(train, rule)
         if rule.signs:
-            added = sg.search(train, target, sg.CODES + events_in(d))["added"]
+            added = sg.search(train, target, sg.CODES + events_in(d) + [c for c in extra if c not in sg.CODES])["added"]
         chance = fit_with(train, feats, target)
         test = test.assign(p=chance(test))
         tested.append(test)
@@ -447,21 +464,21 @@ def live_signs(d, kept, session, codes=None):
             "tried": found["tried"], "common": sg.common(known, known.best, codes=sg.CODES + events_in(d))}
 
 
-def chance_today(d, tid, feats):
+def chance_today(d, tid, feats, extra=()):
     """The latest session's rows with their chance [p] for [tid]: learned from every close whose outcome is known (a
-    signs rule's from the base signs' closes)."""
+    signs rule's from the base signs' closes), with the [extra] columns of a kept candle."""
     _, _, target, _, rule = TARGETS[tid]
     k = pool_of(with_outcome(d, tid), rule)
     today = d[d.day == d.day.max()]
-    return today.assign(p=fit(k, feats_for(tid, feats), target)(today))
+    return today.assign(p=fit(k, feats_for(tid, feats, extra), target)(today))
 
 
-def picks(d, tid, feats, checked, added=(), keep=None):
+def picks(d, tid, feats, checked, added=(), keep=None, extra=()):
     """The evening's names for [tid]: learned from every close whose outcome is known, applied to the latest; a signs
     rule's learned from the base signs' closes, and named with the [added] signs. Every share's chance goes into
     [keep] when given ([chances_of])."""
     rule = TARGETS[tid][4]
-    today = chance_today(d, tid, feats)
+    today = chance_today(d, tid, feats, extra)
     if keep is not None:
         keep.update(chances_of(today))
     out = []
@@ -472,6 +489,64 @@ def picks(d, tid, feats, checked, added=(), keep=None):
             "why": [[code, value] for code, value in why(today, row, codes=QUIET_WHY if rule.quiet else None)],
         })
     return out
+
+
+# ---- the candles' comparison (learner/frames.py) ----
+
+def compare_frame(d, frame, feats, session, tids=None, fit_with=None, log=print):
+    """Each target's check with [frame]'s measures added, on the windows the candle covers: "base" is the daily
+    learning's own check, "all" every comparable candle together. A candle covering under fr.NEEDED sessions runs
+    nothing. The checks keep their windows and whole figures."""
+    tids = tids or ORDER
+    out = {"frame": frame, "made": session}
+    if frame == "base":
+        extra, cover = [], None
+        out["sessions"] = int(d.day.nunique())
+    elif frame == fr.ALL:
+        frames = fr.comparable(d)
+        out["frames"] = frames
+        covers = [fr.covered_days(d, f) for f in frames]
+        cover = covers[0] if covers else np.array([])
+        for c in covers[1:]:
+            cover = np.intersect1d(cover, c)
+        extra = fr.present(d, frames)
+        out["sessions"] = int(len(cover))
+    else:
+        cover = fr.covered_days(d, frame)
+        extra = fr.present(d, [frame])
+        out["sessions"] = int(len(cover))
+    targets = {}
+    if frame == "base" or (out["sessions"] >= fr.NEEDED and extra):
+        for tid in tids:
+            try:
+                c = check(d, tid, feats, log=log, fit_with=fit_with, extra=extra, cover=cover)
+            except Exception as e:  # one target's failure leaves the others
+                log(f"comparison of {tid} with {frame} failed: {e!r}")
+                c = None
+            targets[tid] = None if c is None else {k: v for k, v in c.items() if k not in ("buckets", "pool", "top10")}
+    out["targets"] = targets
+    return out
+
+
+def frames_file(results, made):
+    """The candles' comparison as sambhavna-frames.json keeps it, from each candle's compare file ([results], keyed
+    by candle, "base" and "all" among them): per target the table and the candles kept. None without the base."""
+    base = results.get("base")
+    if not base:
+        return None
+    sessions = {f: (results.get(f) or {}).get("sessions", 0) for f in fr.FRAMES + [fr.ALL]}
+    in_all = (results.get(fr.ALL) or {}).get("frames") or []
+    targets = {}
+    for tid in ORDER:
+        per = {f: ((results.get(f) or {}).get("targets") or {}).get(tid) for f in fr.FRAMES + [fr.ALL]}
+        table, kept = fr.choose((base.get("targets") or {}).get(tid), per, sessions, in_all)
+        targets[tid] = {"kept": kept, "table": table}
+    return {"version": 1, "made": made, "needed": fr.NEEDED, "targets": targets}
+
+
+def kept_frames(file):
+    """{target: the candles its comparison kept}, the ones with any."""
+    return {tid: t["kept"] for tid, t in ((file or {}).get("targets") or {}).items() if t.get("kept")}
 
 
 # ---- 🔍 उछाल की जाँच ----
@@ -659,11 +734,12 @@ def write_json(path, value):
     os.replace(path + ".tmp", path)
 
 
-def evening(tids, checks, record, session, sessions, namer, signs=None):
+def evening(tids, checks, record, session, sessions, namer, signs=None, frames=None):
     """Each target's entry in the file, and [record] with tonight's names added. Every target whose check ran names
     its shares by its rule, shown or not: the app gives a held target a tab marked ⚠ and keeps its names off the list
     and the notice, and its live record keeps counting. [namer] (target id, its check) gives the names. A signs rule's
-    entry also carries its check's "pool" and "top10" and the [signs] tonight's names are by."""
+    entry also carries its check's "pool" and "top10" and the [signs] tonight's names are by. Each entry carries its
+    candles' comparison ([frames], learner/frames.py): the table and the candles kept."""
     out = []
     for tid in tids:
         _, _, target, ahead, rule = TARGETS[tid]
@@ -674,6 +750,8 @@ def evening(tids, checks, record, session, sessions, namer, signs=None):
         check_out = {k: v for k, v in (checks.get(tid) or {}).items() if k not in ("buckets", "pool", "top10")}
         entry = {"id": tid, "target": target, "sessions": ahead, "top": rule.top, "floor": rule.floor,
                  "hidden": why_hidden, "check": check_out or None, "record": summary, "picks": named}
+        compared = ((frames or {}).get("targets") or {}).get(tid) or {}
+        entry["frames"] = {"kept": compared.get("kept") or [], "table": compared.get("table") or []}
         if rule.signs:
             entry["pool"] = (checks.get(tid) or {}).get("pool")
             entry["top10"] = (checks.get(tid) or {}).get("top10")
@@ -699,6 +777,11 @@ def main():
     a.add_argument("--intraday", help="sambhavna-intraday.csv.gz (learner/early.py)")
     a.add_argument("--early", help="early.json, the morning table (learner/early.py)")
     a.add_argument("--jumps-file", default="sambhavna-jumps.json.gz")
+    a.add_argument("--frames-store", help="sambhavna-frames.csv.gz, the intraday candles (learner/frames.py)")
+    a.add_argument("--frames-file", default="sambhavna-frames.json", help="the candles' comparison: the kept ones")
+    a.add_argument("--compared", help="a folder of compare-*.json (--compare): tonight's comparison is made from them")
+    a.add_argument("--compare", help="compare one candle (base, all, m1 … w1) and write --compare-out, nothing else")
+    a.add_argument("--compare-out", help="where --compare writes (compare-<candle>.json)")
     args = a.parse_args()
 
     filings = read_gz(args.filings) if args.filings else None
@@ -710,29 +793,58 @@ def main():
                                    dtype={"symbol": str, "market": str})
         except (OSError, ValueError) as err:
             print(f"{args.intraday}: not read ({err!r}), the last hour is left out", flush=True)
-    d = load(args.rows, filings, ev.unpack_market(market) if market else None, intraday)
+    store = fr.read(args.frames_store) if args.frames_store and os.path.exists(args.frames_store) else None
+    d = load(args.rows, filings, ev.unpack_market(market) if market else None, intraday, store)
     events = events_in(d)
     print(f"news numbers: {events}", flush=True)
     feats = features(d)
     latest = int(d.day.max())
     session = iso(latest)
     print(f"{len(d):,} closes of {d.symbol.nunique():,} shares, latest session {session}", flush=True)
+    coverage = fr.coverage(d)
+    print(f"candles: sessions covered {coverage}", flush=True)
+
+    if args.compare:
+        out = compare_frame(d, args.compare, feats, session)
+        write_json(args.compare_out or f"compare-{args.compare}.json", out)
+        print(f"compared {args.compare}: {len(out['targets'])} targets over {out['sessions']} sessions", flush=True)
+        return 0
+
+    frames = read_json(args.frames_file, None)
+    if args.compared and os.path.isdir(args.compared):
+        results = {}
+        for name in sorted(os.listdir(args.compared)):
+            if name.startswith("compare-") and name.endswith(".json"):
+                r = read_json(os.path.join(args.compared, name), None)
+                if isinstance(r, dict) and r.get("frame"):
+                    results[r["frame"]] = r
+        made = frames_file(results, session)
+        if made is not None:
+            frames = made
+            write_json(args.frames_file, frames)
+        print(f"candles compared: {sorted(results)}; kept {kept_frames(frames)}", flush=True)
+    kept_map = kept_frames(frames)
+
+    def extra_of(tid):
+        return fr.present(d, kept_map.get(tid, []))
 
     kept = read_json(args.check_file, {})
-    if check_due(kept, session, args.check, events):
+    if check_due(kept, session, args.check, events, kept_map):
         targets = {}
         for tid in ORDER:
             try:
-                targets[tid] = check(d, tid, feats)
+                targets[tid] = check(d, tid, feats, extra=extra_of(tid))
             except Exception as e:  # one target's failure leaves the others
                 print(f"check of {tid} failed: {e!r}", flush=True)
                 targets[tid] = None
         try:
-            found = live_signs(d, kept.get("signs"), session, sg.CODES + searchable(targets.get("jump5")))
+            found = live_signs(d, kept.get("signs"), session,
+                               sg.CODES + searchable(targets.get("jump5")) + extra_of("jump5"))
         except Exception as e:  # the jump target is then named by its base signs alone
             print(f"sign search failed: {e!r}", flush=True)
             found = None
-        kept = {"made": session, "rules": rules(), "events": events, "targets": targets, "signs": found}
+        kept = {"made": session, "rules": rules(), "events": events, "frames": kept_map, "targets": targets,
+                "signs": found}
         write_json(args.check_file, kept)
     checks = kept["targets"]
     found = kept.get("signs") or {"added": [], "tried": None, "common": {}}
@@ -747,7 +859,8 @@ def main():
     tonight = {}
     out, record = evening(ORDER, checks, record, session, sessions,
                           lambda tid, c: picks(d, tid, feats, c, found["added"],
-                                               keep=tonight if tid == JUMP_TID else None), signs=found)
+                                               keep=tonight if tid == JUMP_TID else None, extra=extra_of(tid)),
+                          signs=found, frames=frames)
 
     jumps_kept = read_gz(args.jumps_file) if os.path.exists(args.jumps_file) else None
     try:
@@ -759,7 +872,7 @@ def main():
         jump_check, log = None, (jumps_kept or {}).get("log") or []
     if not tonight:
         try:
-            tonight = chances_of(chance_today(d, JUMP_TID, feats))
+            tonight = chances_of(chance_today(d, JUMP_TID, feats, extra_of(JUMP_TID)))
         except Exception as e:
             print(f"tonight's chances not kept: {e!r}", flush=True)
     days = np.sort(d.day.unique())
@@ -776,7 +889,8 @@ def main():
     write_json(args.record_file, record)
     write_json(args.out, {"version": 1, "session": session, "checked": kept["made"],
                           "made": datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30)))
-                          .isoformat(timespec="minutes"), "targets": out, "jumps": jump_check, "early": early})
+                          .isoformat(timespec="minutes"), "targets": out, "jumps": jump_check, "early": early,
+                          "frames": {"made": (frames or {}).get("made"), "needed": fr.NEEDED, "coverage": coverage}})
 
 
 if __name__ == "__main__":

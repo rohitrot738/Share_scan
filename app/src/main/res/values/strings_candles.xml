@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 🎯 संभावना: the candles each tab is compared with (SambhavnaSheet.addCandles, learner/frames.py) -->
+    <string name="candle_m1">1 मिनट</string>
+    <string name="candle_m3">3 मिनट</string>
+    <string name="candle_m5">5 मिनट</string>
+    <string name="candle_m10">10 मिनट</string>
+    <string name="candle_m15">15 मिनट</string>
+    <string name="candle_m30">30 मिनट</string>
+    <string name="candle_h1">1 घंटा</string>
+    <string name="candle_h4">4 घंटे</string>
+    <string name="candle_w1">1 हफ़्ता</string>
+    <string name="candle_all">सब candle साथ</string>
+    <string name="candle_measure">%1$s candle: %2$s</string>
+    <string name="candle_trend">20 candle के औसत से भाव</string>
+    <string name="candle_span">20 candle का high-low फ़ासला</string>
+    <string name="candle_vol">5 candle की volume, 50 के औसत की</string>
+    <string name="candle_pos" formatted="false">20 candle के low-high में भाव कहाँ (0% low, 100% high)</string>
+    <string name="candle_last">5 candle का बदलाव</string>
+    <string name="candles_title">🕯 किस candle से कितना सही ▾</string>
+    <string name="candles_title_open">🕯 किस candle से कितना सही ▴</string>
+    <string name="candles_intro">यह tab रोज़ 1 दिन के candle से सीखता है। हर शनिवार इसे बाक़ी candle जोड़कर भी जाँचा जाता है, उन्हीं दिनों पर जिनका उस candle का data है, और 1 दिन वाले से मिलाया जाता है। जो candle नाम ज़्यादा सही करे (कम से कम 2 अंक) और घाटे न बढ़ाए (1 अंक से ज़्यादा नहीं), यह tab अगले शनिवार तक उससे भी सीखता है।</string>
+    <string name="candles_made">आख़िरी तुलना: %1$s</string>
+    <string name="candles_kept_line">अभी रखा: %1$s। इस tab के नाम इससे भी सीखे हैं।</string>
+    <string name="candles_kept_none">अभी कोई और candle नहीं रखा: यह tab 1 दिन के candle से ही सीखता है।</string>
+    <string name="candles_none">अभी तुलना नहीं हुई; पहली शनिवार सुबह होगी। अभी तक जमा data:</string>
+    <string name="candles_row">%1$s: %2$s पहुँचे (1 दिन वाला %3$s), %4$s घाटे में (1 दिन वाला %5$s), %6$s नाम</string>
+    <string name="candles_kept">✓ रखा</string>
+    <string name="candles_better">मदद की, पर दूसरे ने ज़्यादा</string>
+    <string name="candles_no_gain">फ़र्क नहीं, नहीं रखा</string>
+    <string name="candles_waiting">⏳ %1$s: %2$d दिन का data, तुलना %3$d दिन पर</string>
+    <string name="candles_ready">%1$s: %2$d दिन का data, अगली शनिवार की तुलना में</string>
+    <!-- 🚀 उछाल शुरू: how each time of the morning did (SambhavnaSheet.addEarlyTimes) -->
+    <string name="early_times_title">⏱ किस समय कितना सही ▾</string>
+    <string name="early_times_title_open">⏱ किस समय कितना सही ▴</string>
+    <string name="early_times_intro">5 मिनट के candle से अब सुबह 9:20 से हर समय देखा जाता है। हर समय के पिछले मौक़े, उनमें से कितने उसी दिन 8%% तक गए, और जाँच में उसी समय दी गई सूचनाएँ:</string>
+    <string name="early_time_row">%1$s (%2$d मिनट): %3$s मौक़े, %4$s 8%% तक गए; जाँच में %5$d सूचना, %6$s सही</string>
+    <string name="early_time_row_quiet">%1$s (%2$d मिनट): %3$s मौक़े, %4$s 8%% तक गए; जाँच में कोई सूचना नहीं</string>
+    <string name="early_time_empty">%1$s (%2$d मिनट): अभी कोई मौक़ा नहीं, 5 मिनट के candle 23 दिसंबर 2026 से जमा हो रहे हैं</string>
+</resources>

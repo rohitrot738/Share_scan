@@ -486,6 +486,132 @@ class Quiet(unittest.TestCase):
         self.assertEqual(quiet["quiet"], s.QUIET)
 
 
+def candle_window(start, named, hit, lost, mean=0.0):
+    return {"from": start, "to": start, "named": named, "hit": hit, "lost": lost, "mean": mean}
+
+
+class Candles(unittest.TestCase):
+    """The ten candles: the daily learning is the base, a candle joins a target's learning only once the comparison
+    keeps it."""
+
+    def day_rows(self, days=760, per=12, seed=4):
+        rng = np.random.default_rng(seed)
+        n = days * per
+        d = pd.DataFrame({"day": np.repeat(np.arange(days), per), "symbol": np.tile([f"S{i}" for i in range(per)], days),
+                          "market": "NSE", "chg5": rng.random(n)})
+        d["n_open1"], d["n_high1"], d["n_low1"] = 0.0, 0.03, -0.02
+        d["n_o2h1"] = np.where(rng.random(n) < 0.5, 0.02, 0.0)
+        d["n_o2c1"] = 0.0
+        d["locked"] = False
+        return d
+
+    def test_the_daily_learning_leaves_the_candles_out(self):
+        d = frame([{"symbol": "A", "market": "NSE", "day": 1, "chg5": 0.1, "w1_trend": 0.2, "m5_vol": 1.0,
+                    "blue_days": 3}])
+        feats = s.features(d)
+        self.assertEqual(feats, ["chg5", "blue_days"])
+        self.assertEqual(s.feats_for("day", feats), ["chg5"])
+        self.assertEqual(s.feats_for("day", feats, s.fr.cols("w1")), ["chg5"] + s.fr.cols("w1"))
+        self.assertEqual(s.feats_for("quiet5", feats, ["w1_trend"]), ["chg5", "blue_days", "w1_trend"])
+
+    def test_a_candle_is_judged_on_the_windows_it_covers(self):
+        d = self.day_rows()
+        d["w1_trend"] = np.where(d.day >= 400, 0.1, np.nan)
+        seen = []
+
+        def fit_with(train, feats, target):
+            seen.append(list(feats))
+            return lambda rows: rows["chg5"].to_numpy()
+
+        cover = s.fr.covered_days(d, "w1")
+        c = s.check(d, "day", ["chg5"], log=lambda *a: None, fit_with=fit_with, extra=["w1_trend"], cover=cover)
+        self.assertEqual(len(c["windows"]), 2)  # the two older windows have too little covered before them
+        self.assertTrue(all("w1_trend" in f for f in seen))
+        base = s.check(d, "day", ["chg5"], log=lambda *a: None, fit_with=fit_with)
+        self.assertEqual(len(base["windows"]), 4)
+        self.assertEqual([w["from"] for w in c["windows"]], [w["from"] for w in base["windows"][:2]])
+
+    def test_a_candle_without_cover_waits_and_runs_nothing(self):
+        d = self.day_rows(days=300)
+        called = []
+        out = s.compare_frame(d, "m5", ["chg5"], "2026-12-26", tids=["day"],
+                              fit_with=lambda *a: called.append(1) or (lambda rows: rows.chg5.to_numpy()))
+        self.assertEqual(out["frame"], "m5")
+        self.assertEqual(out["sessions"], 0)
+        self.assertEqual(out["targets"], {})
+        self.assertEqual(called, [])
+
+    def test_a_comparison_checks_each_target_with_the_candle(self):
+        d = self.day_rows()
+        d["w1_trend"] = 0.1
+        out = s.compare_frame(d, "w1", ["chg5"], "2026-12-26", tids=["day"],
+                              fit_with=lambda train, feats, target: (lambda rows: rows.chg5.to_numpy()))
+        self.assertEqual(out["sessions"], 760)
+        self.assertEqual(len(out["targets"]["day"]["windows"]), 4)
+        self.assertNotIn("buckets", out["targets"]["day"])
+        base = s.compare_frame(d, "base", ["chg5"], "2026-12-26", tids=["day"],
+                               fit_with=lambda train, feats, target: (lambda rows: rows.chg5.to_numpy()))
+        self.assertEqual(len(base["targets"]["day"]["windows"]), 4)
+
+    def test_all_together_takes_every_comparable_candle(self):
+        d = self.day_rows()
+        d["w1_trend"] = 0.1
+        d["h1_trend"] = np.where(d.day >= 300, 0.2, np.nan)
+        d["m5_trend"] = np.where(d.day >= 700, 0.3, np.nan)  # 60 sessions: waits
+        out = s.compare_frame(d, "all", ["chg5"], "2026-12-26", tids=["day"],
+                              fit_with=lambda train, feats, target: (lambda rows: rows.chg5.to_numpy()))
+        self.assertEqual(out["frames"], ["h1", "w1"])
+        self.assertEqual(out["sessions"], 460)
+
+    def test_the_comparison_files_make_the_kept_candles(self):
+        results = {
+            "base": {"frame": "base", "targets": {"day": {"windows": [candle_window("a", 100, 0.30, 0.50)]}}},
+            "w1": {"frame": "w1", "sessions": 1000, "targets": {"day": {"windows": [candle_window("a", 100, 0.35, 0.50)]}}},
+            "m5": {"frame": "m5", "sessions": 60, "targets": {}},
+            "all": {"frame": "all", "sessions": 1000, "frames": ["w1"], "targets": {"day": {"windows": []}}},
+        }
+        f = s.frames_file(results, "2026-12-26")
+        self.assertEqual(f["made"], "2026-12-26")
+        self.assertEqual(f["targets"]["day"]["kept"], ["w1"])
+        table = {r["frame"]: r for r in f["targets"]["day"]["table"]}
+        self.assertEqual(table["m5"]["status"], "waiting")
+        self.assertEqual(table["m5"]["sessions"], 60)
+        self.assertEqual(s.kept_frames(f), {"day": ["w1"]})
+        self.assertEqual(s.kept_frames(None), {})
+        self.assertIsNone(s.frames_file({"w1": results["w1"]}, "2026-12-26"))  # no base, no comparison
+
+    def test_new_kept_candles_rerun_the_check(self):
+        kept = {"made": "2026-12-05", "rules": s.rules(), "targets": {t: None for t in s.ORDER},
+                "frames": {"day": ["w1"]}}
+        self.assertFalse(s.check_due(kept, "2026-12-09", forced=False, frames={"day": ["w1"]}))
+        self.assertTrue(s.check_due(kept, "2026-12-09", forced=False, frames={"day": ["h1"]}))
+
+    def test_each_entry_carries_its_candle_table(self):
+        checks = {"day": {"named": 500, "hit": 0.7, "lost": 0.1, "passes": True, "windows": [], "buckets": []}}
+        frames = {"targets": {"day": {"kept": ["w1"], "table": [{"frame": "w1", "status": "kept"}]}}}
+        out, _ = s.evening(["day"], checks, [], "2026-12-22", [], lambda tid, c: [], frames=frames)
+        self.assertEqual(out[0]["frames"], {"kept": ["w1"], "table": [{"frame": "w1", "status": "kept"}]})
+        out, _ = s.evening(["day"], checks, [], "2026-12-22", [], lambda tid, c: [])
+        self.assertEqual(out[0]["frames"], {"kept": [], "table": []})
+
+    def test_the_rows_carry_the_weekly_candle(self):
+        here = os.path.dirname(os.path.abspath(__file__))
+        source = open(os.path.join(here, "SambhavnaRows.kt"), encoding="utf-8").read()
+        start = source.index("private val HEADER")
+        header = source[start:source.index("\n)", start)]
+        for code in s.fr.cols("w1"):
+            self.assertIn(f'"{code}"', header)
+
+    def test_the_store_fills_the_rows_it_loads(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "rows.csv")
+            frame([{"symbol": "A", "market": "NSE", "day": 1, "chg1": 2.5, "chg5": 12.0, "range": 0.06, "mask": 0,
+                    "n_open1": 0.0, "n_high1": 0.01, "n_low1": -0.01}]).to_csv(path, index=False)
+            store = frame([{"symbol": "A", "market": "NSE", "day": 1, "m5_trend": 0.04}])
+            d = s.load(path, frames_store=store)
+        self.assertAlmostEqual(float(d.m5_trend[0]), 0.04, places=6)
+
+
 class Load(unittest.TestCase):
     def test_changes_and_the_atr_are_read_as_fractions(self):
         # The rows give the app's changes in percent (12.0 for 12%) and the ATR as a percent of the price; a card's

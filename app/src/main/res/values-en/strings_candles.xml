@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="candle_m1">1 minute</string>
+    <string name="candle_m3">3 minutes</string>
+    <string name="candle_m5">5 minutes</string>
+    <string name="candle_m10">10 minutes</string>
+    <string name="candle_m15">15 minutes</string>
+    <string name="candle_m30">30 minutes</string>
+    <string name="candle_h1">1 hour</string>
+    <string name="candle_h4">4 hours</string>
+    <string name="candle_w1">1 week</string>
+    <string name="candle_all">all candles together</string>
+    <string name="candle_measure">%1$s candle: %2$s</string>
+    <string name="candle_trend">price against the 20-candle average</string>
+    <string name="candle_span">20 candles\' high–low spread</string>
+    <string name="candle_vol">5 candles\' volume against the 50-candle average</string>
+    <string name="candle_pos" formatted="false">where the price sits in 20 candles\' low–high (0% low, 100% high)</string>
+    <string name="candle_last">change over 5 candles</string>
+    <string name="candles_title">🕯 Which candle gets it right ▾</string>
+    <string name="candles_title_open">🕯 Which candle gets it right ▴</string>
+    <string name="candles_intro">This tab learns from the daily candle every evening. Each Saturday it is also checked with each other candle added, on the days that candle has data for, against the daily one. A candle that makes the names right more often (by 2 points or more) without more losses (1 point at most) is learned from too, until the next Saturday.</string>
+    <string name="candles_made">Last compared: %1$s</string>
+    <string name="candles_kept_line">Kept now: %1$s. This tab\'s names learned from it too.</string>
+    <string name="candles_kept_none">No other candle kept now: this tab learns from the daily candle alone.</string>
+    <string name="candles_none">Not compared yet; the first comparison is on Saturday morning. Data so far:</string>
+    <string name="candles_row">%1$s: %2$s reached (daily %3$s), %4$s at a loss (daily %5$s), %6$s names</string>
+    <string name="candles_kept">✓ kept</string>
+    <string name="candles_better">helped, another helped more</string>
+    <string name="candles_no_gain">no gain, not kept</string>
+    <string name="candles_waiting">⏳ %1$s: %2$d days of data, compared at %3$d</string>
+    <string name="candles_ready">%1$s: %2$d days of data, in next Saturday\'s comparison</string>
+    <string name="early_times_title">⏱ Which time gets it right ▾</string>
+    <string name="early_times_title_open">⏱ Which time gets it right ▴</string>
+    <string name="early_times_intro">With 5-minute candles every time from 9:20 is now looked at. Each time\'s past chances, how many went on to 8%% that day, and the check\'s notices at that time:</string>
+    <string name="early_time_row">%1$s (%2$d min): %3$s chances, %4$s went to 8%%; %5$d notices in the check, %6$s right</string>
+    <string name="early_time_row_quiet">%1$s (%2$d min): %3$s chances, %4$s went to 8%%; no notices in the check</string>
+    <string name="early_time_empty">%1$s (%2$d min): no chance yet, 5-minute candles are kept from 23 Dec 2026</string>
+</resources>

@@ -43,6 +43,8 @@ class SambhavnaSheet(
     private var tab: SambhavnaBook.Kind? = null
     private var extra: Extra? = null
     private var checked = false
+    /** The folded cards opened while the sheet is open ([foldCard]). */
+    private val open = mutableSetOf<String>()
 
     /** The tabs after the targets'. */
     private enum class Extra { JUMPS, EARLY }
@@ -119,6 +121,7 @@ class SambhavnaSheet(
             val numbered = target.signs != null
             target.picks.forEachIndexed { i, pick -> addCard(target, pick, if (numbered) i + 1 else null) }
             addRecord(target)
+            addCandles(target)
         }
         if (showing != null) return
         val unchecked = book.unchecked
@@ -279,6 +282,7 @@ class SambhavnaSheet(
                     top = 4,
                 )
             }
+            addEarlyTimes(table)
         }
         val items = if (early.date == today) early.items else emptyList()
         if (items.isEmpty()) {
@@ -311,6 +315,95 @@ class SambhavnaSheet(
         card.helpBody.text = lines.joinToString("\n")
         card.helpBody.isVisible = true
         card.root.setOnClickListener { onSymbol(i.symbol) }
+    }
+
+    /**
+     * A card that opens on a tap: [title] and [titleOpen] (▾ / ▴) over [body]. Closed at first, so the names stay
+     * near the top; [open] remembers it while the sheet is open.
+     */
+    private fun foldCard(title: String, titleOpen: String, body: String, key: String) {
+        val card = ItemHelpBinding.inflate(activity.layoutInflater, ui.listItems, true)
+        fun show() {
+            val on = key in open
+            card.helpTitle.text = if (on) titleOpen else title
+            card.helpBody.isVisible = on
+        }
+        card.helpBody.text = body
+        show()
+        card.root.setOnClickListener {
+            if (!open.remove(key)) open.add(key)
+            show()
+        }
+    }
+
+    /**
+     * 🕯 किस candle से कितना सही: the target's names learned with each other candle added, against the daily learning on
+     * the same windows, and which it kept; before its first comparison, how much data each candle has.
+     */
+    private fun addCandles(target: SambhavnaBook.Target) {
+        val c = target.candles
+        val lines = mutableListOf(activity.getString(R.string.candles_intro))
+        book.candlesMade?.let { lines += activity.getString(R.string.candles_made, BigMoneyText.day(it)) }
+        if (c == null) {
+            lines += activity.getString(R.string.candles_none)
+            SambhavnaSigns.CANDLES.forEach { frame ->
+                lines += waiting(frame, book.candleDays[frame] ?: 0, book.candlesNeeded)
+            }
+        } else {
+            lines += if (c.kept.isEmpty()) {
+                activity.getString(R.string.candles_kept_none)
+            } else {
+                activity.getString(R.string.candles_kept_line, c.kept.joinToString(", ") { SambhavnaText.candle(activity, it) })
+            }
+            c.rows.forEach { r ->
+                val name = SambhavnaText.candle(activity, r.frame)
+                lines += if (r.status == SambhavnaBook.CandleStatus.WAITING || r.hit == null) {
+                    waiting(r.frame, r.sessions, r.needed)
+                } else {
+                    val verdict = activity.getString(
+                        when (r.status) {
+                            SambhavnaBook.CandleStatus.KEPT -> R.string.candles_kept
+                            SambhavnaBook.CandleStatus.BETTER -> R.string.candles_better
+                            else -> R.string.candles_no_gain
+                        },
+                    )
+                    activity.getString(
+                        R.string.candles_row, name, SambhavnaText.pct(r.hit), SambhavnaText.pct(r.baseHit), SambhavnaText.pct(r.lost),
+                        SambhavnaText.pct(r.baseLost), StockFormat.count(r.named ?: 0),
+                    ) + " · " + verdict
+                }
+            }
+        }
+        foldCard(
+            activity.getString(R.string.candles_title), activity.getString(R.string.candles_title_open),
+            lines.joinToString("\n"), "candles:${target.kind.id}",
+        )
+    }
+
+    /** "⏳ 5 मिनट: 60 दिन का data, तुलना 189 दिन पर", or ready for Saturday's comparison. */
+    private fun waiting(frame: String, sessions: Int, needed: Int): String {
+        val name = SambhavnaText.candle(activity, frame)
+        return if (sessions < needed) {
+            activity.getString(R.string.candles_waiting, name, sessions, needed)
+        } else {
+            activity.getString(R.string.candles_ready, name, sessions)
+        }
+    }
+
+    /** ⏱ किस समय कितना सही: each checkpoint's past chances and the check's notices at it. */
+    private fun addEarlyTimes(table: EarlyBook) {
+        val times = table.times.ifEmpty { EarlyMove.CHECKPOINTS.map { EarlyBook.Time(it, 0, null, null, 0, null) } }
+        val lines = listOf(activity.getString(R.string.early_times_intro)) + times.map { t ->
+            val clock = java.time.LocalTime.of(9, 15).plusMinutes(t.k.toLong()).toString()
+            when {
+                t.n == 0 || t.hit == null -> activity.getString(R.string.early_time_empty, clock, t.k)
+                t.alerts > 0 -> activity.getString(
+                    R.string.early_time_row, clock, t.k, StockFormat.count(t.n), SambhavnaText.pct(t.hit), t.alerts, SambhavnaText.pct(t.alertHit),
+                )
+                else -> activity.getString(R.string.early_time_row_quiet, clock, t.k, StockFormat.count(t.n), SambhavnaText.pct(t.hit))
+            }
+        }
+        foldCard(activity.getString(R.string.early_times_title), activity.getString(R.string.early_times_title_open), lines.joinToString("\n"), "times")
     }
 
     private fun oneDecimal(value: Double): String = String.format(java.util.Locale.US, "%.1f", value)
