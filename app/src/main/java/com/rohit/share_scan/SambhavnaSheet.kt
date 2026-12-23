@@ -355,7 +355,8 @@ class SambhavnaSheet(
             } else {
                 activity.getString(R.string.candles_kept_line, c.kept.joinToString(", ") { SambhavnaText.candle(activity, it) })
             }
-            c.rows.forEach { r ->
+            // The compared candles first, the ones still gathering data (⏳) after them.
+            c.rows.sortedBy { it.status == SambhavnaBook.CandleStatus.WAITING || it.hit == null }.forEach { r ->
                 val name = SambhavnaText.candle(activity, r.frame)
                 lines += if (r.status == SambhavnaBook.CandleStatus.WAITING || r.hit == null) {
                     waiting(r.frame, r.sessions, r.needed)

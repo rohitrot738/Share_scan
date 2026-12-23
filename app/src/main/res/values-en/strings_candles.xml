@@ -31,7 +31,7 @@
     <string name="candles_ready">%1$s: %2$d days of data, in next Saturday\'s comparison</string>
     <string name="early_times_title">⏱ Which time gets it right ▾</string>
     <string name="early_times_title_open">⏱ Which time gets it right ▴</string>
-    <string name="early_times_intro">With 5-minute candles every time from 9:20 is now looked at. Each time\'s past chances, how many went on to 8%% that day, and the check\'s notices at that time:</string>
+    <string name="early_times_intro" formatted="false">With 5-minute candles every time from 9:20 is now looked at. Each time\'s past chances, how many went on to 8% that day, and the check\'s notices at that time:</string>
     <string name="early_time_row">%1$s (%2$d min): %3$s chances, %4$s went to 8%%; %5$d notices in the check, %6$s right</string>
     <string name="early_time_row_quiet">%1$s (%2$d min): %3$s chances, %4$s went to 8%%; no notices in the check</string>
     <string name="early_time_empty">%1$s (%2$d min): no chance yet, 5-minute candles are kept from 23 Dec 2026</string>
