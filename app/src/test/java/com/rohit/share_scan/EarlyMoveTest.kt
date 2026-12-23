@@ -69,7 +69,10 @@ class EarlyMoveTest {
 
     @Test
     fun checkpointIsTheLatestNotAfter() {
-        assertNull(EarlyMove.checkpoint(29.9))
+        // From 09:20, as the 5-minute bars allow.
+        assertNull(EarlyMove.checkpoint(4.9))
+        assertEquals(5, EarlyMove.checkpoint(5.0))
+        assertEquals(20, EarlyMove.checkpoint(29.9))
         assertEquals(30, EarlyMove.checkpoint(30.0))
         assertEquals(45, EarlyMove.checkpoint(52.0))
         assertEquals(180, EarlyMove.checkpoint(210.0))
