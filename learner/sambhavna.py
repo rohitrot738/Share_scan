@@ -16,6 +16,12 @@
 # target, at most 20% end at a loss, at least 30 named) and, once its live record has 30 names, that meets it too.
 # A target that is not shown still names its shares: the app puts them on a tab marked ⚠, off the list and the notice.
 #
+# 🔴 "उछाल से पहले" (quiet5) names a share while it is still quiet, before it moves (the red mark on a chart, not the
+# yellow one at the top of a run): a close is quiet when that session it moved under 2% either way, under 5% over five
+# sessions, its high-low span was under 4% of the price and its volume under 1.2 times its 50-session average (QUIET).
+# It learns only from quiet closes which of them rose 8% over the next open within five sessions, and names the surest
+# five quiet shares an evening.
+#
 # "कल 5% उछाल" (jump5) is named by signs, not by the surest few: every share carrying the user's four signs of a coming
 # jump (learner/signs.py BASE) and any the weekly sign search added, ordered by the learning, which for it learns only
 # from shares that carried the four. Its check names each window by the signs searched for before that window.
@@ -66,10 +72,18 @@ WHY_TOP = 0.2  # a reason is given where the share is in the top fifth of all sh
 @dataclass(frozen=True)
 class Rule:
     """Which shares an evening names: the surest [top] whose chance is at least [floor]; or, with [signs], every
-    share carrying the base signs and the added ones, surest first."""
+    share carrying the base signs and the added ones, surest first. With [quiet], only shares quiet that session
+    (QUIET) are named, and learned from."""
     top: int
     floor: float = 0.0
     signs: bool = False
+    quiet: bool = False
+
+
+# A quiet close (उछाल से पहले): moved under 2% that session and under 5% over five, spanned under 4% of its price, on
+# volume under 1.2 times its 50-session average. Signs as learner/signs.py writes them; a blank is not quiet.
+QUIET = [["chg1", "<=", 0.02], ["chg1", ">=", -0.02], ["chg5", "<=", 0.05], ["chg5", ">=", -0.05],
+         ["range", "<=", 0.04], ["vol1_50", "<=", 1.2]]
 
 
 def from_open(gain, d):
@@ -85,13 +99,14 @@ TARGETS = {
     "spike1": (lambda d: d.n_o2h1, lambda d: d.n_o2c1, 0.08, 1, Rule(top=1)),
     "month": (lambda d: from_open(d.n_high125, d), lambda d: from_open(d.n_close125, d), 0.20, 125, Rule(top=1)),
     "jump5": (lambda d: d.n_o2h1, lambda d: d.n_o2c1, 0.05, 1, Rule(top=0, signs=True)),
+    "quiet5": (lambda d: from_open(d.n_high5, d), lambda d: from_open(d.n_close5, d), 0.08, 5, Rule(top=5, quiet=True)),
     # गिरावट: shares likely to fall, sold at the next session's open. "Gain" is the fall from that sale: how far under
     # it the lowest price went, and how far under it the share ended (under 0: it ended over the sale, which cost).
     "fall1": (lambda d: -from_open(d.n_low1, d), lambda d: -d.n_o2c1, 0.05, 1, Rule(top=3)),
     "fall5": (lambda d: -from_open(d.n_low5, d), lambda d: -from_open(d.n_close5, d), 0.08, 5, Rule(top=5, floor=0.7)),
     "fall20": (lambda d: -from_open(d.n_low20, d), lambda d: -from_open(d.n_close20, d), 0.10, 20, Rule(top=3, floor=0.8)),
 }
-ORDER = ["day", "swing", "spike5", "spike1", "month", "jump5", "fall1", "fall5", "fall20"]
+ORDER = ["day", "swing", "spike5", "spike1", "month", "jump5", "quiet5", "fall1", "fall5", "fall20"]
 FALLS = {"fall1", "fall5", "fall20"}
 OUTCOMES = {"n_open1", "n_high1", "n_low1", "n_close1", "n_o2h1", "n_o2c1", "n_high5", "n_spike5", "n_close5",
             "n_high20", "n_close20", "n_high125", "n_close125", "n_low5", "n_low20"}
@@ -116,10 +131,20 @@ def locked_for(d, tid):
     return locked_down(d) if tid in FALLS else d.locked
 
 
+def pool_of(d, rule):
+    """The rows [rule] learns from and names among: a signs rule's carry the base signs, a quiet rule's are quiet."""
+    if rule.signs:
+        return d[sg.holds(d, sg.BASE)]
+    if rule.quiet:
+        return d[sg.holds(d, QUIET)]
+    return d
+
+
 def name(d, rule, added=()):
     """The rows an evening names under [rule], from rows with a chance [p]; a signs rule's with the [added] signs."""
     if rule.signs:
         return d[sg.holds(d, sg.BASE + [list(a[:3]) for a in added])].sort_values("p", ascending=False)
+    d = pool_of(d, rule)
     s = d[d.p >= rule.floor] if rule.floor > 0 else d
     return s.sort_values("p", ascending=False).groupby("day").head(rule.top)
 
@@ -147,8 +172,10 @@ def meets(o):
 
 
 def rules():
-    """Each target's rule as the kept check stores it: [top, floor, target, sessions], and a signs rule's base signs."""
+    """Each target's rule as the kept check stores it: [top, floor, target, sessions], and a signs rule's base signs or
+    a quiet rule's quiet ones."""
     return {tid: [t[4].top, t[4].floor, t[2], t[3]] + ([[list(b) for b in sg.BASE]] if t[4].signs else [])
+            + ([[list(q) for q in QUIET]] if t[4].quiet else [])
             for tid, t in TARGETS.items()}
 
 
@@ -355,8 +382,8 @@ def check(d, tid, feats, log=print, fit_with=None):
         test = k[(k.day >= days[start]) & (k.day <= days[end - 1])]
         train = k[k.day < days[train_end]]
         added = []
+        train = pool_of(train, rule)
         if rule.signs:
-            train = train[sg.holds(train, sg.BASE)]
             added = sg.search(train, target, sg.CODES + events_in(d))["added"]
         chance = fit_with(train, feats, target)
         test = test.assign(p=chance(test))
@@ -370,6 +397,8 @@ def check(d, tid, feats, log=print, fit_with=None):
             windows[-1]["events"] = [c for c in events_in(d) if sg.covers(train, c)]
             pools.append(name(test, rule))
             tops.append(names.groupby("day").head(10))
+        if rule.quiet:
+            pools.append(pool_of(test, rule))
         log(f"  {tid} window {w + 1}: {windows[-1]}")
     if not tested:
         return None
@@ -385,6 +414,8 @@ def check(d, tid, feats, log=print, fit_with=None):
     if rule.signs:
         out["pool"] = outcome(pd.concat(pools), target)
         out["top10"] = outcome(pd.concat(tops), target)
+    if rule.quiet:
+        out["pool"] = outcome(pd.concat(pools), target)  # every quiet close: what the surest five are judged against
     return out
 
 
@@ -404,9 +435,7 @@ def chance_today(d, tid, feats):
     """The latest session's rows with their chance [p] for [tid]: learned from every close whose outcome is known (a
     signs rule's from the base signs' closes)."""
     _, _, target, _, rule = TARGETS[tid]
-    k = with_outcome(d, tid)
-    if rule.signs:
-        k = k[sg.holds(k, sg.BASE)]
+    k = pool_of(with_outcome(d, tid), rule)
     today = d[d.day == d.day.max()]
     return today.assign(p=fit(k, feats, target)(today))
 
@@ -634,6 +663,9 @@ def evening(tids, checks, record, session, sessions, namer, signs=None):
             entry["top10"] = (checks.get(tid) or {}).get("top10")
             entry["signs"] = {"base": sg.BASE, "added": (signs or {}).get("added", []),
                               "tried": (signs or {}).get("tried"), "common": (signs or {}).get("common", {})}
+        if rule.quiet:
+            entry["pool"] = (checks.get(tid) or {}).get("pool")
+            entry["quiet"] = QUIET
         out.append(entry)
         print(f"{tid}: hidden={why_hidden}, {len(named)} named", flush=True)
     return out, record

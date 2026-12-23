@@ -385,6 +385,85 @@ class Jump(unittest.TestCase):
         self.assertLessEqual(c["top10"]["named"], c["pool"]["named"])
 
 
+QUIET_ROW = {"chg1": 0.004, "chg5": -0.01, "range": 0.025, "vol1_50": 0.8}
+
+
+class Quiet(unittest.TestCase):
+    """उछाल से पहले: a share quiet today is named before it moves (the red mark), never once it has run (the yellow)."""
+
+    def test_the_quiet_target_follows_the_jump(self):
+        self.assertEqual(s.ORDER[s.ORDER.index("jump5") + 1], "quiet5")
+        _, _, target, sessions, rule = s.TARGETS["quiet5"]
+        self.assertEqual((target, sessions, rule.top, rule.quiet, rule.signs), (0.08, 5, 5, True, False))
+
+    def test_only_a_share_quiet_today_is_named(self):
+        d = frame([
+            {"day": 1, "symbol": "SJVN", "p": 0.30, **QUIET_ROW},
+            {"day": 1, "symbol": "UPTODAY", "p": 0.90, **{**QUIET_ROW, "chg1": 0.06}},  # rose today: the yellow mark
+            {"day": 1, "symbol": "RANUP", "p": 0.80, **{**QUIET_ROW, "chg5": 0.12}},  # ran up this week
+            {"day": 1, "symbol": "WIDE", "p": 0.70, **{**QUIET_ROW, "range": 0.07}},  # a wide day
+            {"day": 1, "symbol": "BUSY", "p": 0.60, **{**QUIET_ROW, "vol1_50": 2.5}},  # a volume burst
+            {"day": 1, "symbol": "FELL", "p": 0.50, **{**QUIET_ROW, "chg1": -0.04}},  # fell today
+            {"day": 1, "symbol": "BLANK", "p": 0.95, **{**QUIET_ROW, "vol1_50": float("nan")}},
+            {"day": 2, "symbol": "EDGE", "p": 0.10, "chg1": -0.02, "chg5": 0.05, "range": 0.04, "vol1_50": 1.2},
+        ])
+        named = s.name(d, s.TARGETS["quiet5"][4])
+        self.assertEqual(list(named.symbol), ["SJVN", "EDGE"])
+
+    def test_the_pool_is_what_a_rule_learns_from(self):
+        d = frame([{"symbol": "Q", "spikes60": 4, "since_spike": 3, **QUIET_ROW}, {"symbol": "R", **QUIET_ROW, "chg1": 0.05},
+                   {"symbol": "J", **BASE_ROW, "chg1": 0.05}])
+        self.assertEqual(list(s.pool_of(d, s.TARGETS["quiet5"][4]).symbol), ["Q"])  # a past jumper, quiet today
+        self.assertEqual(list(s.pool_of(d, s.TARGETS["jump5"][4]).symbol), ["J"])
+        self.assertEqual(len(s.pool_of(d, s.TARGETS["day"][4])), 3)
+
+    def test_the_quiet_signs_are_part_of_the_rules(self):
+        self.assertEqual(s.rules()["quiet5"][4], s.QUIET)
+        before = s.rules()
+        old = [list(q) for q in s.QUIET]
+        s.QUIET[0] = ["chg1", "<=", 0.03]
+        try:
+            self.assertNotEqual(s.rules(), before)
+        finally:
+            s.QUIET[:] = old
+
+    def test_the_check_learns_from_quiet_closes_and_counts_their_pool(self):
+        rng = np.random.default_rng(9)
+        days, per = 760, 12
+        n = days * per
+        d = pd.DataFrame({"day": np.repeat(np.arange(days), per), "symbol": np.tile([f"S{i}" for i in range(per)], days),
+                          **{k: np.full(n, v) for k, v in QUIET_ROW.items()}})
+        d.loc[d.index % 3 == 0, "chg1"] = 0.05  # a third rose today: never in the pool
+        d["spikes60"] = rng.integers(0, 5, n)
+        hit = rng.random(n) < np.where(d.spikes60 >= 3, 0.4, 0.05)
+        d["n_open1"], d["n_high1"], d["n_low1"] = 0.0, 0.03, -0.02
+        d["n_high5"] = np.where(hit, 0.10, 0.03)
+        d["n_close5"] = np.where(hit, 0.06, -0.01)
+        d["n_o2h1"], d["n_o2c1"] = 0.03, 0.0
+        d["locked"] = False
+        seen = []
+
+        def fit_with(train, feats, target):
+            seen.append(len(train))
+            self.assertTrue(bool(s.sg.holds(train, s.QUIET).all()))  # learned on quiet closes only
+            return lambda rows: rows["spikes60"].to_numpy() / 5 + rng.random(len(rows)) / 100
+
+        c = s.check(d, "quiet5", ["spikes60"], log=lambda *a: None, fit_with=fit_with)
+        self.assertEqual(len(c["windows"]), 4)
+        self.assertTrue(all(seen))
+        self.assertGreater(c["pool"]["named"], c["named"])  # the surest 5 of the quiet ones
+        self.assertGreater(c["hit"], c["pool"]["hit"])
+
+    def test_the_quiet_entry_carries_its_pool_and_signs(self):
+        checks = {"quiet5": {"named": 500, "hit": 0.2, "lost": 0.5, "passes": False, "windows": [], "buckets": [],
+                             "pool": {"named": 90000, "hit": 0.04, "lost": 0.6}}}
+        out, _ = s.evening(["quiet5"], checks, [], "2026-12-22", [], lambda tid, c: [])
+        quiet = out[0]
+        self.assertEqual(quiet["pool"]["hit"], 0.04)
+        self.assertNotIn("pool", quiet["check"])
+        self.assertEqual(quiet["quiet"], s.QUIET)
+
+
 class Load(unittest.TestCase):
     def test_changes_and_the_atr_are_read_as_fractions(self):
         # The rows give the app's changes in percent (12.0 for 12%) and the ATR as a percent of the price; a card's

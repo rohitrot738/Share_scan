@@ -113,6 +113,30 @@ class SambhavnaBookTest {
          {"id":"someday",""",
     )
 
+    private val quietSample = sample.replace(
+        """{"id":"someday",""",
+        """{"id":"quiet5","target":0.08,"sessions":5,"top":5,"floor":0.0,"hidden":"check",
+          "check":{"named":1260,"hit":0.21,"rest_up":0.4,"lost":0.45,"locked":0.0,"mean":0.01,"evenings":252,"random":0.05,"windows":[],"passes":false},
+          "record":null,"pool":{"named":90000,"hit":0.04,"rest_up":0.3,"lost":0.6,"locked":0.0,"mean":-0.01},
+          "quiet":[["chg1","<=",0.02]],
+          "picks":[{"symbol":"SJVN","market":"NSE","close":55.0,"chance":0.31,"past":{"named":60,"hit":0.25},"why":[]}]},
+         {"id":"someday",""",
+    )
+
+    @Test
+    fun theQuietTabNamesSharesBeforeTheyMove() {
+        val book = SambhavnaBook.parse(quietSample)
+        // उछाल से पहले comes right after कल 5% उछाल: the red mark beside the yellow one.
+        assertEquals(Kind.JUMP5.ordinal + 1, Kind.QUIET5.ordinal)
+        assertEquals("quiet5", Kind.QUIET5.id)
+        assertFalse(Kind.QUIET5.fall)
+        val quiet = book.tabs.single { it.kind == Kind.QUIET5 }
+        assertTrue(quiet.held)
+        assertEquals(listOf("SJVN"), quiet.picks.map { it.symbol })
+        assertEquals(90000, quiet.pool!!.named)
+        assertEquals(0.04, quiet.pool!!.hit!!, 1e-9)
+    }
+
     @Test
     fun aFallIsMarkedApartFromTheRises() {
         val book = SambhavnaBook.parse(fallSample)
