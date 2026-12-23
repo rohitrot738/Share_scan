@@ -20,7 +20,8 @@ class EarlyTodayTest {
          "bands":{"rise":[0.03,0.04,0.05,0.06],"pace":[0.25,0.5,1.0],"off":[-0.03,-0.01]},"min_cell":40,
          "base":{"n":5000,"hit":0.11,"mean":-0.002},
          "check":{"alerts":41,"hit":0.56,"mean":0.013,"lost":0.2,"sessions":20,"passes":$passes},
-         "cells":[{"k":30,"level":3,"key":[1],"n":90,"hit":0.6,"mean":0.02,"lost":0.1,"alert":true},
+         "cells":[{"k":5,"level":3,"key":[1],"n":90,"hit":0.6,"mean":0.02,"lost":0.1,"alert":true},
+                  {"k":30,"level":3,"key":[1],"n":90,"hit":0.6,"mean":0.02,"lost":0.1,"alert":true},
                   {"k":60,"level":3,"key":[1],"n":90,"hit":0.6,"mean":0.02,"lost":0.1,"alert":true},
                   {"k":180,"level":3,"key":[1],"n":90,"hit":0.6,"mean":0.02,"lost":0.1,"alert":true},
                   {"k":30,"level":3,"key":[2],"n":90,"hit":0.2,"mean":-0.01,"lost":0.5,"alert":false}]}
@@ -49,8 +50,12 @@ class EarlyTodayTest {
     }
 
     @Test
-    fun noNoticeBefore0945OrAfter1245() {
-        assertTrue(EarlyToday.scan(EarlyToday.EMPTY, shares, book(), at(9, 44)).second.isEmpty())
+    fun noNoticeBefore0920OrAfter1245() {
+        assertTrue(EarlyToday.scan(EarlyToday.EMPTY, shares, book(), at(9, 19)).second.isEmpty())
+        // From 09:20 the 5-minute checkpoint counts.
+        val (first, told) = EarlyToday.scan(EarlyToday.EMPTY, shares, book(), at(9, 22))
+        assertEquals(5, first.items[0].k)
+        assertEquals(listOf("UP3"), told.map { it.symbol })
         assertTrue(EarlyToday.scan(EarlyToday.EMPTY, shares, book(), at(12, 46)).second.isEmpty())
         assertEquals(1, EarlyToday.scan(EarlyToday.EMPTY, shares, book(), at(12, 45)).second.size)
     }

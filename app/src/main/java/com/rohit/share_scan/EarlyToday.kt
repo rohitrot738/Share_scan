@@ -54,7 +54,7 @@ class EarlyToday(
 
     companion object {
         val EMPTY = EarlyToday(null, null, emptyList(), emptySet())
-        val START: LocalTime = LocalTime.of(9, 45)
+        val START: LocalTime = LocalTime.of(9, 20)
         val END: LocalTime = LocalTime.of(12, 45)
         private val OPEN: LocalTime = LocalTime.of(9, 15)
 

@@ -200,4 +200,34 @@ class BreakoutSignalsTest {
         assertTrue(BreakoutSignals.soft(-40.0) < BreakoutSignals.soft(0.0))
         assertEquals(0.0, BreakoutSignals.soft(Double.NaN), 0.0)
     }
+
+    @Test
+    fun theWeeklyCandleIsFiveSessionsToTheClose() {
+        // 100 sessions: each 5-session week a point higher than the week before, its last day closing at its top.
+        val c = Candles()
+        for (i in 0 until 100) {
+            val week = i / 5
+            val base = 100.0 + week
+            val top = i % 5 == 4
+            c.add(if (top) base + 1.9 else base + 0.5, base + 2.0, base - 0.5 + (i % 5) * 0.1, 1e6)
+        }
+        val s = c.analyse()!!
+        assertEquals(100.0, s.weeklyRsi!!, 1e-9)  // every week up
+        assertTrue(s.weeklyRisingLows)
+        assertEquals((119 + 1.9 - (119 - 0.5)) / 2.5, s.weekClosePosition, 1e-9)
+        val w = BreakoutSignals.weekly(doubleArrayOf(1.0, 2.0, 3.0), doubleArrayOf(1.0, 2.0, 3.0), doubleArrayOf(1.0, 2.0, 3.0))
+        assertNull(w.rsi)  // under fifteen weeks
+        assertTrue(!w.risingLows)  // under three weeks
+    }
+
+    @Test
+    fun aLowerWeeklyLowBreaksTheRisingLows() {
+        // Weeks' lows, oldest first: 99, 90 (a dip on the 8th session), 101.
+        val close = DoubleArray(15) { 103.0 }
+        val high = DoubleArray(15) { 105.0 }
+        val low = DoubleArray(15) { i -> if (i == 7) 90.0 else 99.0 + i / 5 }
+        val w = BreakoutSignals.weekly(close, high, low)
+        assertTrue(!w.risingLows)
+        assertEquals((103.0 - 101.0) / (105.0 - 101.0), w.closePosition, 1e-9)
+    }
 }

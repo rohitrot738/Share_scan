@@ -5,7 +5,7 @@ import kotlin.math.max
 /**
  * 🎯 संभावना's 🚀 उछाल शुरू: a share already 2–8% up in the morning, described by the four numbers the morning table
  * (learner/early.py) bands it by. The evening job's rows builder (learner/Intraday.kt) works them out from each past
- * session's 15-minute bars and the phone from today's forming daily bar, both with this code, so the table and the
+ * session's 5-minute bars and the phone from today's forming daily bar, both with this code, so the table and the
  * phone mean the same thing by every number. Free of Android types so it can be unit tested.
  */
 object EarlyMove {
@@ -18,8 +18,8 @@ object EarlyMove {
     /** The evening learning's floor (median turnover a session, crore): the table learned from no thinner share. */
     const val MIN_TURNOVER_CR = 0.5
 
-    /** Minutes after 09:15 at which the table took its snapshots. */
-    val CHECKPOINTS: List<Int> = listOf(30, 45, 60, 90, 120, 180)
+    /** Minutes after 09:15 at which the table took its snapshots: from 09:20, as its 5-minute bars allow. */
+    val CHECKPOINTS: List<Int> = listOf(5, 10, 15, 20, 30, 45, 60, 90, 120, 180)
 
     data class Inputs(
         /** The price over the previous close, less one. */

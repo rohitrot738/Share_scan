@@ -350,7 +350,7 @@ class SambhavnaSheet(
         val lines = signs.base.mapNotNull { SambhavnaText.sign(activity, it, withDay = false) } + signs.added.mapNotNull { SambhavnaText.sign(activity, it) }
         text(lines.joinToString("\n"), R.color.text_primary, 13f, top = 4)
         if (signs.unknown > 0) text(activity.getString(R.string.sambhavna_signs_unknown, signs.unknown), R.color.text_secondary, 12f, top = 2)
-        if (signs.added.isEmpty()) {
+        if (!signs.learned) {
             val tried = signs.tried?.let { SambhavnaText.sign(activity, it, withDay = false) }
             val none = activity.getString(R.string.sambhavna_signs_none_added)
             text(if (tried != null) none + "\n" + activity.getString(R.string.sambhavna_signs_tried) + "\n" + tried else none, R.color.text_secondary, 12f, top = 4)

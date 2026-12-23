@@ -127,6 +127,20 @@ class Table(unittest.TestCase):
         self.assertEqual(len(top["key"]), 4)
         self.assertEqual(top["k"], 30)
 
+    def test_the_five_minute_checkpoints_come_first(self):
+        self.assertEqual(e.CHECKPOINTS[:5], [5, 10, 15, 20, 30])
+        self.assertEqual(e.CHECKPOINTS[-1], 180)
+
+    def test_an_old_store_without_the_early_checkpoints_still_merges(self):
+        old = store([line(1)]).drop(columns=[f"{f}{k}" for k in (5, 10, 15, 20) for f in e.FIELDS])
+        merged = e.merge(old, store([line(2, k=5, p=102.5)]))
+        self.assertEqual(sorted(merged.day), [1, 2])
+        self.assertTrue(np.isnan(merged.loc[merged.day == 1, "p5"].iloc[0]))
+        self.assertAlmostEqual(float(merged.loc[merged.day == 2, "p5"].iloc[0]), 102.5)
+
+    def test_the_phones_table_has_no_list_of_times(self):
+        self.assertNotIn("times", e.table(store(many(60))))
+
     def test_empty_store_has_no_table(self):
         self.assertIsNone(e.table(store([line(1, cand=0)])))
 

@@ -1,5 +1,6 @@
-# 🎯 संभावना's 🚀 उछाल शुरू: every market evening (.github/workflows/sambhavna.yml) keeps the 15-minute snapshots the
-# rows builder wrote (learner/Intraday.kt: per share and session, at 30, 45, 60, 90, 120 and 180 minutes after 09:15,
+# 🎯 संभावना's 🚀 उछाल शुरू: every market evening (.github/workflows/sambhavna.yml) keeps the 5-minute snapshots the
+# rows builder wrote (learner/Intraday.kt: per share and session, at 5, 10, 15, 20, 30, 45, 60, 90, 120 and 180 minutes
+# after 09:15 (sessions kept from before 23 Dec 2026 have 15-minute ones, from 30 minutes on),
 # how far the share had risen, how fast its volume was coming, how far under its high it stood) and learns from them
 # how shares already 2–8% up went on that day:
 #
@@ -27,7 +28,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-CHECKPOINTS = [30, 45, 60, 90, 120, 180]
+CHECKPOINTS = [5, 10, 15, 20, 30, 45, 60, 90, 120, 180]
 FIELDS = ("p", "rise", "pace", "off", "cand")
 KEEP = 400
 FROM = 0.02
@@ -66,6 +67,9 @@ def merge(store, fresh, keep=KEEP):
     d = pd.concat(parts, ignore_index=True).drop_duplicates(KEY, keep="first")
     days = np.sort(d.day.unique())[-keep:]
     d = d[d.day.isin(days)].copy()
+    for col in snapshot_columns():  # a store from before a checkpoint was added
+        if col not in d.columns:
+            d[col] = np.nan
     rises = d[[f"rise{k}" for k in CHECKPOINTS]].to_numpy(dtype=float)
     never = ~(np.nan_to_num(rises, nan=-1.0) >= FROM).any(axis=1)
     d.loc[never, snapshot_columns()] = np.nan
@@ -207,7 +211,7 @@ def main(argv):
     store = read(store_path) if os.path.exists(store_path) else None
     merged = merge(store, fresh)
     if merged is None:
-        print("no 15-minute snapshots yet", flush=True)
+        print("no 5-minute snapshots yet", flush=True)
         return 0
     merged.to_csv(store_path + ".tmp.gz", index=False, float_format="%.5g", compression="gzip")
     os.replace(store_path + ".tmp.gz", store_path)

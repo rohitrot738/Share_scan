@@ -106,8 +106,10 @@ class SambhavnaBook(
         val tried: Sign?,
         /** By the rise ("2" for 2%+), what the risers had in common, most telling first. */
         val common: Map<Int, List<Common>>,
-        /** Signs this app cannot say: they still narrow the names. */
+        /** Signs this app cannot say, a newer version can: they still narrow the names. A candle's are not counted. */
         val unknown: Int,
+        /** The weekly learning added a sign, said on the screen or not. */
+        val learned: Boolean,
     )
 
     /** A share that closed 8%+ over the close before, and the evening before it ([Jumps]). */
@@ -296,7 +298,7 @@ class SambhavnaBook(
         private fun signs(o: JSONObject): Signs {
             val base = o.optJSONArray("base")?.arrays().orEmpty()
             val added = o.optJSONArray("added")?.arrays().orEmpty()
-            val known = (base + added).map(::sign)
+            val said = (base + added).filterNot { SambhavnaSigns.ofCandle(it.optString(0)) }
             val common = o.optJSONObject("common")?.let { c ->
                 c.keys().asSequence().mapNotNull { key -> key.toIntOrNull()?.let { it to c.getJSONArray(key) } }.sortedBy { it.first }
                     .associate { (rise, rows) -> rise to commonRows(rows) }
@@ -306,7 +308,8 @@ class SambhavnaBook(
                 added = added.mapNotNull(::sign),
                 tried = o.optJSONArray("tried")?.let(::sign),
                 common = common,
-                unknown = known.count { it == null },
+                unknown = said.count { sign(it) == null },
+                learned = added.isNotEmpty(),
             )
         }
 

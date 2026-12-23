@@ -89,6 +89,15 @@ enum class SetupCondition(val bit: Int) {
 
     /** Daily ranges of the 10 sessions before today at 70% of normal or less: volatility dried up. */
     CALM_RANGES(26),
+
+    /** The weekly candle's RSI (14) 50 or more: the weeks lean up ([BreakoutSignals.weekly]). */
+    WEEKLY_RSI_50_PLUS(27),
+
+    /** Each of the latest three weeks' lows above the week's before. */
+    WEEKLY_RISING_LOWS(28),
+
+    /** Closed in the top quarter of the latest week's range. */
+    WEEK_CLOSE_NEAR_HIGH(29),
     ;
 
     val flag: Long get() = 1L shl bit
@@ -151,6 +160,9 @@ enum class SetupCondition(val bit: Int) {
             set(UP_4_PERCENT_TODAY, signals.change1d >= 4.0)
             set(CLOSE_NEAR_DAY_HIGH, signals.dayPosition >= 0.75)
             set(CALM_RANGES, signals.calm <= 0.7)
+            set(WEEKLY_RSI_50_PLUS, (signals.weeklyRsi ?: 0.0) >= 50.0)
+            set(WEEKLY_RISING_LOWS, signals.weeklyRisingLows)
+            set(WEEK_CLOSE_NEAR_HIGH, signals.weekClosePosition >= 0.75)
             return mask
         }
     }

@@ -37,6 +37,11 @@ object SambhavnaSigns {
     /** Every code the screen can say; a sign of any other is counted, not shown. */
     val KNOWN: Set<String> = COUNTS + SIGNED + SPREADS + SHARES + ONE_DECIMAL + WHOLE + NET
 
+    /** A candle's measure ("h1_trend", learner/frames.py): it narrows the names unseen, and the screen says nothing of it. */
+    fun ofCandle(code: String): Boolean = CANDLE.matches(code)
+
+    private val CANDLE = Regex("(m1|m3|m5|m10|m15|m30|h1|h4|w1)_(trend|span|vol|pos|last)")
+
     fun unit(code: String): Unit = when (code) {
         "spikes60" -> Unit.TIMES
         "since_spike", "up_streak" -> Unit.DAYS

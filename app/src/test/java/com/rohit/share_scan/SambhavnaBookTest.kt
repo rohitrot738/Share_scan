@@ -236,6 +236,24 @@ class SambhavnaBookTest {
     }
 
     @Test
+    fun aLearnedCandleSignIsNotAskedToUpdateTheAppFor() {
+        // The candles work unseen: a sign of one narrows the names, and the screen neither says it nor calls it unknown.
+        val with = jumpSample.replace("[\"mystery\",\"<=\",2,\"2026-12-10\"]", "[\"h1_trend\",\">=\",0.02,\"2026-12-10\"]")
+        val signs = SambhavnaBook.parse(with).targets.first { it.kind == Kind.JUMP5 }.signs!!
+        assertEquals(listOf("chg5"), signs.added.map { it.code })
+        assertEquals(1, signs.unknown)
+        assertTrue(signs.learned)
+        // One alone still counts as something learned, so the screen does not say nothing was.
+        val alone = jumpSample.replace(Regex("\"added\":\\[.*]],"), "\"added\":[[\"w1_pos\",\">=\",0.7,\"2026-12-10\"]],")
+        val only = SambhavnaBook.parse(alone).targets.first { it.kind == Kind.JUMP5 }.signs!!
+        assertTrue(only.added.isEmpty())
+        assertEquals(0, only.unknown)
+        assertTrue(only.learned)
+        val none = jumpSample.replace(Regex("\"added\":\\[.*]],"), "\"added\":[],")
+        assertFalse(SambhavnaBook.parse(none).targets.first { it.kind == Kind.JUMP5 }.signs!!.learned)
+    }
+
+    @Test
     fun otherTargetsCarryNoSigns() {
         val day = SambhavnaBook.parse(sample).targets.first { it.kind == Kind.DAY }
         assertNull(day.signs)

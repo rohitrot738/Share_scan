@@ -73,6 +73,21 @@ class SetupConditionsTest {
     }
 
     @Test
+    fun theWeeklyCandleHasItsThreeConditions() {
+        val s = signals().copy(weeklyRsi = 58.0, weeklyRisingLows = true, weekClosePosition = 0.8)
+        val held = SetupCondition.of(SetupCondition.mask(s, null, null))
+        assertTrue(SetupCondition.WEEKLY_RSI_50_PLUS in held)
+        assertTrue(SetupCondition.WEEKLY_RISING_LOWS in held)
+        assertTrue(SetupCondition.WEEK_CLOSE_NEAR_HIGH in held)
+        assertEquals(listOf(27, 28, 29), listOf(SetupCondition.WEEKLY_RSI_50_PLUS, SetupCondition.WEEKLY_RISING_LOWS,
+            SetupCondition.WEEK_CLOSE_NEAR_HIGH).map { it.bit })
+        val weak = SetupCondition.of(SetupCondition.mask(s.copy(weeklyRsi = 49.9, weeklyRisingLows = false, weekClosePosition = 0.74), null, null))
+        assertTrue(weak.none { it.bit in 27..29 })
+        // Too few weeks for an RSI: the condition does not hold.
+        assertTrue(SetupCondition.WEEKLY_RSI_50_PLUS !in SetupCondition.of(SetupCondition.mask(s.copy(weeklyRsi = null), null, null)))
+    }
+
+    @Test
     fun bitsAreUniqueAndFitALong() {
         assertEquals(SetupCondition.entries.size, SetupCondition.entries.map { it.bit }.toSet().size)
         assertTrue(SetupCondition.entries.all { it.bit in 0..62 })
