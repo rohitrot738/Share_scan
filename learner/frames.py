@@ -34,8 +34,13 @@ SLACK = 0.01
 BAR_NAMED = 30
 
 
+# The weekly candle's conditions in the setup mask (SetupConditions bits 27-29: weekly RSI 50+, rising weekly lows,
+# the week's close near its high), unpacked by sambhavna.load as c27-c29: they come with the week, compared like it.
+WEEKLY_SETUP = ["c27", "c28", "c29"]
+
+
 def cols(frame):
-    return [f"{frame}_{m}" for m in MEASURES]
+    return [f"{frame}_{m}" for m in MEASURES] + (WEEKLY_SETUP if frame == "w1" else [])
 
 
 ALL_COLS = [c for f in FRAMES for c in cols(f)]

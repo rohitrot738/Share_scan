@@ -392,6 +392,12 @@ def buckets_of(named, target):
     return out
 
 
+def sign_codes(extra):
+    """A kept candle's columns the sign search takes: those it does not have already, the setup bits left out (the
+    phone writes no sign of one)."""
+    return [c for c in extra if c not in sg.CODES and c not in fr.WEEKLY_SETUP]
+
+
 def check(d, tid, feats, log=print, fit_with=None, extra=(), cover=None):
     """The target's rule judged on [WINDOWS] three-month windows, each learned only from what came before it. A signs
     rule learns from the base signs' shares only, names each window by the signs searched for before it, and also
@@ -417,7 +423,7 @@ def check(d, tid, feats, log=print, fit_with=None, extra=(), cover=None):
         added = []
         train = pool_of(train, rule)
         if rule.signs:
-            added = sg.search(train, target, sg.CODES + events_in(d) + [c for c in extra if c not in sg.CODES])["added"]
+            added = sg.search(train, target, sg.CODES + events_in(d) + sign_codes(extra))["added"]
         chance = fit_with(train, feats, target)
         test = test.assign(p=chance(test))
         tested.append(test)
@@ -839,7 +845,7 @@ def main():
                 targets[tid] = None
         try:
             found = live_signs(d, kept.get("signs"), session,
-                               sg.CODES + searchable(targets.get("jump5")) + extra_of("jump5"))
+                               sg.CODES + searchable(targets.get("jump5")) + sign_codes(extra_of("jump5")))
         except Exception as e:  # the jump target is then named by its base signs alone
             print(f"sign search failed: {e!r}", flush=True)
             found = None

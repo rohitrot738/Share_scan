@@ -514,6 +514,21 @@ class Candles(unittest.TestCase):
         self.assertEqual(s.feats_for("day", feats, s.fr.cols("w1")), ["chg5"] + s.fr.cols("w1"))
         self.assertEqual(s.feats_for("quiet5", feats, ["w1_trend"]), ["chg5", "blue_days", "w1_trend"])
 
+    def test_the_weekly_setup_conditions_join_only_with_the_week(self):
+        # Bits 27-29 of the setup mask are the weekly candle's conditions: compared with the week, not in the base.
+        d = frame([{"symbol": "A", "market": "NSE", "day": 1, "chg5": 0.1, "mask": (1 << 27) | (1 << 29) | (1 << 3)}])
+        for bit in range(40):
+            col = (d["mask"].astype(np.int64).to_numpy() >> bit) & 1
+            if col.any():
+                d[f"c{bit}"] = col.astype(np.int8)
+        feats = s.features(d)
+        self.assertIn("c3", feats)
+        self.assertNotIn("c27", feats)
+        self.assertNotIn("c29", feats)
+        self.assertEqual(s.fr.present(d, ["w1"]), ["c27", "c29"])
+        # The sign search leaves them out: the phone writes no sign of a setup bit.
+        self.assertEqual(s.sign_codes(["w1_trend", "c27", "chg5", "h4_pos"]), ["w1_trend", "h4_pos"])
+
     def test_a_candle_is_judged_on_the_windows_it_covers(self):
         d = self.day_rows()
         d["w1_trend"] = np.where(d.day >= 400, 0.1, np.nan)
@@ -600,7 +615,8 @@ class Candles(unittest.TestCase):
         start = source.index("private val HEADER")
         header = source[start:source.index("\n)", start)]
         for code in s.fr.cols("w1"):
-            self.assertIn(f'"{code}"', header)
+            if code not in s.fr.WEEKLY_SETUP:  # those come from the mask
+                self.assertIn(f'"{code}"', header)
 
     def test_the_store_fills_the_rows_it_loads(self):
         with tempfile.TemporaryDirectory() as tmp:
