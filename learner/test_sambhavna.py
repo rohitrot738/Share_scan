@@ -601,13 +601,10 @@ class Candles(unittest.TestCase):
         self.assertFalse(s.check_due(kept, "2026-12-09", forced=False, frames={"day": ["w1"]}))
         self.assertTrue(s.check_due(kept, "2026-12-09", forced=False, frames={"day": ["h1"]}))
 
-    def test_each_entry_carries_its_candle_table(self):
+    def test_the_apps_file_says_nothing_of_the_candles(self):
         checks = {"day": {"named": 500, "hit": 0.7, "lost": 0.1, "passes": True, "windows": [], "buckets": []}}
-        frames = {"targets": {"day": {"kept": ["w1"], "table": [{"frame": "w1", "status": "kept"}]}}}
-        out, _ = s.evening(["day"], checks, [], "2026-12-22", [], lambda tid, c: [], frames=frames)
-        self.assertEqual(out[0]["frames"], {"kept": ["w1"], "table": [{"frame": "w1", "status": "kept"}]})
         out, _ = s.evening(["day"], checks, [], "2026-12-22", [], lambda tid, c: [])
-        self.assertEqual(out[0]["frames"], {"kept": [], "table": []})
+        self.assertNotIn("frames", out[0])
 
     def test_the_rows_carry_the_weekly_candle(self):
         here = os.path.dirname(os.path.abspath(__file__))

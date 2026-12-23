@@ -39,7 +39,7 @@
 # (--frames-store), 1-, 3-, 5-, 10-, 15- and 30-minute and 1- and 4-hour ones. None joins the learning by itself: the
 # comparison (--compare, one candle a run, Saturday's check) judges each against the daily learning on the windows it
 # covers, and --compared keeps, per target, the one that helped most (sambhavna-frames.json); that target then learns
-# from it, its check included, and the jump target's sign search may use it. Each entry carries its table.
+# from it, its check included, and the jump target's sign search may use it. The app's file says nothing of it.
 #
 # 🔍 उछाल की जाँच ("jumps" in sambhavna.json): the latest session's shares that closed 8%+ over the close before, and
 # what the evening before knew of each: its "कल 8%" chance and rank as computed that evening (kept overnight in
@@ -740,12 +740,11 @@ def write_json(path, value):
     os.replace(path + ".tmp", path)
 
 
-def evening(tids, checks, record, session, sessions, namer, signs=None, frames=None):
+def evening(tids, checks, record, session, sessions, namer, signs=None):
     """Each target's entry in the file, and [record] with tonight's names added. Every target whose check ran names
     its shares by its rule, shown or not: the app gives a held target a tab marked ⚠ and keeps its names off the list
     and the notice, and its live record keeps counting. [namer] (target id, its check) gives the names. A signs rule's
-    entry also carries its check's "pool" and "top10" and the [signs] tonight's names are by. Each entry carries its
-    candles' comparison ([frames], learner/frames.py): the table and the candles kept."""
+    entry also carries its check's "pool" and "top10" and the [signs] tonight's names are by."""
     out = []
     for tid in tids:
         _, _, target, ahead, rule = TARGETS[tid]
@@ -756,8 +755,6 @@ def evening(tids, checks, record, session, sessions, namer, signs=None, frames=N
         check_out = {k: v for k, v in (checks.get(tid) or {}).items() if k not in ("buckets", "pool", "top10")}
         entry = {"id": tid, "target": target, "sessions": ahead, "top": rule.top, "floor": rule.floor,
                  "hidden": why_hidden, "check": check_out or None, "record": summary, "picks": named}
-        compared = ((frames or {}).get("targets") or {}).get(tid) or {}
-        entry["frames"] = {"kept": compared.get("kept") or [], "table": compared.get("table") or []}
         if rule.signs:
             entry["pool"] = (checks.get(tid) or {}).get("pool")
             entry["top10"] = (checks.get(tid) or {}).get("top10")
@@ -866,7 +863,7 @@ def main():
     out, record = evening(ORDER, checks, record, session, sessions,
                           lambda tid, c: picks(d, tid, feats, c, found["added"],
                                                keep=tonight if tid == JUMP_TID else None, extra=extra_of(tid)),
-                          signs=found, frames=frames)
+                          signs=found)
 
     jumps_kept = read_gz(args.jumps_file) if os.path.exists(args.jumps_file) else None
     try:
@@ -895,8 +892,7 @@ def main():
     write_json(args.record_file, record)
     write_json(args.out, {"version": 1, "session": session, "checked": kept["made"],
                           "made": datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30)))
-                          .isoformat(timespec="minutes"), "targets": out, "jumps": jump_check, "early": early,
-                          "frames": {"made": (frames or {}).get("made"), "needed": fr.NEEDED, "coverage": coverage}})
+                          .isoformat(timespec="minutes"), "targets": out, "jumps": jump_check, "early": early})
 
 
 if __name__ == "__main__":

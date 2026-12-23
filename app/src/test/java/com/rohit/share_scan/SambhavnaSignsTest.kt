@@ -110,20 +110,4 @@ class SambhavnaSignsTest {
         assertEquals("40%", SambhavnaSigns.number("sec_up5", 0.4))
         assertEquals("25%", SambhavnaSigns.number("lh_vol", 0.25))
     }
-
-    @Test
-    fun everyCandlesMeasuresAreKnownAndWritten() {
-        for (f in listOf("m1", "m3", "m5", "m10", "m15", "m30", "h1", "h4", "w1")) {
-            for (m in listOf("trend", "span", "vol", "pos", "last")) assertTrue("${f}_$m" in SambhavnaSigns.KNOWN)
-        }
-        assertEquals("+2.5%", SambhavnaSigns.number("h1_trend", 0.025))
-        assertEquals("4.0%", SambhavnaSigns.number("w1_span", 0.04))
-        assertEquals("1.8", SambhavnaSigns.number("m5_vol", 1.8))
-        assertEquals(Unit.FOLD, SambhavnaSigns.unit("m5_vol"))
-        assertEquals("75%", SambhavnaSigns.number("h4_pos", 0.75))
-        assertEquals("−1.2%", SambhavnaSigns.number("m15_last", -0.012))
-        assertEquals("w1" to "trend", SambhavnaSigns.candle("w1_trend"))
-        assertNull(SambhavnaSigns.candle("x9_trend"))
-        assertNull(SambhavnaSigns.candle("chg5"))
-    }
 }

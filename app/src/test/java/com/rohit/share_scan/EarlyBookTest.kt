@@ -14,9 +14,6 @@ class EarlyBookTest {
          "bands":{"rise":[0.03,0.04,0.05,0.06],"pace":[0.25,0.5,1.0],"off":[-0.03,-0.01]},"min_cell":40,
          "base":{"n":5000,"hit":0.11,"mean":-0.002},
          "check":{"alerts":41,"hit":0.56,"mean":0.013,"lost":0.2,"sessions":20,"from":"2026-11-11","to":"2026-12-18","passes":$passes},
-         "times":[{"k":5,"n":300,"hit":0.08,"mean":-0.004,"lost":0.6,"alerts":0,"alert_hit":null},
-                  {"k":10,"n":0,"hit":null,"mean":null,"lost":null,"alerts":0,"alert_hit":null},
-                  {"k":30,"n":900,"hit":0.12,"mean":0.001,"lost":0.5,"alerts":12,"alert_hit":0.58}],
          "cells":[
           {"k":30,"level":0,"key":[1,2,2,0],"n":45,"hit":0.4,"mean":0.004,"lost":0.3,"alert":false},
           {"k":30,"level":1,"key":[1,2,2],"n":90,"hit":0.6,"mean":0.02,"lost":0.1,"alert":true},
@@ -76,24 +73,5 @@ class EarlyBookTest {
     fun brokenTableIsNull() {
         assertNull(EarlyBook.parse(JSONObject("""{"version":2}""")))
         assertNull(EarlyBook.parse(null))
-    }
-
-    @Test
-    fun eachTimeOfTheMorningHasItsFigures() {
-        val t = book().times
-        assertEquals(listOf(5, 10, 30), t.map { it.k })
-        assertEquals(300, t[0].n)
-        assertEquals(0.08, t[0].hit!!, 1e-9)
-        assertNull(t[1].hit)
-        assertEquals(12, t[2].alerts)
-        assertEquals(0.58, t[2].alertHit!!, 1e-9)
-        assertNull(t[0].alertHit)
-    }
-
-    @Test
-    fun anOlderTableHasNoTimes() {
-        val old = EarlyBook.parse(JSONObject("""{"version":1,"to":"2026-12-18","sessions":60,
-            "bands":{"rise":[0.03],"pace":[0.5],"off":[-0.01]},"cells":[]}"""))!!
-        assertTrue(old.times.isEmpty())
     }
 }

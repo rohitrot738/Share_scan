@@ -29,50 +29,7 @@ class SambhavnaBook(
     val jumps: Jumps? = null,
     /** 🚀 उछाल शुरू's morning table; null when the job had none. */
     val early: EarlyBook? = null,
-    /** When the candles were last compared (Saturday's check); null before the first comparison. */
-    val candlesMade: LocalDate? = null,
-    /** Sessions each candle covers so far (learner/frames.py); a candle is compared once it covers [candlesNeeded]. */
-    val candleDays: Map<String, Int> = emptyMap(),
-    val candlesNeeded: Int = 189,
 ) {
-    /** A candle's place in its target's comparison. */
-    enum class CandleStatus(val id: String) {
-        /** Helped the most: the target learns from it until the next comparison. */
-        KEPT("kept"),
-
-        /** Helped, but another helped more. */
-        BETTER("better"),
-
-        /** Did not help enough to keep. */
-        NO_GAIN("no_gain"),
-
-        /** Not enough sessions yet to judge it. */
-        WAITING("waiting");
-
-        companion object {
-            fun of(id: String): CandleStatus? = entries.firstOrNull { it.id == id }
-        }
-    }
-
-    /**
-     * A candle against the daily learning on the windows it covers: its names' share that reached the target ([hit]) and
-     * that lost ([lost]) beside the daily learning's on the same windows ([baseHit], [baseLost]).
-     */
-    data class CandleRow(
-        val frame: String,
-        val status: CandleStatus,
-        val sessions: Int,
-        val needed: Int,
-        val named: Int?,
-        val hit: Double?,
-        val lost: Double?,
-        val baseHit: Double?,
-        val baseLost: Double?,
-    )
-
-    /** A target's comparison: the candles it kept and a row for each. */
-    data class Candles(val kept: List<String>, val rows: List<CandleRow>)
-
     /**
      * The targets, in the order the screen shows them (jumps first, as the approved screen has them), then the falls
      * (गिरावट): shares likely to fall, sold at the next open, their "gain" the fall from that sale.
@@ -149,8 +106,10 @@ class SambhavnaBook(
         val tried: Sign?,
         /** By the rise ("2" for 2%+), what the risers had in common, most telling first. */
         val common: Map<Int, List<Common>>,
-        /** Signs this app cannot say: they still narrow the names. */
+        /** Signs this app cannot say, a newer version can: they still narrow the names. A candle's are not counted. */
         val unknown: Int,
+        /** The weekly learning added a sign, said on the screen or not. */
+        val learned: Boolean,
     )
 
     /** A share that closed 8%+ over the close before, and the evening before it ([Jumps]). */
@@ -218,8 +177,6 @@ class SambhavnaBook(
         val pool: Figures? = null,
         val top10: Figures? = null,
         val signs: Signs? = null,
-        /** Its candles' comparison; null before the first. */
-        val candles: Candles? = null,
     ) {
         val shown: Boolean get() = hidden == null && check != null
 
@@ -274,11 +231,6 @@ class SambhavnaBook(
                     targets = targets,
                     jumps = root.optJSONObject("jumps")?.let { runCatching { jumps(it) }.getOrNull() },
                     early = EarlyBook.parse(root.optJSONObject("early")),
-                    candlesMade = root.optJSONObject("frames")?.text("made")?.let { runCatching { LocalDate.parse(it) }.getOrNull() },
-                    candleDays = root.optJSONObject("frames")?.optJSONObject("coverage")?.let { c ->
-                        c.keys().asSequence().associateWith { c.optInt(it) }
-                    }.orEmpty(),
-                    candlesNeeded = root.optJSONObject("frames")?.optInt("needed", 189) ?: 189,
                 )
             }.getOrNull()
         } ?: EMPTY
@@ -340,37 +292,13 @@ class SambhavnaBook(
                 pool = o.optJSONObject("pool")?.let(::figures),
                 top10 = o.optJSONObject("top10")?.let(::figures),
                 signs = o.optJSONObject("signs")?.let { runCatching { signs(it) }.getOrNull() },
-                candles = o.optJSONObject("frames")?.let { runCatching { candles(it) }.getOrNull() },
             )
-        }
-
-        /** The candles' comparison of a target; null when it has no row yet. */
-        private fun candles(o: JSONObject): Candles? {
-            val known = SambhavnaSigns.CANDLES + "all"
-            val rows = o.optJSONArray("table")?.objects()?.mapNotNull { r ->
-                val frame = r.optString("frame").takeIf { it in known } ?: return@mapNotNull null
-                val status = CandleStatus.of(r.optString("status")) ?: return@mapNotNull null
-                CandleRow(
-                    frame = frame,
-                    status = status,
-                    sessions = r.optInt("sessions"),
-                    needed = r.optInt("needed", 189),
-                    named = if (r.has("named") && !r.isNull("named")) r.optInt("named") else null,
-                    hit = r.number("hit"),
-                    lost = r.number("lost"),
-                    baseHit = r.number("base_hit"),
-                    baseLost = r.number("base_lost"),
-                )
-            }.orEmpty()
-            if (rows.isEmpty()) return null
-            val kept = o.optJSONArray("kept")?.let { a -> (0 until a.length()).map { a.optString(it) } }.orEmpty()
-            return Candles(kept, rows)
         }
 
         private fun signs(o: JSONObject): Signs {
             val base = o.optJSONArray("base")?.arrays().orEmpty()
             val added = o.optJSONArray("added")?.arrays().orEmpty()
-            val known = (base + added).map(::sign)
+            val said = (base + added).filterNot { SambhavnaSigns.ofCandle(it.optString(0)) }
             val common = o.optJSONObject("common")?.let { c ->
                 c.keys().asSequence().mapNotNull { key -> key.toIntOrNull()?.let { it to c.getJSONArray(key) } }.sortedBy { it.first }
                     .associate { (rise, rows) -> rise to commonRows(rows) }
@@ -380,7 +308,8 @@ class SambhavnaBook(
                 added = added.mapNotNull(::sign),
                 tried = o.optJSONArray("tried")?.let(::sign),
                 common = common,
-                unknown = known.count { it == null },
+                unknown = said.count { sign(it) == null },
+                learned = added.isNotEmpty(),
             )
         }
 

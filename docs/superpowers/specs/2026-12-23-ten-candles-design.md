@@ -35,16 +35,15 @@ over the how: no further questions.
     over base and its "lost" share rises by at most 1 point, with at least 30 named.
   - The candidate with the largest gain wins. "all" means every comparable candle.
   - The winner's columns join that target's learning from then on. The table and the kept list are published in
-    `sambhavna-frames.json` and in each target's entry in `sambhavna.json`.
+    `sambhavna-frames.json`, which only the job reads.
   - The main check runs with the kept candles, so the shown figures are those of the learning in use.
 - **Sign search** (`jump5`): a candle's comparison adds its codes to the sign search. A kept candle's codes are
-  searched every week. The app words each code as its candle plus its measure.
+  searched every week. The app keeps quiet about such a sign: it is not listed, and not counted as unknown.
 - **उछाल शुरू**:
   - The phone reads the day's forming candle, so candle size does not change its four numbers. What smaller candles
     give is earlier checkpoints.
   - The snapshots now come from 5m bars, with checkpoints at 5, 10, 15 and 20 minutes added. The phone looks from
     09:20.
-  - `early.json` gains a per-checkpoint table (alerts, reached, mean on the check's last third).
 - **Setups** (`Learn.kt`, the phone's scan): three conditions on 5-session weekly candles join the miner, which keeps
   only the setups that win:
   - weekly RSI 50+;
@@ -53,8 +52,10 @@ over the how: no further questions.
 
   1h, 4h and minute candles stay out of setups. The phone would need intraday bars of about 2,600 shares on every
   scan, and setups are multi-day trades.
-- **App**: each संभावना tab gets a "किस candle से कितना सही" table. The 🚀 part gets "किस समय कितना सही". There are
-  labels for the new sign codes and setup conditions, the guide gets a new part, and the changelog a new entry.
+- **App**: nothing new to read. The user (23 Dec 2026): "usme likha hua nhi rahna chahiye bas kaam karna chahiye". The
+  first build had two folded cards ("किस candle से कितना सही", "किस समय कितना सही"); they were taken out with their
+  strings, pictures and the data that fed them. What stays visible is what changed for the reader: 🚀 from 09:20. No
+  screen lists a setup's conditions, so the three weekly ones work unseen too.
 
 ## Approaches considered
 

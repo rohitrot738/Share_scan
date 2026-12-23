@@ -23,15 +23,7 @@ class EarlyBook(
     val base: Base?,
     val check: Check?,
     private val cells: Map<String, Cell>,
-    /** How each checkpoint of the morning did, earliest first; empty in a table from before 23 Dec 2026. */
-    val times: List<Time> = emptyList(),
 ) {
-    /**
-     * Checkpoint [k] minutes after 09:15: its [n] past candidates and the share of them that reached 8% ([hit]), and the
-     * check's [alerts] raised at it with the share of those that reached ([alertHit]).
-     */
-    data class Time(val k: Int, val n: Int, val hit: Double?, val mean: Double?, val alerts: Int, val alertHit: Double?)
-
     data class Base(val n: Int, val hit: Double, val mean: Double?)
 
     data class Check(val alerts: Int, val hit: Double?, val mean: Double?, val lost: Double?, val sessions: Int, val passes: Boolean)
@@ -81,13 +73,6 @@ class EarlyBook(
                         Check(c.optInt("alerts"), c.number("hit"), c.number("mean"), c.number("lost"), c.optInt("sessions"), c.optBoolean("passes"))
                     },
                     cells = cells.associateBy { c -> key(c.level, c.k, c.bands) },
-                    times = it.optJSONArray("times")?.let { a ->
-                        (0 until a.length()).mapNotNull { i ->
-                            a.optJSONObject(i)?.takeIf { t -> t.has("k") }?.let { t ->
-                                Time(t.getInt("k"), t.optInt("n"), t.number("hit"), t.number("mean"), t.optInt("alerts"), t.number("alert_hit"))
-                            }
-                        }
-                    }.orEmpty(),
                 )
             }.getOrNull()
         }

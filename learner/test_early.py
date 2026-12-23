@@ -138,20 +138,8 @@ class Table(unittest.TestCase):
         self.assertTrue(np.isnan(merged.loc[merged.day == 1, "p5"].iloc[0]))
         self.assertAlmostEqual(float(merged.loc[merged.day == 2, "p5"].iloc[0]), 102.5)
 
-    def test_the_table_tells_how_each_time_did(self):
-        rows = many(60) + [line(200 + i, symbol=f"X{i}", high=108.5, close=107.0) for i in range(30)]
-        rows += [line(100 + i, symbol=f"F{i}", high=103.0, close=101.0, k=5, p=102.2) for i in range(10)]
-        t = e.table(store(rows))
-        times = {x["k"]: x for x in t["times"]}
-        self.assertEqual([x["k"] for x in t["times"]], e.CHECKPOINTS)
-        self.assertEqual(times[5]["n"], 10)
-        self.assertEqual(times[5]["hit"], 0.0)
-        self.assertEqual(times[30]["n"], 90)
-        self.assertEqual(times[10]["n"], 0)
-        self.assertIsNone(times[10]["hit"])
-        self.assertEqual(times[30]["alerts"], 30)  # the check's alerts raised at this time
-        self.assertEqual(times[30]["alert_hit"], 1.0)
-        self.assertEqual(times[5]["alerts"], 0)
+    def test_the_phones_table_has_no_list_of_times(self):
+        self.assertNotIn("times", e.table(store(many(60))))
 
     def test_empty_store_has_no_table(self):
         self.assertIsNone(e.table(store([line(1, cand=0)])))

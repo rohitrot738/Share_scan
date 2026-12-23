@@ -14,8 +14,7 @@
 #   - a cell alerts when half or more of its candidates reached 8% and the mean result was +1% or more;
 #   - the check: cells learned on the first two thirds of the sessions, and the alerts they raise counted on the last
 #     third (a share once a day, at its first alert, as the phone tells of it); the phone notifies only when those
-#     alerts number 30 or more, half or more reached and they averaged +1% or more;
-#   - the table also tells how each checkpoint did ("times"): its candidates and the check's alerts raised at it.
+#     alerts number 30 or more, half or more reached and they averaged +1% or more.
 #
 #     python3 -I learner/early.py intraday.csv.gz sambhavna-intraday.csv.gz early.json
 #
@@ -159,42 +158,20 @@ def alerting(table, c):
     return alert
 
 
-def check_alerts(c):
-    """The check's alerts: cells learned on the first two thirds of the sessions, their alerts raised on the last
-    third, a share once a session at its first alert. (alerts, sessions, cut); None under three sessions."""
+def check(c):
+    """Cells learned on the first two thirds of the sessions, their alerts counted on the last third: a share once a
+    session, at its first alert."""
     days = np.sort(c.day.unique())
     if len(days) < 3:
         return None
     cut = days[int(len(days) * 2 / 3)]
-    learn, test = c[c.day < cut], c[c.day >= cut].sort_values("k", kind="stable")
-    return test[alerting(cells(learn), test)].drop_duplicates(KEY, keep="first"), days, cut
-
-
-def check(c):
-    """Cells learned on the first two thirds of the sessions, their alerts counted on the last third: a share once a
-    session, at its first alert."""
-    made = check_alerts(c)
-    if made is None:
-        return None
-    alerts, days, cut = made
+    learn, test = c[c.day < cut], c[c.day >= cut].sort_values("k")
+    alerts = test[alerting(cells(learn), test)].drop_duplicates(KEY, keep="first")
     f = figures(alerts) or {"n": 0, "hit": None, "mean": None, "lost": None}
     passes = bool(f["n"] >= BAR_ALERTS and f["hit"] >= BAR_HIT and f["mean"] >= BAR_MEAN)
     return {"alerts": f["n"], "hit": f["hit"], "mean": f["mean"], "lost": f["lost"],
             "sessions": int(len(days) - int(len(days) * 2 / 3)), "from": iso(cut), "to": iso(days[-1]),
             "passes": passes}
-
-
-def times(c):
-    """Per checkpoint: its candidates' figures and the check's alerts raised at it, with how many of them reached."""
-    made = check_alerts(c)
-    alerts = made[0] if made is not None else c.iloc[0:0]
-    out = []
-    for k in CHECKPOINTS:
-        f = figures(c[c.k == k]) or {"n": 0, "hit": None, "mean": None, "lost": None}
-        a = alerts[alerts.k == k]
-        out.append({"k": k, **f, "alerts": int(len(a)),
-                    "alert_hit": round(float(a.reached.mean()), 4) if len(a) else None})
-    return out
 
 
 def iso(day):
@@ -216,8 +193,7 @@ def table(store):
     base = figures(c)
     return {"version": 1, "from": iso(days[0]), "to": iso(days[-1]), "sessions": int(len(days)),
             "checkpoints": CHECKPOINTS, "bands": BANDS, "min_cell": MIN_CELL, "from_rise": FROM, "jump": JUMP,
-            "base": {"n": base["n"], "hit": base["hit"], "mean": base["mean"]}, "check": check(c), "times": times(c),
-            "cells": out}
+            "base": {"n": base["n"], "hit": base["hit"], "mean": base["mean"]}, "check": check(c), "cells": out}
 
 
 def write_json(path, value):

@@ -15,8 +15,9 @@ name: Sambhavna
 # learner/Frames.kt), which learner/frames.py keeps in sambhavna-frames.csv.gz; each row carries its week's candle.
 # Saturday's check (or a run asked to check) also compares the candles: one job per candle ("compare", in parallel),
 # each target's check with that candle added, on the windows it covers; the learning then keeps, per target, the
-# candle that helped (sambhavna-frames.json) and learns from it until the next comparison. Tonight's "कल 8%" chance of every share is kept in
-# sambhavna-jumps.json.gz for tomorrow's 🔍 उछाल की जाँच. Both stores are published with the rest.
+# candle that helped (sambhavna-frames.json) and learns from it until the next comparison; the app is told nothing of
+# it. Tonight's "कल 8%" chance of every share is kept in sambhavna-jumps.json.gz for tomorrow's 🔍 उछाल की जाँच. Both
+# stores are published with the rest.
 # The check (each target's rule judged on four three-month windows the learning never saw) runs on Saturday mornings,
 # and on an evening whose kept check is more than six days old; other evenings only learn and name.
 # A push that changes the app's code or the learner compiles the rows builder and runs the learner's tests; a run on

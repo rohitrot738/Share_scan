@@ -236,6 +236,24 @@ class SambhavnaBookTest {
     }
 
     @Test
+    fun aLearnedCandleSignIsNotAskedToUpdateTheAppFor() {
+        // The candles work unseen: a sign of one narrows the names, and the screen neither says it nor calls it unknown.
+        val with = jumpSample.replace("[\"mystery\",\"<=\",2,\"2026-12-10\"]", "[\"h1_trend\",\">=\",0.02,\"2026-12-10\"]")
+        val signs = SambhavnaBook.parse(with).targets.first { it.kind == Kind.JUMP5 }.signs!!
+        assertEquals(listOf("chg5"), signs.added.map { it.code })
+        assertEquals(1, signs.unknown)
+        assertTrue(signs.learned)
+        // One alone still counts as something learned, so the screen does not say nothing was.
+        val alone = jumpSample.replace(Regex("\"added\":\\[.*]],"), "\"added\":[[\"w1_pos\",\">=\",0.7,\"2026-12-10\"]],")
+        val only = SambhavnaBook.parse(alone).targets.first { it.kind == Kind.JUMP5 }.signs!!
+        assertTrue(only.added.isEmpty())
+        assertEquals(0, only.unknown)
+        assertTrue(only.learned)
+        val none = jumpSample.replace(Regex("\"added\":\\[.*]],"), "\"added\":[],")
+        assertFalse(SambhavnaBook.parse(none).targets.first { it.kind == Kind.JUMP5 }.signs!!.learned)
+    }
+
+    @Test
     fun otherTargetsCarryNoSigns() {
         val day = SambhavnaBook.parse(sample).targets.first { it.kind == Kind.DAY }
         assertNull(day.signs)
@@ -350,52 +368,5 @@ class SambhavnaBookTest {
         assertEquals(1, none.shown.size)
         assertFalse(SambhavnaSchedule.notify(none, null, at(2026, 12, 9, 20, 5)))
         assertFalse(SambhavnaSchedule.notify(SambhavnaBook.EMPTY, null, at(2026, 12, 9, 20, 5)))
-    }
-
-    private val candleSample = sample.replace(
-        """{"id":"swing",""",
-        """{"id":"swing","frames":{"kept":["h1"],"table":[
-            {"frame":"w1","sessions":1240,"needed":189,"windows":4,"named":480,"hit":0.83,"lost":0.16,"mean":0.014,
-             "base_hit":0.825,"base_lost":0.161,"base_mean":0.014,"status":"no_gain"},
-            {"frame":"h1","sessions":490,"needed":189,"windows":3,"named":360,"hit":0.86,"lost":0.15,"mean":0.016,
-             "base_hit":0.82,"base_lost":0.16,"base_mean":0.013,"status":"kept"},
-            {"frame":"m5","sessions":60,"needed":189,"status":"waiting"},
-            {"frame":"x9","sessions":1,"needed":189,"status":"waiting"}]},""",
-    ).replace(
-        """{"version":1,"session":"2026-12-09",""",
-        """{"version":1,"session":"2026-12-09","frames":{"made":"2026-12-05","needed":189,"coverage":{"m1":5,"m5":60,"h1":490,"w1":1240}},""",
-    )
-
-    @Test
-    fun eachTargetCarriesItsCandlesComparison() {
-        val book = SambhavnaBook.parse(candleSample)
-        val swing = book.targets.first { it.kind == Kind.SWING }
-        val c = swing.candles!!
-        assertEquals(listOf("h1"), c.kept)
-        // A candle the app does not know is left out.
-        assertEquals(listOf("w1", "h1", "m5"), c.rows.map { it.frame })
-        val h1 = c.rows[1]
-        assertEquals(SambhavnaBook.CandleStatus.KEPT, h1.status)
-        assertEquals(360, h1.named)
-        assertEquals(0.86, h1.hit!!, 1e-9)
-        assertEquals(0.82, h1.baseHit!!, 1e-9)
-        val m5 = c.rows[2]
-        assertEquals(SambhavnaBook.CandleStatus.WAITING, m5.status)
-        assertEquals(60, m5.sessions)
-        assertEquals(189, m5.needed)
-        assertNull(m5.hit)
-        // The day target ran no comparison yet: none.
-        assertNull(book.targets.first { it.kind == Kind.DAY }.candles)
-        assertEquals(LocalDate.of(2026, 12, 5), book.candlesMade)
-        assertEquals(490, book.candleDays["h1"])
-        assertEquals(189, book.candlesNeeded)
-    }
-
-    @Test
-    fun anOlderFileHasNoCandles() {
-        val book = SambhavnaBook.parse(sample)
-        assertTrue(book.targets.all { it.candles == null })
-        assertNull(book.candlesMade)
-        assertTrue(book.candleDays.isEmpty())
     }
 }
