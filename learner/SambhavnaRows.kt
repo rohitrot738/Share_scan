@@ -158,6 +158,10 @@ private fun parse(ticker: String, body: String): Chart? {
     return Chart(ticker, days.toLongArray(), open.toDoubleArray(), close.toDoubleArray(), high.toDoubleArray(), low.toDoubleArray(), volume.toDoubleArray())
 }
 
+/** The blue's band: the closes before a close count as one quiet stretch while they keep within this share of it. */
+private const val BLUE_BAND = 0.15
+private const val BLUE_MAX = 250
+
 private val HEADER = listOf(
     "symbol", "market", "sector", "day",
     // The app's own numbers at the close.
@@ -168,6 +172,9 @@ private val HEADER = listOf(
     // Raw numbers of the candles up to the close.
     "log_price", "gap", "body", "upper_wick", "range", "chg60", "chg120", "vol5_50", "vol1_50", "spikes60", "max_up20",
     "since_spike", "up_streak", "high_close_20",
+    // The blue: the stretch before the close (sessions in a 15% band, the 20 and 60 sessions' span, their volume, where
+    // the close sits), which 🔴 उछाल से पहले learns from.
+    "blue_days", "blue_w20", "blue_w60", "blue_vol", "blue_pos",
     // What came after: next day (from the close, and open to high/close), and the best high and the close later on.
     "n_open1", "n_high1", "n_low1", "n_close1", "n_o2h1", "n_o2c1",
     "n_high5", "n_spike5", "n_close5", "n_high20", "n_close20", "n_high125", "n_close125",
@@ -226,6 +233,30 @@ private fun rows(listing: Listing, sector: String, chart: Chart): Pair<String, B
         var hi20 = 0.0
         for (k in max(0, t - 19)..t) hi20 = max(hi20, chart.high[k])
         val v50 = volAvg(50)
+        // The blue: how long the closes before kept within a BLUE_BAND band around this one, and the spans behind it.
+        fun span(k: Int): Double {
+            var hi = 0.0
+            var lo = Double.MAX_VALUE
+            for (d in max(0, t - k + 1)..t) {
+                hi = max(hi, chart.high[d])
+                lo = min(lo, chart.low[d])
+            }
+            return (hi - lo) / price
+        }
+        var bandHi = price
+        var bandLo = price
+        var blueDays = 0
+        var back = t - 1
+        while (back >= 0 && blueDays < BLUE_MAX) {
+            bandHi = max(bandHi, c[back])
+            bandLo = min(bandLo, c[back])
+            if ((bandHi - bandLo) / price > BLUE_BAND) break
+            blueDays++
+            back--
+        }
+        var lo20 = Double.MAX_VALUE
+        for (k in max(0, t - 19)..t) lo20 = min(lo20, chart.low[k])
+        val bluePos = if (hi20 > lo20) (price - lo20) / (hi20 - lo20) else Double.NaN
         fun ahead(k: Int, pick: (Int) -> Double): Double = if (t + k < n) pick(t + k) else Double.NaN
         fun bestHigh(k: Int): Double {
             if (t + k >= n) return Double.NaN
@@ -257,6 +288,7 @@ private fun rows(listing: Listing, sector: String, chart: Chart): Pair<String, B
             f(ln(price)), f(chart.open[t] / c[t - 1] - 1), f(c[t] / chart.open[t] - 1), f((chart.high[t] - max(chart.open[t], c[t])) / price),
             f((chart.high[t] - chart.low[t]) / price), f(chg(60)), f(chg(120)), f(volAvg(5) / v50), f(chart.volume[t] / v50),
             spikes60.toString(), f(maxUp20), sinceSpike.toString(), streak.toString(), f(price / hi20 - 1),
+            blueDays.toString(), f(span(20)), f(span(60)), f(volAvg(20) / v50), f(bluePos),
             f(ahead(1) { chart.open[it] / price - 1 }), f(ahead(1) { chart.high[it] / price - 1 }), f(ahead(1) { chart.low[it] / price - 1 }),
             f(ahead(1) { c[it] / price - 1 }), f(ahead(1) { chart.high[it] / chart.open[it] - 1 }), f(ahead(1) { c[it] / chart.open[it] - 1 }),
             f(bestHigh(5)), f(bestSpike(5)), f(ahead(5) { c[it] / price - 1 }),

@@ -110,6 +110,7 @@ class SambhavnaSheet(
                 addSigns(target, it)
                 addCommon(it)
             }
+            if (target.kind == SambhavnaBook.Kind.QUIET5) addQuietPool(target)
             if (target.picks.isEmpty()) {
                 text(activity.getString(R.string.sambhavna_none), R.color.text_primary, 15f, top = 16)
                 val why = if (target.signs != null) R.string.sambhavna_jump_none else R.string.sambhavna_none_body
@@ -354,6 +355,19 @@ class SambhavnaSheet(
             val none = activity.getString(R.string.sambhavna_signs_none_added)
             text(if (tried != null) none + "\n" + activity.getString(R.string.sambhavna_signs_tried) + "\n" + tried else none, R.color.text_secondary, 12f, top = 4)
         }
+    }
+
+    /** The quiet tab's yardstick: how every quiet share did in the check, which its five names have to beat. */
+    private fun addQuietPool(target: SambhavnaBook.Target) {
+        val p = target.pool ?: return
+        val evenings = target.check?.evenings
+        val perDay = evenings?.takeIf { it > 0 }?.let { Math.round(p.named.toDouble() / it).toString() } ?: "—"
+        text(
+            activity.getString(R.string.sambhavna_quiet_pool, StockFormat.count(p.named), perDay, SambhavnaText.pct(p.hit), SambhavnaText.pct(p.lost)),
+            R.color.text_secondary,
+            12.5f,
+            top = 6,
+        )
     }
 
     /** What the shares that rose 2, 3 and 5% the next day had in common before it, against the rest. */

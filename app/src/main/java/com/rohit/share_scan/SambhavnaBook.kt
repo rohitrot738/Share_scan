@@ -37,6 +37,9 @@ class SambhavnaBook(
     enum class Kind(val id: String, val fall: Boolean = false) {
         SPIKE1("spike1"),
         JUMP5("jump5"),
+
+        /** उछाल से पहले: shares quiet today (the red mark on a chart, before a run), named before they move. */
+        QUIET5("quiet5"),
         SPIKE5("spike5"),
         DAY("day"),
         SWING("swing"),
@@ -165,7 +168,10 @@ class SambhavnaBook(
         val check: Figures?,
         val record: Figures?,
         val picks: List<Pick>,
-        /** The jump target's: how every share with the base signs did in the check, and the learning's top 10 a day. */
+        /**
+         * The jump target's: how every share with the base signs did in the check, and the learning's top 10 a day; the
+         * quiet target's pool is every quiet share.
+         */
         val pool: Figures? = null,
         val top10: Figures? = null,
         val signs: Signs? = null,

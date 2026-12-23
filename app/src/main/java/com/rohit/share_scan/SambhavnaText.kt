@@ -11,6 +11,7 @@ object SambhavnaText {
         when (kind) {
             Kind.SPIKE1 -> R.string.sambhavna_tab_spike1
             Kind.JUMP5 -> R.string.sambhavna_tab_jump5
+            Kind.QUIET5 -> R.string.sambhavna_tab_quiet5
             Kind.SPIKE5 -> R.string.sambhavna_tab_spike5
             Kind.DAY -> R.string.sambhavna_tab_day
             Kind.SWING -> R.string.sambhavna_tab_swing
@@ -25,6 +26,7 @@ object SambhavnaText {
         when (kind) {
             Kind.SPIKE1 -> R.string.sambhavna_in_spike1
             Kind.JUMP5 -> R.string.sambhavna_in_jump5
+            Kind.QUIET5 -> R.string.sambhavna_in_quiet5
             Kind.SPIKE5 -> R.string.sambhavna_in_spike5
             Kind.DAY -> R.string.sambhavna_in_day
             Kind.SWING -> R.string.sambhavna_in_swing
@@ -39,6 +41,7 @@ object SambhavnaText {
         when (kind) {
             Kind.SPIKE1 -> R.string.sambhavna_body_spike1
             Kind.JUMP5 -> R.string.sambhavna_body_jump5
+            Kind.QUIET5 -> R.string.sambhavna_body_quiet5
             Kind.SPIKE5 -> R.string.sambhavna_body_spike5
             Kind.DAY -> R.string.sambhavna_body_day
             Kind.SWING -> R.string.sambhavna_body_swing
@@ -72,6 +75,10 @@ object SambhavnaText {
         "chg5" -> context.getString(R.string.sambhavna_why_chg5, signed(reason.value))
         "chg20" -> context.getString(R.string.sambhavna_why_chg20, signed(reason.value))
         "trend" -> context.getString(R.string.sambhavna_why_trend)
+        // उछाल से पहले's blue: the stretch before the quiet day.
+        "blue_days" -> context.getString(R.string.sambhavna_why_blue_days, reason.value.toInt())
+        "blue_w20" -> context.getString(R.string.sambhavna_why_blue_w20, String.format(Locale.US, "%.1f%%", reason.value * 100))
+        "blue_pos" -> context.getString(R.string.sambhavna_why_blue_pos, String.format(Locale.US, "%.0f%%", reason.value * 100))
         else -> null
     }
 
