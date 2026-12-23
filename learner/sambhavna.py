@@ -32,7 +32,7 @@
 # --filings and --market, each counting only what was public by the evening. The learning learns from them; the sign
 # search may use one tonight only where it covered the sessions of two of the check's windows.
 #
-# Every row also carries how its industry moved that session (sec_chg1, sec_up5, vs_sec) and, from the 15-minute store
+# Every row also carries how its industry moved that session (sec_chg1, sec_up5, vs_sec) and, from the 5-minute store
 # learner/early.py keeps (--intraday), how the share traded in its last hour (lh_chg, lh_vol).
 #
 # The candles (learner/frames.py): next to the daily candle every row carries a week's (w1_...) and, from the store
