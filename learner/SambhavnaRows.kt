@@ -109,7 +109,9 @@ private fun chart(listing: Listing): Chart? {
     for (ticker in NseScanner.yahooTickers(listing)) {
         val url = "https://query1.finance.yahoo.com/v8/finance/chart/$ticker?range=5y&interval=1d"
         var body = ""
-        for (attempt in 1..3) {
+        // Five tries: the minute and hour bars of the shares before ask Yahoo too, and a 429 on the daily chart
+        // would leave the share out of the learning altogether.
+        for (attempt in 1..5) {
             val (status, text) = get(url, agent = APP_AGENT)
             statuses.computeIfAbsent(status) { AtomicInteger() }.incrementAndGet()
             if (status == 200) {
