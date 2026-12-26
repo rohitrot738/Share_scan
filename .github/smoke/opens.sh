@@ -31,6 +31,8 @@ open() {
   alive "$1"
 }
 adb install -r "$APK" || bad "the APK did not install"
+# Android's own question about notifications would lie over the app, outlive its closing and swallow the second start.
+adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS
 adb logcat -c; adb logcat -b crash -c
 open "first start" MainActivity 25
 # The two inner screens are not open to other apps; the emulator's root may start them.
@@ -38,8 +40,6 @@ adb root > /dev/null 2>&1; sleep 4; adb wait-for-device
 open "Order Block" OrderBlockActivity 12
 open "बाज़ार" MarketActivity 12
 adb shell am force-stop $PKG
-# Android is still closing the old screens for a moment; a start sent then only brings those to the front and is lost.
-for i in $(seq 20); do adb shell pidof $PKG > /dev/null || break; sleep 1; done
 sleep 5
 open "second start" MainActivity 20
 echo "The app opens."
