@@ -3,13 +3,13 @@
 # Removed before merging.
 set -uo pipefail
 PKG=com.rohit.share_scan
-OUT=steady-shots
+PART=$1
+OUT=steady-shots/$PART
 mkdir -p "$OUT"
 LOG="$OUT/log.txt"; : > "$LOG"
 adb root > /dev/null 2>&1; sleep 3
 adb shell svc power stayon true
 adb shell settings put global hide_error_dialogs 1
-LOGCAT_PID=0
 dump() {
   adb shell rm -f /data/local/tmp/ui.xml; : > /tmp/ui.xml
   for attempt in 1 2 3; do
@@ -53,7 +53,6 @@ unstall() {
 tap() { unstall; local xy; xy=$(center "$@") && adb shell input tap $xy && echo "  tapped $2" >> "$LOG" || { echo "  could not find $2" | tee -a "$LOG"; return 1; }; }
 # The JPEGs, the crash log and the end of the full log; then the run ends.
 finish() {
-  kill "$LOGCAT_PID" 2> /dev/null
   [ -f "$OUT/logcat-full.txt" ] && tail -n 6000 "$OUT/logcat-full.txt" > "$OUT/logcat.txt"; rm -f "$OUT/logcat-full.txt"
   adb logcat -d -b crash 2> /dev/null | tail -80 > "$OUT/crash.txt"
   [ -s "$OUT/crash.txt" ] && echo "FINDING: crash log in crash.txt" | tee -a "$LOG"
@@ -120,40 +119,45 @@ adb shell am start -W -n "$PKG/.MainActivity" > /dev/null; sleep 20
 close_warning
 shot 00-home
 
-echo "== a whole scan" >> "$LOG"
-[ -n "$(stamp)" ] || { tap id horizonScan; kept_after "" 900; }
-rows; shot 01-whole
-
-echo "== the internet goes in the middle of a scan and stays away" >> "$LOG"
-was=$(stamp); tap id horizonScan; sleep 25
-offline; echo "  offline $(date +%T)" >> "$LOG"
-kept_after "$was" 150
-rows; shot 02-lost
-adb shell dumpsys notification --noredact | grep -o 'android.title=String ([^)]*)' | sort -u >> "$LOG"
-
-echo "== and for a moment only" >> "$LOG"
-online
-was=$(stamp); tap id horizonScan; sleep 25
-hang; echo "  hanging $(date +%T)" >> "$LOG"; sleep 25; unhang; echo "  back $(date +%T)" >> "$LOG"
-kept_after "$was" 900
-rows; shot 03-back
-
-echo "== the search box" >> "$LOG"
-tap id searchButton || tap id nav_search; sleep 2
-adb shell input text "tata"; sleep 2; shot 04-search
-adb shell input keyevent 67; adb shell input keyevent 67; sleep 2; shot 05-search-shorter
-adb shell input keyevent 4; adb shell input keyevent 4; sleep 2
-
-echo "== data on its way" >> "$LOG"
-hang
-tap id cleanSymbol; sleep 3; shot 10-share
-tap has "खबरें"; sleep 2; shot 11-news
-tap has "Order Flow"; sleep 2; shot 12-orderflow
-unhang; sleep 25; shot 13-orderflow-in
-tap has "खबरें"; sleep 2; shot 14-news-in
-adb shell am force-stop "$PKG"; adb shell run-as "$PKG" rm -f files/sambhavna.json
-hang
-adb shell am start -W -n "$PKG/.MainActivity" --ez sambhavna true > /dev/null; sleep 9
-shot 15-sambhavna
-unhang; sleep 25; shot 16-sambhavna-in
+lost() {
+  echo "== a whole scan" >> "$LOG"
+  [ -n "$(stamp)" ] || { tap id horizonScan; kept_after "" 1200; }
+  rows; shot 01-whole
+  echo "== the internet goes in the middle of a scan and stays away" >> "$LOG"
+  local was; was=$(stamp); tap id horizonScan; sleep 25
+  offline; echo "  offline $(date +%T)" >> "$LOG"
+  sleep 20; shot 02-waiting
+  kept_after "$was" 150; rows; shot 03-lost
+  adb shell dumpsys notification --noredact | grep -o 'android.title=String ([^)]*)' | sort -u >> "$LOG"
+}
+gap() {
+  echo "== the internet goes for a moment only, in the first scan" >> "$LOG"
+  [ -n "$(stamp)" ] || tap id horizonScan
+  sleep 40; shot 01-before
+  hang; echo "  hanging $(date +%T)" >> "$LOG"; sleep 30; shot 02-hanging; unhang; echo "  back $(date +%T)" >> "$LOG"
+  sleep 30; shot 03-going-on
+  kept_after "" 1200; rows; shot 04-done
+}
+look() {
+  echo "== a list to look at: a first scan the internet cut" >> "$LOG"
+  tap id horizonScan; sleep 45; offline; kept_after "" 150; rows; shot 01-first-lost; online
+  echo "== the search box" >> "$LOG"
+  tap id searchButton || tap id nav_search; sleep 2
+  adb shell input text "a"; sleep 2; shot 02-search
+  adb shell input keyevent 67; sleep 2; shot 03-search-empty
+  adb shell input keyevent 4; adb shell input keyevent 4; sleep 2
+  echo "== data on its way" >> "$LOG"
+  hang
+  tap id cleanSymbol; sleep 3; shot 10-share
+  tap has "खबरें"; sleep 2; shot 11-news
+  tap has "Order Flow"; sleep 2; shot 12-orderflow
+  unhang; sleep 25; shot 13-orderflow-in
+  tap has "खबरें"; sleep 2; shot 14-news-in
+  adb shell am force-stop "$PKG"; adb shell run-as "$PKG" rm -f files/sambhavna.json
+  hang
+  adb shell am start -W -n "$PKG/.MainActivity" --ez sambhavna true > /dev/null; sleep 9
+  shot 15-sambhavna
+  unhang; sleep 25; shot 16-sambhavna-in
+}
+"$PART"
 finish
