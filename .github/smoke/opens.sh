@@ -26,6 +26,7 @@ open() {
   local out
   out=$(adb shell am start -W -n "$PKG/.$2" 2>&1)
   echo "$out" | grep -q "Status: ok" || { echo "$out"; bad "$1: did not open"; }
+  echo "$out" | grep -E "Warning|LaunchState|TotalTime"
   sleep "$3"
   alive "$1"
 }
@@ -37,5 +38,8 @@ adb root > /dev/null 2>&1; sleep 4; adb wait-for-device
 open "Order Block" OrderBlockActivity 12
 open "बाज़ार" MarketActivity 12
 adb shell am force-stop $PKG
+# Android is still closing the old screens for a moment; a start sent then only brings those to the front and is lost.
+for i in $(seq 20); do adb shell pidof $PKG > /dev/null || break; sleep 1; done
+sleep 5
 open "second start" MainActivity 20
 echo "The app opens."
