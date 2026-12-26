@@ -6,6 +6,7 @@
     <string name="home_scan_picked">%1$s चुने\n%2$s</string>
     <string name="home_scan_progress">स्कैन %1$d%%\n%2$s/%3$s</string>
     <string name="home_scan_stopped">रुका %1$d%%\n%2$s/%3$s</string>
+    <string name="home_scan_lost">इंटरनेट टूटा\n%1$s</string>
     <string name="star_toggle">सिर्फ़ वॉचलिस्ट के शेयर</string>
     <string name="filters_reach">सपोर्ट से कितनी दूर</string>
     <string name="filter_chip_remove">%1$s हटाएँ</string>

@@ -7,7 +7,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: steady-shots-${{ github.ref }}
+  group: steady-shots-${{ github.sha }}
   cancel-in-progress: true
 jobs:
   shots:
@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [lost, gap, look]
+        part: [lost]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4

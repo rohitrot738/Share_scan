@@ -144,8 +144,8 @@ class ScanViewModel(application: Application) : AndroidViewModel(application) {
                 stopped = when {
                     progress.running -> false
                     lastRun?.stoppedEarly == true -> true
-                    // Live mode out of time is not a stop the user made.
-                    else -> latest != null && latest.output.stopped && !latest.auto
+                    // Live mode out of time is not a stop the user made; the internet cutting it is told all the same.
+                    else -> latest != null && latest.output.stopped && (!latest.auto || latest.output.lost)
                 },
                 lost = lastRun == null && latest?.output?.lost == true,
                 savedAt = latest?.finishedAt ?: 0L,

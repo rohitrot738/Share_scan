@@ -128,6 +128,8 @@ lost() {
   offline; echo "  offline $(date +%T)" >> "$LOG"
   sleep 20; shot 02-waiting
   kept_after "$was" 150; rows; shot 03-lost
+  tap id scanSummary || tap id scanLine; sleep 3; shot 04-lost-board; adb shell input keyevent 4; sleep 2
+  adb shell am force-stop "$PKG"; sleep 4; adb shell am start -W -n "$PKG/.MainActivity" > /dev/null; sleep 8; shot 05-opened-again
   adb shell dumpsys notification --noredact | grep -o 'android.title=String ([^)]*)' | sort -u >> "$LOG"
 }
 gap() {
