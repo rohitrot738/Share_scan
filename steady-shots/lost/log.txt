@@ -1,0 +1,212 @@
+Success
+  00-home (11:08:13 IST):
+    Scan
+    Market
+    Order Block
+    Likely
+    Menu
+    Share Scan
+    Breakout
+    Support
+    Ready to scan
+    Score ↓
+    Filters
+    No results yet
+    Tap the button above — once the scan finishes, the top candidates show here by score.
+== a whole scan
+  tapped horizonScan
+  kept a scan after 150 s
+  kept scan: 2612 rows, 51 without a chart, stopped=False lost=False
+  01-whole (11:10:54 IST):
+    Scan
+    Market
+    Order Block
+    Likely
+    Menu
+    Share Scan
+    NIFTY 50 25,280.40 −0.96%
+    Breakout
+    Support
+    2,612 picked / Today 11:10
+    Score ↓
+    Filters
+    SYMBIOTEC
+    NSE · Score 91.2
+    ₹1,817.90
+    +7.61%
+    FINEORG
+    NSE · Score 87.9
+    ₹7,271.50
+    +10.02%
+    AETHER
+    NSE · Score 86.6
+    ₹2,084.80
+    +3.49%
+    ENGINERSIN
+    NSE · Score 86.3
+    ₹333.65
+    +2.76%
+    NAVINFLUOR
+    NSE · Score 86.2
+    ₹12,005.00
+    +1.93%
+    ASTRAMICRO
+    NSE · Score 85.8
+    ₹1,892.50
+    +4.99%
+    AEROFLEX
+    NSE · Score 85.6
+    ₹531.10
+    +5.78%
+    SAILIFE
+    NSE · Score 85.5
+    ₹2,250.60
+    +1.47%
+    COHANCE
+    NSE · Score 85.2
+    ₹601.15
+    +0.16%
+    YESBANK
+    NSE · Score 85.0
+    ₹19.69
+    +6.61%
+    INDOCO
+    NSE · Score 84.6
+    ₹250.39
+    +12.66%
+    CHEMPLASTS
+    NSE · Score 84.5
+    ₹347.55
+    +3.84%
+== the internet goes in the middle of a scan and stays away
+  tapped horizonScan
+  offline 05:41:24
+  02-waiting (11:11:47 IST):
+    Scan
+    Market
+    Order Block
+    Likely
+    Menu
+    Share Scan
+    NIFTY 50 25,280.40 −0.96%
+    Breakout
+    Support
+    SCAN 37% / 987/2,663
+    Score ↓
+    Filters
+    SYMBIOTEC
+    NSE · Score 91.2
+    ₹1,817.90
+    +7.61%
+    FINEORG
+    NSE · Score 87.9
+    ₹7,271.50
+    +10.02%
+    AETHER
+    NSE · Score 86.6
+    ₹2,084.80
+    +3.49%
+    ENGINERSIN
+    NSE · Score 86.3
+    ₹333.65
+    +2.76%
+    NAVINFLUOR
+    NSE · Score 86.2
+    ₹12,005.00
+    +1.93%
+    ASTRAMICRO
+    NSE · Score 85.8
+    ₹1,892.50
+    +4.99%
+    AEROFLEX
+    NSE · Score 85.6
+    ₹531.10
+    +5.78%
+    SAILIFE
+    NSE · Score 85.5
+    ₹2,250.60
+    +1.47%
+    COHANCE
+    NSE · Score 85.2
+    ₹601.15
+    +0.16%
+    YESBANK
+    NSE · Score 85.0
+    ₹19.69
+    +6.61%
+    INDOCO
+    NSE · Score 84.6
+    ₹250.39
+    +12.66%
+    CHEMPLASTS
+    NSE · Score 84.5
+    ₹347.55
+    +3.84%
+  kept a scan after 45 s
+  kept scan: 2612 rows, 51 without a chart, stopped=True lost=True
+  03-lost (11:12:35 IST):
+    Scan
+    Market
+    Order Block
+    Likely
+    Menu
+    Share Scan
+    NIFTY 50 25,280.40 −0.96%
+    Breakout
+    Support
+    Stopped 37% / 991/2,663
+    Score ↓
+    Filters
+    SYMBIOTEC
+    NSE · Score 91.2
+    ₹1,817.90
+    +7.61%
+    FINEORG
+    NSE · Score 87.9
+    ₹7,271.50
+    +10.02%
+    AETHER
+    NSE · Score 86.6
+    ₹2,084.80
+    +3.49%
+    ENGINERSIN
+    NSE · Score 86.3
+    ₹333.65
+    +2.76%
+    NAVINFLUOR
+    NSE · Score 86.2
+    ₹12,005.00
+    +1.93%
+    ASTRAMICRO
+    NSE · Score 85.8
+    ₹1,892.50
+    +4.99%
+    AEROFLEX
+    NSE · Score 85.6
+    ₹531.10
+    +5.78%
+    SAILIFE
+    NSE · Score 85.5
+    ₹2,250.60
+    +1.47%
+    COHANCE
+    NSE · Score 85.2
+    ₹601.15
+    +0.16%
+    YESBANK
+    NSE · Score 85.0
+    ₹19.69
+    +6.61%
+    INDOCO
+    NSE · Score 84.6
+    ₹250.39
+    +12.66%
+    CHEMPLASTS
+    NSE · Score 84.5
+    ₹347.55
+    +3.84%
+android.title=String (Configure AT Translated Set 2 keyboard)
+android.title=String (Serial console enabled)
+android.title=String (Wi‑Fi will turn on automatically)
+FINDING: crash log in crash.txt
+done at 11:12:36 IST
