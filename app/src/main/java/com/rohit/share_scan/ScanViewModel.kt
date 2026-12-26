@@ -6,6 +6,7 @@ import androidx.core.content.edit
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -146,6 +147,7 @@ class ScanViewModel(application: Application) : AndroidViewModel(application) {
                     // Live mode out of time is not a stop the user made.
                     else -> latest != null && latest.output.stopped && !latest.auto
                 },
+                lost = lastRun == null && latest?.output?.lost == true,
                 savedAt = latest?.finishedAt ?: 0L,
                 autoResults = latest?.auto == true,
                 watchExtras = latest?.watchExtras.orEmpty(),
@@ -327,12 +329,23 @@ class ScanViewModel(application: Application) : AndroidViewModel(application) {
         state.update { it.copy(searchOpen = true) }
     }
 
-    fun setQuery(query: String) {
-        state.update { it.copy(query = query) }
+    private var typing: Job? = null
+
+    /** The search box's text: the list follows when the typing rests for [TYPING_MS], and at once when it is cleared. */
+    fun setQuery(typed: String) {
+        if (typed == state.value.typed) return
+        typing?.cancel()
+        state.update { it.copy(typed = typed, query = if (typed.isBlank()) "" else it.query) }
+        if (typed.isBlank()) return
+        typing = viewModelScope.launch {
+            delay(TYPING_MS)
+            state.update { it.copy(query = typed) }
+        }
     }
 
     fun closeSearch() {
-        state.update { it.copy(searchOpen = false, query = "") }
+        typing?.cancel()
+        state.update { it.copy(searchOpen = false, typed = "", query = "") }
     }
 
     /** Shows only the companies making [product] ([Products] key); null shows them all again. */
@@ -348,6 +361,7 @@ class ScanViewModel(application: Application) : AndroidViewModel(application) {
 
     private companion object {
         const val PROGRESS_MS = 250L
+        const val TYPING_MS = 150L
         /** How often the list's 📰 marks are read again; NSE's day of filings is about half a megabyte. */
         const val NEWS_REFRESH_MS = 15L * 60 * 1000
     }

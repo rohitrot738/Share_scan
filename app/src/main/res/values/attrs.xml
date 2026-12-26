@@ -13,4 +13,8 @@
     <attr name="scanInk" format="color" />
     <!-- The picked font (Menu → भाषा और Font), set by ThemeOverlay.ShareScan.Font.*; unset for the system's. -->
     <attr name="appFont" format="reference|string" />
+    <!-- A line that waits for data (WaitingTextView): how many bars it shows until then. -->
+    <declare-styleable name="WaitingTextView">
+        <attr name="waitLines" format="integer" />
+    </declare-styleable>
 </resources>

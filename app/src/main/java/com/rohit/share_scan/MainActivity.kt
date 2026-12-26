@@ -650,7 +650,7 @@ class MainActivity : AppCompatActivity() {
             // A stopped scan keeps its ring where it stopped, so the share of stocks checked shows at a glance.
             ScanPhase.DONE -> if (state.stopped) {
                 showStatus(
-                    getString(R.string.status_stopped_title),
+                    getString(if (state.lost) R.string.status_lost_title else R.string.status_stopped_title),
                     if (state.total > 0 && !state.earlyStop) {
                         getString(
                             R.string.status_stopped_body,
@@ -1287,9 +1287,9 @@ class MainActivity : AppCompatActivity() {
 
         ui.searchBar.isVisible = state.searchOpen
         closeSearchOnBack.isEnabled = state.searchOpen
-        if (ui.searchField.text.toString() != state.query) {
-            ui.searchField.setText(state.query)
-            ui.searchField.setSelection(state.query.length)
+        if (ui.searchField.text.toString() != state.typed) {
+            ui.searchField.setText(state.typed)
+            ui.searchField.setSelection(state.typed.length)
         }
     }
 

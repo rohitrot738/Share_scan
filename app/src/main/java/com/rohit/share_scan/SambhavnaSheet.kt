@@ -69,7 +69,8 @@ class SambhavnaSheet(
     private fun render() {
         ui.listItems.removeAllViews()
         if (book.session == null) {
-            ui.listSubtitle.text = activity.getString(if (checked) R.string.sambhavna_no_file else R.string.sambhavna_loading)
+            ui.listSubtitle.text = if (checked) activity.getString(R.string.sambhavna_no_file) else ""
+            if (!checked) ui.listItems.addView(WaitingTextView.of(activity, R.string.sambhavna_loading, lines = 8), MATCH_WIDTH)
             return
         }
         val today = MarketClock.now().toLocalDate()

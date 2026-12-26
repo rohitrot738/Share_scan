@@ -93,7 +93,7 @@
                     android:textSize="14sp"
                     android:textStyle="bold" />
 
-                <TextView
+                <com.rohit.share_scan.WaitingTextView
                     android:id="@+id/detailHorizonIntraday"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -101,7 +101,8 @@
                     android:lineSpacingExtra="2dp"
                     android:text="@string/horizon_loading"
                     android:textColor="@color/text_primary"
-                    android:textSize="13.5sp" />
+                    android:textSize="13.5sp"
+                    app:waitLines="2" />
 
                 <TextView
                     android:layout_width="wrap_content"

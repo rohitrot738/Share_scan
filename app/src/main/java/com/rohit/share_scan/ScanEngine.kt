@@ -261,8 +261,8 @@ object ScanEngine {
             if (output == null) {
                 failureFlow.value = Failure(runId, outcome.exceptionOrNull()?.message)
             } else if (output.results.isEmpty()) {
-                // Stopped while the lists loaded: nothing scored, the kept scan stays.
-                failureFlow.value = Failure(runId, null, stoppedEarly = output.stopped)
+                // Stopped while the lists loaded, or no internet: nothing scored, the kept scan stays.
+                failureFlow.value = Failure(runId, null, stoppedEarly = output.stopped && !output.lost)
             } else {
                 finish(app, trigger, output, scope, cutByBudget = budgetMs > 0 && !stop.get() && output.stopped)
             }
@@ -283,8 +283,9 @@ object ScanEngine {
         // Only a scan of the same exchanges and industries is a "before" for this one; a kept scan from before scans
         // had a scope counts as one.
         val previous = kept?.takeIf { it.scope.isEmpty() || it.scope == scope }
-        // Live mode out of time keeps the stocks it did not reach from the scan before, rather than losing them.
-        val output = if (cutByBudget && previous != null) merge(previous.output, scanned) else scanned
+        // Live mode out of time, or a scan the internet cut, keeps the stocks it did not reach from the scan before,
+        // rather than losing them.
+        val output = if ((cutByBudget || scanned.lost) && previous != null) scanned.over(previous.output) else scanned
         val ranked = output.results.sortedByDescending { it.score }
         val complete = !output.stopped
         val badges = if (complete) trackRanks(app, ranked, scope) else emptyMap()
@@ -308,7 +309,8 @@ object ScanEngine {
             }
         }
         watchAlerts(app, ranked + extras)
-        runCatching { earlyMoves(app, ranked) }
+        // Only this scan's own rows: one kept from the scan before may still call an earlier session its live one.
+        runCatching { earlyMoves(app, scanned.results) }
         val settings = AppSettings(app)
         if (trigger == Trigger.AUTO && settings.liveAlerts && previous != null) {
             val filters = ScanFilters.decode(prefs(app).getString(Prefs.FILTERS, null))
@@ -342,23 +344,6 @@ object ScanEngine {
         val fresh = runCatching { NseScanner.refresh(old, isStopped = { SystemClock.elapsedRealtime() > deadline }) }
             .getOrDefault(old)
         return fresh.filter { it.price > 0.0 }
-    }
-
-    /**
-     * [fresh]'s rows, then the rows of [old] it did not reach, best score first; stopped only when [old] was too. The
-     * shares without a chart are both scans', less any that now has one.
-     */
-    private fun merge(old: ScanOutput, fresh: ScanOutput): ScanOutput {
-        val reached = fresh.results.mapTo(HashSet()) { it.symbol }
-        val results = fresh.results + old.results.filter { it.symbol !in reached }
-        val charted = results.mapTo(HashSet()) { it.symbol }
-        return fresh.copy(
-            results = results,
-            unscanned = (fresh.unscanned + old.unscanned).distinctBy { it.symbol }.filter { it.symbol !in charted }.sortedBy { it.symbol },
-            stopped = old.stopped,
-            marketCapDate = fresh.marketCapDate ?: old.marketCapDate,
-            benchmark = fresh.benchmark ?: old.benchmark,
-        )
     }
 
     /**

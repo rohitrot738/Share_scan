@@ -722,7 +722,7 @@
                             android:textSize="17sp"
                             android:textStyle="bold" />
 
-                        <TextView
+                        <com.rohit.share_scan.WaitingTextView
                             android:id="@+id/detailCr360HistoryStatus"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -730,7 +730,8 @@
                             android:paddingHorizontal="20dp"
                             android:text="@string/detail_cr360_history_loading"
                             android:textColor="@color/text_secondary"
-                            android:textSize="13sp" />
+                            android:textSize="13sp"
+                            app:waitLines="4" />
 
                         <LinearLayout
                             android:id="@+id/detailCr360History"
@@ -776,7 +777,7 @@
                 android:orientation="vertical"
                 android:visibility="gone">
 
-                <TextView
+                <com.rohit.share_scan.WaitingTextView
                     android:id="@+id/detailNewsStatus"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -784,7 +785,8 @@
                     android:paddingHorizontal="20dp"
                     android:text="@string/news_loading"
                     android:textColor="@color/text_secondary"
-                    android:textSize="13sp" />
+                    android:textSize="13sp"
+                    app:waitLines="6" />
 
                 <LinearLayout
                     android:id="@+id/detailNews"

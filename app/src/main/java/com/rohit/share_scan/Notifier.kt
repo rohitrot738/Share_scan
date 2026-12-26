@@ -365,7 +365,14 @@ object Notifier {
                 val inside = latest.output.results.filter(filters::accepts)
                 val listed = if (filters.limit > 0) minOf(inside.size, filters.limit) else inside.size
                 val top = inside.firstOrNull()
-                context.getString(if (latest.output.stopped) R.string.notify_scan_stopped else R.string.notify_scan_done, listed) to
+                context.getString(
+                    when {
+                        latest.output.lost -> R.string.notify_scan_lost
+                        latest.output.stopped -> R.string.notify_scan_stopped
+                        else -> R.string.notify_scan_done
+                    },
+                    listed,
+                ) to
                     (top?.let { context.getString(R.string.notify_scan_top, it.symbol, StockFormat.score(it.score)) }
                         ?: context.getString(R.string.notify_scan_none))
             }

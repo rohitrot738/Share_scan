@@ -28,6 +28,8 @@ class WatchlistSearchTest {
         val ticked = state.copy(done = 11)
         assertTrue(list === ticked.sortedResults)
         assertTrue(state.visible === ticked.copy(done = 12).visible)
+        // Nor while letters are typed in the search box, until the typing rests and they become the query.
+        assertTrue(list === ticked.copy(typed = "inf").sortedResults)
         // A change in what the list is made from works it out again, with the change.
         val byPrice = ticked.copy(sort = SortMode.PRICE)
         assertFalse(list === byPrice.sortedResults)

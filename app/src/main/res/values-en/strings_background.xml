@@ -9,6 +9,7 @@
     <string name="notify_scan_body">%1$s / %2$s stocks • %3$d%%</string>
     <string name="notify_scan_stopping">Stopping the scan…</string>
     <string name="notify_scan_done">✅ Scan complete • %1$d top candidates</string>
+    <string name="notify_scan_lost">📡 Internet lost • %1$d top candidates</string>
     <string name="notify_scan_stopped">⏹ Scan stopped • %1$d top candidates</string>
     <string name="notify_scan_stopped_early">⏹ Scan stopped</string>
     <string name="notify_scan_stopped_early_body">Stopped before any stock was checked — the previous scan is unchanged</string>

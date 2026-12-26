@@ -9,6 +9,7 @@
     <string name="notify_scan_body">%1$s / %2$s शेयर • %3$d%%</string>
     <string name="notify_scan_stopping">स्कैन रोक रहे हैं…</string>
     <string name="notify_scan_done">✅ स्कैन पूरा • %1$d सबसे अच्छे उम्मीदवार</string>
+    <string name="notify_scan_lost">📡 इंटरनेट टूट गया • %1$d सबसे अच्छे उम्मीदवार</string>
     <string name="notify_scan_stopped">⏹ स्कैन रोका गया • %1$d सबसे अच्छे उम्मीदवार</string>
     <string name="notify_scan_stopped_early">⏹ स्कैन रोका गया</string>
     <string name="notify_scan_stopped_early_body">कोई शेयर जाँचने से पहले रुका — पिछला स्कैन वैसा ही है</string>

@@ -156,7 +156,8 @@ data class ScanResult(
 
 /**
  * Every stock one scan could score, best score first. [marketCapDate] is null when market caps are missing; [stopped]
- * means the scan was cut short, so [results] hold only the stocks scored before that.
+ * means the scan was cut short, so [results] hold only the stocks scored before that; [lost] that it was the internet
+ * going away that cut it ([LineWatch]), not the user.
  */
 data class ScanOutput(
     val results: List<ScanResult>,
@@ -170,9 +171,29 @@ data class ScanOutput(
      * symbol, name, exchange and industry and no price ([ScanResult.charted] is false), so the list can still show it.
      */
     val unscanned: List<ScanResult> = emptyList(),
+    val lost: Boolean = false,
 ) {
     /** At least one price is from today's session, still trading. */
     val live: Boolean get() = results.any { it.live }
+
+    /**
+     * This scan's rows, then the rows of [old] it did not reach, best score first. Live mode out of time reads on as
+     * the scan it was merged into, stopped only when [old] was; one the internet cut stays marked so. The shares
+     * without a chart are both scans', less any that now has one.
+     */
+    fun over(old: ScanOutput): ScanOutput {
+        val reached = results.mapTo(HashSet()) { it.symbol }
+        val rows = results + old.results.filter { it.symbol !in reached }
+        val charted = rows.mapTo(HashSet()) { it.symbol }
+        return copy(
+            results = rows,
+            unscanned = (unscanned + old.unscanned).distinctBy { it.symbol }.filter { it.symbol !in charted }.sortedBy { it.symbol },
+            stopped = lost || old.stopped,
+            lost = lost || old.lost,
+            marketCapDate = marketCapDate ?: old.marketCapDate,
+            benchmark = benchmark ?: old.benchmark,
+        )
+    }
 }
 
 /** Daily closes, oldest first, with the epoch day (IST) of each. */
@@ -213,6 +234,9 @@ object NseScanner {
     private const val HTTP_TOO_MANY_REQUESTS = 429
     private const val RATE_LIMIT_TRIES = 6
     private const val RATE_LIMIT_PAUSE_MS = 45_000L
+    /** How long a scan holds its requests before it tries a dead line again ([LineWatch]). */
+    private const val LINE_PAUSE_MS = 5_000L
+    private const val SERVER_ERROR = 500
     /** How often a scan waiting on its pool looks for the user's stop. */
     private const val STOP_CHECK_MS = 200L
     /** How long a stopped scan waits for the chart requests already in flight before it returns without them. */
@@ -228,7 +252,8 @@ object NseScanner {
      * cap; an optional list that does not load is skipped and the rest of the scan runs.
      *
      * Once [isStopped] turns true the scan winds down within about a second and returns the stocks scored so far,
-     * marked [ScanOutput.stopped]; a stop while the lists load returns no stocks.
+     * marked [ScanOutput.stopped]; a stop while the lists load returns no stocks. The internet gone for about a minute
+     * ends it the same way, marked [ScanOutput.lost] too; a shorter gap is waited out.
      *
      * [sectors] gives each stock its industry, and only the industries [scope] picks for each exchange are scanned.
      */
@@ -258,15 +283,17 @@ object NseScanner {
         val isinBySymbol = symbols.associate { it.symbol to it.isin }
         onProgress(0, symbols.size)
         val done = AtomicInteger(0)
+        val line = LineWatch()
+        val halted = { isStopped() || line.lost }
         // Progress counts each stock once, the first time it is asked for.
         val counted = ConcurrentHashMap.newKeySet<String>()
         val pool = Executors.newFixedThreadPool(4)
         try {
-            val issuedShares = pool.submit(Callable { runCatching { daily("shares") { loadIssuedShares(isStopped) ?: error("no share counts") } }.getOrNull() })
-            val benchmark = pool.submit(Callable { runCatching { benchmark(isStopped) }.getOrNull() })
-            val (scored, missed) = runWithRetry(pool, { Executors.newFixedThreadPool(4) }, symbols, isStopped) { listing ->
+            val issuedShares = pool.submit(Callable { runCatching { daily("shares") { loadIssuedShares(halted) ?: error("no share counts") } }.getOrNull() })
+            val benchmark = pool.submit(Callable { runCatching { benchmark(halted) }.getOrNull() })
+            val (scored, missed) = runWithRetry(pool, { Executors.newFixedThreadPool(4) }, symbols, halted) { listing ->
                 try {
-                    score(listing, isStopped, now)
+                    score(listing, line, halted, now)
                 } finally {
                     if (counted.add(listing.symbol)) onProgress(done.incrementAndGet(), symbols.size)
                 }
@@ -281,7 +308,8 @@ object NseScanner {
                 row.copy(sector = sector, marketCapCr = issued?.let { row.price * it / CRORE })
             }
             // Fewer stocks checked than listed means a stop cut the scan short.
-            val stopped = done.get() < symbols.size
+            val lost = line.lost
+            val stopped = lost || done.get() < symbols.size
             val nifty = if (benchmark.isDone) runCatching { benchmark.get() }.getOrNull() else null
             val unscanned = missed.map { listing ->
                 ScanResult(
@@ -296,7 +324,7 @@ object NseScanner {
                     sector = sectors.of(listing.isin),
                 )
             }.sortedBy { it.symbol }
-            return ScanOutput(results.sortedByDescending { it.score }, shares?.first, stopped, nifty, unscanned)
+            return ScanOutput(results.sortedByDescending { it.score }, shares?.first, stopped, nifty, unscanned, lost)
         } finally {
             // Also interrupts the threads a stop left behind, such as one sleeping out Yahoo's limit, so they end now.
             pool.shutdownNow()
@@ -311,9 +339,11 @@ object NseScanner {
     fun refresh(rows: List<ScanResult>, isStopped: () -> Boolean = { false }, now: () -> Long = System::currentTimeMillis): List<ScanResult> {
         if (rows.isEmpty()) return rows
         val pool = Executors.newFixedThreadPool(4)
+        val line = LineWatch()
+        val halted = { isStopped() || line.lost }
         try {
-            val fresh = runStoppable(pool, rows, isStopped) { old ->
-                val row = score(Listing(old.symbol, old.name, old.market, bseCode = old.bseCode), isStopped, now)
+            val fresh = runStoppable(pool, rows, halted) { old ->
+                val row = score(Listing(old.symbol, old.name, old.market, bseCode = old.bseCode), line, halted, now)
                     ?: return@runStoppable old
                 row.copy(
                     sector = old.sector,
@@ -543,10 +573,10 @@ object NseScanner {
     }
 
     /** One chart request per ticker: about 62 daily sessions, enough for the 50-day average. */
-    private fun score(listing: Listing, isStopped: () -> Boolean, now: () -> Long): ScanResult? {
+    private fun score(listing: Listing, line: LineWatch, isStopped: () -> Boolean, now: () -> Long): ScanResult? {
         val symbol = listing.symbol
         val signals = yahooTickers(listing).firstNotNullOfOrNull { ticker ->
-            runCatching { chart(ticker, isStopped, now) }.getOrNull()
+            runCatching { askThroughOutage(yahoo, line, isStopped) { signalsFor(ticker, now()) } }.getOrNull()
         } ?: return null
         return ScanResult(
             symbol = symbol,
@@ -571,18 +601,31 @@ object NseScanner {
     }
 
     /**
-     * [signalsFor] paced by [yahoo]. On a 429 every thread waits [RATE_LIMIT_PAUSE_MS] and this ticker is asked again,
-     * so a scan that runs into Yahoo's limit slows down instead of losing the rest of its stocks. Once [isStopped]
-     * turns true no request or retry goes out and the answer is null.
+     * [ask] paced by [gate]. On a 429 every thread waits [RATE_LIMIT_PAUSE_MS] and the same thing is asked again, so a
+     * scan that runs into Yahoo's limit slows down instead of losing the rest of its stocks. With the internet gone,
+     * or Yahoo down ([line]), every thread waits too and asks again until the line is back or given up on. Null when
+     * the request failed on its own or the share is unknown, and once [isStopped] turns true, when nothing more is
+     * sent.
      */
-    private fun chart(ticker: String, isStopped: () -> Boolean, now: () -> Long): BreakoutSignals.Signals? {
-        repeat(RATE_LIMIT_TRIES) {
-            if (!yahoo.acquire(isStopped)) return null
-            try {
-                return signalsFor(ticker, now())
-            } catch (limited: HttpStatusException) {
-                if (limited.status != HTTP_TOO_MANY_REQUESTS) throw limited
-                yahoo.pause(RATE_LIMIT_PAUSE_MS)
+    internal fun <T> askThroughOutage(gate: RateGate, line: LineWatch, isStopped: () -> Boolean, ask: () -> T): T? {
+        var limited = 0
+        while (gate.acquire(isStopped)) {
+            val failure = try {
+                return ask().also { line.answered() }
+            } catch (refused: HttpStatusException) {
+                refused
+            } catch (gone: IOException) {
+                gone
+            }
+            val status = (failure as? HttpStatusException)?.status
+            if (status != null && status < SERVER_ERROR) {
+                line.answered()
+                if (status != HTTP_TOO_MANY_REQUESTS) return null
+                gate.pause(RATE_LIMIT_PAUSE_MS)
+                if (++limited >= RATE_LIMIT_TRIES) return null
+            } else {
+                if (!line.missed() || line.lost) return null
+                gate.pause(LINE_PAUSE_MS)
             }
         }
         return null

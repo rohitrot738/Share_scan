@@ -57,6 +57,16 @@ class ScanStoreTest {
     private val bare = ScanResult(symbol = "123ABC", price = 10.0, score = 40.0, rvol = 0.5, change5d = 2.0, market = Market.BSE, bseCode = "543210")
 
     @Test
+    fun remembersThatTheInternetCutTheScan() {
+        val store = ScanStore(File(folder(), "last_scan.gz"))
+        store.save(SavedScan(ScanOutput(listOf(bare), null, stopped = true, lost = true), finishedAt = 1L, auto = false))
+        assertTrue(store.load()!!.output.lost)
+
+        store.save(SavedScan(ScanOutput(listOf(bare), null, stopped = true), finishedAt = 1L, auto = false))
+        assertEquals(false, store.load()!!.output.lost)
+    }
+
+    @Test
     fun keepsEveryFieldOfAScan() {
         val store = ScanStore(File(folder(), "last_scan.gz"))
         val saved = SavedScan(

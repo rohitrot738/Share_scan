@@ -1337,7 +1337,7 @@ class StockDetailSheet internal constructor(
             if (built || !body.isVisible) return
             body.removeAllViews()
             if (waits && !historyCame) {
-                body.addView(noteView(R.string.cr360_open_loading))
+                body.addView(WaitingTextView.of(activity, R.string.cr360_open_loading, lines = 3), MATCH_WIDTH)
                 return
             }
             build(body)
@@ -1750,7 +1750,7 @@ class StockDetailSheet internal constructor(
                     !real -> line(activity.getString(R.string.orderflow_estimate_note), 12f, tone = R.color.text_secondary)
                 }
             }
-            flowLoading -> line(activity.getString(R.string.orderflow_loading), 13f)
+            flowLoading -> content.addView(WaitingTextView.of(activity, R.string.orderflow_loading, lines = 8), MATCH_WIDTH)
             flowFailed -> line(activity.getString(R.string.orderflow_failed), 13f, tone = R.color.warn)
             flowCandles != null -> line(activity.getString(R.string.orderflow_no_candles), 13f)
         }
