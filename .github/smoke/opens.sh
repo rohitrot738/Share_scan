@@ -6,9 +6,12 @@
 set -uo pipefail
 APK=$1
 PKG=com.rohit.share_scan
+# Says what went wrong and why Android ended the app: the crash, its own record of the exits, and its lines on the process.
 bad() {
   echo "::error::$1"
   adb logcat -d -b crash | tail -60
+  adb shell dumpsys activity exit-info $PKG | head -50
+  adb logcat -d | grep -E " (ActivityManager|ActivityTaskManager|WindowManager|Zygote|lmkd|lowmemorykiller) *:" | grep -E "$PKG|[Kk]ill" | tail -40
   exit 1
 }
 # Still running, without a crash since the last screen; $1 says which.
