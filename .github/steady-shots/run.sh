@@ -162,5 +162,11 @@ look() {
   shot 15-sambhavna
   unhang; sleep 25; shot 16-sambhavna-in
 }
+again() {
+  echo "== a scan the internet cut, after the app is opened again" >> "$LOG"
+  tap id horizonScan; sleep 45; offline; kept_after "" 150; rows; online
+  adb shell am force-stop "$PKG"; sleep 4; adb shell am start -W -n "$PKG/.MainActivity" > /dev/null; sleep 25; shot 01-opened-again
+  tap id scanSummary; sleep 3; shot 02-board
+}
 "$PART"
 finish

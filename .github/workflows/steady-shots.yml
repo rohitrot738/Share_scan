@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [look]
+        part: [again]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
