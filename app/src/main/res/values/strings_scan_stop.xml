@@ -4,6 +4,7 @@
     <string name="action_stop">रोकें</string>
     <string name="action_stopping">रोक रहे हैं…</string>
 
+    <string name="status_lost_title">Internet टूट गया</string>
     <string name="status_stopped_title">स्कैन रोका गया</string>
     <string name="status_stopped_body">%1$s / %2$s stocks जाँचे • %3$s में</string>
     <string name="status_stopped_early_body">Stock list आने से पहले ही रोक दिया गया।</string>

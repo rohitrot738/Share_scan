@@ -71,14 +71,14 @@ jobs:
           python -I learner/test_frames.py
       - name: Kotlin compiler and org.json
         run: |
-          curl -sSL -o kotlinc.zip https://github.com/JetBrains/kotlin/releases/download/v2.0.21/kotlin-compiler-2.0.21.zip
+          curl -fsSL --retry 5 --retry-all-errors -o kotlinc.zip https://github.com/JetBrains/kotlin/releases/download/v2.0.21/kotlin-compiler-2.0.21.zip
           unzip -q kotlinc.zip -d "$RUNNER_TEMP"
-          curl -sSL -o "$RUNNER_TEMP/json.jar" https://repo1.maven.org/maven2/org/json/json/20240303/json-20240303.jar
+          curl -fsSL --retry 5 --retry-all-errors -o "$RUNNER_TEMP/json.jar" https://repo1.maven.org/maven2/org/json/json/20240303/json-20240303.jar
       - name: Compile the rows builder with the app's own scoring code
         run: |
           S=app/src/main/java/com/rohit/share_scan
           files=""
-          for f in BreakoutSignals NseScanner SupportFloor Indicators TradePlan TargetTimes StockFormat MarketClock RateGate \
+          for f in BreakoutSignals NseScanner SupportFloor Indicators TradePlan TargetTimes StockFormat MarketClock RateGate LineWatch \
                    SectorBook ScanFilters BreakoutSetup SetupConditions PlanOutcome PlanTuner SetupMiner SetupBook \
                    Cr360Book Moat BigMoneyBook Products EarlyMove; do
             files="$files $S/$f.kt"
@@ -87,8 +87,8 @@ jobs:
             learner/Intraday.kt learner/Frames.kt learner/SambhavnaRows.kt
       - name: The snapshots' and candles' tests
         run: |
-          curl -sSL -o "$RUNNER_TEMP/junit.jar" https://repo1.maven.org/maven2/junit/junit/4.13.2/junit-4.13.2.jar
-          curl -sSL -o "$RUNNER_TEMP/hamcrest.jar" https://repo1.maven.org/maven2/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar
+          curl -fsSL --retry 5 --retry-all-errors -o "$RUNNER_TEMP/junit.jar" https://repo1.maven.org/maven2/junit/junit/4.13.2/junit-4.13.2.jar
+          curl -fsSL --retry 5 --retry-all-errors -o "$RUNNER_TEMP/hamcrest.jar" https://repo1.maven.org/maven2/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar
           T="$RUNNER_TEMP/junit.jar:$RUNNER_TEMP/hamcrest.jar:$RUNNER_TEMP/json.jar"
           "$RUNNER_TEMP/kotlinc/bin/kotlinc" -jvm-target 17 -nowarn -cp "$T" -d test-out \
             app/src/main/java/com/rohit/share_scan/EarlyMove.kt learner/Intraday.kt learner/Frames.kt \

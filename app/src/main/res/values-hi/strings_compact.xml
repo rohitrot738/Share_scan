@@ -14,6 +14,7 @@
     <string name="pill_loading">स्कैन शुरू हो रहा है…</string>
     <string name="pill_scanning">स्कैन %1$d%% • %2$s/%3$s</string>
     <string name="pill_stopped">रुका %1$d%% • %2$s/%3$s</string>
+    <string name="pill_lost">इंटरनेट टूटा • %1$s</string>
     <string name="pill_done">स्कैन 100%% • %1$s शेयर</string>
     <string name="pill_live_done">लाइव स्कैन 100%% • %1$s शेयर</string>
     <string name="pill_support_done">सपोर्ट 100%% • %1$s शेयर</string>

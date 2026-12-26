@@ -63,7 +63,8 @@ class BigMoneySheet(
         ui.listItems.removeAllViews()
         val date = book.date
         if (date == null) {
-            ui.listSubtitle.text = activity.getString(if (checked) R.string.big_money_no_file else R.string.big_money_loading)
+            ui.listSubtitle.text = if (checked) activity.getString(R.string.big_money_no_file) else ""
+            if (!checked) ui.listItems.addView(WaitingTextView.of(activity, R.string.big_money_loading, lines = 8), MATCH_WIDTH)
             return
         }
         ui.listSubtitle.text = activity.getString(R.string.big_money_subtitle, BigMoneyText.day(date), StockFormat.count(book.size))

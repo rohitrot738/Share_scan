@@ -131,7 +131,9 @@ internal class HorizonHome(
             ScanPhase.SCANNING -> activity.getString(
                 if (short) R.string.home_scan_progress else R.string.pill_scanning, state.percent, count(state.done), count(state.total),
             )
-            ScanPhase.DONE -> if (state.stopped) {
+            ScanPhase.DONE -> if (state.lost) {
+                activity.getString(if (short) R.string.home_scan_lost else R.string.pill_lost, activity.lostWhere(state))
+            } else if (state.stopped) {
                 activity.getString(
                     if (short) R.string.home_scan_stopped else R.string.pill_stopped, state.percent, count(state.done), count(state.total),
                 )

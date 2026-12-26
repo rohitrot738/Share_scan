@@ -105,4 +105,23 @@ class ScanStopTest {
         assertEquals(listOf(2, 4), missed.sorted())
         assertFalse(retried.get())
     }
+
+    @Test(timeout = 10_000)
+    fun sharesTheSecondTryNeverReachedAreStillNamedAsWithoutAChart() {
+        val stopped = AtomicBoolean(false)
+        val asked = AtomicInteger()
+        val (rows, missed) = NseScanner.runWithRetry(
+            Executors.newSingleThreadExecutor(),
+            { Executors.newSingleThreadExecutor() },
+            (1..6).toList(),
+            stopped::get,
+        ) { n ->
+            // The line goes with the second try's first share: 2 is asked again, 4 and 6 are not.
+            if (asked.incrementAndGet() == 7) stopped.set(true)
+            if (n % 2 == 0) null else n
+        }
+
+        assertEquals(listOf(1, 3, 5), rows)
+        assertEquals(listOf(2, 4, 6), missed.sorted())
+    }
 }

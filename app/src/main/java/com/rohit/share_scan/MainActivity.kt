@@ -607,6 +607,10 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    /** Where the internet cut the scan, "991/2,663"; when that was, for one kept from an earlier start, whose count is gone. */
+    internal fun lostWhere(state: ScanUiState): String =
+        if (state.done < state.total) "${StockFormat.count(state.done)}/${StockFormat.count(state.total)}" else whenScanned(state.savedAt)
+
     private fun clockTime(millis: Long): String = CLOCK.format(Instant.ofEpochMilli(millis).atZone(MarketClock.INDIA))
 
     private fun renderHero(state: ScanUiState) {
@@ -650,8 +654,10 @@ class MainActivity : AppCompatActivity() {
             // A stopped scan keeps its ring where it stopped, so the share of stocks checked shows at a glance.
             ScanPhase.DONE -> if (state.stopped) {
                 showStatus(
-                    getString(R.string.status_stopped_title),
-                    if (state.total > 0 && !state.earlyStop) {
+                    getString(if (state.lost) R.string.status_lost_title else R.string.status_stopped_title),
+                    if (state.lost && state.done == state.total) {
+                        getString(R.string.status_done_saved_body, state.visible.count { !it.unscanned }, whenScanned(state.savedAt))
+                    } else if (state.total > 0 && !state.earlyStop) {
                         getString(
                             R.string.status_stopped_body,
                             StockFormat.count(state.done),
@@ -731,7 +737,9 @@ class MainActivity : AppCompatActivity() {
             ScanPhase.LOADING -> getString(R.string.pill_loading) to R.color.bull
             ScanPhase.SCANNING ->
                 getString(R.string.pill_scanning, state.percent, count(state.done), count(state.total)) to R.color.bull
-            ScanPhase.DONE -> if (state.stopped) {
+            ScanPhase.DONE -> if (state.lost) {
+                getString(R.string.pill_lost, lostWhere(state)) to R.color.warn
+            } else if (state.stopped) {
                 getString(R.string.pill_stopped, state.percent, count(state.done), count(state.total)) to R.color.warn
             } else {
                 val stocks = count(if (state.total > 0) state.total else state.results.size + state.unscanned.size)
@@ -1287,9 +1295,9 @@ class MainActivity : AppCompatActivity() {
 
         ui.searchBar.isVisible = state.searchOpen
         closeSearchOnBack.isEnabled = state.searchOpen
-        if (ui.searchField.text.toString() != state.query) {
-            ui.searchField.setText(state.query)
-            ui.searchField.setSelection(state.query.length)
+        if (ui.searchField.text.toString() != state.typed) {
+            ui.searchField.setText(state.typed)
+            ui.searchField.setSelection(state.typed.length)
         }
     }
 

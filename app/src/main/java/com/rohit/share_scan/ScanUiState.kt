@@ -68,6 +68,8 @@ data class ScanUiState(
     val searchOpen: Boolean = false,
     /** Search text, matched against the symbol and the company name ([StockSearch]). */
     val query: String = "",
+    /** What the search box holds; [query] follows once the typing rests, so the list is not worked out for each letter. */
+    val typed: String = "",
     /** Only the companies that make this product ([Products] key, picked on a stock's detail sheet); null for all. */
     val product: String? = null,
     /** Rank moves since the previous completed scan, by symbol; empty on the first scan. */
@@ -76,8 +78,10 @@ data class ScanUiState(
     val scanId: Int = 0,
     /** The user asked to stop; the scan is finishing the requests already under way. */
     val stopping: Boolean = false,
-    /** With [ScanPhase.DONE]: the user stopped the scan, so [results] hold only the stocks scored before that. */
+    /** With [ScanPhase.DONE]: the scan was cut short, so its [done] stocks are fewer than its [total]. */
     val stopped: Boolean = false,
+    /** With [stopped]: the internet went away and cut it, not the user ([ScanOutput.lost]). */
+    val lost: Boolean = false,
     /** Epoch millis when the scan in [results] finished; 0 without one. */
     val savedAt: Long = 0L,
     /** Live mode ran the scan in [results] in the background. */

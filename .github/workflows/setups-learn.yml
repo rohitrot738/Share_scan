@@ -33,14 +33,14 @@ jobs:
           java-version: '17'
       - name: Kotlin compiler and org.json
         run: |
-          curl -sSL -o kotlinc.zip https://github.com/JetBrains/kotlin/releases/download/v2.0.21/kotlin-compiler-2.0.21.zip
+          curl -fsSL --retry 5 --retry-all-errors -o kotlinc.zip https://github.com/JetBrains/kotlin/releases/download/v2.0.21/kotlin-compiler-2.0.21.zip
           unzip -q kotlinc.zip -d "$RUNNER_TEMP"
-          curl -sSL -o "$RUNNER_TEMP/json.jar" https://repo1.maven.org/maven2/org/json/json/20240303/json-20240303.jar
+          curl -fsSL --retry 5 --retry-all-errors -o "$RUNNER_TEMP/json.jar" https://repo1.maven.org/maven2/org/json/json/20240303/json-20240303.jar
       - name: Compile the learner with the app's own scoring code
         run: |
           S=app/src/main/java/com/rohit/share_scan
           files=""
-          for f in BreakoutSignals NseScanner SupportFloor Indicators TradePlan TargetTimes StockFormat MarketClock RateGate \
+          for f in BreakoutSignals NseScanner SupportFloor Indicators TradePlan TargetTimes StockFormat MarketClock RateGate LineWatch \
                    SectorBook ScanFilters BreakoutSetup SetupConditions PlanOutcome PlanTuner SetupMiner SetupBook \
                    Cr360Book Moat BigMoneyBook Products EarlyMove; do
             files="$files $S/$f.kt"

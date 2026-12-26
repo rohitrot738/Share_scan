@@ -87,6 +87,7 @@ class ScanStore(private val file: File) {
                     results = results,
                     marketCapDate = head.optString("capDate").takeIf { it.isNotEmpty() }?.let(LocalDate::parse),
                     stopped = head.optBoolean("stopped"),
+                    lost = head.optBoolean("lost"),
                     benchmark = head.optJSONObject("nifty")?.let(::series),
                     unscanned = unscanned,
                 ),
@@ -131,6 +132,7 @@ class ScanStore(private val file: File) {
         put("auto", scan.auto)
         put("scope", scan.scope)
         put("stopped", scan.output.stopped)
+        if (scan.output.lost) put("lost", true)
         scan.output.marketCapDate?.let { put("capDate", it.toString()) }
         scan.output.benchmark?.let { put("nifty", series(it)) }
         put("badges", JSONObject().apply {

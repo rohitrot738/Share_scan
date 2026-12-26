@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Android 12 and newer: cloud backups and phone-to-phone transfers leave out the Angel One keys (AngelVault). -->
+<!-- Android 12 and newer: cloud backups and phone-to-phone transfers leave out the Angel One keys (AngelVault);
+     the update being downloaded is left out too, as it alone would take a backup past Android's 25 MB limit. -->
 <data-extraction-rules>
     <cloud-backup>
         <exclude domain="sharedpref" path="angel_one.xml" />
+        <exclude domain="external" path="." />
     </cloud-backup>
     <device-transfer>
         <exclude domain="sharedpref" path="angel_one.xml" />
+        <exclude domain="external" path="." />
     </device-transfer>
 </data-extraction-rules>
