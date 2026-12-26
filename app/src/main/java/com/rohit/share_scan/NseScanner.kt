@@ -307,9 +307,10 @@ object NseScanner {
                 val issued = key?.let { shares?.second?.get(it) }
                 row.copy(sector = sector, marketCapCr = issued?.let { row.price * it / CRORE })
             }
-            // Fewer stocks checked than listed means a stop cut the scan short.
-            val lost = line.lost
-            val stopped = lost || done.get() < symbols.size
+            // Fewer stocks checked than listed means a stop, or the internet going, cut the scan short. Gone only at the
+            // second try, when every stock had been asked once, it cut nothing.
+            val stopped = done.get() < symbols.size
+            val lost = stopped && line.lost
             val nifty = if (benchmark.isDone) runCatching { benchmark.get() }.getOrNull() else null
             val unscanned = missed.map { listing ->
                 ScanResult(
@@ -419,7 +420,7 @@ object NseScanner {
     /**
      * [runStoppable] on [first], then once more, on a pool from [again], for the items [work] gave nothing for: Yahoo
      * now and then fails a chart request it answers a moment later. Returns what [work] gave and the items still
-     * without it. After a stop nothing is asked again, and items a stop left unasked are in neither list.
+     * without it. After a stop nothing is asked again, and items a stop left never asked are in neither list.
      */
     internal fun <T, R : Any> runWithRetry(
         first: ExecutorService,
@@ -433,10 +434,11 @@ object NseScanner {
         val found = runStoppable(first, items, isStopped, work = attempt)
         if (missed.isEmpty() || isStopped()) return found to missed.toList()
         val retry = missed.toList()
-        missed.clear()
+        val got = ConcurrentHashMap.newKeySet<T>()
         val pool = again()
         try {
-            return (found + runStoppable(pool, retry, isStopped, work = attempt)) to missed.toList()
+            val more = runStoppable(pool, retry, isStopped) { item -> work(item)?.also { got += item } }
+            return (found + more) to retry.filter { it !in got }
         } finally {
             pool.shutdownNow()
         }
