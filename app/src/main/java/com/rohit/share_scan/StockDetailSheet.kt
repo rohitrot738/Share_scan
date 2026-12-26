@@ -1750,7 +1750,10 @@ class StockDetailSheet internal constructor(
                     !real -> line(activity.getString(R.string.orderflow_estimate_note), 12f, tone = R.color.text_secondary)
                 }
             }
-            flowLoading -> content.addView(WaitingTextView.of(activity, R.string.orderflow_loading, lines = 8), MATCH_WIDTH)
+            flowLoading -> content.addView(
+                WaitingTextView.of(activity, R.string.orderflow_loading, lines = 8).apply { setPadding(dp(8), dp(6), dp(8), dp(6)) },
+                MATCH_WIDTH,
+            )
             flowFailed -> line(activity.getString(R.string.orderflow_failed), 13f, tone = R.color.warn)
             flowCandles != null -> line(activity.getString(R.string.orderflow_no_candles), 13f)
         }

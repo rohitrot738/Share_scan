@@ -847,11 +847,13 @@
 
     <!--
       One row at the foot: the chart (TradingView, or the trading app picked in Settings) and the stock in the other
-      trading apps (BrokerOpener): Groww's page for it, or Angel One's and Zerodha's search.
+      trading apps (BrokerOpener): Groww's page for it, or Angel One's and Zerodha's search. Not lined up by their
+      words: a name shrunk to fit would push its button down.
     -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:baselineAligned="false"
         android:layout_marginHorizontal="9dp"
         android:layout_marginTop="8dp"
         android:layout_marginBottom="10dp"

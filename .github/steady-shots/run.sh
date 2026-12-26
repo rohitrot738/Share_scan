@@ -168,5 +168,10 @@ again() {
   adb shell am force-stop "$PKG"; sleep 4; adb shell am start -W -n "$PKG/.MainActivity" > /dev/null; sleep 25; shot 01-opened-again
   tap id scanSummary; sleep 3; shot 02-board
 }
+share() {
+  tap id horizonScan; sleep 30; offline; kept_after "" 150; online
+  hang; tap text AETHER || tap text AARTIPHARM || tap text AARTIDRUGS; sleep 4
+  tap has "Order Flow"; sleep 3; shot 01-orderflow; unhang; sleep 20; shot 02-orderflow-in
+}
 "$PART"
 finish
