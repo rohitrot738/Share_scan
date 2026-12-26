@@ -72,4 +72,6 @@ jobs:
           profile: pixel_6
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
-          script: bash .github/smoke/opens.sh opens.apk
+          script: |
+            bash .github/smoke/again.sh opens.apk
+            bash .github/smoke/opens.sh opens.apk
