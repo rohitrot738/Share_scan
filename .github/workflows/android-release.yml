@@ -50,7 +50,7 @@ jobs:
           FIREBASE_SENDER_ID: ${{ secrets.FIREBASE_SENDER_ID }}
         run: |
           export SHARESCAN_VERSION_CODE=$BUILD
-          curl -sSL https://services.gradle.org/distributions/gradle-8.10.2-bin.zip -o gradle.zip
+          curl -fsSL --retry 5 --retry-all-errors https://services.gradle.org/distributions/gradle-8.10.2-bin.zip -o gradle.zip
           unzip -q gradle.zip -d "$RUNNER_TEMP"
           "$RUNNER_TEMP/gradle-8.10.2/bin/gradle" :app:assembleRelease
       # An update is compulsory in the app, so an APK that closes on opening must never go out: the very file to be
