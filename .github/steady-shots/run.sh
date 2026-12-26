@@ -144,13 +144,14 @@ look() {
   echo "== a list to look at: a first scan the internet cut" >> "$LOG"
   tap id horizonScan; sleep 45; offline; kept_after "" 150; rows; shot 01-first-lost; online
   echo "== the search box" >> "$LOG"
-  tap id searchButton || tap id nav_search; sleep 2
-  adb shell input text "a"; sleep 2; shot 02-search
-  adb shell input keyevent 67; sleep 2; shot 03-search-empty
-  adb shell input keyevent 4; adb shell input keyevent 4; sleep 2
+  tap id horizonSearch; sleep 3
+  adb shell input text "aart"; sleep 2; shot 02-search
+  for i in 1 2 3 4; do adb shell input keyevent 67; done; sleep 2; shot 03-search-empty
+  for i in 1 2 3; do dump; grep -q 'id/searchField"' /tmp/ui.xml || break; adb shell input keyevent 4; sleep 2; done
+  adb shell am start -n "$PKG/.MainActivity" > /dev/null; sleep 3; shot 04-search-closed
   echo "== data on its way" >> "$LOG"
   hang
-  tap id cleanSymbol; sleep 3; shot 10-share
+  tap text AARTIPHARM || tap text AETHER; sleep 4; shot 10-share
   tap has "खबरें"; sleep 2; shot 11-news
   tap has "Order Flow"; sleep 2; shot 12-orderflow
   unhang; sleep 25; shot 13-orderflow-in
